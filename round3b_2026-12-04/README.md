@@ -69,6 +69,8 @@ with POTCAR excluded, is provided as a GitHub Release asset:
 
     round3b_3d_plus_Cs_qHP_no_POTCAR.tar.gz
 
+Download: https://github.com/andy-lane-z/c60-endohedral-metal-screening/releases/tag/round3b-2026-12-04
+
 Extract it next to this folder and run:
 
     cd round3b_2026-12-04

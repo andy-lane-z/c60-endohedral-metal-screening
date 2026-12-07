@@ -381,6 +381,9 @@ excluded) is provided as a GitHub Release asset:
 
     round3b_3d_plus_Cs_qHP_no_POTCAR.tar.gz
 
+The asset is available at:
+https://github.com/andy-lane-z/c60-endohedral-metal-screening/releases/tag/round3b-2026-12-04
+
 Download and extract it next to the repository, then run:
 
     cd round3b_2026-12-04
