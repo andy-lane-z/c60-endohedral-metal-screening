@@ -1,0 +1,2 @@
+cmdModule.c(567):ERROR:50: Cannot open file '/opt/hpc/software/modules/compiler/rocm/3.3' for 'reading'
+slurmstepd: error: *** JOB 29571536 ON node917 CANCELLED AT 2026-12-03T18:16:37 ***

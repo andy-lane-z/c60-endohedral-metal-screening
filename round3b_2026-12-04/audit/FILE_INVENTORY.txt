@@ -1,0 +1,271 @@
+Co/0_REF_Co_bulk_metal
+  INCLUDED: 29571466.err, 29571466.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Co/1_isolated_C60_Co_inside_1unpaired
+  INCLUDED: 29571467.err, 29571467.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Co/1_isolated_C60_Co_inside_3unpaired
+  INCLUDED: 29571468.err, 29571468.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Co/2_qHP_Co_inside_cage_high_spin
+  INCLUDED: 29571469.err, 29571469.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Co/2_qHP_Co_inside_cage_low_spin
+  INCLUDED: 29571470.err, 29571470.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Co/2_qTP2_Co_inside_cage_high_spin
+  INCLUDED: 29571471.err, 29571471.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Co/2_qTP2_Co_inside_cage_low_spin
+  INCLUDED: 29571472.err, 29571472.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cr/0_REF_Cr_bulk_metal
+  INCLUDED: 29571473.err, 29571473.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Cr/1_isolated_C60_Cr_inside_0unpaired
+  INCLUDED: 29571474.err, 29571474.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cr/1_isolated_C60_Cr_inside_2unpaired
+  INCLUDED: 29571476.err, 29571476.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cr/1_isolated_C60_Cr_inside_6unpaired
+  INCLUDED: 29571477.err, 29571477.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cr/2_qHP_Cr_inside_cage_high_spin
+  INCLUDED: 29571479.err, 29571479.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cr/2_qHP_Cr_inside_cage_low_spin
+  INCLUDED: 29571480.err, 29571480.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cr/2_qTP2_Cr_inside_cage_high_spin
+  INCLUDED: 29571482.err, 29571482.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cr/2_qTP2_Cr_inside_cage_low_spin
+  INCLUDED: 29571483.err, 29571483.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cs/2_qHP_Cs_inside_cage
+  INCLUDED: 29571484.err, 29571484.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cu/0_REF_Cu_bulk_metal
+  INCLUDED: 29571485.err, 29571485.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Cu/1_isolated_C60_Cu_inside
+  INCLUDED: 29571486.err, 29571486.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cu/2_qHP_Cu_inside_cage
+  INCLUDED: 29571487.err, 29571487.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Cu/2_qTP2_Cu_inside_cage
+  INCLUDED: 29571488.err, 29571488.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Fe/0_REF_Fe_bulk_metal
+  INCLUDED: 29571489.err, 29571489.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Fe/1_isolated_C60_Fe_inside_0unpaired
+  INCLUDED: 29571490.err, 29571490.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Fe/1_isolated_C60_Fe_inside_2unpaired
+  INCLUDED: 29571491.err, 29571491.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Fe/1_isolated_C60_Fe_inside_4unpaired
+  INCLUDED: 29571492.err, 29571492.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Fe/2_qHP_Fe_inside_cage_high_spin
+  INCLUDED: 29571494.err, 29571494.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Fe/2_qHP_Fe_inside_cage_low_spin
+  INCLUDED: 29571495.err, 29571495.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Fe/2_qTP2_Fe_inside_cage_high_spin
+  INCLUDED: 29571498.err, 29571498.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Fe/2_qTP2_Fe_inside_cage_low_spin
+  INCLUDED: 29571499.err, 29571499.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Mn/0_REF_Mn_bulk_metal
+  INCLUDED: 29571500.err, 29571500.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Mn/1_isolated_C60_Mn_inside_1unpaired
+  INCLUDED: 29571501.err, 29571501.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Mn/1_isolated_C60_Mn_inside_5unpaired
+  INCLUDED: 29571502.err, 29571502.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Mn/1_isolated_C60_Mn_inside_7unpaired
+  INCLUDED: 29571503.err, 29571503.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Mn/2_qHP_Mn_inside_cage_high_spin
+  INCLUDED: 29571504.err, 29571504.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Mn/2_qHP_Mn_inside_cage_low_spin
+  INCLUDED: 29571505.err, 29571505.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Mn/2_qTP2_Mn_inside_cage_high_spin
+  INCLUDED: 29571506.err, 29571506.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Mn/2_qTP2_Mn_inside_cage_low_spin
+  INCLUDED: 29571507.err, 29571507.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ni/0_REF_Ni_bulk_metal
+  INCLUDED: 29571508.err, 29571508.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Ni/1_isolated_C60_Ni_inside_0unpaired
+  INCLUDED: 29571509.err, 29571509.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ni/1_isolated_C60_Ni_inside_2unpaired
+  INCLUDED: 29571510.err, 29571510.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ni/2_qHP_Ni_inside_cage_high_spin
+  INCLUDED: 29571511.err, 29571511.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ni/2_qHP_Ni_inside_cage_low_spin
+  INCLUDED: 29571512.err, 29571512.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ni/2_qTP2_Ni_inside_cage_high_spin
+  INCLUDED: 29571513.err, 29571513.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ni/2_qTP2_Ni_inside_cage_low_spin
+  INCLUDED: 29571514.err, 29571514.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Sc/0_REF_Sc_bulk_metal
+  INCLUDED: 29571515.err, 29571515.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Sc/1_isolated_C60_Sc_inside_1unpaired
+  INCLUDED: 29571516.err, 29571516.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Sc/1_isolated_C60_Sc_inside_3unpaired
+  INCLUDED: 29571517.err, 29571517.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Sc/2_qHP_Sc_inside_cage
+  INCLUDED: 29571518.err, 29571518.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Sc/2_qTP2_Sc_inside_cage
+  INCLUDED: 29571519.err, 29571519.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ti/0_REF_Ti_bulk_metal
+  INCLUDED: 29571521.err, 29571521.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Ti/1_isolated_C60_Ti_inside_0unpaired
+  INCLUDED: 29571522.err, 29571522.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ti/1_isolated_C60_Ti_inside_2unpaired
+  INCLUDED: 29571523.err, 29571523.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ti/1_isolated_C60_Ti_inside_4unpaired
+  INCLUDED: 29571524.err, 29571524.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ti/2_qHP_Ti_inside_cage_high_spin
+  INCLUDED: 29571525.err, 29571525.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ti/2_qHP_Ti_inside_cage_low_spin
+  INCLUDED: 29571526.err, 29571526.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ti/2_qTP2_Ti_inside_cage_high_spin
+  INCLUDED: 29571527.err, 29571527.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Ti/2_qTP2_Ti_inside_cage_low_spin
+  INCLUDED: 29571528.err, 29571528.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+V/0_REF_V_bulk_metal
+  INCLUDED: 29571529.err, 29571529.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+V/1_isolated_C60_V_inside_1unpaired
+  INCLUDED: 29571530.err, 29571530.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+V/1_isolated_C60_V_inside_3unpaired
+  INCLUDED: 29571531.err, 29571531.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+V/1_isolated_C60_V_inside_5unpaired
+  INCLUDED: 29571532.err, 29571532.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+V/2_qHP_V_inside_cage_high_spin
+  INCLUDED: 29571533.err, 29571533.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+V/2_qHP_V_inside_cage_low_spin
+  INCLUDED: 29571534.err, 29571534.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+V/2_qTP2_V_inside_cage_high_spin
+  INCLUDED: 29571535.err, 29571535.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+V/2_qTP2_V_inside_cage_low_spin
+  INCLUDED: 29571536.err, 29571536.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Zn/0_REF_Zn_bulk_metal
+  INCLUDED: 29571537.err, 29571537.out, CONTCAR, INCAR, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: KPOINTS
+
+Zn/1_isolated_C60_Zn_inside
+  INCLUDED: 29571538.err, 29571538.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Zn/2_qHP_Zn_inside_cage
+  INCLUDED: 29571539.err, 29571539.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none
+
+Zn/2_qTP2_Zn_inside_cage
+  INCLUDED: 29571540.err, 29571540.out, CONTCAR, INCAR, KPOINTS, OSZICAR, OUTCAR, POSCAR, POTCAR, run.slurm, vasp.log
+  MISSING: none

@@ -10,7 +10,9 @@ The first corrected endohedral calculations (Li and Mg, isolated C60, qHP and qT
 spin states and the [Li@C60]+ calibration) is in
 **round2_2026-11-19/report/round2_2026-11-19_results.md**; the round-3a s-block campaign
 (Na, K, Rb, Cs, Ca, Sr, Ba, Be) is in
-**round3a_2026-11-23/report/round3a_2026-11-23_results.md**.
+**round3a_2026-11-23/report/round3a_2026-11-23_results.md**; the round-3b 3d-metal campaign
+(Sc-Zn plus Cs qHP) is in
+**round3b_2026-12-04/report/round3b_2026-12-04_results.md**.
 
 ## Key findings
 
@@ -89,6 +91,32 @@ excluded as stalled), 35 completed calculations:
   no free-atom or exohedral references, 0 K only, qHP reference is the ring-opened model,
   Sr/Ba network magnetism not checked, Cs qHP missing.
 
+## Round 3b results (2026-12-04)
+
+The 3d series Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn plus the missing Cs qHP run, 68
+calculations:
+
+- **Only 43 of 68 runs are usable.** The qHP networks of the middle 3d metals largely failed
+  to converge: qHP usable 6/18 (Co, Cr, Zn, Cs), qTP2 10/17 (Co, Cr, Cu, Ni, Sc, Ti, Zn).
+  Fe, Mn and V have no usable network result; Ni, Cu, Sc and Ti have qTP2 only.
+- **All usable 3d metals are metastable against bulk metal:** Sc +0.84/+1.14 (iso/qTP2),
+  Zn +0.87 to +0.92, Ti +2.22/+2.70, V +3.23 (iso), Cu +3.31 to +3.40, Mn +3.77 (iso),
+  Cr +3.57 to +4.10, Fe +4.14 (iso), Co +4.34 to +4.57, Ni +4.54 (qTP2). This contrasts
+  with the heavy s-block metals, which are stable against their bulk phase.
+- **Cr and Co stabilise qHP polymerisation** (Cr -1.05, Co -0.45 eV per two cages); Zn and
+  Cu weakly; Sc and Ti destabilise qTP2 (+0.30, +0.49 eV per cage).
+- **Cs qHP completes the s-block series:** binding -0.648 eV per Cs (best host), qHP
+  polymerisation effect -0.270 eV per two cages.
+- **Isolated 3d spin states (PBE, no +U):** Sc doublet, Ti singlet, V doublet, Cr singlet,
+  Mn 5-unpaired, Fe 2-unpaired, Co 3-unpaired, Cu doublet, Zn singlet. Sc/Ti/V/Cr/Fe bind
+  to the isolated cage wall (1.6-1.9 A off-centre); Co/Cu/Zn stay centred.
+- **Caveats:** PBE without +U; the usable subset is convergence-biased; bulk references still
+  contain D3 and are contracted/stressed (uncertainty ~0.3-0.5 eV); no free-atom or exohedral
+  references; 0 K only; qHP reference is the ring-opened model.
+- **Raw OUTCARs** for this round are stored as a GitHub Release asset
+  (`round3b_3d_plus_Cs_qHP_no_POTCAR.tar.gz`) because the repository is already large; the
+  calculations folders contain the inputs, final structures, OSZICAR and logs.
+
 ## Repository layout
 
     report/
@@ -145,6 +173,14 @@ excluded as stalled), 35 completed calculations:
         calculations/<M>/<case>/                        INCAR, POSCAR, KPOINTS, OSZICAR,
                                                         CONTCAR, OUTCAR.gz, vasp.log
         audit/, docs/, scripts/                         provenance, POTCAR titles, analysis scripts
+    round3b_2026-12-04/
+        report/round3b_2026-12-04_results.md            round-3b 3d-metal report
+        data/round3b_cases.csv / .json                  per-case results and status
+        data/round3b_per_metal.csv / .json              per-metal summary
+        data/round3b_*.md                               generated tables and status matrix
+        figures/fig1..fig4                              convergence, binding, polymerisation, spins
+        calculations/<M>/<case>/                        inputs, CONTCAR, OSZICAR, logs (no OUTCAR)
+        audit/, docs/, scripts/                         provenance, POTCAR titles, analysis scripts
 
 ## Reproducing the audit
 
@@ -166,9 +202,11 @@ report and the machine-readable data cannot drift apart.
   "review_center32_final_20261116_102102_870377" and are copied here unchanged, except that
   the original archive itself is not duplicated.
 - The pilot calculations were delivered as "pilot_all_for_senior_20261118_151225_993533",
-  the round-2 calculations as "round2_all_for_senior_20261120_133446_670448", and the
-  round-3a calculations as "round3a_for_senior_20261123_100824_159761". OUTCAR files are
-  gzip-compressed here; POTCAR files are excluded from all data sets.
+  the round-2 calculations as "round2_all_for_senior_20261120_133446_670448", the round-3a
+  calculations as "round3a_for_senior_20261123_100824_159761", and the round-3b calculations
+  as "round3b_for_senior_20261204_121033_045805". OUTCAR files are gzip-compressed in the
+  repository for rounds 1-3a; for round 3b the raw tree is a GitHub Release asset
+  (POTCAR-free). POTCAR files are excluded from all data sets.
 - POTCAR, WAVECAR and CHGCAR files are not included, following the original bundle policy
   (POTCAR licensing and file size).
 - The original bundle README notes that historical reuse flags must be reviewed, especially
