@@ -1,0 +1,63 @@
+ running   64 mpi-ranks, on    1 nodes
+ distrk:  each k-point on   16 cores,    4 groups
+ distr:  one band on    4 cores,    4 groups
+ vasp.6.4.3 19Mar24 (build Dec 24 2025 10:34:43) complex                        
+  
+ POSCAR found type information on POSCAR C 
+ POSCAR found :  1 types and      60 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ augmentation electrons  6.107588883648152E-003
+ soft         electrons  0.000000000000000E+000
+ total        electrons  6.107588883648152E-003
+ augmentation electrons   117.205883454590     
+ soft         electrons  0.000000000000000E+000
+ total        electrons   117.205883454590     
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.216584687174E+04    0.21658E+04   -0.95235E+04 11312   0.123E+03
+DAV:   2    -0.173002463178E+03   -0.23388E+04   -0.22433E+04 14848   0.297E+02
+DAV:   3    -0.551860483386E+03   -0.37886E+03   -0.37627E+03 12568   0.123E+02
+DAV:   4    -0.565694688979E+03   -0.13834E+02   -0.13714E+02 12616   0.289E+01
+DAV:   5    -0.566208423732E+03   -0.51373E+00   -0.51223E+00 14648   0.466E+00    0.335E+01
+DAV:   6    -0.539277829815E+03    0.26931E+02   -0.26983E+01 11512   0.122E+01    0.193E+01
+DAV:   7    -0.530505991875E+03    0.87718E+01   -0.35263E+01 11608   0.133E+01    0.553E+00
+DAV:   8    -0.530526417569E+03   -0.20426E-01   -0.27326E+00 11664   0.459E+00    0.998E-01
+DAV:   9    -0.530488010737E+03    0.38407E-01   -0.30039E-01 11808   0.156E+00    0.443E-01
+DAV:  10    -0.530491787560E+03   -0.37768E-02   -0.54861E-02 12880   0.549E-01    0.205E-01
+DAV:  11    -0.530493356780E+03   -0.15692E-02   -0.49235E-03 11928   0.188E-01    0.145E-01
+DAV:  12    -0.530495814656E+03   -0.24579E-02   -0.68497E-03 11808   0.162E-01    0.753E-02
+DAV:  13    -0.530500885933E+03   -0.50713E-02   -0.28577E-03 11936   0.122E-01    0.465E-02
+DAV:  14    -0.530504610632E+03   -0.37247E-02   -0.82611E-04 11400   0.661E-02    0.268E-02
+DAV:  15    -0.530506791667E+03   -0.21810E-02   -0.17585E-04 11968   0.284E-02    0.135E-02
+DAV:  16    -0.530508084586E+03   -0.12929E-02   -0.70425E-05 11728   0.158E-02    0.746E-03
+DAV:  17    -0.530508823546E+03   -0.73896E-03   -0.29171E-05 10640   0.880E-03    0.416E-03
+DAV:  18    -0.530509248366E+03   -0.42482E-03   -0.17921E-05  9808   0.591E-03    0.215E-03
+DAV:  19    -0.530509415212E+03   -0.16685E-03   -0.79522E-06  9576   0.378E-03    0.143E-03
+DAV:  20    -0.530509479875E+03   -0.64663E-04   -0.44506E-06  9264   0.254E-03    0.637E-04
+DAV:  21    -0.530509484554E+03   -0.46793E-05   -0.16945E-07  7768   0.775E-04    0.305E-04
+DAV:  22    -0.530509491400E+03   -0.68459E-05   -0.32714E-07  7432   0.739E-04    0.193E-04
+DAV:  23    -0.530509494170E+03   -0.27695E-05   -0.81351E-08  7088   0.431E-04    0.101E-04
+DAV:  24    -0.530509496277E+03   -0.21077E-05   -0.73392E-08  6824   0.362E-04    0.906E-05
+DAV:  25    -0.530509497179E+03   -0.90179E-06   -0.29245E-08  6840   0.243E-04
+   1 F= -.53675345E+03 E0= -.53675345E+03  d E =-.190047E-14
+ augmentation electrons   5.59589872936345     
+ soft         electrons   234.418870580361     
+ total        electrons   240.014769309724     

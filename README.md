@@ -14,7 +14,10 @@ spin states and the [Li@C60]+ calibration) is in
 (Na, K, Rb, Cs, Ca, Sr, Ba, Be) is in
 **round3a_2026-11-23/report/round3a_2026-11-23_results.md**; the round-3b 3d-metal campaign
 (Sc-Zn plus Cs qHP) is in
-**round3b_2026-12-04/report/round3b_2026-12-04_results.md**.
+**round3b_2026-12-04/report/round3b_2026-12-04_results.md**; the round-4 delivery
+(4d isolated screening and transport stage 1) is in
+**round4_2026-12-14/README.md** (reports 4d_isolated_2026-12-14.md and
+transport_stage1_2026-12-14.md).
 
 ## Key findings
 
@@ -119,6 +122,36 @@ calculations:
   (`round3b_3d_plus_Cs_qHP_no_POTCAR.tar.gz`) because the repository is already large; the
   calculations folders contain the inputs, final structures, OSZICAR and logs.
 
+## Round 4 results (2026-12-14)
+
+Two parts: the 4d isolated screening and the first transport stage.
+
+**4d isolated** (Y, Zr, Nb, Mo, Tc, Ru, Rh, Pd, Ag, Cd; 33 calculations: 10 bulk + 23
+isolated; 22/23 isolated runs usable):
+
+- **All ten 4d metals are metastable against bulk metal:** Y +0.50, Cd +0.80, Zr +2.23,
+  Ag +2.56, Pd +3.18, Nb +4.34, Mo +5.31, Rh +5.32, Tc +6.02, Ru +6.26 eV.
+- **Ground-state spins:** Y d1, Zr d0, Nb d1, Mo d0, Tc d1, Ru 2u, Rh d1, Pd d0, Ag d1,
+  Cd d0; splittings 0.24-1.88 eV (PBE, no +U).
+- **Position switch:** Y-Ru wall-bound (1.43-1.84 A off-centre, M-C 2.05-2.31 A); Rh-Pd-Ag-Cd
+  centred (0.003-0.018 A). In Mo/Ru/Tc the higher-spin states are centred while the ground
+  state is wall-bound.
+- **Caveats:** D3 bulk references with 0.1-3.1 kB stress (~0.2-0.4 eV uncertainty); no
+  free-atom or exohedral references; 4d networks not yet run.
+
+**Transport stage 1** (Ba, Ca, Cs, Na, Sr in qHP + pristine qHP/qTP2; 28 runs):
+
+- **Pristine networks are semiconductors at PBE:** qHP direct gap 0.898 eV; qTP2 indirect
+  0.964 eV (direct 1.130); HSE06 for qTP2 1.523 eV. The qHP HSE run failed because
+  VDW_A1/A2/S8 (and AEXX) were missing from its INCAR - a fixable input error.
+- **Doping closes the gap:** Ba/Sr qHP zero-gap semimetals (gap 0.001 eV, N(EF) 4.1/4.5
+  states/eV/cell); Ca qHP small-gap semiconductor (0.040 eV, N(EF)=0); Na/Cs qHP metallic
+  (indirect gap -0.068/-0.075 eV, N(EF) 35/42).
+- **Metal sites locally stable:** all six metal-site Hessian modes are real: Ba 1.23-3.13,
+  Ca 3.48-8.34, Cs 1.66-1.84, Na 1.61-2.05, Sr 1.84-4.73 THz.
+- **Not yet available:** Boltztrap transport coefficients, Bader charges, qHP HSE gap,
+  HSE for doped systems, full phonons, SOC.
+
 ## Repository layout
 
     report/
@@ -183,6 +216,16 @@ calculations:
         figures/fig1..fig4                              convergence, binding, polymerisation, spins
         calculations/<M>/<case>/                        inputs, CONTCAR, OSZICAR, logs (no OUTCAR)
         audit/, docs/, scripts/                         provenance, POTCAR titles, analysis scripts
+    round4_2026-12-14/
+        README.md                                       round-4 overview
+        report/4d_isolated_2026-12-14.md                4d isolated report
+        report/transport_stage1_2026-12-14.md           transport stage-1 report
+        data/4d_isolated_*.csv / .json / .md            per-case and per-metal 4d results
+        data/transport_*.csv / .json / .md              bands, DOS, Hessian summaries
+        figures/fig1..fig4                              4d binding/positions, spins, DOS, Hessian
+        calculations/4d_isolated/<M>/<case>/            inputs, CONTCAR, OSZICAR, OUTCAR.gz
+        calculations/transport_stage1/<system>/<step>/   inputs, EIGENVAL.gz, OUTCAR.gz, DYNMAT
+        audit/, docs/, scripts/                         task summary, provenance, analysis scripts
 
 ## Reproducing the audit
 
@@ -205,10 +248,12 @@ report and the machine-readable data cannot drift apart.
   the original archive itself is not duplicated.
 - The pilot calculations were delivered as "pilot_all_for_senior_20261118_151225_993533",
   the round-2 calculations as "round2_all_for_senior_20261120_133446_670448", the round-3a
-  calculations as "round3a_for_senior_20261123_100824_159761", and the round-3b calculations
-  as "round3b_for_senior_20261204_121033_045805". OUTCAR files are gzip-compressed in the
-  repository for rounds 1-3a; for round 3b the raw tree is a GitHub Release asset
-  (POTCAR-free). POTCAR files are excluded from all data sets.
+  calculations as "round3a_for_senior_20261123_100824_159761", the round-3b calculations as
+  "round3b_for_senior_20261204_121033_045805", and the round-4 calculations as
+  "C60_1207_results_20261214_135406". OUTCAR files are gzip-compressed in the repository
+  for rounds 1-3a and round 4; for round 3b the raw tree is a GitHub Release asset
+  (POTCAR-free); for round 4 the DOSCAR/PROCAR/vasprun files (12 GB extracted) are not
+  mirrored. POTCAR files are excluded from all data sets.
 - POTCAR, WAVECAR and CHGCAR files are not included, following the original bundle policy
   (POTCAR licensing and file size).
 - The original bundle README notes that historical reuse flags must be reviewed, especially

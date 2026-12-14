@@ -1,0 +1,35 @@
+| Case | Usable | E(sigma->0) (eV) | Fmax (eV/A) | mag (uB) | N_ion | n_CC | bond max (A) | metal disp (A) | M-C min (A) |
+|---|---|---|---|---|---|---|---|---|---|
+| Ag/0_REF_Ag_bulk_metal | yes | -3.29432 | 0.0000 | n/a | 3 | - | n/a | n/a | n/a |
+| Ag/1_isolated_C60_Ag_inside | yes | -536.88952 | 0.0196 | 1.00 | 34 | 90 | 1.455 | 0.004 | 3.553 |
+| Cd/0_REF_Cd_bulk_metal | yes | -2.35524 | 0.0000 | n/a | 3 | - | n/a | n/a | n/a |
+| Cd/1_isolated_C60_Cd_inside | yes | -536.52642 | 0.0192 | -0.00 | 32 | 90 | 1.457 | 0.003 | 3.557 |
+| Mo/0_REF_Mo_bulk_metal | yes | -11.64155 | 0.0000 | n/a | 3 | - | n/a | n/a | n/a |
+| Mo/1_isolated_C60_Mo_inside_0unpaired | yes | -542.48403 | 0.0172 | 0.00 | 45 | 90 | 1.486 | 1.836 | 2.108 |
+| Mo/1_isolated_C60_Mo_inside_2unpaired | yes | -541.66534 | 0.0156 | 2.00 | 42 | 90 | 1.496 | 1.815 | 2.085 |
+| Mo/1_isolated_C60_Mo_inside_6unpaired | yes | -541.23814 | 0.0198 | 6.00 | 43 | 90 | 1.459 | 0.006 | 3.542 |
+| Nb/0_REF_Nb_bulk_metal | yes | -10.83147 | 0.0000 | n/a | 3 | - | n/a | n/a | n/a |
+| Nb/1_isolated_C60_Nb_inside_1unpaired | yes | -542.64184 | 0.0168 | 1.00 | 41 | 90 | 1.487 | 1.749 | 2.178 |
+| Nb/1_isolated_C60_Nb_inside_3unpaired | yes | -541.82740 | 0.0194 | 3.00 | 65 | 90 | 1.500 | 1.695 | 2.115 |
+| Nb/1_isolated_C60_Nb_inside_5unpaired | yes | -540.75747 | 0.0191 | 5.00 | 131 | 90 | 1.490 | 1.588 | 2.150 |
+| Pd/0_REF_Pd_bulk_metal | yes | -5.87468 | 0.0000 | n/a | 3 | - | n/a | n/a | n/a |
+| Pd/1_isolated_C60_Pd_inside_0unpaired | yes | -538.84545 | 0.0198 | 0.00 | 49 | 90 | 1.455 | 0.018 | 3.538 |
+| Pd/1_isolated_C60_Pd_inside_2unpaired | **no** | -531.42355 | 0.2618 | 2.00 | 46 | 90 | 1.465 | 0.328 | 3.216 |
+| Rh/0_REF_Rh_bulk_metal | yes | -7.90203 | 0.0000 | n/a | 3 | - | n/a | n/a | n/a |
+| Rh/1_isolated_C60_Rh_inside_1unpaired | yes | -538.73397 | 0.0172 | 1.00 | 71 | 90 | 1.455 | 0.012 | 3.541 |
+| Rh/1_isolated_C60_Rh_inside_3unpaired | yes | -537.78152 | 0.0166 | 3.00 | 28 | 90 | 1.470 | 0.926 | 2.692 |
+| Ru/0_REF_Ru_bulk_metal | yes | -19.71651 | 0.0000 | n/a | 3 | - | n/a | n/a | n/a |
+| Ru/1_isolated_C60_Ru_inside_0unpaired | yes | -539.11954 | 0.0139 | 0.00 | 218 | 90 | 1.489 | 1.339 | 2.262 |
+| Ru/1_isolated_C60_Ru_inside_2unpaired | yes | -539.74923 | 0.0185 | 2.00 | 50 | 90 | 1.490 | 1.678 | 2.149 |
+| Ru/1_isolated_C60_Ru_inside_4unpaired | yes | -539.32466 | 0.0174 | 4.00 | 77 | 90 | 1.455 | 0.005 | 3.551 |
+| Tc/0_REF_Tc_bulk_metal | yes | -21.98022 | 0.0000 | n/a | 3 | - | n/a | n/a | n/a |
+| Tc/1_isolated_C60_Tc_inside_1unpaired | yes | -541.11686 | 0.0189 | 1.00 | 61 | 90 | 1.493 | 1.819 | 2.052 |
+| Tc/1_isolated_C60_Tc_inside_3unpaired | yes | -540.31898 | 0.0189 | 3.00 | 38 | 90 | 1.490 | 1.624 | 2.200 |
+| Tc/1_isolated_C60_Tc_inside_5unpaired | yes | -540.71507 | 0.0197 | 5.00 | 76 | 90 | 1.458 | 0.015 | 3.535 |
+| Y/0_REF_Y_bulk_metal | yes | -13.55213 | 0.0000 | n/a | 5 | - | n/a | n/a | n/a |
+| Y/1_isolated_C60_Y_inside_1unpaired | yes | -542.43098 | 0.0199 | 1.00 | 80 | 90 | 1.476 | 1.431 | 2.314 |
+| Y/1_isolated_C60_Y_inside_3unpaired | yes | -542.19040 | 0.0117 | 3.00 | 32 | 90 | 1.470 | 1.421 | 2.399 |
+| Zr/0_REF_Zr_bulk_metal | yes | -18.11525 | 0.0000 | n/a | 5 | - | n/a | n/a | n/a |
+| Zr/1_isolated_C60_Zr_inside_0unpaired | yes | -542.97751 | 0.0194 | 0.00 | 38 | 90 | 1.482 | 1.663 | 2.238 |
+| Zr/1_isolated_C60_Zr_inside_2unpaired | yes | -542.68209 | 0.0157 | 2.00 | 48 | 90 | 1.483 | 1.651 | 2.196 |
+| Zr/1_isolated_C60_Zr_inside_4unpaired | yes | -541.73199 | 0.0171 | 4.00 | 39 | 90 | 1.480 | 1.589 | 2.283 |

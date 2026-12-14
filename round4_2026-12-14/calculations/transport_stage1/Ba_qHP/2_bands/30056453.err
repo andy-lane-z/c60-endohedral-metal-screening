@@ -1,0 +1,2 @@
+cmdModule.c(567):ERROR:50: Cannot open file '/opt/hpc/software/modules/compiler/rocm/3.3' for 'reading'
+slurmstepd: error: Detected 5 oom_kill events in StepId=30056453.batch. Some of the step tasks have been OOM Killed.

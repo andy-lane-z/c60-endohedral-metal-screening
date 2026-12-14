@@ -1,0 +1,1 @@
+slurmstepd: error: Detected 6 oom_kill events in StepId=29976888.batch. Some of the step tasks have been OOM Killed.
