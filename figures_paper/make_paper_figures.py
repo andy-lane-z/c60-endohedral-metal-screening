@@ -2,7 +2,7 @@
 """Publication figures for the endohedral-metal C60 network screen (s block + 3d).
 
 usage (from the repository root): python3 figures_paper/make_paper_figures.py
-Writes figures_paper/fig{1..4}_*.pdf/.png (vector PDF + 600 dpi PNG) and
+Writes figures_paper/fig{1..5}_*.pdf/.png (vector PDF + 600 dpi PNG) and
 figures_paper/figure_data.csv (every plotted number).
 
 Sources
@@ -10,6 +10,7 @@ Sources
 - Li, Mg: pilot_2026-11-18 and round2_2026-11-19 (Mg qHP = non-magnetic restart 13);
   the values below were recomputed from those OUTCARs.
 - 3d: round3b_2026-12-04/data/round3b_per_metal.csv and round3b_cases.csv (usable runs only).
+- 4d (isolated cage only) and transport stage 1: round4_2026-12-14/data/.
 - PBE-only binding: E(sigma->0) - Edisp from the OUTCARs (s block, isolated cage).
 - Experimental ionisation energies and cohesive energies (eV): CRC / Kittel.
 """
@@ -37,12 +38,15 @@ HOST = {'iso': ('#257de0', 'o', 'Isolated C$_{60}$'),
 
 ALK = ['Li', 'Na', 'K', 'Rb', 'Cs']; AE = ['Be', 'Mg', 'Ca', 'Sr', 'Ba']
 TM = ['Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn']
-ORDER = ALK + AE + TM
+TM4 = ['Y', 'Zr', 'Nb', 'Mo', 'Tc', 'Ru', 'Rh', 'Pd', 'Ag', 'Cd']
+ORDER = ALK + AE + TM + TM4
 COST = {'Li': 5.392 + 1.63, 'Na': 5.139 + 1.113, 'K': 4.341 + 0.934, 'Rb': 4.177 + 0.852, 'Cs': 3.894 + 0.804,
         'Be': 9.323 + 18.211 + 3.32, 'Mg': 7.646 + 15.035 + 1.51, 'Ca': 6.113 + 11.872 + 1.84,
         'Sr': 5.695 + 11.030 + 1.72, 'Ba': 5.212 + 10.004 + 1.90}
 ECOH = {'Sc': 3.90, 'Ti': 4.85, 'V': 5.31, 'Cr': 4.10, 'Mn': 2.92, 'Fe': 4.28, 'Co': 4.39, 'Ni': 4.44,
-        'Cu': 3.49, 'Zn': 1.35}
+        'Cu': 3.49, 'Zn': 1.35, 'Y': 4.37, 'Zr': 6.25, 'Nb': 7.57, 'Mo': 6.82, 'Tc': 6.85, 'Ru': 6.74,
+        'Rh': 5.75, 'Pd': 3.89, 'Ag': 2.95, 'Cd': 1.16}
+GROUP = {m: g for row in (TM, TM4) for g, m in zip(range(3, 13), row)}
 
 
 def f(x):
@@ -78,6 +82,11 @@ for r in csv.DictReader(open(f'{ROOT}/round3b_2026-12-04/data/round3b_per_metal.
     D[m] = d
 
 
+R4 = f'{ROOT}/round4_2026-12-14/data'
+for r in csv.DictReader(open(f'{R4}/4d_isolated_per_metal.csv')):
+    D[r['metal']] = dict(iso=f(r['binding_iso']), disp_iso=f(r['disp_iso']))
+
+
 def outcar(path):
     t = gzip.open(path, 'rt', errors='replace').read()
     return (float(re.findall(r'energy\(sigma->0\) =\s*(-?\d+\.\d+)', t)[-1]),
@@ -106,14 +115,14 @@ with open(f'{OUT}/figure_data.csv', 'w', newline='') as fh:
     keys = ['iso', 'qHP', 'qTP2', 'iso_pbe', 'poly_qHP', 'poly_qTP2', 'disp_iso', 'disp_qHP', 'disp_qTP2']
     w = csv.writer(fh); w.writerow(['metal', 'family', 'ionisation_cost_eV', 'Ecoh_exp_eV'] + keys)
     for m in ORDER:
-        fam = 'alkali' if m in ALK else 'alkaline-earth' if m in AE else '3d'
+        fam = 'alkali' if m in ALK else 'alkaline-earth' if m in AE else '3d' if m in TM else '4d'
         w.writerow([m, fam, COST.get(m, ''), ECOH.get(m, '')] +
                    ['' if D[m].get(k) is None else round(D[m][k], 4) for k in keys])
 
 
 def families(ax, ymin, ymax, ylab):
     """Shade alternating element families and label them above the plot."""
-    spans = [(0, 4, 'Alkali'), (5, 9, 'Alkaline earth'), (10, 19, '3d transition')]
+    spans = [(0, 4, 'Alkali'), (5, 9, 'Alkaline earth'), (10, 19, '3d transition'), (20, 29, '4d transition')]
     for i, (a, b, name) in enumerate(spans):
         if i % 2 == 1:
             ax.axvspan(a - 0.5, b + 0.5, color=BAND, zorder=0, lw=0)
@@ -128,18 +137,18 @@ def save(fig, name):
 
 
 # ---------------------------------------------------------------- Fig. 1 binding energy across the series
-fig, ax = plt.subplots(figsize=(W2, 2.6))
+fig, ax = plt.subplots(figsize=(W2, 2.8))
 offs = {'iso': -0.22, 'qHP': 0.0, 'qTP2': 0.22}
 for h, (col, mk, lab) in HOST.items():
     xs = [i + offs[h] for i, m in enumerate(ORDER) if D[m].get(h) is not None]
     ys = [D[m][h] for m in ORDER if D[m].get(h) is not None]
     ax.scatter(xs, ys, s=22, marker=mk, color=col, edgecolor='white', linewidth=0.6, zorder=3, label=lab)
 ax.axhline(0, color=INK, lw=0.7, zorder=2)
-ax.set_ylim(-2.0, 5.2)
-families(ax, -2.0, 5.2, 4.75)
+ax.set_ylim(-2.0, 6.9)
+families(ax, -2.0, 6.9, 6.35)
 ax.set_ylabel('Binding energy vs bulk metal (eV per metal)')
-ax.text(19.45, -0.12, 'stable', fontsize=6.5, color=INK2, va='top', ha='right')
-ax.text(19.45, 0.12, 'metastable', fontsize=6.5, color=INK2, va='bottom', ha='right')
+ax.text(29.45, -0.12, 'stable', fontsize=6.5, color=INK2, va='top', ha='right')
+ax.text(29.45, 0.12, 'metastable', fontsize=6.5, color=INK2, va='bottom', ha='right')
 ax.legend(loc='upper left', bbox_to_anchor=(0.0, 0.93), frameon=False, handletextpad=0.3)
 ax.yaxis.grid(True, color=GRID, lw=0.5, zorder=0); ax.set_axisbelow(True)
 save(fig, 'fig1_binding_energy_series')
@@ -162,19 +171,18 @@ for ax, group, title in ((axs[0], ALK, 'Alkali (1 e$^-$)'), (axs[1], AE, 'Alkali
 axs[0].set_ylabel('Binding energy, isolated C$_{60}$ (eV)')
 axs[0].legend(frameon=False, loc='lower right', handlelength=2.2)
 ax = axs[2]
-tm = [m for m in TM if D[m].get('iso') is not None]
-ax.plot([0.8, 5.6], [0.8, 5.6], color=INK2, lw=0.7, ls=':', zorder=1)
-ax.text(1.0, 5.1, 'dotted: $y = E_{\\rm coh}$\n(no cage stabilisation)', fontsize=6, color=INK2, ha='left', va='top')
-ax.scatter([ECOH[m] for m in tm], [D[m]['iso'] for m in tm], s=22, color=HOST['iso'][0], marker='o',
-           edgecolor='white', linewidth=0.6, zorder=3)
-nudge = {'Fe': (4, -7), 'Cr': (-9, 3), 'Co': (4, 1), 'Cu': (-10, 2), 'Mn': (-10, 2)}
-for m in tm:
-    ax.annotate(m, (ECOH[m], D[m]['iso']), xytext=nudge.get(m, (4, -2)), textcoords='offset points',
-                fontsize=6.5, color=INK)
-ax.set_xlim(0.8, 5.7); ax.set_ylim(0, 5.2)
-ax.set_xlabel('Experimental cohesive energy $E_{\\rm coh}$ (eV)')
-ax.set_ylabel('Binding energy, isolated C$_{60}$ (eV)')
-ax.set_title('3d transition metals', loc='left', fontsize=7, color=INK2)
+for row, fill, ls, lab in ((TM, True, '-', '3d'), (TM4, False, '--', '4d')):
+    ms_ = [m for m in row if D[m].get('iso') is not None]
+    x = [GROUP[m] for m in ms_]; y = [D[m]['iso'] - ECOH[m] for m in ms_]
+    ax.plot(x, y, color=HOST['iso'][0], lw=1.0, ls=ls, marker='o', ms=4.5, mew=0.9,
+            mfc=HOST['iso'][0] if fill else 'white', mec=HOST['iso'][0] if not fill else 'white', label=lab, zorder=3)
+ax.axhline(0, color=INK, lw=0.6)
+ax.set_xticks(range(3, 13)); ax.set_xlim(2.5, 12.5); ax.set_ylim(-4.7, 1.6)
+ax.set_xticklabels([f'{a}\n{b}' for a, b in zip(TM, TM4)], fontsize=6)
+ax.set_xlabel('Group 3 → 12 (3d top, 4d bottom)')
+ax.set_ylabel('$E_{\\rm bind} - E_{\\rm coh}$ (eV)')
+ax.set_title('Transition metals', loc='left', fontsize=7, color=INK2)
+ax.legend(frameon=False, loc='lower right', handlelength=2.2)
 for a, lab in zip(axs, 'abc'):
     a.text(-0.30, 1.06, lab, transform=a.transAxes, fontsize=9, fontweight='bold', va='bottom')
 save(fig, 'fig2_stability_descriptors')
@@ -207,11 +215,53 @@ for h, key in (('iso', 'disp_iso'), ('qHP', 'disp_qHP'), ('qTP2', 'disp_qTP2')):
     ys = [D[m][key] for m in ORDER if D[m].get(key) is not None]
     ax.scatter(xs, ys, s=22, marker=mk, color=col, edgecolor='white', linewidth=0.6, zorder=3, label=lab)
 ax.set_ylim(-0.1, 2.25)
-families(ax, -0.1, 2.25, 2.05)
+families(ax, -0.1, 2.25, 2.08)
 ax.set_ylabel('Metal displacement from cage centre (Å)')
 ax.yaxis.grid(True, color=GRID, lw=0.5, zorder=0); ax.set_axisbelow(True)
 ax.legend(loc='upper left', bbox_to_anchor=(0.0, 0.93), frameon=False, handletextpad=0.3)
 save(fig, 'fig4_metal_position')
+# ---------------------------------------------------------------- Fig. 5 metal modes and DOS near E_F (transport stage 1)
+T = {r['system']: r for r in csv.DictReader(open(f'{R4}/transport_stage1.csv'))}
+H = {}
+for r in csv.DictReader(open(f'{R4}/transport_hessian.csv')):
+    H.setdefault(r['system'], []).append(float(r['freq_thz']))
+DOS = {}
+for r in csv.DictReader(open(f'{R4}/transport_dos_near_ef.csv')):
+    DOS.setdefault(r['system'], []).append((float(r['energy_rel_ef']), float(r['dos'])))
+fig = plt.figure(figsize=(W2, 2.5))
+gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.25], wspace=0.36)
+ax = fig.add_subplot(gs[0])
+sysorder = ['Ca', 'Sr', 'Ba', 'Na', 'Cs']
+for i, m in enumerate(sysorder):
+    fr = H[f'{m}_qHP']
+    ax.scatter([i] * len(fr), fr, s=160, color=HOST['qHP'][0], marker='_', linewidth=1.4, zorder=3)
+    ax.text(i, 9.0, f'{D[m]["disp_qHP"]:.2f} Å', ha='center', fontsize=6, color=INK2)
+ax.text(-0.45, 9.7, 'metal offset from cage centre:', fontsize=6, color=INK2)
+ax.set_xticks(range(len(sysorder))); ax.set_xticklabels([f'{m}@qHP' for m in sysorder], rotation=0)
+ax.set_xlim(-0.5, len(sysorder) - 0.5); ax.set_ylim(0, 10.3)
+ax.set_ylabel('Metal vibrational frequency (THz)')
+ax.yaxis.grid(True, color=GRID, lw=0.5, zorder=0); ax.set_axisbelow(True)
+ax.text(-0.22, 1.04, 'a', transform=ax.transAxes, fontsize=9, fontweight='bold', va='bottom')
+sub = gs[1].subgridspec(4, 1, hspace=0.12)
+panels = [('qHP_pristine', 'qHP (no metal)'), ('Ca_qHP', 'Ca@qHP'), ('Ba_qHP', 'Ba@qHP'), ('Na_qHP', 'Na@qHP')]
+for k, (key, lab) in enumerate(panels):
+    a = fig.add_subplot(sub[k])
+    e, d = zip(*sorted(DOS[key]))
+    a.fill_between(e, d, color=HOST['qHP'][0], alpha=0.25, lw=0)
+    a.plot(e, d, color=HOST['qHP'][0], lw=0.8)
+    a.axvline(0, color=INK, lw=0.6, ls=':')
+    a.set_xlim(-1.0, 1.0); a.set_ylim(0, 60); a.set_yticks([0, 50])
+    gap = float(T[key]['pbe_gap'])
+    note = f'gap {gap:.2f} eV' if gap > 0.02 else ('metal' if gap < 0 else 'semimetal')
+    a.text(1.02, 0.62, lab, transform=a.transAxes, fontsize=6.3, va='center', ha='left', color=INK)
+    a.text(1.02, 0.28, note, transform=a.transAxes, fontsize=6.0, va='center', ha='left', color=INK2)
+    if k < 3:
+        a.set_xticklabels([])
+    if k == 0:
+        a.text(-0.2, 1.12, 'b', transform=a.transAxes, fontsize=9, fontweight='bold', va='bottom')
+a.set_xlabel('$E - E_{\\rm F}$ (eV)')
+fig.text(0.468, 0.5, 'DOS (states eV$^{-1}$ cell$^{-1}$)', rotation=90, va='center', fontsize=7)
+save(fig, 'fig5_metal_modes_and_dos')
 print('written to', OUT)
 for m in ORDER:
     print(m, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in D[m].items()})
