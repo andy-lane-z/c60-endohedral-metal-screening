@@ -7,13 +7,13 @@ POTCAR 不在包内：每个文件夹的 `POTCAR_SPEC` 列出所需数据集，�
 
 ---
 
-## 总览：要提交的 VASP 计算（共 46 个）
+## 总览：要提交的 VASP 计算（共 58 个）
 
 | 文件夹 | 个数 | 提交顺序 |
 |---|---|---|
 | `hse_gap/` | 4 | 立即提交，互相独立 |
 | `adp_strain/` | 18 个 `1_relax` + 18 个 `2_static` | 先提交全部 `1_relax`；每个 `1_relax` 完成后再提交同一应变下的 `2_static` |
-| `partial_filling_25pct/` | 6 | 每个体系依次 `1_relax` → `2_scf` → `3_dense_dos_boltztrap` |
+| `partial_filling_25pct/`、`_50pct/`、`_75pct/` | 18（每个 6 个） | 每个体系依次 `1_relax` → `2_scf` → `3_dense_dos_boltztrap` |
 
 `boltztrap2/` 和 `bader/` 只是脚本，处理已有输出，不需要提交 VASP 计算。
 
@@ -86,16 +86,34 @@ POTCAR 不在包内：每个文件夹的 `POTCAR_SPEC` 列出所需数据集，�
 - 需要 `bader` 和 `chgsum.pl`（VTST 工具），以及每个 `1_scf` 中已有的 AECCAR0、AECCAR2、CHGCAR、POTCAR。
 - 输出 `bader_summary.txt`：每个金属原子的电荷（正值表示失去电子），以及碳网络得到的电子总数。
 
-## F. `partial_filling_25pct/` —— 25% 填充（6 个）
+## F. 填充率序列：`partial_filling_25pct/`、`partial_filling_50pct/`、`partial_filling_75pct/`（18 个）
 
-qHP 的 2×1 超胞（4 个笼）中只放 1 个 Ba 或 1 个 Ca，共 241 个原子。载流子浓度是满填的 1/4，用来检验刚性带近似。
+Ca 和 Ba 各算 25%、50%、75% 三个填充率，加上已有的 0%（纯 qHP）和 100%（满填），构成完整的填充率序列。
+起始结构都取自已弛豫的满填网络，再去掉部分金属；由 `make_partial_filling.py` 生成，可以复现。
+
+| 填充率 | 晶胞 | 原子数 | 每笼电子（碱土） | 预期 | k 网格（弛豫 / 静态 / 密网格） |
+|---|---|---|---|---|---|
+| 25% | 2×1 超胞，4 个笼放 1 个 | 241 | 0.5 | 纯网络导带中的电子，n 型 | 2×3×1 / 4×6×1 / 8×9×1 |
+| 50% | 原胞，2 个笼放 1 个 | 121 | 1.0 | 电子数与碱金属满填相同，可能是金属 | 4×3×1 / 8×6×1 / 16×9×1 |
+| 75% | 2×1 超胞，4 个笼放 3 个 | 243 | 1.5 | 相对满填少 0.5 个电子，p 型（"接近满填"一侧） | 2×3×1 / 4×6×1 / 8×9×1 |
+
+50% 用原胞，因为"每个原胞放 1 个金属"本身就是 50%，比 2×1 超胞便宜一半。另一种排列（2×1 超胞中两个金属在同一列）
+是可选的补充，不在本包内。
+
+每个体系的三步：
 
 | 子文件夹 | 计算什么 | 依赖 | 设置 |
 |---|---|---|---|
-| `<M>_qHP_25pct/1_relax` | 只弛豫面内晶胞和原子 | 无 | `ISIF = 3` + `LATTICE_CONSTRAINTS`，k 2×3×1 |
-| `<M>_qHP_25pct/2_scf` | 静态，输出 CHGCAR | `1_relax`（自动复制 CONTCAR） | k 4×6×1 |
-| `<M>_qHP_25pct/3_dense_dos_boltztrap` | 密网格，用于 BoltzTraP2 | `1_relax` 的 CONTCAR、`2_scf` 的 CHGCAR（自动复制） | k 8×9×1，四面体法 |
+| `1_relax` | 弛豫面内晶胞和原子 | 无 | `ISIF = 3` + `LATTICE_CONSTRAINTS`，c 固定 25 Å |
+| `2_scf` | 静态，输出 CHGCAR（以及用于 Bader 的 AECCAR） | `1_relax`（自动复制 CONTCAR） | `LAECHG = .TRUE.` |
+| `3_dense_dos_boltztrap` | 密网格，四面体法 DOS，vasprun.xml 用于 BoltzTraP2 | `1_relax` 的 CONTCAR、`2_scf` 的 CHGCAR（自动复制） | `ICHARG = 11` |
 
-算完后对 `partial_filling_25pct` 运行 C 和 D：
+**算完后：**
 
-    ./run_all.sh /path/to/transport_stage1 /path/to/partial_filling_25pct
+    cd boltztrap2 && ./run_all.sh /path/to/partial_filling_25pct /path/to/partial_filling_50pct /path/to/partial_filling_75pct
+    python3 ../adp_strain/combine_btp2_adp.py results/btp2_Ba_qHP_75pct.csv adp_qHP_pristine.json
+
+**要看的：**
+- 能带：与满填和纯 qHP 对比，判断刚性带近似是否成立（能带形状不变，只是费米能移动）。
+- 费米能位置与载流子浓度，以及 BoltzTraP2 在各自费米能处给出的 Seebeck 系数。
+- 75% 的结果检验"接近满填"这一侧。只有当 HSE 确认满填的 Ca/Ba@qHP 有带隙时，这一侧才可能是好的 p 型热电材料。
