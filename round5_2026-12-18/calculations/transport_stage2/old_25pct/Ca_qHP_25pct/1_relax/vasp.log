@@ -1,0 +1,969 @@
+ running   64 mpi-ranks, on    2 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    8 cores,    8 groups
+ vasp.6.4.3 19Mar24 (build Dec 24 2025 10:34:43) complex                        
+  
+ POSCAR found type information on POSCAR C Ca
+ POSCAR found :  2 types and     241 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.866157078477E+04    0.86616E+04   -0.39681E+05  5264   0.127E+03
+DAV:   2    -0.761499584373E+03   -0.94231E+04   -0.90915E+04  6896   0.311E+02
+DAV:   3    -0.220265621707E+04   -0.14412E+04   -0.14302E+04  5864   0.123E+02
+DAV:   4    -0.225700531321E+04   -0.54349E+02   -0.53857E+02  5960   0.286E+01
+DAV:   5    -0.225933108873E+04   -0.23258E+01   -0.23199E+01  7072   0.479E+00    0.665E+01
+DAV:   6    -0.215288522874E+04    0.10645E+03   -0.11054E+02  5304   0.131E+01    0.381E+01
+DAV:   7    -0.212007144126E+04    0.32814E+02   -0.14040E+02  5336   0.136E+01    0.112E+01
+DAV:   8    -0.211998352834E+04    0.87913E-01   -0.10935E+01  5512   0.474E+00    0.295E+00
+DAV:   9    -0.211995936552E+04    0.24163E-01   -0.11410E+00  5648   0.149E+00BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   970.00000 new  970.01371
+    0.983E-01
+DAV:  10    -0.212733084652E+04   -0.73715E+01   -0.47658E+01  6976   0.524E-01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   970.01371 new  970.18872
+    0.846E-01
+DAV:  11    -0.460619868419E+04   -0.24789E+04   -0.10395E+03  6656   0.131E+00BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   970.18872 new  979.12426
+    0.893E+00
+DAV:  12    -0.189734809661E+05   -0.14367E+05    0.29630E+02  6200   0.321E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   979.12426 new  974.87907
+    0.625E+00
+DAV:  13    -0.362036826582E+05   -0.17230E+05   -0.99956E+02  5504   0.270E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   974.87907 new  968.26462
+    0.760E+00
+DAV:  14    -0.122398327000E+06   -0.86195E+05   -0.21683E+03  5728   0.358E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   968.26462 new  969.63099
+    0.927E+00
+DAV:  15    -0.756557704588E+05    0.46743E+05   -0.28441E+03  5656   0.549E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   969.63099 new  957.43976
+    0.130E+01
+DAV:  16    -0.143061460089E+06   -0.67406E+05   -0.43950E+03  5552   0.769E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   957.43976 new  969.27225
+    0.190E+01
+DAV:  17    -0.422959037072E+06   -0.27990E+06   -0.20606E+03  5560   0.118E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   969.27225 new  968.44635
+    0.230E+01
+DAV:  18    -0.632764883322E+05    0.35968E+06   -0.13064E+03  5616   0.165E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   968.44635 new  961.27584
+    0.233E+01
+DAV:  19    -0.939223516582E+06   -0.87595E+06   -0.26450E+03  5440   0.164E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   961.27584 new  966.95043
+    0.423E+01
+DAV:  20    -0.433682926058E+08   -0.42429E+08   -0.23428E+03  5536   0.208E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   966.95043 new  971.92632
+    0.168E+02
+DAV:  21    -0.116023634826E+06    0.43252E+08   -0.18169E+03  5680   0.204E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   971.92632 new  960.72268
+    0.171E+02
+DAV:  22    -0.384775161793E+06   -0.26875E+06   -0.34548E+03  5304   0.222E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   960.72268 new  961.26258
+    0.201E+02
+DAV:  23    -0.242079563484E+06    0.14270E+06   -0.25873E+03  5408   0.287E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   961.26258 new  962.72122
+    0.225E+02
+DAV:  24    -0.517408343757E+06   -0.27533E+06   -0.20661E+03  5544   0.311E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   962.72122 new  966.18989
+    0.270E+02
+DAV:  25    -0.509781629154E+06    0.76267E+04   -0.10409E+03  5480   0.352E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   966.18989 new  953.74227
+    0.233E+02
+DAV:  26    -0.259329696160E+07   -0.20835E+07   -0.13876E+07  5280   0.297E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   953.74227 new  963.55260
+    0.384E+02
+DAV:  27    -0.639030009272E+06    0.19543E+07   -0.51848E+03  5184   0.368E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   963.55260 new  967.61326
+    0.287E+02
+DAV:  28    -0.110266744714E+07   -0.46364E+06   -0.84170E+02  5568   0.369E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   967.61326 new  953.91984
+    0.259E+02
+DAV:  29    -0.667639479045E+09   -0.66654E+09   -0.43651E+03  5280   0.313E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   953.91984 new  945.37257
+    0.466E+02
+DAV:  30    -0.401185224491E+09    0.26645E+09   -0.64648E+03  5528   0.264E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   945.37257 new  958.95323
+    0.292E+02
+DAV:  31    -0.104850555513E+07    0.40014E+09   -0.17312E+03  5296   0.251E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   958.95323 new  973.06224
+    0.337E+02
+DAV:  32    -0.673053438080E+06    0.37545E+06   -0.42411E+02  5608   0.283E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   973.06224 new  962.75887
+    0.269E+02
+DAV:  33    -0.166081533656E+07   -0.98776E+06   -0.27680E+03  5864   0.261E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   962.75887 new  966.78543
+    0.265E+02
+DAV:  34    -0.619325397679E+06    0.10415E+07   -0.14776E+03  6128   0.320E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   966.78543 new  973.28705
+    0.279E+02
+DAV:  35    -0.180500713959E+07   -0.11857E+07   -0.13938E+07  5992   0.334E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   973.28705 new  963.32266
+    0.426E+02
+DAV:  36    -0.220019273036E+09   -0.21821E+09   -0.10333E+04  5832   0.372E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   963.32266 new  939.00509
+    0.360E+02
+DAV:  37    -0.136194312893E+09    0.83825E+08   -0.12125E+04  5400   0.323E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   939.00509 new  931.98924
+    0.335E+02
+DAV:  38    -0.120094178419E+09    0.16100E+08   -0.18059E+04  5384   0.361E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   931.98924 new  890.04858
+    0.387E+02
+DAV:  39    -0.291512895053E+08    0.90943E+08   -0.22188E+06  5112   0.414E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   890.04858 new  874.64267
+    0.528E+02
+DAV:  40    -0.255350421494E+07    0.26598E+08   -0.27527E+04  5344   0.534E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   874.64267 new  889.85238
+    0.525E+02
+DAV:  41    -0.413797489449E+07   -0.15845E+07   -0.24566E+04  5136   0.642E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   889.85238 new  812.94245
+    0.553E+02
+DAV:  42    -0.143892633526E+07    0.26990E+07   -0.29380E+05  5208   0.750E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   812.94245 new  794.75623
+    0.771E+02
+DAV:  43    -0.149281923357E+07   -0.53893E+05   -0.14361E+05  5168   0.974E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   794.75623 new  785.92148
+    0.955E+02
+DAV:  44    -0.227467189404E+09   -0.22597E+09   -0.45694E+04  5072   0.119E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   785.92148 new  780.88067
+    0.986E+02
+DAV:  45    -0.225875386854E+09    0.15918E+07   -0.33516E+07  5032   0.124E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   780.88067 new  743.63977
+    0.107E+03
+DAV:  46    -0.354562400619E+09   -0.12869E+09   -0.58667E+04  4976   0.107E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   743.63977 new  767.40064
+    0.100E+03
+DAV:  47    -0.273932996359E+07    0.35182E+09   -0.62812E+06  4928   0.117E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   767.40064 new  776.68260
+    0.105E+03
+DAV:  48    -0.376861437575E+07   -0.10293E+07   -0.18351E+07  4960   0.114E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   776.68260 new  777.07677
+    0.131E+03
+DAV:  49    -0.707741158289E+09   -0.70397E+09   -0.83814E+06  5048   0.123E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   777.07677 new  741.31026
+    0.115E+03
+DAV:  50    -0.198344046171E+09    0.50940E+09   -0.53888E+04  4936   0.109E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   741.31026 new  760.00427
+    0.104E+03
+DAV:  51    -0.152490052507E+09    0.45854E+08   -0.81141E+06  4936   0.105E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   760.00427 new  770.46552
+    0.112E+03
+DAV:  52    -0.473569967812E+09   -0.32108E+09   -0.27483E+06  4976   0.103E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   770.46552 new  754.36271
+    0.122E+03
+DAV:  53    -0.157966907591E+09    0.31560E+09   -0.51648E+04  4968   0.102E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   754.36271 new  752.97947
+    0.954E+02
+DAV:  54    -0.161899962255E+07    0.15635E+09   -0.46104E+04  4968   0.958E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   752.97947 new  793.27691
+    0.101E+03
+DAV:  55    -0.120574294074E+07    0.41326E+06   -0.15603E+06  5464   0.109E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   793.27691 new  786.17290
+    0.983E+02
+DAV:  56    -0.909594465531E+08   -0.89754E+08   -0.56476E+04  5304   0.111E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   786.17290 new  751.40310
+    0.960E+02
+DAV:  57    -0.436522120455E+09   -0.34556E+09   -0.37996E+07  5064   0.121E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   751.40310 new  737.70649
+    0.136E+03
+DAV:  58    -0.198126595721E+09    0.23840E+09   -0.64219E+04  4944   0.119E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   737.70649 new  721.02076
+    0.104E+03
+DAV:  59    -0.765393743449E+08    0.12159E+09   -0.60499E+04  4960   0.110E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   721.02076 new  708.93671
+    0.111E+03
+DAV:  60    -0.193437031828E+09   -0.11690E+09   -0.42871E+07  4992   0.126E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   708.93671 new  677.75367
+    0.126E+03
+DAV:  61    -0.118096437843E+09    0.75341E+08   -0.74615E+04  5064   0.130E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   677.75367 new  654.36554
+    0.112E+03
+DAV:  62    -0.672171672903E+08    0.50879E+08   -0.58801E+06  4960   0.135E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   654.36554 new  685.32571
+    0.135E+03
+DAV:  63    -0.839379539983E+08   -0.16721E+08   -0.67196E+04  4896   0.158E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   685.32571 new  661.51389
+    0.129E+03
+DAV:  64    -0.227185248062E+09   -0.14325E+09   -0.99455E+07  4984   0.160E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   661.51389 new  612.05312
+    0.155E+03
+DAV:  65    -0.327454920480E+09   -0.10027E+09   -0.64620E+06  4920   0.144E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   612.05312 new  682.04354
+    0.145E+03
+DAV:  66    -0.249228177802E+07    0.32496E+09   -0.65840E+04  4880   0.146E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   682.04354 new  676.06481
+    0.131E+03
+DAV:  67    -0.637290831196E+09   -0.63480E+09   -0.52126E+06  5000   0.158E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   676.06481 new  630.02273
+    0.146E+03
+DAV:  68    -0.330582397623E+07    0.63399E+09   -0.53823E+06  4920   0.143E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   630.02273 new  680.68601
+    0.141E+03
+DAV:  69    -0.398451526802E+07   -0.67869E+06   -0.13039E+07  4888   0.150E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   680.68601 new  611.87333
+    0.127E+03
+DAV:  70    -0.330926918141E+09   -0.32694E+09   -0.84561E+04  4896   0.144E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   611.87333 new  596.07163
+    0.125E+03
+DAV:  71    -0.408863831992E+09   -0.77937E+08   -0.66555E+06  4920   0.139E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   596.07163 new  609.96154
+    0.142E+03
+DAV:  72    -0.332197641754E+08    0.37564E+09   -0.35610E+06  4928   0.137E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   609.96154 new  654.31872
+    0.146E+03
+DAV:  73    -0.883984100848E+08   -0.55179E+08   -0.73308E+06  4920   0.151E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   654.31872 new  652.51546
+    0.153E+03
+DAV:  74    -0.105308408087E+09   -0.16910E+08   -0.86592E+06  4936   0.157E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   652.51546 new  649.03291
+    0.154E+03
+DAV:  75    -0.521954750712E+09   -0.41665E+09   -0.31228E+05  4952   0.153E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   649.03291 new  628.53921
+    0.147E+03
+DAV:  76    -0.197128663818E+09    0.32483E+09   -0.40169E+07  5008   0.146E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   628.53921 new  664.05031
+    0.164E+03
+DAV:  77    -0.309513522865E+07    0.19403E+09   -0.73506E+04  4888   0.151E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   664.05031 new  637.40359
+    0.145E+03
+DAV:  78    -0.177596265279E+09   -0.17450E+09   -0.11841E+07  4944   0.158E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   637.40359 new  607.19586
+    0.149E+03
+DAV:  79    -0.815774099732E+09   -0.63818E+09   -0.22371E+08  4928   0.156E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   607.19586 new  598.61444
+    0.185E+03
+DAV:  80    -0.256659544035E+09    0.55911E+09   -0.23943E+06  4904   0.144E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   598.61444 new  647.59514
+    0.152E+03
+DAV:  81    -0.852411934726E+07    0.24814E+09   -0.46072E+07  4992   0.179E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   647.59514 new  671.04825
+    0.171E+03
+DAV:  82    -0.199676786146E+07    0.65274E+07   -0.98111E+04  4928   0.181E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   671.04825 new  657.89449
+    0.119E+03
+DAV:  83    -0.341000683607E+09   -0.33900E+09   -0.15528E+07  5128   0.189E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   657.89449 new  611.75318
+    0.140E+03
+DAV:  84    -0.370948864983E+09   -0.29948E+08   -0.34375E+07  5128   0.173E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   611.75318 new  634.16289
+    0.133E+03
+DAV:  85    -0.100166548354E+09    0.27078E+09   -0.25536E+07  5128   0.185E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   634.16289 new  640.08067
+    0.127E+03
+DAV:  86    -0.710204635682E+06    0.99456E+08   -0.84779E+05  6224   0.149E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   640.08067 new  650.29928
+    0.732E+02
+DAV:  87    -0.124025115565E+07   -0.53005E+06   -0.11689E+05  5560   0.173E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   650.29928 new  607.09812
+    0.322E+02
+DAV:  88    -0.148380981589E+07   -0.24356E+06   -0.43603E+06  5512   0.189E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   607.09812 new  603.54401
+    0.565E+02
+DAV:  89    -0.715746391197E+06    0.76806E+06   -0.13954E+05  6072   0.193E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   603.54401 new  563.54609
+    0.243E+02
+DAV:  90    -0.723279224551E+06   -0.75328E+04   -0.15244E+05  5960   0.188E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   563.54609 new  584.48765
+    0.221E+02
+DAV:  91    -0.341661153622E+07   -0.26933E+07   -0.27725E+07  5272   0.213E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   584.48765 new  619.88626
+    0.135E+03
+DAV:  92    -0.275073028150E+09   -0.27166E+09   -0.15679E+05  6344   0.212E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   619.88626 new  577.05351
+    0.844E+02
+DAV:  93    -0.184192274650E+09    0.90881E+08   -0.16390E+05  5816   0.218E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   577.05351 new  595.80898
+    0.976E+02
+DAV:  94    -0.949206007221E+07    0.17470E+09   -0.85390E+07  6024   0.221E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   595.80898 new  598.87351
+    0.233E+03
+DAV:  95    -0.245541171900E+07    0.70366E+07   -0.14597E+07  6032   0.228E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   598.87351 new  595.46190
+    0.917E+02
+DAV:  96    -0.618394672856E+07   -0.37285E+07   -0.45839E+07  5800   0.243E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   595.46190 new  572.82134
+    0.182E+03
+DAV:  97    -0.147402571902E+07    0.47099E+07   -0.18299E+05  5856   0.225E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   572.82134 new  576.83337
+    0.330E+02
+DAV:  98    -0.333651637026E+08   -0.31891E+08   -0.31894E+08  6032   0.246E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   576.83337 new  574.66671
+    0.193E+03
+DAV:  99    -0.107295881287E+10   -0.10396E+10   -0.19699E+05  6048   0.240E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   574.66671 new  566.28811
+    0.189E+03
+DAV: 100    -0.323694562377E+09    0.74926E+09   -0.17995E+05  5624   0.236E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   566.28811 new  608.15758
+    0.170E+03
+DAV: 101    -0.882992773321E+09   -0.55930E+09   -0.20783E+05  6056   0.315E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   608.15758 new  592.21698
+    0.172E+03
+DAV: 102    -0.180499017075E+07    0.88119E+09   -0.66337E+06  5424   0.322E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   592.21698 new  621.35606
+    0.328E+03
+DAV: 103    -0.401414062882E+09   -0.39961E+09   -0.38500E+06  5792   0.316E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   621.35606 new  586.85127
+    0.225E+03
+DAV: 104    -0.247634444752E+07    0.39894E+09   -0.22684E+05  5736   0.308E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   586.85127 new  593.09719
+    0.227E+03
+DAV: 105    -0.977740822097E+09   -0.97526E+09   -0.23605E+05  5992   0.310E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   593.09719 new  541.68864
+    0.192E+03
+DAV: 106    -0.248403085889E+10   -0.15063E+10   -0.19069E+08  5632   0.293E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   541.68864 new  596.16197
+    0.366E+03
+DAV: 107    -0.548538119592E+09    0.19355E+10   -0.21282E+05  5816   0.334E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   596.16197 new  580.64014
+    0.246E+03
+DAV: 108    -0.691855483205E+09   -0.14332E+09   -0.21095E+05  5520   0.319E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   580.64014 new  603.61644
+    0.275E+03
+DAV: 109    -0.429879951154E+09    0.26198E+09   -0.12451E+07  5512   0.321E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   603.61644 new  634.71695
+    0.491E+03
+DAV: 110    -0.764064296713E+09   -0.33418E+09   -0.22419E+05  5936   0.317E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   634.71695 new  575.03838
+    0.223E+03
+DAV: 111    -0.107681738373E+10   -0.31275E+09   -0.66722E+06  5624   0.312E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   575.03838 new  635.12421
+    0.310E+03
+DAV: 112    -0.230354234505E+09    0.84646E+09   -0.28137E+05  5624   0.322E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   635.12421 new  623.10180
+    0.282E+03
+DAV: 113    -0.392695027427E+09   -0.16234E+09   -0.21915E+05  5688   0.325E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   623.10180 new  603.73988
+    0.231E+03
+DAV: 114    -0.141950132159E+10   -0.10268E+10   -0.22864E+05  5768   0.322E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   603.73988 new  614.08862
+    0.268E+03
+DAV: 115    -0.191163658626E+09    0.12283E+10   -0.52941E+07  5720   0.337E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   614.08862 new  646.50635
+    0.366E+03
+DAV: 116    -0.875149205799E+09   -0.68399E+09   -0.64710E+05  5720   0.358E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   646.50635 new  587.47385
+    0.271E+03
+DAV: 117    -0.166238573277E+10   -0.78724E+09   -0.15120E+08  5784   0.325E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   587.47385 new  583.96473
+    0.386E+03
+DAV: 118    -0.127127398047E+10    0.39111E+09   -0.44036E+07  5776   0.329E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   583.96473 new  565.65422
+    0.404E+03
+DAV: 119    -0.255412061770E+10   -0.12828E+10   -0.23400E+05  5624   0.304E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   565.65422 new  598.62407
+    0.335E+03
+DAV: 120    -0.854780213453E+09    0.16993E+10   -0.27724E+07  5360   0.328E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   598.62407 new  659.16596
+    0.508E+03
+DAV: 121    -0.618160959963E+09    0.23662E+09   -0.34713E+08  5464   0.322E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   659.16596 new  633.22302
+    0.517E+03
+DAV: 122    -0.217414728436E+09    0.40075E+09   -0.13335E+08  5544   0.292E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   633.22302 new  662.35329
+    0.513E+03
+DAV: 123    -0.116700766324E+10   -0.94959E+09   -0.27231E+07  5832   0.316E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   662.35329 new  616.69049
+    0.294E+03
+DAV: 124    -0.444558081640E+09    0.72245E+09   -0.66506E+07  5400   0.337E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   616.69049 new  676.25631
+    0.360E+03
+DAV: 125    -0.323122458420E+09    0.12144E+09   -0.21125E+08  5984   0.339E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   676.25631 new  666.05814
+    0.481E+03
+DAV: 126    -0.203713991789E+09    0.11941E+09   -0.85308E+07  5672   0.348E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   666.05814 new  628.64873
+    0.329E+03
+DAV: 127    -0.422731755548E+09   -0.21902E+09   -0.23171E+05  5864   0.326E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   628.64873 new  607.51309
+    0.214E+03
+DAV: 128    -0.141547921657E+10   -0.99275E+09   -0.75080E+08  5616   0.352E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   607.51309 new  582.88508
+    0.269E+03
+DAV: 129    -0.239480187127E+10   -0.97932E+09   -0.14103E+08  5672   0.329E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   582.88508 new  618.40759
+    0.269E+03
+DAV: 130    -0.768138145030E+09    0.16267E+10   -0.66754E+07  5560   0.340E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   618.40759 new  581.68036
+    0.365E+03
+DAV: 131    -0.294171135924E+09    0.47397E+09   -0.31665E+07  5392   0.255E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   581.68036 new  644.76815
+    0.296E+03
+DAV: 132    -0.509434366097E+07    0.28908E+09   -0.27402E+07  6152   0.268E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   644.76815 new  649.85662
+    0.264E+03
+DAV: 133    -0.344586787292E+07    0.16485E+07   -0.21084E+05  6168   0.277E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   649.85662 new  658.47325
+    0.164E+03
+DAV: 134    -0.498767854419E+09   -0.49532E+09   -0.11978E+08  5688   0.288E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   658.47325 new  681.50646
+    0.191E+03
+DAV: 135    -0.144302354236E+07    0.49732E+09   -0.16123E+06  5928   0.293E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   681.50646 new  680.94762
+    0.126E+03
+DAV: 136    -0.423492790039E+07   -0.27919E+07   -0.15964E+07  5888   0.334E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   680.94762 new  649.99083
+    0.146E+03
+DAV: 137    -0.197283279415E+07    0.22621E+07   -0.18250E+06  6048   0.374E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   649.99083 new  629.23167
+    0.850E+02
+DAV: 138    -0.230007061336E+09   -0.22803E+09   -0.30293E+05  5936   0.434E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   629.23167 new  616.05536
+    0.686E+02
+DAV: 139    -0.409009252462E+07    0.22592E+09   -0.31033E+05  5912   0.450E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   616.05536 new  612.90435
+    0.650E+02
+DAV: 140    -0.155211801771E+10   -0.15480E+10   -0.26879E+08  6304   0.445E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   612.90435 new  617.91015
+    0.249E+03
+DAV: 141    -0.345770219788E+09    0.12063E+10   -0.33240E+05  5888   0.474E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   617.91015 new  623.95975
+    0.116E+03
+DAV: 142    -0.177369206746E+09    0.16840E+09   -0.68005E+07  6192   0.455E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   623.95975 new  598.23819
+    0.160E+03
+DAV: 143    -0.158147154164E+10   -0.14041E+10   -0.35313E+05  5920   0.469E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   598.23819 new  631.34593
+    0.134E+03
+DAV: 144    -0.127174253689E+10    0.30973E+09   -0.13394E+08  6192   0.504E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   631.34593 new  615.38383
+    0.199E+03
+DAV: 145    -0.164098535647E+10   -0.36924E+09   -0.39419E+07  6152   0.468E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   615.38383 new  595.23248
+    0.208E+03
+DAV: 146    -0.109593686163E+08    0.16300E+10   -0.84746E+07  5960   0.464E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   595.23248 new  627.99045
+    0.249E+03
+DAV: 147    -0.161132026266E+10   -0.16004E+10   -0.23397E+08  6264   0.472E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   627.99045 new  604.44615
+    0.187E+03
+DAV: 148    -0.976688013534E+09    0.63463E+09   -0.33009E+05  5704   0.492E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   604.44615 new  604.93076
+    0.227E+03
+DAV: 149    -0.288393839577E+10   -0.19073E+10   -0.40503E+08  6128   0.443E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   604.93076 new  575.04719
+    0.245E+03
+DAV: 150    -0.221598229907E+10    0.66796E+09   -0.35769E+05  5704   0.449E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   575.04719 new  627.50430
+    0.218E+03
+DAV: 151    -0.953127683452E+09    0.12629E+10   -0.15548E+08  5896   0.494E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   627.50430 new  627.67550
+    0.371E+03
+DAV: 152    -0.181030114710E+10   -0.85717E+09   -0.30478E+05  5912   0.476E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   627.67550 new  606.06693
+    0.225E+03
+DAV: 153    -0.935464312838E+09    0.87484E+09   -0.17414E+08  5512   0.456E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   606.06693 new  649.37273
+    0.365E+03
+DAV: 154    -0.158313114279E+10   -0.64767E+09   -0.70548E+07  6128   0.461E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   649.37273 new  620.20897
+    0.327E+03
+DAV: 155    -0.464516355277E+09    0.11186E+10   -0.10973E+08  5760   0.451E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   620.20897 new  653.06490
+    0.403E+03
+DAV: 156    -0.173651153872E+10   -0.12720E+10   -0.17017E+08  6088   0.463E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   653.06490 new  627.82791
+    0.275E+03
+DAV: 157    -0.145119758853E+10    0.28531E+09   -0.12807E+08  5584   0.451E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   627.82791 new  616.98017
+    0.289E+03
+DAV: 158    -0.164254785932E+10   -0.19135E+09   -0.84827E+07  5968   0.412E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   616.98017 new  643.78369
+    0.306E+03
+DAV: 159    -0.805000440783E+09    0.83755E+09   -0.45124E+08  5800   0.458E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   643.78369 new  640.87251
+    0.420E+03
+DAV: 160    -0.166293177459E+10   -0.85793E+09   -0.65046E+08  6008   0.439E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   640.87251 new  630.00202
+    0.274E+03
+DAV: 161    -0.843914624574E+09    0.81902E+09   -0.89341E+06  5520   0.447E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   630.00202 new  666.06723
+    0.323E+03
+DAV: 162    -0.821543929909E+09    0.22371E+08   -0.19739E+08  6104   0.452E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   666.06723 new  675.37606
+    0.468E+03
+DAV: 163    -0.853750996750E+09   -0.32207E+08   -0.18784E+08  5848   0.453E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   675.37606 new  642.18060
+    0.275E+03
+DAV: 164    -0.108178584825E+10   -0.22803E+09   -0.22622E+08  6056   0.454E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   642.18060 new  643.68399
+    0.284E+03
+DAV: 165    -0.923519394029E+09    0.15827E+09   -0.10260E+08  6000   0.435E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   643.68399 new  648.87378
+    0.285E+03
+DAV: 166    -0.143658106587E+10   -0.51306E+09   -0.26518E+08  6152   0.470E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   648.87378 new  638.01934
+    0.300E+03
+DAV: 167    -0.210702442586E+10   -0.67044E+09   -0.20497E+08  5880   0.459E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   638.01934 new  624.28966
+    0.250E+03
+DAV: 168    -0.800783069974E+09    0.13062E+10   -0.14281E+08  6080   0.450E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   624.28966 new  650.21846
+    0.396E+03
+DAV: 169    -0.142680450738E+10   -0.62602E+09   -0.62420E+07  6040   0.457E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   650.21846 new  618.33285
+    0.255E+03
+DAV: 170    -0.138899654252E+10    0.37808E+08   -0.99653E+07  5664   0.449E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   618.33285 new  637.70265
+    0.254E+03
+DAV: 171    -0.191755557917E+10   -0.52856E+09   -0.60088E+08  6016   0.460E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   637.70265 new  630.75253
+    0.393E+03
+DAV: 172    -0.116457213527E+10    0.75298E+09   -0.36202E+07  5920   0.422E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   630.75253 new  675.63731
+    0.348E+03
+DAV: 173    -0.104669797263E+10    0.11787E+09   -0.20423E+08  6096   0.451E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   675.63731 new  668.26177
+    0.429E+03
+DAV: 174    -0.894095996328E+09    0.15260E+09   -0.49496E+07  6144   0.426E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   668.26177 new  653.20100
+    0.267E+03
+DAV: 175    -0.128162160517E+10   -0.38753E+09   -0.17912E+08  5984   0.427E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   653.20100 new  645.98766
+    0.259E+03
+DAV: 176    -0.115434483379E+10    0.12728E+09   -0.29642E+08  6016   0.457E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   645.98766 new  647.23443
+    0.305E+03
+DAV: 177    -0.176547758739E+10   -0.61113E+09   -0.36610E+07  6448   0.431E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   647.23443 new  656.41028
+    0.260E+03
+DAV: 178    -0.902417661435E+09    0.86306E+09   -0.35531E+08  5904   0.498E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   656.41028 new  695.76877
+    0.373E+03
+DAV: 179    -0.127658008505E+10   -0.37416E+09   -0.70244E+07  6384   0.476E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   695.76877 new  668.72802
+    0.290E+03
+DAV: 180    -0.118237557406E+10    0.94205E+08   -0.22242E+08  6304   0.510E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   668.72802 new  685.43134
+    0.319E+03
+DAV: 181    -0.121025329287E+10   -0.27878E+08   -0.73037E+07  6392   0.503E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   685.43134 new  654.31390
+    0.241E+03
+DAV: 182    -0.210917626206E+10   -0.89892E+09   -0.59964E+07  6424   0.532E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   654.31390 new  641.43763
+    0.217E+03
+DAV: 183    -0.159133614609E+07    0.21076E+10   -0.37244E+05  6128   0.514E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   641.43763 new  700.80387
+    0.281E+03
+DAV: 184    -0.159630161354E+10   -0.15947E+10   -0.32639E+08  6688   0.568E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   700.80387 new  633.01907
+    0.277E+03
+DAV: 185    -0.179567874097E+10   -0.19938E+09   -0.42330E+05  6040   0.567E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   633.01907 new  639.55572
+    0.139E+03
+DAV: 186    -0.260774318370E+10   -0.81206E+09   -0.42909E+08  6152   0.538E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   639.55572 new  658.08733
+    0.261E+03
+DAV: 187    -0.153128397315E+10    0.10765E+10   -0.36424E+05  6240   0.531E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   658.08733 new  676.29632
+    0.186E+03
+DAV: 188    -0.136776231471E+10    0.16352E+09   -0.40183E+08  6368   0.555E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   676.29632 new  693.17238
+    0.249E+03
+DAV: 189    -0.984543445995E+09    0.38322E+09   -0.24923E+08  6336   0.557E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   693.17238 new  674.76334
+    0.271E+03
+DAV: 190    -0.130032006514E+10   -0.31578E+09   -0.34871E+05  6376   0.532E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   674.76334 new  650.72488
+    0.178E+03
+DAV: 191    -0.702241697299E+09    0.59808E+09   -0.38992E+08  6144   0.543E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   650.72488 new  669.65613
+    0.251E+03
+DAV: 192    -0.202742946802E+10   -0.13252E+10   -0.31144E+08  6624   0.536E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   669.65613 new  624.66533
+    0.162E+03
+DAV: 193    -0.169386652921E+10    0.33356E+09   -0.53605E+08  6040   0.577E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   624.66533 new  680.06101
+    0.262E+03
+DAV: 194    -0.192408164015E+10   -0.23022E+09   -0.13621E+08  6320   0.572E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   680.06101 new  641.13800
+    0.186E+03
+DAV: 195    -0.151066405365E+10    0.41342E+09   -0.20849E+08  6096   0.596E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   641.13800 new  660.49146
+    0.229E+03
+DAV: 196    -0.285875670701E+10   -0.13481E+10   -0.24829E+08  6400   0.581E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   660.49146 new  639.18530
+    0.275E+03
+DAV: 197    -0.145600792096E+10    0.14027E+10   -0.40741E+05  6000   0.597E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   639.18530 new  630.79135
+    0.236E+03
+DAV: 198    -0.247368300173E+10   -0.10177E+10   -0.32485E+07  6160   0.582E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   630.79135 new  628.63053
+    0.227E+03
+DAV: 199    -0.356073835910E+10   -0.10871E+10   -0.27530E+09  6136   0.605E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   628.63053 new  608.27799
+    0.309E+03
+DAV: 200    -0.278154393351E+10    0.77919E+09   -0.43565E+05  6032   0.564E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   608.27799 new  623.14864
+    0.239E+03
+DAV: 201    -0.138867339988E+10    0.13929E+10   -0.53337E+08  6136   0.601E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   623.14864 new  650.41786
+    0.321E+03
+DAV: 202    -0.305157223053E+10   -0.16629E+10   -0.39663E+05  6216   0.596E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   650.41786 new  619.59259
+    0.235E+03
+DAV: 203    -0.248271575377E+10    0.56886E+09   -0.41786E+07  5712   0.614E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   619.59259 new  603.56931
+    0.269E+03
+DAV: 204    -0.374748469829E+10   -0.12648E+10   -0.10462E+08  6200   0.528E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   603.56931 new  594.44303
+    0.316E+03
+DAV: 205    -0.365027424361E+10    0.97210E+08   -0.85372E+07  6088   0.514E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   594.44303 new  619.86644
+    0.300E+03
+DAV: 206    -0.255267827896E+10    0.10976E+10   -0.22315E+08  6184   0.546E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   619.86644 new  613.64683
+    0.368E+03
+DAV: 207    -0.171835821565E+10    0.83432E+09   -0.12328E+08  5968   0.519E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   613.64683 new  668.98854
+    0.407E+03
+DAV: 208    -0.255149101092E+10   -0.83313E+09   -0.29964E+08  6384   0.585E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   668.98854 new  598.66111
+    0.313E+03
+DAV: 209    -0.245460372543E+10    0.96887E+08   -0.13533E+08  6016   0.506E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   598.66111 new  639.32824
+    0.360E+03
+DAV: 210    -0.157852481546E+10    0.87608E+09   -0.43689E+08  6136   0.531E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   639.32824 new  621.39775
+    0.333E+03
+DAV: 211    -0.221264165238E+10   -0.63412E+09   -0.30585E+08  6168   0.517E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   621.39775 new  645.61504
+    0.339E+03
+DAV: 212    -0.203931404851E+10    0.17333E+09   -0.18167E+08  5896   0.547E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   645.61504 new  657.85223
+    0.451E+03
+DAV: 213    -0.242281127748E+10   -0.38350E+09   -0.36248E+07  6496   0.501E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   657.85223 new  655.24150
+    0.360E+03
+DAV: 214    -0.253016404400E+10   -0.10735E+09   -0.63499E+08  6104   0.568E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   655.24150 new  634.31431
+    0.359E+03
+DAV: 215    -0.192631850181E+10    0.60385E+09   -0.43173E+08  6152   0.512E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   634.31431 new  680.18894
+    0.476E+03
+DAV: 216    -0.380156801396E+08    0.18883E+10   -0.35381E+08  6568   0.558E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   680.18894 new  692.78252
+    0.534E+03
+DAV: 217    -0.149680388858E+10   -0.14588E+10   -0.39337E+05  6424   0.587E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   692.78252 new  634.77973
+    0.234E+03
+DAV: 218    -0.952237920465E+09    0.54457E+09   -0.12537E+09  5960   0.598E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   634.77973 new  689.34095
+    0.386E+03
+DAV: 219    -0.238042209394E+10   -0.14282E+10   -0.32719E+07  6720   0.568E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   689.34095 new  644.02320
+    0.234E+03
+DAV: 220    -0.132070634684E+10    0.10597E+10   -0.23347E+08  6080   0.583E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   644.02320 new  689.11141
+    0.257E+03
+DAV: 221    -0.141037987730E+10   -0.89674E+08   -0.20720E+08  6688   0.596E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   689.11141 new  667.32886
+    0.307E+03
+DAV: 222    -0.118357358246E+10    0.22681E+09   -0.25761E+08  6512   0.615E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   667.32886 new  660.21524
+    0.262E+03
+DAV: 223    -0.380459124282E+10   -0.26210E+10   -0.34287E+08  6704   0.618E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   660.21524 new  615.47913
+    0.242E+03
+DAV: 224    -0.357315302372E+10    0.23144E+09   -0.46827E+05  6440   0.549E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   615.47913 new  650.83890
+    0.209E+03
+DAV: 225    -0.864708893832E+09    0.27084E+10   -0.34736E+08  6376   0.615E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   650.83890 new  651.46311
+    0.347E+03
+DAV: 226    -0.356078970948E+10   -0.26961E+10   -0.10661E+08  6632   0.579E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   651.46311 new  623.82173
+    0.233E+03
+DAV: 227    -0.124878906000E+10    0.23120E+10   -0.38708E+08  6304   0.608E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   623.82173 new  625.51483
+    0.326E+03
+DAV: 228    -0.378335238551E+10   -0.25346E+10   -0.37752E+07  6608   0.540E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   625.51483 new  619.48108
+    0.221E+03
+DAV: 229    -0.314394617457E+10    0.63941E+09   -0.26235E+08  6248   0.600E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   619.48108 new  672.29845
+    0.251E+03
+DAV: 230    -0.199915699369E+10    0.11448E+10   -0.33249E+08  6360   0.633E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   672.29845 new  668.65478
+    0.406E+03
+DAV: 231    -0.250652360314E+10   -0.50737E+09   -0.41630E+05  6616   0.603E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   668.65478 new  607.63231
+    0.259E+03
+DAV: 232    -0.395064299346E+10   -0.14441E+10   -0.27893E+08  6360   0.564E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   607.63231 new  621.55940
+    0.251E+03
+DAV: 233    -0.284952689665E+10    0.11011E+10   -0.11406E+08  6216   0.559E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   621.55940 new  669.16704
+    0.293E+03
+DAV: 234    -0.134873706872E+10    0.15008E+10   -0.56470E+08  6488   0.616E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   669.16704 new  683.84266
+    0.399E+03
+DAV: 235    -0.140921256363E+10   -0.60475E+08   -0.31743E+07  6568   0.600E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   683.84266 new  678.63163
+    0.328E+03
+DAV: 236    -0.170448945240E+10   -0.29528E+09   -0.24327E+08  6384   0.653E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   678.63163 new  676.43939
+    0.303E+03
+DAV: 237    -0.158702296739E+10    0.11747E+09   -0.61262E+07  6320   0.657E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   676.43939 new  688.71802
+    0.344E+03
+DAV: 238    -0.674938923153E+09    0.91208E+09   -0.12678E+09  6432   0.680E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   688.71802 new  684.84436
+    0.368E+03
+DAV: 239    -0.377549849487E+10   -0.31006E+10   -0.24851E+08  6632   0.685E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   684.84436 new  615.83933
+    0.184E+03
+DAV: 240    -0.364327107833E+10    0.13223E+09   -0.13057E+08  6232   0.663E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   615.83933 new  650.51730
+    0.212E+03
+DAV: 241    -0.297848010346E+10    0.66479E+09   -0.73225E+07  6344   0.661E+03BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   650.51730 new  647.03327
+    0.256E+03
+slurmstepd: error: *** STEP 30380341.0 ON node312 CANCELLED AT 2026-12-17T15:51:21 ***

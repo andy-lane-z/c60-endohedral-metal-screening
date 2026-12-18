@@ -1,0 +1,19 @@
+archive,jobid,jobname,state,exitcode,elapsed
+filling_series,30425898,Ca_25pct_1_relax,FAILED,127:0,00:00:04
+filling_series,30425899,Ca_25pct_2_scf,CANCELLED,0:0,00:00:00
+filling_series,30425900,Ca_25pct_3_dense_dos_boltztrap,CANCELLED,0:0,00:00:00
+filling_series,30425901,Ba_25pct_1_relax,FAILED,127:0,00:00:03
+filling_series,30425902,Ba_25pct_2_scf,CANCELLED,0:0,00:00:00
+filling_series,30425903,Ba_25pct_3_dense_dos_boltztrap,CANCELLED,0:0,00:00:00
+filling_series,30425904,Ca_50pct_1_relax,COMPLETED,0:0,03:23:40
+filling_series,30425905,Ca_50pct_2_scf,COMPLETED,0:0,02:06:55
+filling_series,30425906,Ca_50pct_3_dense_dos_boltztrap,COMPLETED,0:0,02:22:56
+filling_series,30425907,Ba_50pct_1_relax,COMPLETED,0:0,03:09:25
+filling_series,30425910,Ba_50pct_2_scf,COMPLETED,0:0,02:13:24
+filling_series,30425911,Ba_50pct_3_dense_dos_boltztrap,COMPLETED,0:0,02:53:59
+filling_series,30425912,Ca_75pct_1_relax,CANCELLED by 16991,0:0,08:54:14
+filling_series,30425913,Ca_75pct_2_scf,CANCELLED by 16991,0:0,00:00:00
+filling_series,30425916,Ca_75pct_3_dense_dos_boltztrap,CANCELLED by 16991,0:0,00:00:00
+filling_series,30425917,Ba_75pct_1_relax,FAILED,1:0,07:05:08
+filling_series,30425918,Ba_75pct_2_scf,CANCELLED,0:0,00:00:00
+filling_series,30425920,Ba_75pct_3_dense_dos_boltztrap,CANCELLED,0:0,00:00:00

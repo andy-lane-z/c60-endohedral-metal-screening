@@ -1,0 +1,10 @@
+{
+  "standard_library_script": true,
+  "input_sets": 18,
+  "physics_settings_unchanged_except_parallel": true,
+  "mock_scheduler_jobs": 18,
+  "mock_dependency_links": 12,
+  "duplicate_submission_blocked": true,
+  "remote_jobs_actually_submitted": 0,
+  "archive_source_sha256": "7eddb58b95752bdee051e365b334fcdfdd5334e6164b8094810eff27e1ffc766"
+}

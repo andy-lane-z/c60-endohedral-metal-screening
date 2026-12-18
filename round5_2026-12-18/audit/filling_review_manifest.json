@@ -1,0 +1,1808 @@
+[
+  {
+    "source": "filling_series_submit_20261217/submit_filling_series.py",
+    "size": 6670,
+    "packed_name": "filling_review/submit_filling_series.py",
+    "sha256": "0e412b242e8f709a4d429ee7c05792840abc96b91cedcd3fdb13627c5d9ca069",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/validation.json",
+    "size": 354,
+    "packed_name": "filling_review/validation.json",
+    "sha256": "fd1a88e69ce761a989ba131d91731aa5b3a837e39a16afceda0369451188d3f7",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/ф╜┐чФишп┤цШО.txt",
+    "size": 1479,
+    "packed_name": "filling_review/ф╜┐чФишп┤цШО.txt",
+    "sha256": "26a50e199452f52a00782276a35432ed5e4c5da91207b802a5714a82927e6e7e",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/README.md",
+    "size": 8186,
+    "packed_name": "filling_review/transport_stage2/README.md",
+    "sha256": "b9b6ecd715daccf17a1154851b882fd9c2cc95f7e83c526d867832f2abe7580b",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/KPOINTS",
+    "sha256": "939e95c699dee211b7c94ae1a3d678d44511c09179147c5e8d02ee2749c3a1fd",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/run_checked.slurm",
+    "size": 564,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/run_checked.slurm",
+    "sha256": "c21fc15deda53800406f2571334704cb8578ee55bb08241d5c69aa08c918f895",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/30425901.err",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/30425901.err",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/vasp.log",
+    "size": 10177,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/vasp.log",
+    "sha256": "eb24ab6aa9f34857c1dd3610e23f7a51347c81a09d2301e190f7b14b4716d2ac",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/INCAR",
+    "size": 731,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/INCAR",
+    "sha256": "5ad51f3ef6891a6b43750f8e58f5d35da8dbe5b4448ae5cc0c4d2940f02c435a",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/POSCAR",
+    "size": 12052,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/POSCAR",
+    "sha256": "c06518e9d3479d1cd6f582700d346a099b2ff36fa19b160de847a060ba2b4e53",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/run.slurm",
+    "size": 363,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/run.slurm",
+    "sha256": "7320859269e06bbcaa65d91f05a134f92ec527c749f17d03f8df26fc138b68a7",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/30425901.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/30425901.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/run.slurm",
+    "size": 392,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/run.slurm",
+    "sha256": "d13f2b72eeb30b1275702f75674a24dd348ca4e3d945aa5693d9389eb8dbf643",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/run_checked.slurm",
+    "size": 560,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/run_checked.slurm",
+    "sha256": "ca8529c7851558bd3b4aa772601b4d601a574e8d6e131583d32901af6285e6bd",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/INCAR",
+    "size": 492,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/INCAR",
+    "sha256": "8db8100019844d866452ca46ace5f9243e4ab0cf3cf02356f7e881b054a877b0",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/KPOINTS",
+    "sha256": "83af48377e62c9351ab1da7cb6608c963166382360c1df0ec0c80c92e535e801",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/POSCAR",
+    "size": 12052,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/POSCAR",
+    "sha256": "c06518e9d3479d1cd6f582700d346a099b2ff36fa19b160de847a060ba2b4e53",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/run.slurm",
+    "size": 413,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/run.slurm",
+    "sha256": "8dc5faa00db45b589f58c8fdadd49b63689c4ebedae2a8f0fe75ebe238cbdff1",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "size": 592,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "sha256": "a14b5cc463ecfac6796a37d072685bac1c052c5a7278f7c0e8acc9f7ca2935c0",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/INCAR",
+    "size": 561,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/INCAR",
+    "sha256": "477d32ab8d6b8b54dfef7c41006fa4260bc5c6f704b364cb248ed15189709c2a",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/KPOINTS",
+    "sha256": "97341a9fdee75319694853aa792e23ea4933d2e2cb3eb590f4cd8bbce42cdbe4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POSCAR",
+    "size": 12052,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POSCAR",
+    "sha256": "c06518e9d3479d1cd6f582700d346a099b2ff36fa19b160de847a060ba2b4e53",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/INCAR",
+    "size": 731,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/INCAR",
+    "sha256": "76edc92f85f5aa4bcecc69b2340dea14841d0d55b863802c8c4892af63f2f1e5",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/KPOINTS",
+    "sha256": "939e95c699dee211b7c94ae1a3d678d44511c09179147c5e8d02ee2749c3a1fd",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/POSCAR",
+    "size": 12052,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/POSCAR",
+    "sha256": "79dd583ca04e93879a4ce0f03b227e2bb7be215d5224df515e95f7e57c5cb619",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/vasp.log",
+    "size": 62055,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/vasp.log",
+    "sha256": "9a01067f440d18576bc33ce0c83139e407a2886915adaf09cf44ba841e9787eb",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/run.slurm",
+    "size": 363,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/run.slurm",
+    "sha256": "b774b2f6eebd6e24ee78189926a8fdea81f32c3034b69ca05e6eada22763f1dd",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/run_checked.slurm",
+    "size": 564,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/run_checked.slurm",
+    "sha256": "48a66da3318e15b60ed405e62ff4e55099f52c4621273941d59f8dffa8b6a6d0",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/30425898.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/30425898.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/30425898.err",
+    "size": 104,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/30425898.err",
+    "sha256": "c98b2c9b116242601a3400789298efd3c2238732f2a0dd2df5dd223e14acee54",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/KPOINTS",
+    "sha256": "83af48377e62c9351ab1da7cb6608c963166382360c1df0ec0c80c92e535e801",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/INCAR",
+    "size": 492,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/INCAR",
+    "sha256": "e23526c99b25b3de4b8f9813da11dfa890618ec23dc799a2b2d22046d024cc5d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/POSCAR",
+    "size": 12052,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/POSCAR",
+    "sha256": "79dd583ca04e93879a4ce0f03b227e2bb7be215d5224df515e95f7e57c5cb619",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/run.slurm",
+    "size": 392,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/run.slurm",
+    "sha256": "dc8b36dda2b52a838f2588b936178fcd8fcc6870623ae4d018b5ede6b92842b4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/run_checked.slurm",
+    "size": 560,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/run_checked.slurm",
+    "sha256": "efad42ca9fad52b8450fb6147d672445f6044949479e02e4e8809cdb7fe749df",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/KPOINTS",
+    "sha256": "97341a9fdee75319694853aa792e23ea4933d2e2cb3eb590f4cd8bbce42cdbe4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "size": 592,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "sha256": "db5ab6723eb48516903c3391587ff25e22b23103929f8a6f67838da69ca4313f",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/INCAR",
+    "size": 561,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/INCAR",
+    "sha256": "7f61b5393b48979b4a29a9f555ccc4972149b4420b251dae13028e33a79f83c6",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POSCAR",
+    "size": 12052,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POSCAR",
+    "sha256": "79dd583ca04e93879a4ce0f03b227e2bb7be215d5224df515e95f7e57c5cb619",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/run.slurm",
+    "size": 413,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/run.slurm",
+    "sha256": "6125a36c4f48806530b2f7acb5ea2fdc0556932887d10c0f1293b023aa1056bf",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/KPOINTS",
+    "sha256": "ed158af078c8c5c6a60171fc3c8e216312de567e3de9a970acce1c4b078fe75d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/30425907.err",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/30425907.err",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/vasp.log",
+    "size": 25742,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/vasp.log",
+    "sha256": "8c9f7ee9450014e5764fbcb5ddafe5fb5647f42bf579ee4ad6ced1f55521464d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/vasprun.xml",
+    "size": 28996916,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/PCDAT",
+    "size": 234,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/REPORT",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/REPORT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/INCAR",
+    "size": 731,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/INCAR",
+    "sha256": "3af94f12c4f59c68cec296f75517f56acea7d86225c25b13afd9861f1ec46182",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/POSCAR",
+    "size": 6187,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/POSCAR",
+    "sha256": "852deedc0ab8bdf1db47b947bf72da35f82e8bcd8f2fce9eb2212321b8c748bd",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/run.slurm",
+    "size": 363,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/run.slurm",
+    "sha256": "95ccc5fe46474cd79ef82d45e4c64b33d03d8c2fc115c342f3aecea01c1d1880",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/run_checked.slurm",
+    "size": 564,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/run_checked.slurm",
+    "sha256": "a9adf6bfba197802e9ac440006504b988fb31f375b0fb49673ea0c10697a013a",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/30425907.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/30425907.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/CHGCAR",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/OUTCAR",
+    "size": 3197541,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/OUTCAR",
+    "sha256": "0c2d5b5748a038e1014578a55d0111bc9ad15949c287b958ce652ae2cf23e593",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/EIGENVAL",
+    "size": 81442,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/EIGENVAL",
+    "sha256": "931933939d08c0912e41cc5b3b5f4af3bbac71c4402243de1f8ddf5dcb7c4958",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/CONTCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/CONTCAR",
+    "sha256": "2b2fad057b9de662e7140e70c9de2d98a316faefea5df4b63a028332e4e8a583",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/DOSCAR",
+    "size": 4390063,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/DOSCAR",
+    "sha256": "278b1596bb29df3b0c17178c658edd03215ba7c303406cb1261c1571c879e3d4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/OSZICAR",
+    "size": 19211,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/OSZICAR",
+    "sha256": "2b21511673d9663746a05c48a8256da189694b1cda70fdc815e759c87da9b618",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/XDATCAR",
+    "size": 115632,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/XDATCAR",
+    "sha256": "9181a7920984fa9f93454edee76b54285a631f0a1f9b59e58bcc9a4657df7a35",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/CHG",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/IBZKPT",
+    "size": 582,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/IBZKPT",
+    "sha256": "c673e6ab3301f60b6b32d6394479d505d853b84e193fceda3a5e8536341f4aa5",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/PROCAR",
+    "size": 20536795,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/INCAR",
+    "size": 492,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/INCAR",
+    "sha256": "ee15d0c3124194571e0ee22dfe149627c2442e60aa0154eacd9f7e8996f61c99",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/KPOINTS",
+    "sha256": "96b45d829f70406215fd69cdc1669cf7cf46e5aabcf97f4c87b0fbcd6fa6baf0",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/POSCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/POSCAR",
+    "sha256": "2b2fad057b9de662e7140e70c9de2d98a316faefea5df4b63a028332e4e8a583",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/vasprun.xml",
+    "size": 93065368,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/CHGCAR",
+    "size": 234893991,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/OUTCAR",
+    "size": 448829,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/OUTCAR",
+    "sha256": "55073a446fc72c80eb65d835d4a1963467f35dbf026b367756dae3e0792fc80c",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/EIGENVAL",
+    "size": 301975,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/EIGENVAL",
+    "sha256": "ecdcd04922097cf0130406bcec150afa681f76ffc44062782e30caaa9da4629e",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/CONTCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/CONTCAR",
+    "sha256": "07b1634df4e27e7c078e386e667c63f9a5addfbbb2ce21efe154e1d0340981c5",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/DOSCAR",
+    "size": 4390063,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/DOSCAR",
+    "sha256": "f956d46a0421ff39a968743c27d77d83d3b360c0350319eca81d92d2079c039c",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/OSZICAR",
+    "size": 2878,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/OSZICAR",
+    "sha256": "b13bbd7482c73825bc12d8318df7dd4ddcd8fde4d40aa70c71b1773c2aab8d93",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/PCDAT",
+    "size": 234,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/XDATCAR",
+    "size": 4818,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/XDATCAR",
+    "sha256": "b0101587d78686af283aff13cfabbca2c94b6eff1ede4e8b6c8ffb85995904e3",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/REPORT",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/REPORT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/AECCAR1",
+    "size": 234827660,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/AECCAR2",
+    "size": 234827660,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/PROCAR",
+    "size": 76279280,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/run.slurm",
+    "size": 392,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/run.slurm",
+    "sha256": "7ff4055aadacf0801622e6077ed873adb95c914ca10c3f0f02477e7030b71765",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/run_checked.slurm",
+    "size": 560,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/run_checked.slurm",
+    "sha256": "b81414dbd2faf626d5efed98d34940f4b7bdf4e4ca28788d7ffb8e1d7c054ece",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/30425910.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/30425910.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/30425910.err",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/30425910.err",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/vasp.log",
+    "size": 4743,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/vasp.log",
+    "sha256": "79c1d3c20136b2f97c6e66e981b5e421857216946ee930cd2e3f6a7c3c64f747",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/CHG",
+    "size": 156123020,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/IBZKPT",
+    "size": 2007,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/IBZKPT",
+    "sha256": "ef18e7e1db7d7e2089ee16645848589f6a6c84899a459bde698c8e00db47412d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/AECCAR0",
+    "size": 234827660,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/KPOINTS",
+    "size": 35,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/KPOINTS",
+    "sha256": "7c4c1b14ffe1183cf210eb91686d5c40d7a0fe8fe68444f2227c73e6268cbf0a",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/30425911.err",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/30425911.err",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/vasp.log",
+    "size": 2503,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/vasp.log",
+    "sha256": "8ada0956de0cd3a94961723b41555f941387a5c3babb19e59d4fb5ea5147e8c9",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/vasprun.xml",
+    "size": 328866063,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/vasprun.xml",
+    "sha256": "c7cd3ea9fc7c3d05b2b26244cc1eace882f032ec31ead19c3661e50aff0c0827",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/PCDAT",
+    "size": 234,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/REPORT",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/REPORT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/INCAR",
+    "size": 561,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/INCAR",
+    "sha256": "8bb6a04b671ab2e90a0237dad0f6896aeb95947278dc30eab752e2c14ee44d9c",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/POSCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/POSCAR",
+    "sha256": "2b2fad057b9de662e7140e70c9de2d98a316faefea5df4b63a028332e4e8a583",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/run.slurm",
+    "size": 413,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/run.slurm",
+    "sha256": "11c69284e2ca6938c02cce3ed4f92c2ad21022b83317946f83016a0126bba33d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "size": 592,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "sha256": "5233879a2e79525f1e3a01d1d71cfa3a75631db723ab8a0fa431485cd93e1f8e",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/30425911.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/30425911.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/CHGCAR",
+    "size": 234893991,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/OUTCAR",
+    "size": 975170,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/OUTCAR",
+    "sha256": "60531d319b2e99554d2b5de38a165ff2d2dbeae577f2b4899145dfca34865b9e",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/EIGENVAL",
+    "size": 912328,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/EIGENVAL",
+    "sha256": "b58173b5ba1f17c0f181378aec0993b7be51f6b7ec00c44adf576bc0cdb58780",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/CONTCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/CONTCAR",
+    "sha256": "07b1634df4e27e7c078e386e667c63f9a5addfbbb2ce21efe154e1d0340981c5",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/DOSCAR",
+    "size": 58247263,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/DOSCAR",
+    "sha256": "72f303cebc45525e1ce36c3d59912226bbb841062badf9daa99f36f3090b20f3",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/OSZICAR",
+    "size": 953,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/OSZICAR",
+    "sha256": "27a83116e8b28433489d6322ea72c817a395b1478bdaae7055c9d2b00e0ff0c2",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/XDATCAR",
+    "size": 4818,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/XDATCAR",
+    "sha256": "3ff8e36ebffccb9d263691b8c64071f9a22c709626a6acd06b5159722f516b9c",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/CHG",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/IBZKPT",
+    "size": 27504,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/IBZKPT",
+    "sha256": "ed3968e07261f7302bd6394329f8738b9b9b8f4b7dfe7d7dc02d7221886d82e7",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/PROCAR",
+    "size": 230642641,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "size": 592,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "sha256": "b3236d44ea6efecd465c6281227248ffef2b3cc487b56d6bd02baf57f6291ab4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/30425906.err",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/30425906.err",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/vasprun.xml",
+    "size": 328865492,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/vasprun.xml",
+    "sha256": "f4ba40f6138de20293bb24e3462c9f8c0f5b4012883e8b10f1a4d453f1530e51",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/CHG",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/IBZKPT",
+    "size": 27504,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/IBZKPT",
+    "sha256": "1b0c154ab55ce1cab0228e9edbdb09b95d0856e1bb21d6b99d1ffdf4f10612b5",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/INCAR",
+    "size": 561,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/INCAR",
+    "sha256": "93c0b4f17375c14bda4626b71b82c197b6a5d54a17b3f772f972eae51fa67333",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/KPOINTS",
+    "size": 35,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/KPOINTS",
+    "sha256": "7c4c1b14ffe1183cf210eb91686d5c40d7a0fe8fe68444f2227c73e6268cbf0a",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/POSCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/POSCAR",
+    "sha256": "6320b1d35beaad1e45150e0fcc38f68f09cad518e6a717a8aec1d14caa25f750",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/run.slurm",
+    "size": 413,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/run.slurm",
+    "sha256": "a304ccf23bf122a5b20e93776d0d2469249ecfcf8dd6a1fb12ad50666a9880f2",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/30425906.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/30425906.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/CHGCAR",
+    "size": 234893991,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/vasp.log",
+    "size": 2423,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/vasp.log",
+    "sha256": "6f35f647cc751a957fb4040d49177ac307e0d43cf01f39b637c23b02819f59b2",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/OUTCAR",
+    "size": 972303,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/OUTCAR",
+    "sha256": "fde8e42397ee060714586034ab14e77910c6141a14a365e2e28c0408a098868e",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/EIGENVAL",
+    "size": 912328,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/EIGENVAL",
+    "sha256": "1405cecda2197d1ecd76c79e5d921bac2e0728564af7cb179f416189fb87d126",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/CONTCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/CONTCAR",
+    "sha256": "e4cbea4210f3d0987521d6f72432d8005e66763a6f93a779ee20324c7ea25c14",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/DOSCAR",
+    "size": 58247263,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/DOSCAR",
+    "sha256": "ce4f3efc82764639c3bcd699f1f2b3ac62e4f19c0aa6f0f8bf1ec388a5156c66",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/OSZICAR",
+    "size": 873,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/OSZICAR",
+    "sha256": "a44ca0bffc90f109268d805ff50ac7cbcbda99061813c4dc45d75fcaca35e312",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/PCDAT",
+    "size": 234,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/XDATCAR",
+    "size": 4818,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/XDATCAR",
+    "sha256": "446139ed698c00e56f618065b1461aaf8c64690cdb08d6f01ec7fc68d2cc1ee0",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/REPORT",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/REPORT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/PROCAR",
+    "size": 230642641,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/INCAR",
+    "size": 731,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/INCAR",
+    "sha256": "42e4479469a82a4a892eab44be704c28a3b2d01eb414c12f4b67ab1f275af71d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/POSCAR",
+    "size": 6187,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/POSCAR",
+    "sha256": "05fdefc1f664cd52b0c5ad0745bf39836364bb28680f49daabc64d2cd4505d23",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/run.slurm",
+    "size": 363,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/run.slurm",
+    "sha256": "f141563e48a001473928784fb98155502a9ff3d771a7aba2bb631d2d91b7a302",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/30425904.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/30425904.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/vasp.log",
+    "size": 28394,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/vasp.log",
+    "sha256": "a1932e09f5a96dd63a32a2cda69967239f29cf31994eae805443a463a914074a",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/CHGCAR",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/OUTCAR",
+    "size": 3578784,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/OUTCAR",
+    "sha256": "0db0e6dd3b17f47ca5727a9d0c60c15b2e52106b3aec25f3e0b6faa9bedc0868",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/EIGENVAL",
+    "size": 81442,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/EIGENVAL",
+    "sha256": "e3fb912904fb581ebe8889058f9a70c19da85b4a63bb0be2ef53de373be1be3e",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/CONTCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/CONTCAR",
+    "sha256": "6320b1d35beaad1e45150e0fcc38f68f09cad518e6a717a8aec1d14caa25f750",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/DOSCAR",
+    "size": 4390063,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/DOSCAR",
+    "sha256": "a1761d4b3bd4b8f4aedea717b6a899f4e42b688ebf74798e997e626d2a0ded1b",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/OSZICAR",
+    "size": 21212,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/OSZICAR",
+    "sha256": "a73ccbc54d12a273c55f3fa0266a60a48f7fdc3f86d9046c370e3d71c52d9761",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/PCDAT",
+    "size": 234,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/XDATCAR",
+    "size": 130086,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/XDATCAR",
+    "sha256": "23debc9a82c951200cff4cfd8d293175eba98fca1985ed9eda36f2d141d93eff",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/IBZKPT",
+    "size": 582,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/IBZKPT",
+    "sha256": "15ff0c0a0336f5d2b00a693acbb007a7e06cb4df3230f97a2a67fbe959683508",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/PROCAR",
+    "size": 20536795,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/KPOINTS",
+    "sha256": "ed158af078c8c5c6a60171fc3c8e216312de567e3de9a970acce1c4b078fe75d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/run_checked.slurm",
+    "size": 564,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/run_checked.slurm",
+    "sha256": "31615f492c4d84c5db300b60f0c68cadb30a172f6ffc004c39fb6751fa1982cc",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/30425904.err",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/30425904.err",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/vasprun.xml",
+    "size": 29058433,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/CHG",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/REPORT",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/REPORT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/INCAR",
+    "size": 492,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/INCAR",
+    "sha256": "ba8a9564ceeeb569a7939b9085a5ca6da08a7fae7d02c292e28c2bb4ae610a4b",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/KPOINTS",
+    "sha256": "96b45d829f70406215fd69cdc1669cf7cf46e5aabcf97f4c87b0fbcd6fa6baf0",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/POSCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/POSCAR",
+    "sha256": "6320b1d35beaad1e45150e0fcc38f68f09cad518e6a717a8aec1d14caa25f750",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/run.slurm",
+    "size": 392,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/run.slurm",
+    "sha256": "b1141bdff0d6721655cab132a7dd375d1baec97e9100adc365a9d376dcfa3665",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/run_checked.slurm",
+    "size": 560,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/run_checked.slurm",
+    "sha256": "65f61a5c1b6d2ea249aa2acd0967dd12cd14b2ae4a4e2cc2f22298b4129c01a0",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/30425905.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/30425905.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/vasp.log",
+    "size": 4557,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/vasp.log",
+    "sha256": "a5f538ab8fa4e42183aae656f8bd7b4fc4232a934a2827c5ceca342e1614977e",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/CHGCAR",
+    "size": 234893991,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/OUTCAR",
+    "size": 443026,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/OUTCAR",
+    "sha256": "de90e780b47bd5fbcb7648192611b083fb2525426395585d67f050eef1f9df6b",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/EIGENVAL",
+    "size": 301975,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/EIGENVAL",
+    "sha256": "6492b3fd24bd3ff6e00fb67efd9a984552c5c5fa02a41843b1f05a06fc8145fb",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/CONTCAR",
+    "size": 13613,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/CONTCAR",
+    "sha256": "e4cbea4210f3d0987521d6f72432d8005e66763a6f93a779ee20324c7ea25c14",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/DOSCAR",
+    "size": 4390063,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/DOSCAR",
+    "sha256": "ca7a10a4e7ef240d9aab3c3f0667e8449d531661e0af670c01e18277b84592c7",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/OSZICAR",
+    "size": 2692,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/OSZICAR",
+    "sha256": "22e6450f0ebe1552eba6a9ca13476cb39da63bfa438ee495cadf5fbb14780f4f",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/XDATCAR",
+    "size": 4818,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/XDATCAR",
+    "sha256": "e34f7389a6350035f6fa563b1aaa39e28d908a951876b3d51311d55dca6bc5fe",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/CHG",
+    "size": 156123020,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/IBZKPT",
+    "size": 2007,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/IBZKPT",
+    "sha256": "c36cd0af85f13ac5df8ceea8454034d85096b04f8cd4ec9cc8b33fdeb98f3443",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/AECCAR0",
+    "size": 234827660,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/AECCAR2",
+    "size": 234827660,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/PROCAR",
+    "size": 76279280,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/30425905.err",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/30425905.err",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/vasprun.xml",
+    "size": 93064226,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/PCDAT",
+    "size": 234,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/REPORT",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/REPORT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/AECCAR1",
+    "size": 234827660,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/KPOINTS",
+    "sha256": "939e95c699dee211b7c94ae1a3d678d44511c09179147c5e8d02ee2749c3a1fd",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/run.slurm",
+    "size": 363,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/run.slurm",
+    "sha256": "f75bd0c5fef48590e9a577599556e5855c4bcc54093859d3f9eb84009c848d15",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/run_checked.slurm",
+    "size": 564,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/run_checked.slurm",
+    "sha256": "5299617921c0dd7ea3247c1f7cdd81a1ad7b0472b336120e6a53333098e80ef0",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/30425917.err",
+    "size": 104,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/30425917.err",
+    "sha256": "c98b2c9b116242601a3400789298efd3c2238732f2a0dd2df5dd223e14acee54",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/vasp.log",
+    "size": 520014972,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/vasp.log",
+    "review_bytes": 131157,
+    "action": "log head/tail excerpt; original unmodified"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/EIGENVAL",
+    "size": 193,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/EIGENVAL",
+    "sha256": "ac2dea9622a11a77ab4509d33ed6508102545d60bbe4b141cc81137fec564a1b",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/REPORT",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/REPORT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/INCAR",
+    "size": 731,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/INCAR",
+    "sha256": "7ce42681e9460a32ec09f3b829860fa719613b3c0081bcfd19cd3a1d28712da3",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/POSCAR",
+    "size": 12164,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/POSCAR",
+    "sha256": "0fa2292854d787e373d007c24c87d71dfcbf41e66c7a95b8f4ac81eaec232741",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/30425917.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/30425917.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/vasprun.xml",
+    "size": 122599,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/CHGCAR",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/OUTCAR",
+    "size": 304317,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/OUTCAR",
+    "sha256": "cd81c9a336e13aac1fb0ed1c157c4357664877f1e72f1c582ee22d167777f024",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/CONTCAR",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/CONTCAR",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/DOSCAR",
+    "size": 167,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/DOSCAR",
+    "sha256": "032ca2e7fe4005344e30584e90b48dbc11cf0c528d8f975316884b16424ee998",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/OSZICAR",
+    "size": 8596,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/OSZICAR",
+    "sha256": "9e1bf7a1b1f752a32473656918ea38ef29ec0126a366161f1b5d2915d9a04eb5",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/PCDAT",
+    "size": 234,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/XDATCAR",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/XDATCAR",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/CHG",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/IBZKPT",
+    "size": 357,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/IBZKPT",
+    "sha256": "20927be65bc5681a3253a57059b53f345c8cc49e2be9e05ebf60801b8ee70dea",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/INCAR",
+    "size": 492,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/INCAR",
+    "sha256": "cf830149606db5389301f2b09ede6220795108a0e3f020f9dbd8e704400b746d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/KPOINTS",
+    "sha256": "83af48377e62c9351ab1da7cb6608c963166382360c1df0ec0c80c92e535e801",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/POSCAR",
+    "size": 12164,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/POSCAR",
+    "sha256": "0fa2292854d787e373d007c24c87d71dfcbf41e66c7a95b8f4ac81eaec232741",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/run.slurm",
+    "size": 392,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/run.slurm",
+    "sha256": "1030b88c7b8ef90d44dc76bcc3dd7a948b4f5be085f6a1241552845dd5de1602",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/run_checked.slurm",
+    "size": 560,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/run_checked.slurm",
+    "sha256": "fcd97b8f16fae1463b137e8f6a9c1d142804932f35c2eda36b48d76ec0402dca",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/KPOINTS",
+    "sha256": "97341a9fdee75319694853aa792e23ea4933d2e2cb3eb590f4cd8bbce42cdbe4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "sha256": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/run.slurm",
+    "size": 413,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/run.slurm",
+    "sha256": "d7a982f107b2a0d0d5618bc76b9bf5480760d2c6e668cfe6f3009f228cf39a3b",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "size": 592,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "sha256": "474ffc7ff1d9cf2db0ee8d3268955c1a2b47711f96fa13ccf5cefaf3b30654ac",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/INCAR",
+    "size": 561,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/INCAR",
+    "sha256": "32a002a090d2631fe563d5d187c05340b940bbd8a4e91dcc0a3148260ca7818d",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POSCAR",
+    "size": 12164,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POSCAR",
+    "sha256": "0fa2292854d787e373d007c24c87d71dfcbf41e66c7a95b8f4ac81eaec232741",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POTCAR",
+    "size": 443217,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POTCAR",
+    "sha256": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/30425912.err",
+    "size": 188,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/30425912.err",
+    "sha256": "1506b2818a55373abc3928cd3de792f8ffaaaae7adfa0d569d080bd869beefba",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/vasprun.xml",
+    "size": 139158,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/PCDAT",
+    "size": 234,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/REPORT",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/REPORT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/INCAR",
+    "size": 731,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/INCAR",
+    "sha256": "91729a327b747dbd8f71d3f7cb34b4377b01d8a3985b4065b7982fe4985008aa",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/KPOINTS",
+    "sha256": "939e95c699dee211b7c94ae1a3d678d44511c09179147c5e8d02ee2749c3a1fd",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/POSCAR",
+    "size": 12164,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/POSCAR",
+    "sha256": "4f19b5af71d3bd3ab631d01a1e78e2053be05d3d8ee948e07b369e0cd41da7b7",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/run.slurm",
+    "size": 363,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/run.slurm",
+    "sha256": "e68ca8a18dad19d06addacb5b361fc11d41cbcf729a75d45397e8cdc3a064dcf",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/run_checked.slurm",
+    "size": 564,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/run_checked.slurm",
+    "sha256": "b84a9ef48d7dcc327848968c9bbf3c7fa2e2424808fe712ba1a8c2efb76db5ab",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/30425912.out",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/30425912.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/vasp.log",
+    "size": 26406,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/vasp.log",
+    "sha256": "07fb198f181ac98c2f3509057706160132ba442a16197f2f5cbbff734dec9768",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/CHGCAR",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/OUTCAR",
+    "size": 375922,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/OUTCAR",
+    "sha256": "38aa2651d2ca5ef358f5d817e2b2c1c4ebfcc0ecdca08f56618a77e2744c0997",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/EIGENVAL",
+    "size": 193,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/EIGENVAL",
+    "sha256": "a8809ecb0a8806d1d7b1034c0cd327f00b0f6e854fc999ee50420c3d4fc79f74",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/CONTCAR",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/CONTCAR",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/DOSCAR",
+    "size": 167,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/DOSCAR",
+    "sha256": "ea92d2ea045b72cef47e6393ae41bce9ab804d1d4674bf37f38f0703d69d9956",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/OSZICAR",
+    "size": 11293,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/OSZICAR",
+    "sha256": "328efd99fb33e21c266f0f33172e42ee8c489cd00f0afa0043232871a7a371ef",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/XDATCAR",
+    "size": 0,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/XDATCAR",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/CHG",
+    "size": 0,
+    "action": "excluded: bulky restart/charge/projection/intermediate file"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/IBZKPT",
+    "size": 357,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/IBZKPT",
+    "sha256": "20927be65bc5681a3253a57059b53f345c8cc49e2be9e05ebf60801b8ee70dea",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/run_checked.slurm",
+    "size": 560,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/run_checked.slurm",
+    "sha256": "8d9df5ca203b85ee70b0eb5792e530b6dec763f44970fe9ca3522b0afd9e7417",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/INCAR",
+    "size": 492,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/INCAR",
+    "sha256": "be297e6121574cbb5b6791c658cdfabc28f5d2b3b32e13e2561a9a68a8984a37",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/KPOINTS",
+    "sha256": "83af48377e62c9351ab1da7cb6608c963166382360c1df0ec0c80c92e535e801",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/POSCAR",
+    "size": 12164,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/POSCAR",
+    "sha256": "4f19b5af71d3bd3ab631d01a1e78e2053be05d3d8ee948e07b369e0cd41da7b7",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/run.slurm",
+    "size": 392,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/run.slurm",
+    "sha256": "258418acbf07bf0763fa2f1887d570528e09b6ee2192d1c8345ee129438c7513",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/KPOINTS",
+    "size": 34,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/KPOINTS",
+    "sha256": "97341a9fdee75319694853aa792e23ea4933d2e2cb3eb590f4cd8bbce42cdbe4",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "size": 8,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+    "sha256": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "size": 592,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/run_checked.slurm",
+    "sha256": "b12bc396de2f63e54b40684e7bc05ef48aec3ee00515b714a11eafbbebe73061",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/INCAR",
+    "size": 561,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/INCAR",
+    "sha256": "cc1b6eb0472f6c79ae10df37bd7efebf4bc78d0c9cc3567fdb74c70bd879d019",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POSCAR",
+    "size": 12164,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POSCAR",
+    "sha256": "4f19b5af71d3bd3ab631d01a1e78e2053be05d3d8ee948e07b369e0cd41da7b7",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/run.slurm",
+    "size": 413,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/run.slurm",
+    "sha256": "81096e869a11c2275057d0b7e01895385e13fc306a500f45e022e4d2d00ae316",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POTCAR",
+    "size": 445372,
+    "packed_name": "filling_review/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POTCAR",
+    "sha256": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/transport_stage2/make_partial_filling.py",
+    "size": 5404,
+    "packed_name": "filling_review/transport_stage2/make_partial_filling.py",
+    "sha256": "3049c8c9e9458d84324e21dc33384ec0269771bfa541396f25ab3a67f935624b",
+    "action": "kept complete"
+  },
+  {
+    "source": "filling_series_submit_20261217/submitted_jobs.json",
+    "size": 4581,
+    "packed_name": "filling_review/submitted_jobs.json",
+    "sha256": "f79dd0f3589716aae17dc5a93febfab08c54b4949935376d474dc11b0fcdd746",
+    "action": "kept complete"
+  }
+]

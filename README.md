@@ -17,7 +17,9 @@ spin states and the [Li@C60]+ calibration) is in
 **round3b_2026-12-04/report/round3b_2026-12-04_results.md**; the round-4 delivery
 (4d isolated screening and transport stage 1) is in
 **round4_2026-12-14/README.md** (reports 4d_isolated_2026-12-14.md and
-transport_stage1_2026-12-14.md).
+transport_stage1_2026-12-14.md); the round-5 delivery (filling series and transport stage 2)
+is in **round5_2026-12-18/README.md** (reports filling_series_2026-12-18.md and
+transport_stage2_2026-12-18.md).
 
 ## Key findings
 
@@ -152,6 +154,40 @@ isolated; 22/23 isolated runs usable):
 - **Not yet available:** Boltztrap transport coefficients, Bader charges, qHP HSE gap,
   HSE for doped systems, full phonons, SOC.
 
+## Round 5 results (2026-12-18)
+
+Two parts: the Ca/Ba filling series (25/50/75%) and transport stage 2 (HSE gaps, ADP strain,
+Boltztrap2 test).
+
+**Filling series** (18 jobs; 6 valid = Ca/Ba 50% x 3 steps; 25% and 75% failed, records only):
+
+- **Ca 50% and Ba 50% are fully relaxed and electronically converged** (27/24 ionic steps,
+  Fmax 0.0157/0.0167 eV/A; static and dense runs reached EDIFF; cages intact; metal site
+  unchanged from 100% filling).
+- **PBE band-edge energy difference: Ca 0.195170 eV, Ba 0.095601 eV** (indirect; Ca VBM
+  (0.3125,0,0) -> CBM (0,0.4444,0); Ba VBM (0.5,0,0) -> CBM (0,0.4444,0); direct at CBM
+  0.2015/0.1256 eV). 8x6x1 static mesh agrees to 0.0002 eV; DOS zero across the gap.
+- **Gap closes with filling:** 0% 0.898 -> 50% Ca 0.195 / Ba 0.096 -> 100% Ca 0.040 / Ba 0.001
+  eV (PBE). Dense-run E_F sits at the VBM; use the midgap or 2_scf E_F for transport.
+- **Failures:** new 25% failed at start (exit 127, MPI killed, rocm module); 75% Ca diverged
+  and was cancelled after 8:54; 75% Ba diverged then EDDDAV/ZHEGV (16 2 16) after 7:05; old
+  25% diverged and was cancelled after 11.5 h. Not structural evidence.
+
+**Transport stage 2** (46 jobs: 36 ADP + 4 HSE + 6 old 25%; plus Boltztrap2 test):
+
+- **HSE06 gaps:** Ba 0.2026, Ca 0.3275, Sr 0.2471 eV (direct at Gamma; PBE 0.0009/0.0396/
+  0.0010) - narrow-gap semiconductors rather than semimetals.
+- **qHP-pristine HSE failed** (exit 7, 57:49) by an mpirun bus error at DAV step 4; the INCAR
+  now has the correct D3-HSE parameters; resubmit.
+- **ADP strain runs 36/36 completed.** Preliminary: C2D qHP 188.8/150.9 N/m, qTP2 144.8/
+  150.3 N/m; 300 K hole mobility qHP ~7-8e3 cm2/Vs (tau 1.8-3.7 ps); qTP2 electron
+  1-2e4 (x)/1.1e3 (y), hole 1-1.6e3 cm2/Vs. qHP electron values unreliable
+  (m*_e(y)=1476 m_e from a flat conduction band along Gamma-Y).
+- **Delivered adp_analysis.py fails** on the symmetry-reduced dense EIGENVAL; the
+  symmetry-image version is scripts/stage2/adp_analysis_tr.py.
+- **Boltztrap2 test** on qHP_pristine works (S/sigma/PF table, 300-700 K, unscaled by tau).
+- **Old 25% filling:** diverged after 11.5 h, cancelled by the user.
+
 ## Repository layout
 
     report/
@@ -226,6 +262,23 @@ isolated; 22/23 isolated runs usable):
         calculations/4d_isolated/<M>/<case>/            inputs, CONTCAR, OSZICAR, OUTCAR.gz
         calculations/transport_stage1/<system>/<step>/   inputs, EIGENVAL.gz, OUTCAR.gz, DYNMAT
         audit/, docs/, scripts/                         task summary, provenance, analysis scripts
+    round5_2026-12-18/
+        README.md                                       round-5 overview
+        report/filling_series_2026-12-18.md             filling-series report
+        report/transport_stage2_2026-12-18.md           transport stage-2 report
+        data/filling_series.csv / .json / .md           filling results
+        data/filling_dos_near_ef.csv                    Ca50/Ba50 dense DOS near midgap
+        data/hse_gaps.csv / .md, adp_summary.csv / .md  HSE and ADP summaries
+        data/adp_qHP_pristine.json, adp_qTP2_pristine.json  full ADP JSON (300-700 K)
+        data/failure_records.json / .md, *_jobs.csv     failure records and job tables
+        figures/fig1..fig4                              gap vs filling, DOS, HSE vs PBE, ADP
+        calculations/filling_50pct/<M>_qHP_50pct/<step>/  valid 50% runs
+        calculations/filling_failures/{25pct_new,75pct}/  failure records
+        calculations/transport_stage2/hse_gap/<system>/   HSE runs
+        calculations/transport_stage2/adp_strain/<system>/<strain>/  ADP runs
+        calculations/transport_stage2/old_25pct/          old 25% failure records
+        scripts/stage2/, scripts/*.py                   delivered and analysis scripts
+        audit/, docs/                                   provenance, manifests, job lists
 
 ## Reproducing the audit
 
@@ -249,11 +302,14 @@ report and the machine-readable data cannot drift apart.
 - The pilot calculations were delivered as "pilot_all_for_senior_20261118_151225_993533",
   the round-2 calculations as "round2_all_for_senior_20261120_133446_670448", the round-3a
   calculations as "round3a_for_senior_20261123_100824_159761", the round-3b calculations as
-  "round3b_for_senior_20261204_121033_045805", and the round-4 calculations as
-  "C60_1207_results_20261214_135406". OUTCAR files are gzip-compressed in the repository
-  for rounds 1-3a and round 4; for round 3b the raw tree is a GitHub Release asset
-  (POTCAR-free); for round 4 the DOSCAR/PROCAR/vasprun files (12 GB extracted) are not
-  mirrored. POTCAR files are excluded from all data sets.
+  "round3b_for_senior_20261204_121033_045805", the round-4 calculations as
+  "C60_1207_results_20261214_135406", and the round-5 calculations as
+  "filling_series_wechat_20261218" and "C60_archives (1)" (transport stage 2 archive).
+  OUTCAR files are gzip-compressed in the repository for rounds 1-3a, 4 and 5; for round 3b
+  the raw tree is a GitHub Release asset (POTCAR-free); for round 4 the DOSCAR/PROCAR/vasprun
+  files (12 GB extracted) are not mirrored; for round 5 the 55 MB filling review package
+  (with the 50% dense vasprun.xml) is a GitHub Release asset and the full 1.04 GB stage-2
+  archive remains in the workspace. POTCAR files are excluded from all data sets.
 - POTCAR, WAVECAR and CHGCAR files are not included, following the original bundle policy
   (POTCAR licensing and file size).
 - The original bundle README notes that historical reuse flags must be reviewed, especially

@@ -1,0 +1,2948 @@
+ running   64 mpi-ranks, on    2 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    8 cores,    8 groups
+ vasp.6.4.3 19Mar24 (build Dec 24 2025 10:34:43) complex                        
+  
+ POSCAR found type information on POSCAR C Ba
+ POSCAR found :  2 types and     243 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.890500342171E+04    0.89050E+04   -0.40590E+05  5384   0.126E+03
+DAV:   2    -0.749993017634E+03   -0.96550E+04   -0.93165E+04  7064   0.312E+02
+DAV:   3    -0.221301979391E+04   -0.14630E+04   -0.14519E+04  6000   0.122E+02
+DAV:   4    -0.226881706573E+04   -0.55797E+02   -0.54699E+02  6104   0.287E+01
+DAV:   5    -0.227469073245E+04   -0.58737E+01   -0.59433E+01  7392   0.513E+00BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   990.00000 new  990.01817
+    0.668E+01
+DAV:   6    -0.216145950506E+04    0.11323E+03   -0.38316E+01  5576   0.140E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   990.01817 new  990.35457
+    0.383E+01
+DAV:   7    -0.212841887299E+04    0.33041E+02   -0.13682E+02  5912   0.153E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   990.35457 new  990.12362
+    0.117E+01
+DAV:   8    -0.212814145855E+04    0.27741E+00   -0.13620E+01  6104   0.674E+00BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   990.12362 new  990.00360
+    0.682E+00
+DAV:   9    -0.212817199956E+04   -0.30541E-01   -0.43523E+00  6176   0.325E+00    0.155E+00
+DAV:  10    -0.212828868006E+04   -0.11668E+00   -0.22045E+00  7184   0.193E+00    0.855E-01
+DAV:  11    -0.212838353809E+04   -0.94858E-01   -0.11737E+00  7328   0.134E+00    0.519E-01
+DAV:  12    -0.212841864643E+04   -0.35108E-01   -0.38322E-01  7040   0.106E+00    0.276E-01
+DAV:  13    -0.278321952658E+04   -0.65480E+03   -0.37134E+02  7304   0.885E-01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   989.99999 new  997.33306
+    0.832E+00
+DAV:  14    -0.189570949816E+05   -0.16174E+05   -0.45045E+02  6496   0.165E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   997.33306 new  987.09745
+    0.100E+01
+DAV:  15    -0.468706229273E+05   -0.27914E+05   -0.12560E+04  6464   0.268E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   987.09745 new  998.25544
+    0.209E+01
+DAV:  16    -0.148971912619E+06   -0.10210E+06   -0.28918E+03  5920   0.556E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   998.25544 new 1001.12760
+    0.207E+01
+DAV:  17    -0.760287627018E+06   -0.61132E+06   -0.41366E+03  6824   0.797E+01BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:  1001.12760 new  974.68888
+    0.247E+01
+DAV:  18    -0.198024020153E+07   -0.12200E+07   -0.90714E+03  5696   0.119E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   974.68888 new  953.07660
+    0.355E+01
+DAV:  19    -0.178603654406E+06    0.18016E+07   -0.10594E+04  6360   0.196E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   953.07660 new  937.62861
+    0.418E+01
+DAV:  20    -0.312980159006E+06   -0.13438E+06   -0.14433E+04  6248   0.250E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   937.62861 new  915.89810
+    0.976E+01
+DAV:  21    -0.183667165911E+06    0.12931E+06   -0.16620E+04  6128   0.297E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   915.89810 new  904.00703
+    0.936E+01
+DAV:  22    -0.287822390764E+06   -0.10416E+06   -0.52038E+05  6112   0.293E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   904.00703 new  922.03747
+    0.376E+02
+DAV:  23    -0.110099407618E+09   -0.10981E+09   -0.21967E+04  6520   0.384E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   922.03747 new  913.07688
+    0.477E+02
+DAV:  24    -0.149338727440E+06    0.10995E+09   -0.21527E+04  6216   0.347E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   913.07688 new  927.21785
+    0.195E+02
+DAV:  25    -0.343490682565E+06   -0.19415E+06   -0.18826E+04  5768   0.321E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   927.21785 new  913.92403
+    0.206E+02
+DAV:  26    -0.821712930793E+05    0.26132E+06   -0.18649E+04  6480   0.471E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   913.92403 new  922.39819
+    0.204E+02
+DAV:  27    -0.175045119107E+06   -0.92874E+05   -0.19744E+04  5904   0.475E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   922.39819 new  918.44115
+    0.198E+02
+DAV:  28    -0.259073266196E+06   -0.84028E+05   -0.18944E+04  5576   0.504E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   918.44115 new  932.51926
+    0.208E+02
+DAV:  29    -0.235614080458E+07   -0.20971E+07   -0.21654E+07  6200   0.526E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   932.51926 new  924.75072
+    0.750E+02
+DAV:  30    -0.218720375953E+09   -0.21636E+09   -0.29495E+04  6560   0.523E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   924.75072 new  904.10963
+    0.606E+02
+DAV:  31    -0.364022616125E+06    0.21836E+09   -0.23266E+04  6248   0.425E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   904.10963 new  936.24847
+    0.395E+02
+DAV:  32    -0.917759956115E+06   -0.55374E+06   -0.59322E+06  5776   0.471E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   936.24847 new  903.55727
+    0.729E+02
+DAV:  33    -0.371856505916E+06    0.54590E+06   -0.36601E+04  5856   0.482E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   903.55727 new  871.70403
+    0.257E+02
+DAV:  34    -0.489044622445E+06   -0.11719E+06   -0.35999E+04  5696   0.477E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   871.70403 new  878.55509
+    0.259E+02
+DAV:  35    -0.170934467515E+08   -0.16604E+08   -0.16829E+08  5632   0.616E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   878.55509 new  852.23967
+    0.961E+02
+DAV:  36    -0.295954992883E+09   -0.27886E+09   -0.49184E+04  5624   0.633E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   852.23967 new  816.29270
+    0.564E+02
+DAV:  37    -0.240506054082E+09    0.55449E+08   -0.46975E+04  5688   0.480E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   816.29270 new  878.28880
+    0.405E+02
+DAV:  38    -0.458871725444E+08    0.19462E+09   -0.18032E+04  5560   0.716E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   878.28880 new  869.40736
+    0.713E+02
+DAV:  39    -0.349999990643E+08    0.10887E+08   -0.30909E+04  5608   0.514E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   869.40736 new  870.93401
+    0.672E+02
+DAV:  40    -0.526969006852E+06    0.34473E+08   -0.14067E+06  5576   0.550E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   870.93401 new  898.26639
+    0.114E+03
+DAV:  41    -0.419960233331E+06    0.10701E+06   -0.40151E+04  5504   0.597E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   898.26639 new  874.59629
+    0.541E+02
+DAV:  42    -0.949107191084E+06   -0.52915E+06   -0.26408E+06  5568   0.639E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   874.59629 new  862.33323
+    0.625E+02
+DAV:  43    -0.148452834976E+09   -0.14750E+09   -0.39973E+04  5592   0.665E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   862.33323 new  852.47680
+    0.511E+02
+DAV:  44    -0.578469335687E+08    0.90606E+08   -0.36981E+04  5512   0.628E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   852.47680 new  864.07915
+    0.431E+02
+DAV:  45    -0.163778287108E+09   -0.10593E+09   -0.29242E+04  5480   0.680E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   864.07915 new  820.72985
+    0.626E+02
+DAV:  46    -0.293680670447E+09   -0.12990E+09   -0.65316E+05  5640   0.455E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   820.72985 new  901.75452
+    0.973E+02
+DAV:  47    -0.650724637498E+06    0.29303E+09   -0.18194E+04  5672   0.630E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   901.75452 new  926.74127
+    0.969E+02
+DAV:  48    -0.341916885081E+08   -0.33541E+08   -0.24536E+04  6600   0.552E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   926.74127 new  887.82753
+    0.750E+02
+DAV:  49    -0.110757413147E+07    0.33084E+08   -0.67034E+06  6624   0.580E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   887.82753 new  906.18014
+    0.108E+03
+DAV:  50    -0.458488689423E+06    0.64909E+06   -0.34976E+04  6072   0.631E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   906.18014 new  872.84418
+    0.462E+02
+DAV:  51    -0.574084101903E+08   -0.56950E+08   -0.36242E+04  5960   0.632E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   872.84418 new  845.00960
+    0.408E+02
+DAV:  52    -0.230068477425E+09   -0.17266E+09   -0.38290E+07  5824   0.627E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   845.00960 new  847.57466
+    0.118E+03
+DAV:  53    -0.786614940912E+06    0.22928E+09   -0.21453E+05  5992   0.626E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   847.57466 new  875.10163
+    0.600E+02
+DAV:  54    -0.178279294316E+07   -0.99618E+06   -0.35118E+04  5632   0.748E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   875.10163 new  824.54317
+    0.482E+02
+DAV:  55    -0.135340927719E+09   -0.13356E+09   -0.49721E+07  6008   0.819E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   824.54317 new  786.09218
+    0.107E+03
+DAV:  56    -0.106559168435E+09    0.28782E+08   -0.62189E+04  5544   0.710E+02BRMIX: very serious problems
+ the old and the new charge density differ
+ old charge density:   786.09218 new  821.57957
+    0.572E+02
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -9.675553747274989E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -8.839340176686415E-005
+ -8.839340176686415E-005
+ -8.839340176686415E-005
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.597803385852306E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.597803385852306E-004
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ -1.474154810452495E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           17
+ -2.379466844185023E-004
+ -2.379466844185023E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ -1.254888078258763E-004
+ -1.254888078258763E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           23
+ -2.831181236708637E-004
+ -2.831181236708637E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ -1.617613373090426E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.617613373090426E-004
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ -1.211430089994431E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ -1.495976076839567E-004
+ WARNING: Sub-Space-Matrix is not hermitian in DAV 
+
+[REVIEW COPY: middle of large log omitted; full log retained in original archive]
+
+378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            1
+ -5.718905730182341E-002
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+ -5.718905730182341E-002
+  -2.47086508711172     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            2
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+  -2.47086508711172     
+ -0.374154239074160     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            3
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+ -0.374154239074160     
+  0.308138897631839     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            4
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+  0.308138897631839     
+  0.159058696634028     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            5
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+  0.159058696634028     
+ -0.431805378223977     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            6
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ -0.431805378223977     
+ -0.893975855988180     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            7
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+ -0.893975855988180     
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            8
+   3.53773823514805     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+ WARNING: Sub-Space-Matrix is not hermitian in DAV            9
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+  -12.2375966780513     
+  -11.7281667391648     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           10
+   49.9206393332912     
+  -25.9733425425810     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           11
+   68.4425183091570     
+  -12.2375966780513     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           12
+   30.4820642092525     
+   49.9206393332912     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           13
+  -59.3891602592873     
+   68.4425183091570     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           14
+   13.4601901143924     
+   30.4820642092525     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           15
+  -59.3891602592873     
+ WARNING: Sub-Space-Matrix is not hermitian in DAV           16
+   13.4601901143924     
+ -----------------------------------------------------------------------------
+|                                                                             |
+|     EEEEEEE  RRRRRR   RRRRRR   OOOOOOO  RRRRRR      ###     ###     ###     |
+|     E        R     R  R     R  O     O  R     R     ###     ###     ###     |
+|     E        R     R  R     R  O     O  R     R     ###     ###     ###     |
+|     EEEEE    RRRRRR   RRRRRR   O     O  RRRRRR       #       #       #      |
+|     E        R   R    R   R    O     O  R   R                               |
+|     E        R    R   R    R   O     O  R    R      ###     ###     ###     |
+|     EEEEEEE  R     R  R     R  OOOOOOO  R     R     ###     ###     ###     |
+|                                                                             |
+|     Error EDDDAV: Call to ZHEGV failed. Returncode = 16 2 16                |
+|                                                                             |
+|       ---->  I REFUSE TO CONTINUE WITH THIS SICK JOB ... BYE!!! <----       |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1

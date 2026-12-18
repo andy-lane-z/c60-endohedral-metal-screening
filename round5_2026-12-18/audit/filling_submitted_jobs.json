@@ -1,0 +1,114 @@
+{
+  "created": "2026-12-17T16:05:55.579543",
+  "root": "/public/home/xinyuez2025/C60/filling_series_submit_20261217",
+  "jobs": [
+    {
+      "system": "Ca_qHP_25pct",
+      "stage": "1_relax",
+      "jobid": "30425898",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax"
+    },
+    {
+      "system": "Ca_qHP_25pct",
+      "stage": "2_scf",
+      "jobid": "30425899",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf"
+    },
+    {
+      "system": "Ca_qHP_25pct",
+      "stage": "3_dense_dos_boltztrap",
+      "jobid": "30425900",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap"
+    },
+    {
+      "system": "Ba_qHP_25pct",
+      "stage": "1_relax",
+      "jobid": "30425901",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax"
+    },
+    {
+      "system": "Ba_qHP_25pct",
+      "stage": "2_scf",
+      "jobid": "30425902",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf"
+    },
+    {
+      "system": "Ba_qHP_25pct",
+      "stage": "3_dense_dos_boltztrap",
+      "jobid": "30425903",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap"
+    },
+    {
+      "system": "Ca_qHP_50pct",
+      "stage": "1_relax",
+      "jobid": "30425904",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax"
+    },
+    {
+      "system": "Ca_qHP_50pct",
+      "stage": "2_scf",
+      "jobid": "30425905",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf"
+    },
+    {
+      "system": "Ca_qHP_50pct",
+      "stage": "3_dense_dos_boltztrap",
+      "jobid": "30425906",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap"
+    },
+    {
+      "system": "Ba_qHP_50pct",
+      "stage": "1_relax",
+      "jobid": "30425907",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax"
+    },
+    {
+      "system": "Ba_qHP_50pct",
+      "stage": "2_scf",
+      "jobid": "30425910",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf"
+    },
+    {
+      "system": "Ba_qHP_50pct",
+      "stage": "3_dense_dos_boltztrap",
+      "jobid": "30425911",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap"
+    },
+    {
+      "system": "Ca_qHP_75pct",
+      "stage": "1_relax",
+      "jobid": "30425912",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax"
+    },
+    {
+      "system": "Ca_qHP_75pct",
+      "stage": "2_scf",
+      "jobid": "30425913",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf"
+    },
+    {
+      "system": "Ca_qHP_75pct",
+      "stage": "3_dense_dos_boltztrap",
+      "jobid": "30425916",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap"
+    },
+    {
+      "system": "Ba_qHP_75pct",
+      "stage": "1_relax",
+      "jobid": "30425917",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax"
+    },
+    {
+      "system": "Ba_qHP_75pct",
+      "stage": "2_scf",
+      "jobid": "30425918",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf"
+    },
+    {
+      "system": "Ba_qHP_75pct",
+      "stage": "3_dense_dos_boltztrap",
+      "jobid": "30425920",
+      "directory": "/public/home/xinyuez2025/C60/filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+you can install pyfftw to get better FFT performance
+k points: 73 in file, 73 irreducible
+interpolation: mult = 5, 427 star functions
+qHP_pristine: E_F = -2.5655 eV, bands kept = 20, cell c = 25.00 A, area = 145.04 A^2, t_eff = 7.0 A
+ T(K) type mu-EF(eV)  n2D(cm-2) S_xx(uV/K) PF_xx/tau (W K-2 m-1 s-1, t_eff)
+  300    n     0.875   2.06e+13     -209.3                        1.247e+11
+  300    p    -1.388  -1.41e+15      159.7                        1.946e+11
+  400    n     0.863   2.55e+13     -208.7                        1.220e+11
+  400    p    -1.388  -1.42e+15      161.6                        2.347e+11
+  500    n     0.863   3.83e+13     -190.4                        1.238e+11
+  500    p    -1.085  -1.37e+15     -163.4                        2.694e+11
+  600    n     0.852   4.26e+13     -196.9                        1.278e+11
+  600    p    -1.085  -1.36e+15     -161.5                        2.924e+11
+  700    n     0.852   5.51e+13     -188.3                        1.323e+11
+  700    p    -1.085  -1.36e+15     -155.4                        2.960e+11
+written results/btp2_qHP_pristine_test.csv
