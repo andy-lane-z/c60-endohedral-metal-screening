@@ -74,8 +74,18 @@ def masses(dense_dir):
     lat = read_lattice(os.path.join(dense_dir, 'POSCAR'))
     rec = 2 * np.pi * np.linalg.inv(lat).T
     k, e, o = read_eigenval(os.path.join(dense_dir, 'EIGENVAL'))
-    n1 = len(np.unique(np.round(k[:, 0] % 1, 6))); n2 = len(np.unique(np.round(k[:, 1] % 1, 6)))
-    key = {tuple(np.round(kk[:2] % 1, 5)): i for i, kk in enumerate(k)}
+    # VASP reduces the mesh by time reversal even with ISYM = 0 (k and -k are equivalent), so map
+    # both k and -k to each stored point. No other symmetry is assumed: the structures are P1.
+    kfile = os.path.join(dense_dir, 'KPOINTS')
+    if os.path.exists(kfile):
+        kl = [l.split() for l in open(kfile).read().split('\n') if l.strip()]
+        n1, n2 = int(kl[3][0]), int(kl[3][1])
+    else:
+        n1 = len(np.unique(np.round(np.abs(k[:, 0]) % 1, 6))) * 2; n2 = len(np.unique(np.round(np.abs(k[:, 1]) % 1, 6))) * 2
+    f2 = lambda v: tuple(np.round(np.round(np.asarray(v, float), 5) % 1.0, 5) % 1.0)
+    key = {}
+    for i, kk in enumerate(k):
+        key.setdefault(f2(kk[:2]), i); key.setdefault(f2(-kk[:2]), i)
     occ = o > 0.5
     out = {}
     for carrier in ('electron', 'hole'):
@@ -85,7 +95,7 @@ def masses(dense_dir):
             ik, ib = np.unravel_index(np.where(~occ, e, np.inf).argmin(), e.shape)
         res = {}
         for d, (step, nn) in {'x': (np.array([1.0 / n1, 0]), n1), 'y': (np.array([0, 1.0 / n2]), n2)}.items():
-            kp = key[tuple(np.round((k[ik, :2] + step) % 1, 5))]; km = key[tuple(np.round((k[ik, :2] - step) % 1, 5))]
+            kp = key[f2(k[ik, :2] + step)]; km = key[f2(k[ik, :2] - step)]
             dk = np.linalg.norm(rec[0 if d == 'x' else 1]) / nn                     # 1/A
             curv = (e[kp, ib] + e[km, ib] - 2 * e[ik, ib]) / dk ** 2               # eV A^2
             res[d] = abs(HB2_ME / curv) if curv != 0 else float('inf')
@@ -143,4 +153,10 @@ for d, rd in res['directions'].items():
     T0 = str(int(a.T[0]))
     for c in ('electron', 'hole'):
         print(f'     {c:8s} mu({T0} K) = {rd["mobility_cm2_Vs"][c][T0]:.3g} cm2/Vs, tau = {rd["tau_s"][c][T0]:.3g} s')
+for c in ('electron', 'hole'):
+    for d in ('x', 'y'):
+        if m[c][d] > 20:
+            print(f'  WARNING: {c} m*_{d} = {m[c][d]:.0f} m_e: the band is nearly flat along {d}. The 2D ADP formula')
+            print(f'           assumes two parabolic directions and is not valid here; treat this carrier as quasi-1D')
+            print(f'           (transport along the other direction only) or use AMSET.')
 print('written', out)

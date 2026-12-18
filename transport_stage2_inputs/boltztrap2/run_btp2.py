@@ -36,6 +36,7 @@ ap.add_argument('--nmu', type=int, default=241)
 ap.add_argument('--npts', type=int, default=4000, help='energy bins for the transport DOS')
 ap.add_argument('--temps', type=float, nargs='+', default=[300, 400, 500, 600, 700])
 ap.add_argument('--teff', type=float, default=7.0, help='effective sheet thickness (A) for 3D-like values')
+ap.add_argument('--nmax', type=float, default=1e14, help='summary only: largest |n2D| (cm^-2) considered')
 a = ap.parse_args()
 name = a.name or a.directory.rstrip('/').split('/')[-2 if a.directory.rstrip('/').endswith('boltztrap') else -1]
 out = a.out or f'btp2_{name}.csv'
@@ -52,6 +53,14 @@ data.ebands = data.ebands[:, ik]
 if getattr(data, 'mommat', None) is not None:
     data.mommat = data.mommat[ik]
 print(f'k points: {nk_full} in file, {len(ik)} irreducible')
+# band edges of the (possibly doped) system: E_F from vasprun with ISMEAR = -5 sits at the VBM, so also
+# report mu relative to the middle of the gap around E_F (if there is one)
+nocc = int(round(data.nelect / data.dosweight))
+eb = np.sort(data.ebands, axis=0)
+vbm, cbm = eb[nocc - 1].max(), eb[nocc].min()
+gap = (cbm - vbm) / units.eV
+mid = 0.5 * (vbm + cbm) if gap > 0 else ef
+print(f'band edges around E_F: gap = {gap:.4f} eV' + ('' if gap > 0 else ' (no gap: midgap column = E_F)'))
 # In a 2D cell many star functions point along the vacuum axis, so the default multiplier can
 # leave too few in-plane functions; increase it until the fit is well determined.
 mult = a.mult
@@ -87,7 +96,7 @@ for iT, T in enumerate(Tr):
         sig_sheet = sigma[iT, imu] * c_m              # S s^-1 (per tau)
         pf_sheet = np.array([S[i, i] ** 2 * sig_sheet[i, i] for i in range(2)])
         ke_sheet = kappa[iT, imu] * c_m
-        rows.append(dict(T=T, mu_minus_EF_eV=(mu - ef) / units.eV, dn_e_per_cell=dn, n2D_cm2=dn / area_cm2,
+        rows.append(dict(T=T, mu_minus_EF_eV=(mu - ef) / units.eV, mu_minus_midgap_eV=(mu - mid) / units.eV, dn_e_per_cell=dn, n2D_cm2=dn / area_cm2,
                          S_xx_uVK=S[0, 0] * 1e6, S_yy_uVK=S[1, 1] * 1e6,
                          sigma_sheet_xx_per_tau=sig_sheet[0, 0], sigma_sheet_yy_per_tau=sig_sheet[1, 1],
                          PF_sheet_xx_per_tau=pf_sheet[0], PF_sheet_yy_per_tau=pf_sheet[1],
@@ -100,12 +109,13 @@ with open(out, 'w', newline='') as fh:
 
 print(f'{name}: E_F = {ef / units.eV:.4f} eV, bands kept = {len(data.ebands)}, cell c = {c_m * 1e10:.2f} A, '
       f'area = {area_cm2 * 1e16:.2f} A^2, t_eff = {a.teff} A')
-print(f'{"T(K)":>5} {"type":>4} {"mu-EF(eV)":>9} {"n2D(cm-2)":>10} {"S_xx(uV/K)":>10} {"PF_xx/tau (W K-2 m-1 s-1, t_eff)":>32}')
+print(f'best power factor with |n2D| <= {a.nmax:.0e} cm^-2 (full table in the CSV); mu measured from midgap')
+print(f'{"T(K)":>5} {"type":>4} {"mu-mid(eV)":>10} {"n2D(cm-2)":>10} {"S_xx(uV/K)":>10} {"PF_xx/tau (W K-2 m-1 s-1, t_eff)":>32}')
 for T in Tr:
-    sub = [r for r in rows if r['T'] == T]
+    sub = [r for r in rows if r['T'] == T and abs(r['n2D_cm2']) <= a.nmax]
     for typ, sel in (('n', [r for r in sub if r['dn_e_per_cell'] > 0]), ('p', [r for r in sub if r['dn_e_per_cell'] < 0])):
         if sel:
             r = max(sel, key=lambda x: x['PF_teff_xx_per_tau'])
-            print(f'{T:5.0f} {typ:>4} {r["mu_minus_EF_eV"]:9.3f} {r["n2D_cm2"]:10.2e} {r["S_xx_uVK"]:10.1f} '
+            print(f'{T:5.0f} {typ:>4} {r["mu_minus_midgap_eV"]:10.3f} {r["n2D_cm2"]:10.2e} {r["S_xx_uVK"]:10.1f} '
                   f'{r["PF_teff_xx_per_tau"]:32.3e}')
 print('written', out)
