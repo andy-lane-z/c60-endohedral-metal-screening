@@ -95,3 +95,4 @@ on the extracted strain runs (requires the LOCPOT files, which are not mirrored)
 - The 55 MB filling review package (with the 50% dense vasprun.xml for BoltzTraP2) is provided
   as a GitHub Release asset; the full transport stage-2 archive (1.04 GB tar.gz, 4.2 GB
   extracted) remains in the workspace.
+  Release: https://github.com/andy-lane-z/c60-endohedral-metal-screening/releases/tag/round5-2026-12-18

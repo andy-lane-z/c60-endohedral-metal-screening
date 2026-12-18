@@ -273,7 +273,8 @@ Reproduce with:
 The script reads the curated OUTCAR/EIGENVAL files and, for the DOS curve, the raw DOSCAR from
 the extracted delivery (pass --raw-f if it is elsewhere). The raw DOSCAR (58 MB each), vasprun.xml
 (329 MB each), PROCAR and CHGCAR are not mirrored in the repository; the full 55 MB review
-package (which keeps the 50% dense vasprun.xml for BoltzTraP2) is provided as a Release asset.
+package (which keeps the 50% dense vasprun.xml for BoltzTraP2) is provided as a Release asset:
+https://github.com/andy-lane-z/c60-endohedral-metal-screening/releases/tag/round5-2026-12-18
 
 ---
 

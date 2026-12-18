@@ -315,8 +315,8 @@ The ADP numbers come from the delivered strain runs; re-run them with:
 
     python scripts/stage2/adp_analysis_tr.py <extracted>/adp_strain/qHP_pristine <extracted stage1>/qHP_pristine/3_dense_dos_boltztrap
 
-The raw stage-2 archive (1.04 GB tar.gz, 4.2 GB extracted) and the 55 MB filling review package
-remain in the workspace; the repository keeps the inputs, text outputs and OUTCAR/EIGENVAL
+The raw stage-2 archive (1.04 GB tar.gz, 4.2 GB extracted) remains in the workspace and the
+55 MB filling review package is a GitHub Release asset (https://github.com/andy-lane-z/c60-endohedral-metal-screening/releases/tag/round5-2026-12-18); the repository keeps the inputs, text outputs and OUTCAR/EIGENVAL
 gzipped (no POTCAR, LOCPOT, WAVECAR, CHGCAR or PROCAR).
 
 ---
