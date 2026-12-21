@@ -1,10 +1,10 @@
 # 电子筛选输入包（第 1 步：先筛电子性能，再决定给谁算 κL）
 
-**要算的就是下面 5 个文件夹。** 每个文件夹提交一次 `run.slurm`（1 节点 64 核），脚本会按顺序跑完里面所有子步骤。
+**要算的就是下面 5 个文件夹，共 15 个 VASP 计算。** 每个文件夹提交一次 `run.slurm`（1 节点 64 核），脚本会按顺序跑完里面的 3 个子步骤。这一轮只用 PBE 带隙筛选，不算 HSE。
 
 | 文件夹 | 体系 | 子步骤（自动顺序执行） | 回答什么问题 |
 |---|---|---|---|
-| `A_qTP2_Ca_full_filling` | Ca@qTP2，满填，61 原子 | `1_scf` → `2_bands` → `3_dense_dos_boltztrap` → `4_hse_gap` | 含金属的 qTP 是否保留带隙、HSE 隙多大、功率因子能否超过无金属 qTP |
+| `A_qTP2_Ca_full_filling` | Ca@qTP2，满填，61 原子 | `1_scf` → `2_bands` → `3_dense_dos_boltztrap` | 含金属的 qTP 是否有带隙（能带是否重叠）、功率因子能否超过无金属 qTP |
 | `A_qTP2_Sr_full_filling` | Sr@qTP2，满填 | 同上 | 同上 |
 | `A_qTP2_Ba_full_filling` | Ba@qTP2，满填 | 同上 | 同上 |
 | `B_Ba_qHP_50pct_2x1_zigzag_chains` | Ba@qHP 50 %，2×1 超胞（240 C + 2 Ba） | `1_relax` → `2_scf` → `3_dos` | 金属换一种排列后带隙还在不在；排列能差 |
@@ -24,11 +24,11 @@
 
 - 结构：round3a 已收敛的 `2_qTP2_{M}_inside_cage/CONTCAR`（94 条 C–C 键，金属在笼内，0 μB）。
 - 设置与 `transport_stage1_inputs/qTP2_pristine` 完全一致（PBE+D3，偶极修正，ISPIN=1）：
-  - `1_scf`：8×8×1，写 CHGCAR、AECCAR（Bader）、WAVECAR；
+  - `1_scf`：8×8×1，写 CHGCAR、AECCAR（Bader）；
   - `2_bands`：G–X–U–Y–G，每段 40 点；
   - `3_dense_dos_boltztrap`：16×16×1，ISMEAR=−5，NBANDS=208，`vasprun.xml` 直接给 BoltzTraP2；
-  - `4_hse_gap`：HSE06+D3（VDW_A1/A2/S8 已写），4×4×1，从 PBE WAVECAR 起跑。
-- 跑完自动删 WAVECAR 和拷贝的 CHGCAR。
+- 跑完自动删拷贝的 CHGCAR。
+- HSE 只给通过筛选的体系算：`python3 inputs/electronic_screening_inputs/make_screening.py --hse` 会在 A 组加回 `4_hse_gap`（HSE06+D3，4×4×1，从 PBE WAVECAR 起跑）。
 
 ## B 组：Ba 50 % 的金属排列
 
@@ -50,7 +50,8 @@ qHP 的笼是中心矩形格子，每个笼 6 个近邻。50 % 填充在 2×1 / 
 
 ## 跑完怎么判断（筛选标准）
 
-1. **A 组**：HSE 隙 ≥ 0.2 eV 且 BoltzTraP2 功率因子（τ = 1e-14 s，同一刚性能带设置）≥ 无金属 qTP → 进入 κL 候选。
+1. **A 组（PBE 判据）**：E_F 落在带隙内、价带和导带不重叠（PBE 隙 > 0，哪怕只有几 meV）→ 记为半导体；BoltzTraP2 功率因子（τ = 1e-14 s，同一刚性能带设置）≥ 无金属 qTP → 进入 κL 候选，候选再补 HSE。
+   PBE 会系统低估带隙：qHP 系列 HSE 比 PBE 大 0.20–0.57 eV，大小顺序不变（Ba/Sr 满填 PBE 只有 0.001 eV，HSE 0.20/0.25 eV）。所以 PBE 隙≈0 但带不重叠的体系不能直接判为金属。
 2. **B 组**：两种排列都保留带隙（PBE 下与有序的 0.096 eV 同量级、不关闭）→ 50 % 有序模型的输运结论可用；ΔE 给出金属倾向于均匀还是聚集。若带隙关闭，n 型 54 % 填充的结论要降级。
 3. 结果整理进 `calculations/` 新一轮目录后，我再统一跑 BoltzTraP2 + ADP 并挑选做 κL 的体系。
 

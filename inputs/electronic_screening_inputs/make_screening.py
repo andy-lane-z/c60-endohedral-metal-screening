@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Generate the electronic-screening input package (step 1 before any kappa_L work).
 
-Part A  Ca/Sr/Ba@qTP2, 100 % filling: SCF -> band path -> dense DOS (BoltzTraP2) -> HSE06 gap.
+Part A  Ca/Sr/Ba@qTP2, 100 % filling: SCF -> band path -> dense DOS (BoltzTraP2).
+        PBE gaps are used for screening; HSE06 only for the systems that pass
+        (python3 make_screening.py --hse adds 4_hse_gap to Part A).
 Part B  Ba@qHP, 50 % filling, the two other cage arrangements that fit in 2x1 / 1x2 cells
         (the primitive 50 % cell can only hold the ordered one): relax -> SCF -> DOS.
         The ordered arrangement is the round-5 primitive cell; the supercell k meshes are
@@ -9,7 +11,8 @@ Part B  Ba@qHP, 50 % filling, the two other cage arrangements that fit in 2x1 / 
 
 Run from the repository root:  python3 inputs/electronic_screening_inputs/make_screening.py
 """
-import os, re, shutil, itertools
+import os, re, sys, shutil, itertools
+WITH_HSE = '--hse' in sys.argv
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -115,8 +118,8 @@ def part_a():
         assert cc_bonds(lat, fr[:60]) == 94
         steps = {
             '1_scf': (COMMON + "ALGO = Normal\nNELM = 300\nISMEAR = 0\nSIGMA = 0.02\nEDIFF = 1E-6\n"
-                      "IBRION = -1\nNSW = 0\nLCHARG = .TRUE.\nLAECHG = .TRUE.   ! AECCAR0/2 for Bader\n"
-                      "LWAVE = .TRUE.    ! WAVECAR seeds 4_hse_gap, deleted afterwards\nNCORE = 4\nKPAR = 4\n", kp(8, 8)),
+                      "IBRION = -1\nNSW = 0\nLCHARG = .TRUE.\nLAECHG = .TRUE.   ! AECCAR0/2 for Bader\n" +
+                      ("LWAVE = .TRUE.    ! WAVECAR seeds 4_hse_gap, deleted afterwards\n" if WITH_HSE else "LWAVE = .FALSE.\n") + "NCORE = 4\nKPAR = 4\n", kp(8, 8)),
             '2_bands': (COMMON + "ALGO = Normal\nNELM = 300\nICHARG = 11        ! CHGCAR from 1_scf\nISMEAR = 0\n"
                         "SIGMA = 0.02\nEDIFF = 1E-6\nIBRION = -1\nNSW = 0\nNBANDS = 208\nLCHARG = .FALSE.\n"
                         "LWAVE = .FALSE.\nNCORE = 4\nKPAR = 4\n", KPATH),
@@ -126,6 +129,7 @@ def part_a():
             '4_hse_gap': (COMMON + HSE + "ISTART = 1          ! PBE WAVECAR from 1_scf\nNELM = 300\nISMEAR = 0\nSIGMA = 0.02\n"
                           "EDIFF = 1E-6\nIBRION = -1\nNSW = 0\nLCHARG = .FALSE.\nLWAVE = .FALSE.\nNCORE = 4\nKPAR = 4\n", kp(4, 4)),
         }
+        if not WITH_HSE: steps.pop('4_hse_gap')
         for s, (inc, k) in steps.items():
             d = os.path.join(top, s)
             wfile(os.path.join(d, 'INCAR'), f"SYSTEM = {M}_qTP2_100pct_{s}\n" + inc)
@@ -135,8 +139,9 @@ def part_a():
         wfile(os.path.join(top, 'run.slurm'), slurm(f'{M}qTP2_scr', """run 1_scf
 cp 1_scf/CHGCAR 2_bands/;  run 2_bands
 cp 1_scf/CHGCAR 3_dense_dos_boltztrap/;  run 3_dense_dos_boltztrap
-cp 1_scf/WAVECAR 4_hse_gap/;  run 4_hse_gap
-rm -f 1_scf/WAVECAR 4_hse_gap/WAVECAR 2_bands/CHGCAR 3_dense_dos_boltztrap/CHGCAR
+""" + ("""cp 1_scf/WAVECAR 4_hse_gap/;  run 4_hse_gap
+rm -f 1_scf/WAVECAR 4_hse_gap/WAVECAR
+""" if WITH_HSE else "") + """rm -f 2_bands/CHGCAR 3_dense_dos_boltztrap/CHGCAR
 """))
 
 # ---------------------------------------------------------------- Part B: Ba 50 % arrangements
