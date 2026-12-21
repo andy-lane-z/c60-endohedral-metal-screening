@@ -15,19 +15,28 @@ conductance (W K^-1), and per-volume values with thickness t_eff (S/m, uW cm^-1 
 import argparse, csv, json, os
 
 ap = argparse.ArgumentParser()
-ap.add_argument('btp2_csv'); ap.add_argument('adp_json')
+ap.add_argument('btp2_csv'); ap.add_argument('adp_json', nargs='?', default=None)
+ap.add_argument('--tau', type=float, default=None,
+                help='constant relaxation time (s) for all carriers and directions, instead of the ADP file')
 ap.add_argument('--out', default=None); ap.add_argument('--teff', type=float, default=7.0)
 ap.add_argument('--nmax', type=float, default=1e14, help='summary only: largest |n2D| (cm^-2) considered')
 a = ap.parse_args()
-adp = json.load(open(a.adp_json))
+if (a.adp_json is None) == (a.tau is None):
+    raise SystemExit('give either an ADP json file or --tau')
+adp = json.load(open(a.adp_json)) if a.adp_json else None
 rows = list(csv.DictReader(open(a.btp2_csv)))
 teff = a.teff * 1e-10
 base = os.path.basename(a.btp2_csv)
-out = a.out or os.path.join(os.path.dirname(a.btp2_csv), 'abs_' + (base[5:] if base.startswith('btp2_') else base))
+stem = base[5:] if base.startswith('btp2_') else base
+if a.tau:
+    stem = stem.replace('.csv', f'_tau{a.tau:.0e}.csv')
+out = a.out or os.path.join(os.path.dirname(a.btp2_csv), 'abs_' + stem)
 assert os.path.abspath(out) != os.path.abspath(a.btp2_csv), 'output would overwrite the input'
 
 
 def tau(direction, carrier, T):
+    if a.tau:
+        return a.tau
     t = adp['directions'][direction]['tau_s'][carrier]
     key = str(int(round(T)))
     if key not in t:
@@ -51,7 +60,7 @@ for r in rows:
     res.append(o)
 with open(out, 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=list(res[0])); w.writeheader(); w.writerows(res)
-print(f'{a.btp2_csv} + {a.adp_json} (t_eff = {a.teff} A)')
+print(f'{a.btp2_csv} + ' + (f'constant tau = {a.tau:.1e} s' if a.tau else a.adp_json) + f' (t_eff = {a.teff} A)')
 print(f'best PF with |n2D| <= {a.nmax:.0e} cm^-2; mu measured from midgap')
 print(f'{"T":>5} {"type":>4} {"dir":>3} {"mu-mid":>7} {"n2D(cm-2)":>10} {"S(uV/K)":>8} {"sigma(S/m)":>10} {"PF(uW/cmK2)":>11}')
 for T in sorted({o['T'] for o in res}):

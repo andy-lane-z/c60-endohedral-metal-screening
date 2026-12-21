@@ -36,6 +36,8 @@ ap.add_argument('--nmu', type=int, default=241)
 ap.add_argument('--npts', type=int, default=4000, help='energy bins for the transport DOS')
 ap.add_argument('--temps', type=float, nargs='+', default=[300, 400, 500, 600, 700])
 ap.add_argument('--teff', type=float, default=7.0, help='effective sheet thickness (A) for 3D-like values')
+ap.add_argument('--scissor', type=float, default=0.0,
+                help='shift conduction bands up by this many eV (e.g. HSE gap - PBE gap); semiconductors only')
 ap.add_argument('--nmax', type=float, default=1e14, help='summary only: largest |n2D| (cm^-2) considered')
 a = ap.parse_args()
 name = a.name or a.directory.rstrip('/').split('/')[-2 if a.directory.rstrip('/').endswith('boltztrap') else -1]
@@ -56,6 +58,14 @@ print(f'k points: {nk_full} in file, {len(ik)} irreducible')
 # band edges of the (possibly doped) system: E_F from vasprun with ISMEAR = -5 sits at the VBM, so also
 # report mu relative to the middle of the gap around E_F (if there is one)
 nocc = int(round(data.nelect / data.dosweight))
+if a.scissor:
+    # bands are stored in energy order at every k point, so rows >= nocc are the conduction bands
+    order = np.argsort(data.ebands, axis=0)
+    eb_sorted = np.take_along_axis(data.ebands, order, axis=0)
+    gap0 = (eb_sorted[nocc].min() - eb_sorted[nocc - 1].max()) / units.eV
+    eb_sorted[nocc:] += a.scissor * units.eV
+    data.ebands = eb_sorted
+    print(f'scissor: conduction bands shifted by {a.scissor:+.4f} eV (gap {gap0:.4f} -> {gap0 + a.scissor:.4f} eV)')
 eb = np.sort(data.ebands, axis=0)
 vbm, cbm = eb[nocc - 1].max(), eb[nocc].min()
 gap = (cbm - vbm) / units.eV

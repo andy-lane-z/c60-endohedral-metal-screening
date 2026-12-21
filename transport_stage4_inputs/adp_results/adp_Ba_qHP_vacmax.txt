@@ -1,0 +1,18 @@
+Ba_qHP: S0 = 146.71 A^2, reference = vacmax, gap at eps_0 = 0.0097 eV
+  electron m*_x = 1.335, m*_y = 1.165 m_e (band 251, edge at k = [0.062, 0.0, 0.0])
+  hole     m*_x = 0.648, m*_y = 0.546 m_e (band 250, edge at k = [0.125, 0.0, 0.0])
+  x (5 pts): C2D = 192.9 N/m (R2 0.995)
+     electron E1 = -0.05 eV (R2 0.454)  mu(300 K) = 9.3e+05 cm2/Vs  tau = 7.06e-10 s
+     hole     E1 = +0.14 eV (R2 0.884)  mu(300 K) = 5.16e+05 cm2/Vs  tau = 1.9e-10 s
+  y (5 pts): C2D = 147.9 N/m (R2 0.987)
+     electron E1 = -0.29 eV (R2 0.654)  mu(300 K) = 2.55e+04 cm2/Vs  tau = 1.69e-11 s
+     hole     E1 = -0.18 eV (R2 0.210)  mu(300 K) = 3.07e+05 cm2/Vs  tau = 9.53e-11 s
+  WARNING: x electron: E1 fit R2 = 0.45 < 0.9, do not use this mobility
+  WARNING: x electron: |E1| = 0.05 eV is small; acoustic scattering is weak and the ADP mobility is an upper bound (other scattering will dominate)
+  WARNING: x hole: E1 fit R2 = 0.88 < 0.9, do not use this mobility
+  WARNING: x hole: |E1| = 0.14 eV is small; acoustic scattering is weak and the ADP mobility is an upper bound (other scattering will dominate)
+  WARNING: y electron: E1 fit R2 = 0.65 < 0.9, do not use this mobility
+  WARNING: y electron: |E1| = 0.29 eV is small; acoustic scattering is weak and the ADP mobility is an upper bound (other scattering will dominate)
+  WARNING: y hole: E1 fit R2 = 0.21 < 0.9, do not use this mobility
+  WARNING: y hole: |E1| = 0.18 eV is small; acoustic scattering is weak and the ADP mobility is an upper bound (other scattering will dominate)
+written adp_Ba_qHP.json
