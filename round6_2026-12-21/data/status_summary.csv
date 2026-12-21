@@ -1,0 +1,10 @@
+field,value,count
+normal_end,True,47
+normal_end,False,27
+electronic_convergence_marker,True,47
+electronic_convergence_marker,False,27
+ionic_converged,True,20
+ionic_converged,False,54
+SCF_warnings,0,55
+SCF_warnings,,19
+rows,all,74

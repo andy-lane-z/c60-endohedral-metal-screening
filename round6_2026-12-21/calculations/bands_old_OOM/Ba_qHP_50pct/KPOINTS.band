@@ -1,0 +1,15 @@
+G-X-U-Y-G (rectangular 2D cell, a along x, b along y)
+40
+Line-mode
+Reciprocal
+0.0 0.0 0.0  ! G
+0.5 0.0 0.0  ! X
+
+0.5 0.0 0.0  ! X
+0.5 0.5 0.0  ! U
+
+0.5 0.5 0.0  ! U
+0.0 0.5 0.0  ! Y
+
+0.0 0.5 0.0  ! Y
+0.0 0.0 0.0  ! G

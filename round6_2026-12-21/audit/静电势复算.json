@@ -1,0 +1,189 @@
+[
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.9136156865876424,
+    "boundary_mean_eV": 2.901394722469956,
+    "boundary_range_eV": 0.024439464451669668
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.933364455259985,
+    "boundary_mean_eV": 2.9153122663813185,
+    "boundary_range_eV": 0.036100056315827356
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.9529651112351636,
+    "boundary_mean_eV": 2.9294622478598122,
+    "boundary_range_eV": 0.046999707965672766
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.8940963209743154,
+    "boundary_mean_eV": 2.887599426515263,
+    "boundary_range_eV": 0.012993336825789292
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.8756583666354554,
+    "boundary_mean_eV": 2.8739744514976286,
+    "boundary_range_eV": 0.0033684059888301476
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.929093657108426,
+    "boundary_mean_eV": 2.91636637068583,
+    "boundary_range_eV": 0.025453178815699307
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.9439797636964258,
+    "boundary_mean_eV": 2.9315978542278365,
+    "boundary_range_eV": 0.024763545232020956
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.8979909473998897,
+    "boundary_mean_eV": 2.8865925703775224,
+    "boundary_range_eV": 0.022793514471202148
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.8824148617434853,
+    "boundary_mean_eV": 2.872119629170918,
+    "boundary_range_eV": 0.02058662835187519
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.916446505492836,
+    "boundary_mean_eV": 2.8738091903080045,
+    "boundary_range_eV": 0.08526728994060351
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.9346678165856783,
+    "boundary_mean_eV": 2.8874856394845216,
+    "boundary_range_eV": 0.09435627102848221
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.9522670667574102,
+    "boundary_mean_eV": 2.90144879203242,
+    "boundary_range_eV": 0.10162306805673271
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.8987109574631074,
+    "boundary_mean_eV": 2.860031486434505,
+    "boundary_range_eV": 0.07734826759496194
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.881233012823991,
+    "boundary_mean_eV": 2.846574302360647,
+    "boundary_range_eV": 0.06930599320042541
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.9334521188266134,
+    "boundary_mean_eV": 2.8880642335821496,
+    "boundary_range_eV": 0.09076796279439847
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.9479198351780385,
+    "boundary_mean_eV": 2.9025048691840056,
+    "boundary_range_eV": 0.09081788685223824
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/LOCPOT",
+    "grid": [
+      140,
+      240,
+      384
+    ],
+    "vacuum_max_eV": 2.899071812163149,
+    "boundary_mean_eV": 2.85959182368082,
+    "boundary_range_eV": 0.07895280311244912
+  }
+]

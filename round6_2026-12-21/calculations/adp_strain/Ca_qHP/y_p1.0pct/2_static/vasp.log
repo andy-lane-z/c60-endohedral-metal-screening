@@ -1,0 +1,421 @@
+srun: error: node1472: task 1: Segmentation fault
+srun: Terminating StepId=30477680.0
+slurmstepd: error: *** STEP 30477680.0 ON node1470 CANCELLED AT 2026-12-20T05:12:50 ***
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002ACA6AB8B5D0  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002ACA698DB066  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002ACA6990D86D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002ACA697E3B1D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002ACA697E318B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002ACA690B1D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002ACA6B0BC3D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B4E414875D0  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4E401AAFFA  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4E4020986D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4E400DFB1D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4E400DF18B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B4E3F9ADD9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B4E419B83D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002ACCA1CF55D0  Unknown               Unknown  Unknown
+libmpifort.so.12.  00002ACCA02623C8  __I_MPI___intel_s     Unknown  Unknown
+libmpi.so.12.0.0   00002ACCA0A7CD34  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002ACCA0A093ED  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002ACCA0A7786D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002ACCA094DB1D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002ACCA094D18B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002ACCA021BD9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002ACCA22263D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002AF3BDE1D5D0  Unknown               Unknown  Unknown
+libmpifort.so.12.  00002AF3BC38A3C8  __I_MPI___intel_s     Unknown  Unknown
+libmpi.so.12.0.0   00002AF3BCBA425F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF3BCB31D5B  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF3BCB9F86D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF3BCA75B1D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF3BCA7518B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002AF3BC343D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002AF3BE34E3D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B462F3605D0  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B462E2480B0  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B462E24646A  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B462E247515  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B462E0DE6E1  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B462DD193AE  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B462DFB8BA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B462DFB818B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B462D886D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B462F8913D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B4A7DDC25D0  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B4A7DDC16DE  read                  Unknown  Unknown
+libmpi.so.12.0.0   00002B4A7CCAA02F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4A7CCA848D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4A7CCA9515  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4A7CB406E1  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4A7C77B3AE  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4A7CA1ABA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B4A7CA1A18B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B4A7C2E8D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B4A7E2F33D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B47A97C35D0  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B47A8383612  impi_malloc           Unknown  Unknown
+libmpi.so.12.0.0   00002B47A854AD71  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B47A8515E27  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B47A854586D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B47A841BB1D  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B47A841B18B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B47A7CE9D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B47A9CF43D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B2CF8B1B5D0  Unknown               Unknown  Unknown
+ld-2.17.so         00002B2CEEEB45A7  Unknown               Unknown  Unknown
+ld-2.17.so         00002B2CEEEA00AD  Unknown               Unknown  Unknown
+ld-2.17.so         00002B2CEEEA0892  Unknown               Unknown  Unknown
+ld-2.17.so         00002B2CEEEA3689  Unknown               Unknown  Unknown
+ld-2.17.so         00002B2CEEEAF1E4  Unknown               Unknown  Unknown
+ld-2.17.so         00002B2CEEEAA714  Unknown               Unknown  Unknown
+ld-2.17.so         00002B2CEEEAEACB  Unknown               Unknown  Unknown
+libdl-2.17.so      00002B2CF8700EEB  Unknown               Unknown  Unknown
+ld-2.17.so         00002B2CEEEAA714  Unknown               Unknown  Unknown
+libdl-2.17.so      00002B2CF87014ED  Unknown               Unknown  Unknown
+libdl-2.17.so      00002B2CF8700F81  dlopen                Unknown  Unknown
+libmpi.so.12.0.0   00002B2CF7890FFF  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B2CF74D404F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B2CF7773BA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B2CF777318B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B2CF7041D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B2CF904C3D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B69054385D0  Unknown               Unknown  Unknown
+ld-2.17.so         00002B68FB7CEBF3  Unknown               Unknown  Unknown
+ld-2.17.so         00002B68FB7C082A  Unknown               Unknown  Unknown
+ld-2.17.so         00002B68FB7CC1E4  Unknown               Unknown  Unknown
+ld-2.17.so         00002B68FB7C7714  Unknown               Unknown  Unknown
+ld-2.17.so         00002B68FB7CBACB  Unknown               Unknown  Unknown
+libdl-2.17.so      00002B690501DEEB  Unknown               Unknown  Unknown
+ld-2.17.so         00002B68FB7C7714  Unknown               Unknown  Unknown
+libdl-2.17.so      00002B690501E4ED  Unknown               Unknown  Unknown
+libdl-2.17.so      00002B690501DF81  dlopen                Unknown  Unknown
+libmpi.so.12.0.0   00002B69041ADFFF  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B6903DF104F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B6904090BA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B690409018B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B690395ED9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B69059693D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B09D806C5D0  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B09D806B6DE  read                  Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6F5402F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6F502F3  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6DE366C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6D5D6EC  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6CDEEAF  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6E60BDB  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6F4FAC6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6A2593C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6CC4BA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B09D6CC418B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B09D6592D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B09D859D3D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002AFA1C26A5D0  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002AFA1C2696DE  read                  Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1B15202F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1B14E2F3  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1AFE166C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1AF5B72C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1AEDCEAF  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1B05EBDB  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1B14DAC6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1AC2393C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1AEC2BA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AFA1AEC218B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002AFA1A790D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002AFA1C79B3D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B100B4315D0  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B100B4306DE  read                  Unknown  Unknown
+libmpi.so.12.0.0   00002B100A31902F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B100A3152F3  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B100A1A866C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B100A12272C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B100A0A3EAF  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B100A225BDB  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B100A314AC6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B1009DEA93C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B100A089BA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B100A08918B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B1009957D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B100B9623D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002AF9B4AE25D0  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002AF9B4AE16DE  read                  Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B39CA02F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B39C62F3  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B385966C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B37D372C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B3754EAF  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B38D6BDB  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B39C5AC6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B349B93C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B373ABA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002AF9B373A18B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002AF9B3008D9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002AF9B50133D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+forrtl: error (78): process killed (SIGTERM)
+Image              PC                Routine            Line        Source             
+vasp_std           0000000001C9AD8B  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B43D62C65D0  Unknown               Unknown  Unknown
+libpthread-2.17.s  00002B43D62C56DE  read                  Unknown  Unknown
+libmpi.so.12.0.0   00002B43D51AE02F  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D51AA2F3  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D503D66C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D4FB772C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D4F38EAF  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D50BABDB  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D51A9AC6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D4C7F93C  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D4F1EBA6  Unknown               Unknown  Unknown
+libmpi.so.12.0.0   00002B43D4F1E18B  MPI_Init              Unknown  Unknown
+libmpifort.so.12.  00002B43D47ECD9B  MPI_INIT              Unknown  Unknown
+vasp_std           0000000000483EB2  Unknown               Unknown  Unknown
+vasp_std           00000000004F088B  Unknown               Unknown  Unknown
+vasp_std           0000000001C0813E  Unknown               Unknown  Unknown
+vasp_std           000000000040DD62  Unknown               Unknown  Unknown
+libc-2.17.so       00002B43D67F73D5  __libc_start_main     Unknown  Unknown
+vasp_std           000000000040DC69  Unknown               Unknown  Unknown
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 0 PID 217238 RUNNING AT node1470
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 1 PID 217239 RUNNING AT node1470
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 4 PID 217242 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 8 PID 217246 RUNNING AT node1470
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 9 PID 217247 RUNNING AT node1470
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 10 PID 217248 RUNNING AT node1470
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 15 PID 217253 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 16 PID 217254 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 17 PID 217255 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 18 PID 217256 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 19 PID 217257 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 20 PID 217258 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 21 PID 217259 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 22 PID 217260 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 23 PID 217261 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 24 PID 217262 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 25 PID 217263 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 26 PID 217264 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 27 PID 217265 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 28 PID 217266 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 29 PID 217267 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 30 PID 217268 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+[mpiexec@node1470] HYD_sock_write (../../../../../src/pm/i_hydra/libhydra/sock/hydra_sock_intel.c:360): write error (Bad file descriptor)
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 31 PID 217269 RUNNING AT node1470
+=   KILLED BY SIGNAL: 15 (Terminated)
+===================================================================================
+[mpiexec@node1470] wait_proxies_to_terminate (../../../../../src/pm/i_hydra/mpiexec/intel/i_mpiexec.c:537): downstream from host node1470 exited with status 139

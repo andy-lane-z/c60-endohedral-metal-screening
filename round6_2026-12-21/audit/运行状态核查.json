@@ -1,0 +1,613 @@
+[
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 24
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 27
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 0
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 0
+  },
+  {
+    "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 6
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 18
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 24
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 18
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 24
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 19
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 25
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 18
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 22
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 10
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 21
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 35
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 26
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 30
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 22
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 32
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 22
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": true,
+    "SCF_warnings": 0,
+    "ionic_summaries": 29
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine",
+    "normal_end": true,
+    "electronic_convergence_marker": true,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 1
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 0
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 0
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 0
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": 0,
+    "ionic_summaries": 0
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  },
+  {
+    "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap",
+    "normal_end": false,
+    "electronic_convergence_marker": false,
+    "ionic_converged": false,
+    "SCF_warnings": null,
+    "ionic_summaries": 0,
+    "note": "OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure"
+  }
+]

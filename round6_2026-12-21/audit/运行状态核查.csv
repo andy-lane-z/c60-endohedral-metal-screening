@@ -1,0 +1,75 @@
+﻿SCF_warnings,electronic_convergence_marker,ionic_converged,ionic_summaries,normal_end,note,path
+0,True,True,24,True,,filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax
+0,True,False,1,True,,filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf
+0,True,False,1,True,,filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap
+0,True,True,27,True,,filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax
+0,True,False,1,True,,filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf
+0,True,False,1,True,,filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap
+0,False,False,0,False,,filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax
+0,False,False,0,False,,filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct
+0,True,True,6,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static
+0,True,True,18,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static
+0,True,True,24,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static
+0,True,True,18,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static
+0,True,True,24,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static
+0,True,True,19,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static
+0,True,True,25,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static
+0,True,True,18,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static
+0,True,True,22,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static
+0,True,True,10,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static
+0,True,True,21,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static
+0,True,True,35,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static
+0,True,True,26,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static
+0,True,True,30,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static
+0,True,True,22,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static
+0,True,True,32,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static
+0,True,True,22,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static
+0,True,True,29,True,,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax
+0,False,False,1,False,,transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf
+0,False,False,1,False,,transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct
+0,True,False,1,True,,transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine
+0,False,False,0,False,,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax
+0,False,False,0,False,,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax
+0,False,False,0,False,,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax
+0,False,False,0,False,,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf
+,False,False,0,False,OUTCAR missing; see JOBS.txt for unsubmitted/cancelled/startup failure,filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap

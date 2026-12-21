@@ -1,0 +1,44 @@
+[
+  {
+    "system": "Ba_qHP_25pct (s3 rerun)",
+    "job": "30463582",
+    "status": "CANCELLED by user after divergence (9:13)",
+    "evidence": "SCF energies ~1e9 eV; canceled 2026-12-19T15:12:33"
+  },
+  {
+    "system": "Ca_qHP_25pct (s3 rerun)",
+    "job": "30463583",
+    "status": "CANCELLED by user after divergence (8:01)",
+    "evidence": "SCF energies ~1e9 eV; canceled 2026-12-19T15:12:33"
+  },
+  {
+    "system": "Ba_qHP_75pct (s3 rerun)",
+    "job": "30463585",
+    "status": "CANCELLED by user after divergence (7:47)",
+    "evidence": "SCF energies ~1e9 eV; canceled 2026-12-19T15:12:33"
+  },
+  {
+    "system": "Ca_qHP_75pct (s3 rerun)",
+    "job": "30463586",
+    "status": "CANCELLED by user after divergence (7:18)",
+    "evidence": "SCF energies ~1e9 eV; canceled 2026-12-19T15:12:33"
+  },
+  {
+    "system": "Ba_qHP_50pct bands (old)",
+    "job": "30463573",
+    "status": "OUT_OF_MEMORY",
+    "evidence": "4 oom_kill events; EIGENVAL/OUTCAR truncated; superseded by bands_retry_mem180G"
+  },
+  {
+    "system": "Ca_qHP_50pct bands (old)",
+    "job": "30463575",
+    "status": "OUT_OF_MEMORY",
+    "evidence": "5 oom_kill events; no usable band structure; retry still missing"
+  },
+  {
+    "system": "Ca_qHP y_p1.0pct 2_static",
+    "job": "30477680",
+    "status": "FAILED (exit 127, 4 s)",
+    "evidence": "no OUTCAR; empty err; only INCAR/KPOINTS present; root cause still unknown"
+  }
+]

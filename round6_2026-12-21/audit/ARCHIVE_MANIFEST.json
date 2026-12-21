@@ -1,0 +1,5195 @@
+{
+  "sources": [
+    "/public/home/xinyuez2025/C60/transport_stage3_checked_20261218",
+    "/public/home/xinyuez2025/C60/filling_series_submit_20261217"
+  ],
+  "missing_source_directories": [],
+  "files": [
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/30477730.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/30477730.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/DOSCAR",
+      "bytes": 4390063,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/EIGENVAL",
+      "bytes": 1999393,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/INCAR",
+      "bytes": 528,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/KPOINTS",
+      "bytes": 217,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/OSZICAR",
+      "bytes": 953,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/OUTCAR",
+      "bytes": 1997276,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/POSCAR",
+      "bytes": 6220,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/run.slurm",
+      "bytes": 552,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/vasp.log",
+      "bytes": 2503,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/bands_retry_mem180G/Ba_qHP_50pct/vasprun.xml",
+      "bytes": 590085732,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/prepared.json",
+      "bytes": 31373,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/source_archive_sha256.txt",
+      "bytes": 88,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/stage3_driver.py",
+      "bytes": 8484,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/stage3_jobs.txt",
+      "bytes": 1493,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/stage3_ready.txt",
+      "bytes": 2421,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/stage3_status.txt",
+      "bytes": 2442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/submitted.json",
+      "bytes": 2374,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/README.md",
+      "bytes": 5049,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/30463543.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/30463543.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/INCAR",
+      "bytes": 526,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/INCAR.provided",
+      "bytes": 526,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/OSZICAR",
+      "bytes": 5438,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/OUTCAR",
+      "bytes": 823786,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/POSCAR",
+      "bytes": 6224,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/run.slurm",
+      "bytes": 367,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/run_checked.slurm",
+      "bytes": 721,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/vasp.log",
+      "bytes": 8180,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/1_relax/vasprun.xml",
+      "bytes": 280067,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/30477658.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/30477658.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/INCAR",
+      "bytes": 510,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/INCAR.provided",
+      "bytes": 510,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/OUTCAR",
+      "bytes": 438705,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/run.slurm",
+      "bytes": 396,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/run_checked.slurm",
+      "bytes": 723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/vasp.log",
+      "bytes": 4311,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/eps_0/2_static/vasprun.xml",
+      "bytes": 397597,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/30463545.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/30463545.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/OSZICAR",
+      "bytes": 14837,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/OUTCAR",
+      "bytes": 2325965,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/vasp.log",
+      "bytes": 20105,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/1_relax/vasprun.xml",
+      "bytes": 536232,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/30477659.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/30477659.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/OUTCAR",
+      "bytes": 438759,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/vasp.log",
+      "bytes": 4311,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m0.5pct/2_static/vasprun.xml",
+      "bytes": 397605,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/30463546.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/30463546.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/OSZICAR",
+      "bytes": 20141,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/OUTCAR",
+      "bytes": 3091667,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/vasp.log",
+      "bytes": 26672,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/1_relax/vasprun.xml",
+      "bytes": 668022,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/30477660.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/30477660.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/OUTCAR",
+      "bytes": 438759,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/vasp.log",
+      "bytes": 4311,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_m1.0pct/2_static/vasprun.xml",
+      "bytes": 397605,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/30463549.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/30463549.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/OSZICAR",
+      "bytes": 14093,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/OUTCAR",
+      "bytes": 2307223,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/vasp.log",
+      "bytes": 19361,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/1_relax/vasprun.xml",
+      "bytes": 531664,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/30477661.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/30477661.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/OUTCAR",
+      "bytes": 438759,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/vasp.log",
+      "bytes": 4311,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p0.5pct/2_static/vasprun.xml",
+      "bytes": 397605,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/30463550.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/30463550.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/OSZICAR",
+      "bytes": 19490,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/OUTCAR",
+      "bytes": 3075613,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/vasp.log",
+      "bytes": 26021,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/1_relax/vasprun.xml",
+      "bytes": 664025,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/30477662.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/30477662.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/OUTCAR",
+      "bytes": 438713,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/vasp.log",
+      "bytes": 4311,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/x_p1.0pct/2_static/vasprun.xml",
+      "bytes": 397605,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/30463552.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/30463552.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/OSZICAR",
+      "bytes": 15442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/OUTCAR",
+      "bytes": 2447091,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/vasp.log",
+      "bytes": 20889,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/1_relax/vasprun.xml",
+      "bytes": 556484,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/30477663.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/30477663.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/OSZICAR",
+      "bytes": 2971,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/OUTCAR",
+      "bytes": 441230,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/vasp.log",
+      "bytes": 4404,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m0.5pct/2_static/vasprun.xml",
+      "bytes": 398176,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/30463553.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/30463553.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/OSZICAR",
+      "bytes": 20188,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/OUTCAR",
+      "bytes": 3199016,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/vasp.log",
+      "bytes": 26905,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/1_relax/vasprun.xml",
+      "bytes": 684848,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/30477664.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/30477664.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/OSZICAR",
+      "bytes": 2971,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/OUTCAR",
+      "bytes": 441184,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/vasp.log",
+      "bytes": 4404,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_m1.0pct/2_static/vasprun.xml",
+      "bytes": 398176,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/30463555.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/30463555.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/OSZICAR",
+      "bytes": 14000,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/OUTCAR",
+      "bytes": 2305158,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/vasp.log",
+      "bytes": 19268,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/1_relax/vasprun.xml",
+      "bytes": 531093,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/30477665.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/30477665.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/OSZICAR",
+      "bytes": 2971,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/OUTCAR",
+      "bytes": 441230,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/vasp.log",
+      "bytes": 4404,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p0.5pct/2_static/vasprun.xml",
+      "bytes": 398176,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/30463556.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/30463556.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/OSZICAR",
+      "bytes": 17350,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/OUTCAR",
+      "bytes": 2811518,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/vasp.log",
+      "bytes": 23460,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/1_relax/vasprun.xml",
+      "bytes": 617811,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/30477666.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/30477666.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/OUTCAR",
+      "bytes": 438805,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/vasp.log",
+      "bytes": 4311,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ba_qHP/y_p1.0pct/2_static/vasprun.xml",
+      "bytes": 397605,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/30463559.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/30463559.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/INCAR",
+      "bytes": 526,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/INCAR.provided",
+      "bytes": 526,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/OSZICAR",
+      "bytes": 7300,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/OUTCAR",
+      "bytes": 1292051,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/POSCAR",
+      "bytes": 6224,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/run.slurm",
+      "bytes": 367,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/run_checked.slurm",
+      "bytes": 721,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/vasp.log",
+      "bytes": 10884,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/1_relax/vasprun.xml",
+      "bytes": 357649,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/30477667.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/30477667.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/INCAR",
+      "bytes": 510,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/INCAR.provided",
+      "bytes": 510,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/OSZICAR",
+      "bytes": 2785,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/OUTCAR",
+      "bytes": 435179,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/run.slurm",
+      "bytes": 396,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/run_checked.slurm",
+      "bytes": 723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/vasp.log",
+      "bytes": 4218,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/eps_0/2_static/vasprun.xml",
+      "bytes": 397026,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/30463560.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/30463560.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/OSZICAR",
+      "bytes": 15350,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/OUTCAR",
+      "bytes": 2655345,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/vasp.log",
+      "bytes": 21218,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/1_relax/vasprun.xml",
+      "bytes": 588994,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/30477668.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/30477668.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/OSZICAR",
+      "bytes": 2785,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/OUTCAR",
+      "bytes": 435141,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/vasp.log",
+      "bytes": 4218,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m0.5pct/2_static/vasprun.xml",
+      "bytes": 397034,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/30463562.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/30463562.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/OSZICAR",
+      "bytes": 22611,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/OUTCAR",
+      "bytes": 4316343,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/vasp.log",
+      "bytes": 31335,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/1_relax/vasprun.xml",
+      "bytes": 865099,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/30477670.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/30477670.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/OSZICAR",
+      "bytes": 2692,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/OUTCAR",
+      "bytes": 432640,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/vasp.log",
+      "bytes": 4125,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_m1.0pct/2_static/vasprun.xml",
+      "bytes": 396463,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/30463563.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/30463563.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/OSZICAR",
+      "bytes": 17073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/OUTCAR",
+      "bytes": 3227370,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/vasp.log",
+      "bytes": 24025,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/1_relax/vasprun.xml",
+      "bytes": 682260,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/30477671.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/30477671.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/OSZICAR",
+      "bytes": 2785,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/OUTCAR",
+      "bytes": 435141,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/vasp.log",
+      "bytes": 4218,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p0.5pct/2_static/vasprun.xml",
+      "bytes": 397034,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/30463566.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/30463566.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/OSZICAR",
+      "bytes": 21074,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/OUTCAR",
+      "bytes": 3749464,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/vasp.log",
+      "bytes": 28868,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/1_relax/vasprun.xml",
+      "bytes": 772975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/30477672.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/30477672.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/OSZICAR",
+      "bytes": 2785,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/OUTCAR",
+      "bytes": 435141,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/vasp.log",
+      "bytes": 4218,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/x_p1.0pct/2_static/vasprun.xml",
+      "bytes": 397034,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/30463567.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/30463567.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/OSZICAR",
+      "bytes": 15769,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/OUTCAR",
+      "bytes": 2771511,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/vasp.log",
+      "bytes": 21849,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/1_relax/vasprun.xml",
+      "bytes": 608104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/30477675.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/30477675.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/OSZICAR",
+      "bytes": 2785,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/OUTCAR",
+      "bytes": 435187,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/vasp.log",
+      "bytes": 4218,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m0.5pct/2_static/vasprun.xml",
+      "bytes": 397034,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/30463569.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/30463569.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/OSZICAR",
+      "bytes": 22377,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/OUTCAR",
+      "bytes": 3993478,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/vasp.log",
+      "bytes": 30592,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/1_relax/vasprun.xml",
+      "bytes": 814050,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/30477676.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/30477676.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/OSZICAR",
+      "bytes": 2785,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/OUTCAR",
+      "bytes": 435141,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/vasp.log",
+      "bytes": 4218,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_m1.0pct/2_static/vasprun.xml",
+      "bytes": 397034,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/30463570.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/30463570.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/OSZICAR",
+      "bytes": 14653,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/OUTCAR",
+      "bytes": 2744203,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/vasp.log",
+      "bytes": 20763,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/1_relax/vasprun.xml",
+      "bytes": 601252,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/30477677.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/30477677.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/LOCPOT",
+      "bytes": 234827691,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/OSZICAR",
+      "bytes": 2785,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/OUTCAR",
+      "bytes": 435187,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/vasp.log",
+      "bytes": 4218,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p0.5pct/2_static/vasprun.xml",
+      "bytes": 397034,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/30463572.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/30463572.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/CONTCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/INCAR",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/INCAR.provided",
+      "bytes": 530,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/OSZICAR",
+      "bytes": 19632,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/OUTCAR",
+      "bytes": 3608024,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/POSCAR",
+      "bytes": 6228,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/run.slurm",
+      "bytes": 371,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/run_checked.slurm",
+      "bytes": 729,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/vasp.log",
+      "bytes": 27283,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/1_relax/vasprun.xml",
+      "bytes": 747584,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/30477680.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/30477680.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/INCAR",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/INCAR.provided",
+      "bytes": 514,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/POSCAR",
+      "bytes": 13723,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/run.slurm",
+      "bytes": 400,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/run_checked.slurm",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/Ca_qHP/y_p1.0pct/2_static/vasp.log",
+      "bytes": 28366,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/adp_analysis.py",
+      "bytes": 8018,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/adp_strain/combine_btp2_adp.py",
+      "bytes": 3574,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/30463573.err",
+      "bytes": 221,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/30463573.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/DOSCAR",
+      "bytes": 167,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/EIGENVAL",
+      "bytes": 193,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/INCAR",
+      "bytes": 528,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/INCAR.band",
+      "bytes": 528,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/INCAR.band.provided",
+      "bytes": 528,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/INCAR.scf",
+      "bytes": 443,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/INCAR.scf.provided",
+      "bytes": 443,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/KPOINTS",
+      "bytes": 217,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/KPOINTS.band",
+      "bytes": 217,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/KPOINTS.scf",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/OUTCAR",
+      "bytes": 90227,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/POSCAR",
+      "bytes": 6220,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/run.slurm",
+      "bytes": 609,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/run_checked.slurm",
+      "bytes": 1224,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/INCAR",
+      "bytes": 443,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/OUTCAR",
+      "bytes": 448794,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/POSCAR",
+      "bytes": 6220,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/vasp.log",
+      "bytes": 4311,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/scf/vasprun.xml",
+      "bytes": 93065325,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/vasp.log",
+      "bytes": 11381,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ba_qHP_50pct/vasprun.xml",
+      "bytes": 58156,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/30463575.err",
+      "bytes": 221,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/30463575.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/DOSCAR",
+      "bytes": 167,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/EIGENVAL",
+      "bytes": 193,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/INCAR",
+      "bytes": 528,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/INCAR.band",
+      "bytes": 528,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/INCAR.band.provided",
+      "bytes": 528,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/INCAR.scf",
+      "bytes": 443,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/INCAR.scf.provided",
+      "bytes": 443,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/KPOINTS",
+      "bytes": 217,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/KPOINTS.band",
+      "bytes": 217,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/KPOINTS.scf",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/OSZICAR",
+      "bytes": 2692,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/OUTCAR",
+      "bytes": 89250,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/POSCAR",
+      "bytes": 6220,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/run.slurm",
+      "bytes": 609,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/run_checked.slurm",
+      "bytes": 1224,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/INCAR",
+      "bytes": 443,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/OSZICAR",
+      "bytes": 2692,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/OUTCAR",
+      "bytes": 442991,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/POSCAR",
+      "bytes": 6220,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/vasp.log",
+      "bytes": 4125,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/scf/vasprun.xml",
+      "bytes": 93064183,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/vasp.log",
+      "bytes": 11568,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/bands_50pct/Ca_qHP_50pct/vasprun.xml",
+      "bytes": 58156,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/boltztrap2/run_all.sh",
+      "bytes": 890,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/boltztrap2/run_btp2.py",
+      "bytes": 6908,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/30463576.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/30463576.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/INCAR",
+      "bytes": 625,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/INCAR.provided",
+      "bytes": 625,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/OSZICAR",
+      "bytes": 2440,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/OUTCAR",
+      "bytes": 212164,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/POSCAR",
+      "bytes": 6220,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/run.slurm",
+      "bytes": 361,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/run_checked.slurm",
+      "bytes": 717,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/vasp.log",
+      "bytes": 6962,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ba_qHP_50pct/vasprun.xml",
+      "bytes": 177816,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/30463577.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/30463577.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/INCAR",
+      "bytes": 625,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/INCAR.provided",
+      "bytes": 625,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/OSZICAR",
+      "bytes": 2620,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/OUTCAR",
+      "bytes": 215111,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/POSCAR",
+      "bytes": 6220,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/run.slurm",
+      "bytes": 361,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/run_checked.slurm",
+      "bytes": 717,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/vasp.log",
+      "bytes": 7434,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/Ca_qHP_50pct/vasprun.xml",
+      "bytes": 178870,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/30463580.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/30463580.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/CONTCAR",
+      "bytes": 13492,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/DOSCAR",
+      "bytes": 11073,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/EIGENVAL",
+      "bytes": 79370,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/INCAR",
+      "bytes": 636,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/INCAR.provided",
+      "bytes": 636,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/OSZICAR",
+      "bytes": 2260,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/OUTCAR",
+      "bytes": 199687,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/POSCAR",
+      "bytes": 6158,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/POTCAR_SPEC",
+      "bytes": 2,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/run.slurm",
+      "bytes": 366,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/run_checked.slurm",
+      "bytes": 717,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/vasp.log",
+      "bytes": 6488,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/hse_gap/qHP_pristine/vasprun.xml",
+      "bytes": 174161,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/make_stage3.py",
+      "bytes": 7683,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/30463582.err",
+      "bytes": 188,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/30463582.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/CONTCAR",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/DOSCAR",
+      "bytes": 167,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/EIGENVAL",
+      "bytes": 193,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/INCAR",
+      "bytes": 976,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/INCAR.provided",
+      "bytes": 976,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/OSZICAR",
+      "bytes": 11016,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/OUTCAR",
+      "bytes": 365733,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/run_checked.slurm",
+      "bytes": 745,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/vasp.log",
+      "bytes": 25496,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax/vasprun.xml",
+      "bytes": 137751,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf/INCAR",
+      "bytes": 737,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf/INCAR.provided",
+      "bytes": 737,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/2_scf/run_checked.slurm",
+      "bytes": 741,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/INCAR.provided",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 773,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/30463583.err",
+      "bytes": 84,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/30463583.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/CONTCAR",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/DOSCAR",
+      "bytes": 167,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/EIGENVAL",
+      "bytes": 193,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/INCAR",
+      "bytes": 976,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/INCAR.provided",
+      "bytes": 976,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/OSZICAR",
+      "bytes": 8505,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/OUTCAR",
+      "bytes": 295568,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/run_checked.slurm",
+      "bytes": 745,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/vasp.log",
+      "bytes": 19658,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax/vasprun.xml",
+      "bytes": 122334,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf/INCAR",
+      "bytes": 737,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf/INCAR.provided",
+      "bytes": 737,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/2_scf/run_checked.slurm",
+      "bytes": 741,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/INCAR.provided",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 773,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/30463585.err",
+      "bytes": 84,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/30463585.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/CONTCAR",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/DOSCAR",
+      "bytes": 167,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/EIGENVAL",
+      "bytes": 193,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/INCAR",
+      "bytes": 976,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/INCAR.provided",
+      "bytes": 976,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/OSZICAR",
+      "bytes": 9807,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/OUTCAR",
+      "bytes": 333482,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/run_checked.slurm",
+      "bytes": 745,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/vasp.log",
+      "bytes": 22727,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax/vasprun.xml",
+      "bytes": 130748,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf/INCAR",
+      "bytes": 737,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf/INCAR.provided",
+      "bytes": 737,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/2_scf/run_checked.slurm",
+      "bytes": 741,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/INCAR.provided",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 773,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/30463586.err",
+      "bytes": 84,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/30463586.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/CONTCAR",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/DOSCAR",
+      "bytes": 167,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/EIGENVAL",
+      "bytes": 193,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/INCAR",
+      "bytes": 976,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/INCAR.provided",
+      "bytes": 976,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/OSZICAR",
+      "bytes": 8598,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/OUTCAR",
+      "bytes": 298624,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/run_checked.slurm",
+      "bytes": 745,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/vasp.log",
+      "bytes": 439101814,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax/vasprun.xml",
+      "bytes": 123325,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf/INCAR",
+      "bytes": 737,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf/INCAR.provided",
+      "bytes": 737,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/2_scf/run_checked.slurm",
+      "bytes": 741,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/INCAR.provided",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/transport_stage3_inputs/partial_filling_rerun/75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 773,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/validation.txt",
+      "bytes": 402,
+      "status": "packed"
+    },
+    {
+      "path": "transport_stage3_checked_20261218/\u0448\u2510\u0420\u0448\u0431\u041c\u0448\u043f\u2524\u0446\u0428\u041e_\u0445\u0415\u0418\u0448\u043f\u2557\u0446\u0418\u0421.md",
+      "bytes": 4712,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/submit_filling_series.py",
+      "bytes": 6670,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/submitted_jobs.json",
+      "bytes": 4581,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/README.md",
+      "bytes": 8186,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/make_partial_filling.py",
+      "bytes": 5404,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/30425901.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/30425901.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/INCAR",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/run_checked.slurm",
+      "bytes": 564,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/1_relax/vasp.log",
+      "bytes": 10177,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/INCAR",
+      "bytes": 492,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/2_scf/run_checked.slurm",
+      "bytes": 560,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ba_qHP_25pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 592,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/30425898.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/30425898.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/INCAR",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/run_checked.slurm",
+      "bytes": 564,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/1_relax/vasp.log",
+      "bytes": 62055,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/INCAR",
+      "bytes": 492,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/2_scf/run_checked.slurm",
+      "bytes": 560,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 12052,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_25pct/Ca_qHP_25pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 592,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/30425907.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/30425907.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/DOSCAR",
+      "bytes": 4390063,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/INCAR",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/OSZICAR",
+      "bytes": 19211,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/OUTCAR",
+      "bytes": 3197541,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/POSCAR",
+      "bytes": 6187,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/run_checked.slurm",
+      "bytes": 564,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/vasp.log",
+      "bytes": 25742,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/1_relax/vasprun.xml",
+      "bytes": 28996916,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/30425910.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/30425910.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/DOSCAR",
+      "bytes": 4390063,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/INCAR",
+      "bytes": 492,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/OSZICAR",
+      "bytes": 2878,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/OUTCAR",
+      "bytes": 448829,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/POSCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/run_checked.slurm",
+      "bytes": 560,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/vasp.log",
+      "bytes": 4743,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/2_scf/vasprun.xml",
+      "bytes": 93065368,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/30425911.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/30425911.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/DOSCAR",
+      "bytes": 58247263,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/EIGENVAL",
+      "bytes": 912328,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 35,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/OSZICAR",
+      "bytes": 953,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/OUTCAR",
+      "bytes": 975170,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 592,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/vasp.log",
+      "bytes": 2503,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap/vasprun.xml",
+      "bytes": 328866063,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/30425904.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/30425904.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/DOSCAR",
+      "bytes": 4390063,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/EIGENVAL",
+      "bytes": 81442,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/INCAR",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/OSZICAR",
+      "bytes": 21212,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/OUTCAR",
+      "bytes": 3578784,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/POSCAR",
+      "bytes": 6187,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/run_checked.slurm",
+      "bytes": 564,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/vasp.log",
+      "bytes": 28394,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/1_relax/vasprun.xml",
+      "bytes": 29058433,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/30425905.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/30425905.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/DOSCAR",
+      "bytes": 4390063,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/EIGENVAL",
+      "bytes": 301975,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/INCAR",
+      "bytes": 492,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/OSZICAR",
+      "bytes": 2692,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/OUTCAR",
+      "bytes": 443026,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/POSCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/run_checked.slurm",
+      "bytes": 560,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/vasp.log",
+      "bytes": 4557,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/2_scf/vasprun.xml",
+      "bytes": 93064226,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/30425906.err",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/30425906.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/CONTCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/DOSCAR",
+      "bytes": 58247263,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/EIGENVAL",
+      "bytes": 912328,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 35,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/OSZICAR",
+      "bytes": 873,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/OUTCAR",
+      "bytes": 972303,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 13613,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 592,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/vasp.log",
+      "bytes": 2423,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_50pct/Ca_qHP_50pct/3_dense_dos_boltztrap/vasprun.xml",
+      "bytes": 328865492,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/30425917.err",
+      "bytes": 104,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/30425917.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/CONTCAR",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/DOSCAR",
+      "bytes": 167,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/EIGENVAL",
+      "bytes": 193,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/INCAR",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/OSZICAR",
+      "bytes": 8596,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/OUTCAR",
+      "bytes": 304317,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/run_checked.slurm",
+      "bytes": 564,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/vasp.log",
+      "bytes": 520014972,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/1_relax/vasprun.xml",
+      "bytes": 122599,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/INCAR",
+      "bytes": 492,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/2_scf/run_checked.slurm",
+      "bytes": 560,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ba_qHP_75pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 592,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/30425912.err",
+      "bytes": 188,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/30425912.out",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/CONTCAR",
+      "bytes": 0,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/DOSCAR",
+      "bytes": 167,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/EIGENVAL",
+      "bytes": 193,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/INCAR",
+      "bytes": 731,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/OSZICAR",
+      "bytes": 11293,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/OUTCAR",
+      "bytes": 375922,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/run.slurm",
+      "bytes": 363,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/run_checked.slurm",
+      "bytes": 564,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/vasp.log",
+      "bytes": 26406,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/1_relax/vasprun.xml",
+      "bytes": 139158,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/INCAR",
+      "bytes": 492,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/run.slurm",
+      "bytes": 392,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/2_scf/run_checked.slurm",
+      "bytes": 560,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/INCAR",
+      "bytes": 561,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/KPOINTS",
+      "bytes": 34,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POSCAR",
+      "bytes": 12164,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/POTCAR_SPEC",
+      "bytes": 8,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/run.slurm",
+      "bytes": 413,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/transport_stage2/partial_filling_75pct/Ca_qHP_75pct/3_dense_dos_boltztrap/run_checked.slurm",
+      "bytes": 592,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/validation.json",
+      "bytes": 354,
+      "status": "packed"
+    },
+    {
+      "path": "filling_series_submit_20261217/\u0444\u255c\u2510\u0447\u0424\u0438\u0448\u043f\u2524\u0446\u0428\u041e.txt",
+      "bytes": 1479,
+      "status": "packed"
+    }
+  ],
+  "excluded_large_restart_files": [
+    "WAVECAR",
+    "CHGCAR",
+    "CHG",
+    "AECCAR0",
+    "AECCAR1",
+    "AECCAR2",
+    "PROCAR",
+    "POTCAR"
+  ],
+  "note": "Result-analysis archive, not a complete restart backup."
+}

@@ -1,0 +1,1 @@
+﻿需要Python和numpy。在解压后的完整目录中运行本文件夹的复算带隙与应变.py；将重写根目录核查CSV/JSON。原始三维LOCPOT转平面平均过程采用numpy reshape(nz,ny,nx).mean(axis=(1,2))，数据来自原始归档。

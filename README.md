@@ -19,7 +19,8 @@ spin states and the [Li@C60]+ calibration) is in
 **round4_2026-12-14/README.md** (reports 4d_isolated_2026-12-14.md and
 transport_stage1_2026-12-14.md); the round-5 delivery (filling series and transport stage 2)
 is in **round5_2026-12-18/README.md** (reports filling_series_2026-12-18.md and
-transport_stage2_2026-12-18.md).
+transport_stage2_2026-12-18.md); the round-6 verification (HSE gaps at 0/50% filling, Ba50
+band path, full-fill ADP, failure records) is in **round6_2026-12-21/README.md**.
 
 ## Key findings
 
@@ -169,6 +170,7 @@ Boltztrap2 test).
   0.2015/0.1256 eV). 8x6x1 static mesh agrees to 0.0002 eV; DOS zero across the gap.
 - **Gap closes with filling:** 0% 0.898 -> 50% Ca 0.195 / Ba 0.096 -> 100% Ca 0.040 / Ba 0.001
   eV (PBE). Dense-run E_F sits at the VBM; use the midgap or 2_scf E_F for transport.
+  HSE06 (round 6): 0% 1.468 -> 50% Ca 0.510 / Ba 0.378 -> 100% Ca 0.327 / Ba 0.203 eV.
 - **Failures:** new 25% failed at start (exit 127, MPI killed, rocm module); 75% Ca diverged
   and was cancelled after 8:54; 75% Ba diverged then EDDDAV/ZHEGV (16 2 16) after 7:05; old
   25% diverged and was cancelled after 11.5 h. Not structural evidence.
@@ -178,7 +180,8 @@ Boltztrap2 test).
 - **HSE06 gaps:** Ba 0.2026, Ca 0.3275, Sr 0.2471 eV (direct at Gamma; PBE 0.0009/0.0396/
   0.0010) - narrow-gap semiconductors rather than semimetals.
 - **qHP-pristine HSE failed** (exit 7, 57:49) by an mpirun bus error at DAV step 4; the INCAR
-  now has the correct D3-HSE parameters; resubmit.
+  now has the correct D3-HSE parameters; resubmitted in round 6, where it converged
+  (gap 1.467512 eV).
 - **ADP strain runs 36/36 completed.** Preliminary: C2D qHP 188.8/150.9 N/m, qTP2 144.8/
   150.3 N/m; 300 K hole mobility qHP ~7-8e3 cm2/Vs (tau 1.8-3.7 ps); qTP2 electron
   1-2e4 (x)/1.1e3 (y), hole 1-1.6e3 cm2/Vs. qHP electron values unreliable
@@ -187,6 +190,28 @@ Boltztrap2 test).
   symmetry-image version is scripts/stage2/adp_analysis_tr.py.
 - **Boltztrap2 test** on qHP_pristine works (S/sigma/PF table, 300-700 K, unscaled by tau).
 - **Old 25% filling:** diverged after 11.5 h, cancelled by the user.
+
+## Round 6 results (2026-12-21)
+
+Reviewed, trimmed stage-3 verification package (74 run directories: 47 normal + EDIFF,
+20 ionic converged, 0 SCF warnings):
+
+- **HSE06 gaps:** pure qHP **1.467512 eV** (direct at Gamma); Ca 50% **0.509567 eV** and
+  Ba 50% **0.378063 eV** (both indirect: VBM at a non-Gamma k, CBM at Gamma). The three
+  runs converged (CGA 18/22/20, EDIFF, General timing, 0 warnings). With HSE06, the 50%
+  systems are 0.38-0.51 eV semiconductors; the 100% systems 0.20-0.33 eV; pure qHP 1.47 eV.
+- **Ba 50% band path** (Gamma-X-U-Y-Gamma, 160 k): PBE gap **0.095516 eV** (VBM at X, CBM
+  at Y), agreeing with the dense 0.095601 eV to 0.085 meV. The old Ba/Ca bands were
+  OOM-killed; the Ba retry succeeded, the **Ca path is still missing**.
+- **Full-fill Ca/Ba ADP strains:** 18/18 relaxations, 17/18 statics (Ca y+1.0% static, job
+  30477680, exit 127). Verified C2D: Ba x 192.94, Ba y 147.88, Ca x 183.30 N/m (energy R2
+  0.995/0.987/1.000); Ca y incomplete. Ca x band-edge fits good (R2 0.95/0.99); Ba fits
+  poor (R2 0.21-0.88) - no final mobility/tau/ZT. The delivered recompute script reproduces
+  the delivered tables exactly.
+- **25%/75% rerun:** all four relaxations diverged in the first ionic step (~1e9 eV) and
+  were cancelled after 7-9 h; records only, not structural evidence.
+- **Still open:** Ca50 band path, Ca y+1% static, Ba ADP fit validation, HSE k-mesh
+  convergence, 25%/75% convergence diagnosis, Bader.
 
 ## Repository layout
 
@@ -279,6 +304,23 @@ Boltztrap2 test).
         calculations/transport_stage2/old_25pct/          old 25% failure records
         scripts/stage2/, scripts/*.py                   delivered and analysis scripts
         audit/, docs/                                   provenance, manifests, job lists
+    round6_2026-12-21/
+        README.md                                       round-6 overview
+        report/filling_stage3_2026-12-21.md             stage-3 verification report
+        data/gap_comparison.csv / .md                   PBE dense, PBE path, HSE gaps
+        data/hse_stage3.csv / .md                       HSE runs and convergence markers
+        data/adp_points_stage3.csv / .md                17 strain points
+        data/adp_fits_stage3.csv / .md                  C2D and E1 fits (verified)
+        data/stage3_jobs.csv, status_summary.csv        job and status tables
+        data/band_path_Ba50.csv                         Ba50 bands near the gap
+        data/failure_records_stage3.json / .md          failure records
+        figures/fig1..fig3                              gap vs filling, ADP fits, band path
+        calculations/hse_gap/<system>/                  HSE runs
+        calculations/bands/Ba_qHP_50pct/, bands_old_OOM/  band path and OOM records
+        calculations/adp_strain/<Ba|Ca>_qHP/...         full-fill ADP strain runs
+        calculations/partial_filling_rerun/             25%/75% divergence records
+        scripts/, scripts/复算带隙与应变.py              analysis and delivered recompute scripts
+        audit/, docs/                                   verification tables, manifests, provenance
 
 ## Reproducing the audit
 
@@ -304,7 +346,9 @@ report and the machine-readable data cannot drift apart.
   calculations as "round3a_for_senior_20261123_100824_159761", the round-3b calculations as
   "round3b_for_senior_20261204_121033_045805", the round-4 calculations as
   "C60_1207_results_20261214_135406", and the round-5 calculations as
-  "filling_series_wechat_20261218" and "C60_archives (1)" (transport stage 2 archive).
+  "filling_series_wechat_20261218" and "C60_archives (1)" (transport stage 2 archive), and
+  the round-6 calculations as "filling_stage3_微信精简与结果核查_20261221" (review package of
+  filling_stage3_results_20261221_131410.tar.gz).
   OUTCAR files are gzip-compressed in the repository for rounds 1-3a, 4 and 5; for round 3b
   the raw tree is a GitHub Release asset (POTCAR-free); for round 4 the DOSCAR/PROCAR/vasprun
   files (12 GB extracted) are not mirrored; for round 5 the 55 MB filling review package
