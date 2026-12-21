@@ -1,0 +1,19 @@
+you can install pyfftw to get better FFT performance
+k points: 73 in file, 73 irreducible
+band edges around E_F: gap = -0.0619 eV (no gap: midgap column = E_F)
+fit underdetermined, retrying with mult = 10
+interpolation: mult = 10, 724 star functions
+Cs_qHP: E_F = -1.5652 eV, bands kept = 20, cell c = 25.00 A, area = 146.04 A^2, t_eff = 7.0 A
+best power factor with |n2D| <= 1e+14 cm^-2 (full table in the CSV); mu measured from midgap
+ T(K) type mu-mid(eV)  n2D(cm-2) S_xx(uV/K) PF_xx/tau (W K-2 m-1 s-1, t_eff)
+  300    n      0.045   9.96e+13      -26.6                        5.835e+09
+  300    p     -0.080  -9.75e+13      -97.0                        5.334e+10
+  400    n      0.045   9.77e+13      -45.9                        1.994e+10
+  400    p     -0.090  -9.67e+13     -118.0                        6.701e+10
+  500    n      0.045   9.81e+13      -56.8                        3.284e+10
+  500    p     -0.105  -9.80e+13     -142.1                        8.120e+10
+  600    n     -0.020   1.14e+12      -74.8                        4.471e+10
+  600    p     -0.120  -9.80e+13     -161.8                        9.240e+10
+  700    n     -0.025   2.85e+12      -90.4                        6.360e+10
+  700    p     -0.140  -9.99e+13     -183.5                        1.022e+11
+written btp2_Cs_qHP.csv

@@ -36,6 +36,8 @@ ap.add_argument('--nmu', type=int, default=241)
 ap.add_argument('--npts', type=int, default=4000, help='energy bins for the transport DOS')
 ap.add_argument('--temps', type=float, nargs='+', default=[300, 400, 500, 600, 700])
 ap.add_argument('--teff', type=float, default=7.0, help='effective sheet thickness (A) for 3D-like values')
+ap.add_argument('--nelect', type=float, default=None,
+                help='number of valence electrons (needed for GENE-format input, which does not store it)')
 ap.add_argument('--scissor', type=float, default=0.0,
                 help='shift conduction bands up by this many eV (e.g. HSE gap - PBE gap); semiconductors only')
 ap.add_argument('--nmax', type=float, default=1e14, help='summary only: largest |n2D| (cm^-2) considered')
@@ -44,6 +46,8 @@ name = a.name or a.directory.rstrip('/').split('/')[-2 if a.directory.rstrip('/'
 out = a.out or f'btp2_{name}.csv'
 
 data = dft.DFTData(a.directory)
+if a.nelect is not None:
+    data.nelect = a.nelect
 ef = data.fermi
 data.bandana(emin=ef - a.window * units.eV, emax=ef + a.window * units.eV)
 # The dense runs use ISYM = 0 (full k mesh, k and -k both present). The fit needs symmetry-

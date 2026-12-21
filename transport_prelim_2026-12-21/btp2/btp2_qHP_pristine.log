@@ -1,0 +1,19 @@
+you can install pyfftw to get better FFT performance
+k points: 73 in file, 73 irreducible
+scissor: conduction bands shifted by +0.5695 eV (gap 0.8981 -> 1.4676 eV)
+band edges around E_F: gap = 1.4676 eV
+interpolation: mult = 5, 427 star functions
+qHP_pristine: E_F = -2.1166 eV, bands kept = 27, cell c = 25.00 A, area = 145.04 A^2, t_eff = 7.0 A
+best power factor with |n2D| <= 1e+14 cm^-2 (full table in the CSV); mu measured from midgap
+ T(K) type mu-mid(eV)  n2D(cm-2) S_xx(uV/K) PF_xx/tau (W K-2 m-1 s-1, t_eff)
+  300    n      0.715   2.38e+13     -196.1                        1.251e+11
+  300    p     -0.745  -6.28e+12      172.3                        7.822e+10
+  400    n      0.705   2.97e+13     -195.1                        1.223e+11
+  400    p     -0.735  -6.73e+12      188.8                        9.220e+10
+  500    n      0.695   3.55e+13     -197.2                        1.240e+11
+  500    p     -0.735  -9.19e+12      181.2                        1.005e+11
+  600    n      0.685   4.11e+13     -200.0                        1.277e+11
+  600    p     -0.725  -1.07e+13      186.8                        1.052e+11
+  700    n      0.685   5.34e+13     -190.9                        1.324e+11
+  700    p     -0.715  -1.26e+13      190.3                        1.083e+11
+written btp2_qHP_pristine.csv

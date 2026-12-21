@@ -1,0 +1,20 @@
+you can install pyfftw to get better FFT performance
+k points: 73 in file, 73 irreducible
+scissor: conduction bands shifted by +0.2825 eV (gap 0.0956 -> 0.3781 eV)
+band edges around E_F: gap = 0.3781 eV
+fit underdetermined, retrying with mult = 10
+interpolation: mult = 10, 724 star functions
+Ba_qHP_50pct: E_F = -1.7632 eV, bands kept = 18, cell c = 25.00 A, area = 145.83 A^2, t_eff = 7.0 A
+best power factor with |n2D| <= 1e+14 cm^-2 (full table in the CSV); mu measured from midgap
+ T(K) type mu-mid(eV)  n2D(cm-2) S_xx(uV/K) PF_xx/tau (W K-2 m-1 s-1, t_eff)
+  300    n      0.172   1.13e+13     -194.7                        1.512e+11
+  300    p     -0.141  -1.23e+13      210.9                        8.691e+09
+  400    n      0.165   1.32e+13     -189.0                        1.527e+11
+  400    p      0.012  -7.76e+10     -499.2                        1.795e+10
+  500    n      0.152   1.36e+13     -193.7                        1.484e+11
+  500    p      0.019  -5.48e+10     -415.2                        4.196e+10
+  600    n      0.139   1.42e+13     -195.0                        1.416e+11
+  600    p      0.019  -2.09e+11     -358.1                        6.166e+10
+  700    n      0.125   1.50e+13     -194.8                        1.343e+11
+  700    p      0.019  -3.70e+11     -317.0                        7.742e+10
+written btp2_Ba_qHP_50pct.csv
