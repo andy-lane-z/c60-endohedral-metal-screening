@@ -11,7 +11,7 @@
 | `transport_stage2_inputs/` | 25/50/75% 填充、HSE、无金属网络 ADP | 已算（25/75% 发散） | `round5_2026-12-18/` |
 | `transport_stage3_inputs/` | HSE（0/50%）、Ba50% 能带、Ca/Ba 满填 ADP | 已算 | `round6_2026-12-21/` |
 | **`transport_stage4_inputs/`** | Ca y+1% 静态、Ca50% 能带、Ba75% SCF 诊断；BoltzTraP2 + ADP 批处理脚本 | **待算** | — |
-| **`electronic_screening_inputs/`** | 电子筛选：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格；HSE 暂不算）；Ba@qHP 50% 两种超胞排列 | **待算**（5 个文件夹，15 个计算） | — |
+| **`electronic_screening_inputs/`** | 电子筛选：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格、HSE）；Ba@qHP 50% 两种超胞排列 | **待算**（5 个文件夹，18 个计算） | — |
 
 POTCAR 不入库。在要提交的目录下运行：
 

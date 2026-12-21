@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate the electronic-screening input package (step 1 before any kappa_L work).
 
-Part A  Ca/Sr/Ba@qTP2, 100 % filling: SCF -> band path -> dense DOS (BoltzTraP2).
-        PBE gaps are used for screening; HSE06 only for the systems that pass
-        (python3 make_screening.py --hse adds 4_hse_gap to Part A).
+Part A  Ca/Sr/Ba@qTP2, 100 % filling: SCF -> band path -> dense DOS (BoltzTraP2) -> HSE06 gap
+        (about 8 h on one node for 61 atoms; --no-hse leaves the HSE step out).
+Part B  is screened with PBE gaps only: HSE on 242-atom cells would take days.
 Part B  Ba@qHP, 50 % filling, the two other cage arrangements that fit in 2x1 / 1x2 cells
         (the primitive 50 % cell can only hold the ordered one): relax -> SCF -> DOS.
         The ordered arrangement is the round-5 primitive cell; the supercell k meshes are
@@ -12,7 +12,7 @@ Part B  Ba@qHP, 50 % filling, the two other cage arrangements that fit in 2x1 / 
 Run from the repository root:  python3 inputs/electronic_screening_inputs/make_screening.py
 """
 import os, re, sys, shutil, itertools
-WITH_HSE = '--hse' in sys.argv
+WITH_HSE = '--no-hse' not in sys.argv
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))

@@ -17,4 +17,6 @@ run() { ( cd "$1" && cp ../POTCAR . && mpirun -np 64 $VASP > vasp.log 2>&1 ); }
 run 1_scf
 cp 1_scf/CHGCAR 2_bands/;  run 2_bands
 cp 1_scf/CHGCAR 3_dense_dos_boltztrap/;  run 3_dense_dos_boltztrap
+cp 1_scf/WAVECAR 4_hse_gap/;  run 4_hse_gap
+rm -f 1_scf/WAVECAR 4_hse_gap/WAVECAR
 rm -f 2_bands/CHGCAR 3_dense_dos_boltztrap/CHGCAR

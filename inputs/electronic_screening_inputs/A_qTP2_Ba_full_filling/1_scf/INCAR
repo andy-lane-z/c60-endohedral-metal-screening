@@ -21,6 +21,6 @@ IBRION = -1
 NSW = 0
 LCHARG = .TRUE.
 LAECHG = .TRUE.   ! AECCAR0/2 for Bader
-LWAVE = .FALSE.
+LWAVE = .TRUE.    ! WAVECAR seeds 4_hse_gap, deleted afterwards
 NCORE = 4
 KPAR = 4

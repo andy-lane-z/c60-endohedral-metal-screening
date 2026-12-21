@@ -401,7 +401,7 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 
 **第 1 步（电子筛选）：**
 1. 第四阶段的集群 BoltzTraP2 + ADP（核对初步结果）。
-2. **含金属的 qTP：** Ca、Sr、Ba@qTP 满填的 SCF + 能带 + 密网格，只用 PBE 带隙筛选，HSE 留给入选体系（无金属 qTP 的 S 和 p 型 PF 是所有体系中最高的，但含金属 qTP 从未算过）。**输入已生成：`inputs/electronic_screening_inputs/A_*`（3 个文件夹）。**
+2. **含金属的 qTP：** Ca、Sr、Ba@qTP 满填的 SCF + 能带 + 密网格 + HSE（无金属 qTP 的 S 和 p 型 PF 是所有体系中最高的，但含金属 qTP 从未算过）。**输入已生成：`inputs/electronic_screening_inputs/A_*`（3 个文件夹）。**
 3. **50% 金属排列：** 2×1/1×2 超胞内除有序外只有两种不同排列（之字链 2/6、双排 4/6 满近邻；碳骨架有 x、y 镜面），看带隙是否保留并得到排列能差（n 型最佳路线依赖它）。**输入已生成：`inputs/electronic_screening_inputs/B_*`（2 个文件夹）。**
 4. 25%、75% 填充（第四阶段诊断后重跑），检验"填充率 = 刚性能带掺杂"。
 
@@ -478,4 +478,4 @@ POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列
 | 2026-12-21 | 本地初步输运：9 个体系的 BoltzTraP2（HSE 剪刀，常数 τ）；Ba@qHP n 型 PF/τ 最高；n 型沿 x、p 型沿 y；碱金属填充不适合；论文图 6–8 |
 | 2026-12-21 | 仓库重新整理：全部计算移入 `calculations/`（附 309 个计算的索引 `CALCULATION_INDEX.csv`），输入包移入 `inputs/`；图改为每个小图单独输出（`figures/panels/`、`figures/data/`），新增能带图（图 6）和方法图（图 1）；HTML 总报告 `report/project_report.html` |
 | 2026-12-21 | 填充率分析（4.9）：结合能与填充率无关；最佳掺杂对应 ≈ 54%（n）/ ≈ 95%（p）填充，满填 n 型峰值靠填充达不到。下一步改为"先电子筛选、再算 κ_L" |
-| 2026-12-21 | 生成电子筛选输入包 `inputs/electronic_screening_inputs/`：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格）+ Ba@qHP 50% 两种超胞排列（弛豫、SCF、DOS），共 5 个提交文件夹、15 个计算；HSE 暂不算，改用 PBE 带隙（带是否重叠）筛选 |
+| 2026-12-21 | 生成电子筛选输入包 `inputs/electronic_screening_inputs/`：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格、HSE）+ Ba@qHP 50% 两种超胞排列（弛豫、SCF、DOS），共 5 个提交文件夹、18 个计算；qTP2 的 HSE 每个约 8 h，保留；B 组 242 原子只用 PBE |
