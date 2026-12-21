@@ -1,6 +1,6 @@
 # 项目状态与任务目标：C60 内嵌金属 → 二维碳笼网络
 
-**最后更新：2026-12-21** · pilot `95ef197` · 第 2 轮 `b00e9de` · 第 3a 轮 `7ac3072` · 第 3b 轮 `c219d59`（原始 OUTCAR 在 Release `round3b-2026-12-04`）· 第 4 轮 `3db1cb9`（`round4_2026-12-14/`）· 第 5 轮 `dda2661`（`round5_2026-12-18/`，Release `round5-2026-12-18`）· 第 6 轮 `c9dde82`（`round6_2026-12-21/`）
+**最后更新：2026-12-21**（仓库已重新整理：`calculations/`、`inputs/`、`figures/`、`report/`；总报告 `report/project_report.html`） · pilot `95ef197` · 第 2 轮 `b00e9de` · 第 3a 轮 `7ac3072` · 第 3b 轮 `c219d59`（原始 OUTCAR 在 Release `round3b-2026-12-04`）· 第 4 轮 `3db1cb9`（`calculations/round4_2026-12-14/`）· 第 5 轮 `dda2661`（`calculations/round5_2026-12-18/`，Release `round5-2026-12-18`）· 第 6 轮 `c9dde82`（`calculations/round6_2026-12-21/`）
 
 仓库现地址：https://github.com/andy-lane-z/c60-endohedral-metal-screening（旧地址 Andyw852 会自动跳转）
 
@@ -70,15 +70,15 @@
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | 0 | 32 金属"笼心起点"筛选的审计（`report/`） | ✅ 完成。20/6/6 只是计算状态分类，不代表稳定性 |
-| 1 | Pilot：Li、Mg + 参考，12 个计算（`pilot_2026-11-18/`） | ✅ 11/12 完成；05（Mg@qHP）未收敛 |
-| 2 | 第 2 轮：Mg@qHP 重算（非磁 / 2 μB）+ [Li@C60]⁺ 校准（`round2_2026-11-19/`） | ✅ 3/3 完成，通过标准全部满足 |
+| 1 | Pilot：Li、Mg + 参考，12 个计算（`calculations/pilot_2026-11-18/`） | ✅ 11/12 完成；05（Mg@qHP）未收敛 |
+| 2 | 第 2 轮：Mg@qHP 重算（非磁 / 2 μB）+ [Li@C60]⁺ 校准（`calculations/round2_2026-11-19/`） | ✅ 3/3 完成，通过标准全部满足 |
 | 3a | s 区 8 种金属（Na K Rb Cs Be Ca Sr Ba），36 个计算 | ✅ 35/36 完成；Cs@qHP 停滞，未完成 |
-| 3b | 3d 金属 Sc–Zn + Cs@qHP，68 个计算（`round3b_2026-12-04/`） | ✅ 43/68 可用；3d 网络大量 SCF 失败，但结论已明确（4.4 节）；Cs@qHP 已补齐 |
-| 3c | 4d 金属，块体 + 孤立笼 33 个（结果在 `round4_2026-12-14/`） | ✅ 32/33 可用（Pd 2 未成对态未完成）；全部不稳定（4.5 节） |
-| T1 | 输运第一阶段：7 个体系的静态 / 能带 / 密网格 DOS / 金属局部 Hessian / HSE（结果在 `round4_2026-12-14/`） | ✅ 基本完成；qHP 的 HSE 因缺 D3-HSE 参数失败（输入已修正，待重跑）；BoltzTraP2、Bader 未做 |
-| T2 | 输运第二阶段：HSE、纯 qHP/qTP2 的 ADP、BoltzTraP2 测试、填充率序列（结果在 `round5_2026-12-18/`） | ✅ Ca/Sr/Ba@qHP 的 HSE、ADP 36/36、50% 填充完成；纯 qHP 的 HSE（节点总线错误）、25%/75%（SCF 发散 / 启动失败）待重跑 |
-| T3 | 输运第三阶段（结果在 `round6_2026-12-21/`） | ✅ 三个 HSE、Ba 50% 能带、Ca/Ba 满填 ADP（35/36）完成；缺 Ca 沿 y +1% 静态、Ca 50% 能带（OOM）；25%/75% 再次发散 |
-| T4 | 输运第四阶段（`transport_stage4_inputs/`，5 个计算 + 输运批处理） | ⏳ **输入已就绪，待提交** |
+| 3b | 3d 金属 Sc–Zn + Cs@qHP，68 个计算（`calculations/round3b_2026-12-04/`） | ✅ 43/68 可用；3d 网络大量 SCF 失败，但结论已明确（4.4 节）；Cs@qHP 已补齐 |
+| 3c | 4d 金属，块体 + 孤立笼 33 个（结果在 `calculations/round4_2026-12-14/`） | ✅ 32/33 可用（Pd 2 未成对态未完成）；全部不稳定（4.5 节） |
+| T1 | 输运第一阶段：7 个体系的静态 / 能带 / 密网格 DOS / 金属局部 Hessian / HSE（结果在 `calculations/round4_2026-12-14/`） | ✅ 基本完成；qHP 的 HSE 因缺 D3-HSE 参数失败（输入已修正，待重跑）；BoltzTraP2、Bader 未做 |
+| T2 | 输运第二阶段：HSE、纯 qHP/qTP2 的 ADP、BoltzTraP2 测试、填充率序列（结果在 `calculations/round5_2026-12-18/`） | ✅ Ca/Sr/Ba@qHP 的 HSE、ADP 36/36、50% 填充完成；纯 qHP 的 HSE（节点总线错误）、25%/75%（SCF 发散 / 启动失败）待重跑 |
+| T3 | 输运第三阶段（结果在 `calculations/round6_2026-12-21/`） | ✅ 三个 HSE、Ba 50% 能带、Ca/Ba 满填 ADP（35/36）完成；缺 Ca 沿 y +1% 静态、Ca 50% 能带（OOM）；25%/75% 再次发散 |
+| T4 | 输运第四阶段（`inputs/transport_stage4_inputs/`，5 个计算 + 输运批处理） | ⏳ **输入已就绪，待提交** |
 | T4+ | 全部体系的 BoltzTraP2 + ADP 合并、AIMD + 机器学习力场、晶格热导、ZT | 未开始 |
 
 ---
@@ -108,7 +108,7 @@ pilot 05 中 Mg 的 0.47 Å 偏离只是未收敛的中间状态。
 
 ### 4.2 能量（每个金属原子，相对块体金属；正值表示不利）
 
-用 OUTCAR 中的 `Edisp` 把每项拆成 PBE 和 D3 两部分（`pilot_2026-11-18/scripts/d3_decomposition.py`）：
+用 OUTCAR 中的 `Edisp` 把每项拆成 PBE 和 D3 两部分（`calculations/pilot_2026-11-18/scripts/d3_decomposition.py`）：
 
 | 体系 | PBE+D3 | 其中 D3 | 仅 PBE |
 |---|---|---|---|
@@ -137,7 +137,7 @@ pilot 05 中 Mg 的 0.47 Å 偏离只是未收敛的中间状态。
 ### 4.3 第 3a 轮：全部 s 区金属（10 种）与规律
 
 每个金属取能量最低的自旋态。结合能为每个金属原子相对块体金属的值，负值表示稳定；"仅 PBE"由 `Edisp` 扣除得到
-（`round3a_2026-11-23/scripts/d3_split_and_trends.py`）。"电离代价"= 前 k 级电离能之和 + 块体结合能（实验值；碱金属
+（`calculations/round3a_2026-11-23/scripts/d3_split_and_trends.py`）。"电离代价"= 前 k 级电离能之和 + 块体结合能（实验值；碱金属
 k = 1，碱土 k = 2）。
 
 | 金属 | 电离代价 (eV) | 孤立 C60 | **qHP** | qTP2 | qHP 仅 PBE | 聚合能效应 qHP (eV/2 笼) | 离笼心 (Å) | 网络导电性 |
@@ -312,7 +312,7 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 ### 4.8 初步输运（本地 BoltzTraP2，尚未用集群结果核对）
 
 做法：用第 4–5 轮的 PBE 密网格本征值做 BoltzTraP2，导带按 HSE 隙做剪刀平移，常数 τ，片层有效厚度 7 Å。
-数据在 `transport_prelim_2026-12-21/`，图见 `figures_paper/fig6–fig8`。300 K、|n| ≤ 10¹⁴ cm⁻² 内的最大 PF/τ：
+数据在 `calculations/transport_prelim_2026-12-21/`，图见 `figures/combined/`。300 K、|n| ≤ 10¹⁴ cm⁻² 内的最大 PF/τ：
 
 | 体系 | n 型 PF/τ，xx (W m⁻¹ K⁻² s⁻¹) | 对应 S (μV/K) | p 型 PF/τ，yy | 对应 S |
 |---|---|---|---|---|
@@ -353,7 +353,7 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
    每个离子步 20–100 分钟。修复办法见第 6 节（13、14）。参考：同样体系的 Li@qHP 跑了 33 小时。
 7. **Li 校准：** 中性 Li 偏离笼心 1.50 Å；第 2 轮的 Li⁺@C60 偏离 1.48 Å，闭壳，校准通过。
 8. **第 2 轮报告仍沿用了上面 1、2、5 条中已更正的旧说法**（qHP"开环"、只给块体去 D3、补自由原子参考）。
-   已在 `round2_2026-11-19/README.md` 和报告开头加注。[Li@C60]⁺ 是带电胞，只用它的几何和磁矩，不算结合能，这一点是对的。
+   已在 `calculations/round2_2026-11-19/README.md` 和报告开头加注。[Li@C60]⁺ 是带电胞，只用它的几何和磁矩，不算结合能，这一点是对的。
 9. **第 3a 轮报告再次沿用了同样的旧说法**（qHP"开环"需复核、块体去 D3、自由原子参考），已加注。
    另外"块体含 D3 使结合能偏保守"只对 K、Rb、Cs、Ca、Sr、Ba 成立；正确的做法是看一致计算的"仅 PBE"一列（4.3 节），
    不是只改块体。"Sr、Ba 网络需要自旋极化复核"优先级很低：自旋态差只有 4–28 meV。
@@ -361,7 +361,7 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
     补笼外竞争位和 AIMD（针对 Cr、Co）"，对 3d 金属意义不大，因为它们内嵌本身就不稳定。
 11. **第 4 轮：** "补算全部 4d 网络（qHP/qTP2 高/低自旋）"不建议做：4d 孤立笼结合能 +0.5 到 +6.3 eV，网络只改变约 0.5 eV，
     结论不会变；最多只补 Y@qHP（+0.50，最接近）。qHP 的 HSE 失败是输入问题：VASP 对 HSE+D3(BJ) 没有默认参数，
-    需写明 `VDW_A1 = 0.383`、`VDW_A2 = 5.685`、`VDW_S8 = 2.310`（`transport_stage1_inputs/` 中两个 HSE 输入已补上）。
+    需写明 `VDW_A1 = 0.383`、`VDW_A2 = 5.685`、`VDW_S8 = 2.310`（`inputs/transport_stage1_inputs/` 中两个 HSE 输入已补上）。
 12. **第 5 轮：** (a) 我提供的 `adp_analysis.py` 假设密网格是完整网格，但 VASP 即使 `ISYM = 0` 也会按时间反演约化（144 → 73），
     导致 KeyError。已修正为只用时间反演映射；第 5 轮的 `adp_analysis_tr.py` 额外用了镜面对称，对加过随机位移的 P1 结构
     并不严格成立，但带边在 Γ 或 (0.5, 0) 时两者结果相同（已在真实数据上核对）。(b) 25%/75% 的发散不是结构问题（键数正确、
@@ -377,7 +377,7 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 
 已完成：s 区、3d、4d 的结构筛选（**候选只有 s 区：Ba、Sr、Ca、K、Cs、Rb、Na**），以及输运第一阶段。**重心是输运。**
 
-### 现在提交：`transport_stage4_inputs/`（见其中 README）
+### 现在提交：`inputs/transport_stage4_inputs/`（见其中 README）
 
 | 部分 | 内容 | VASP 计算 |
 |---|---|---|
@@ -408,7 +408,7 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 |---|---|
 | D3 政策 | 主结果用 PBE+D3，所有表格同时给出"仅 PBE"一列 |
 | 是否加笼外竞争位 | 按当前目标不做。若要论证可合成性（例如投稿），每个金属每个网络加 2 个笼外计算 |
-| "候选金属"的标准 | 笼和网络完整；聚合能效应 ≤ 0；结合能相对块体 < +0.5 eV。按此标准（qHP）：**强候选 Ba、Sr、Ca**（−1.0 到 −1.6 eV）；**候选 K、Cs、Rb、Na、Li**（−0.02 到 −0.74 eV）；**排除 Mg、Be 和全部过渡金属（3d、4d）**。满填时所有候选网络都是金属，热电需研究部分填充 |
+| "候选金属"的标准 | 笼和网络完整；聚合能效应 ≤ 0；结合能相对块体 < +0.5 eV。按此标准（qHP）：**强候选 Ba、Sr、Ca**（−1.0 到 −1.6 eV）；**候选 K、Cs、Rb、Na、Li**（−0.02 到 −0.74 eV）；**排除 Mg、Be 和全部过渡金属（3d、4d）**。碱土满填在 HSE 下是窄隙半导体（0.20–0.33 eV），碱金属满填是金属 |
 | 输运用哪个泛函 | 结构与能量保持 PBE+D3；纯网络带隙用 HSE 修正；声子可用 PBEsol 复核一两个体系 |
 
 ---
@@ -417,23 +417,26 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 
 | 内容 | 位置 |
 |---|---|
-| 32 金属审计报告和数据 | `report/`、`data/`、`calculations/`、`figures/` |
-| 网络参考结构 | `network_reference/` |
-| Pilot 结果 | `pilot_2026-11-18/`（报告 `report/`，汇总表 `data/pilot_summary.csv`，原始输出 `calculations/`） |
-| D3 拆分脚本 | `pilot_2026-11-18/scripts/d3_decomposition.py` |
-| 第 2 轮结果 | `round2_2026-11-19/`（报告 `report/`，汇总表 `data/round2_summary.csv`） |
-| 第 3a 轮结果（s 区） | `round3a_2026-11-23/`；趋势脚本 `scripts/d3_split_and_trends.py` |
-| 第 3b 轮结果（3d） | `round3b_2026-12-04/`（不含 OUTCAR）；原始数据在 Release `round3b-2026-12-04` |
-| 全筛输入（28 种金属） | `full_screen_inputs/`（3d、4d 的网络部分已不再需要） |
-| 第 3c 轮输入（4d 精简） | `round3c_4d_isolated_inputs/` |
-| 输运第一阶段输入 | `transport_stage1_inputs/`（HSE 输入已修正） |
-| 第 4 轮结果（4d 孤立笼 + 输运第一阶段） | `round4_2026-12-14/`；DOSCAR、PROCAR、vasprun.xml 未入库（共约 12 GB，在集群工作目录） |
-| 第 5 轮结果（HSE、ADP、填充率） | `round5_2026-12-18/`；50% 密网格 vasprun.xml 在 Release `round5-2026-12-18` |
-| 第 6 轮结果（HSE、ADP、Ba 50% 能带） | `round6_2026-12-21/` |
-| 输运第四阶段输入、ADP 结果、批处理脚本 | `transport_stage4_inputs/` |
-| 输运第三阶段输入 | `transport_stage3_inputs/`（生成脚本 `make_stage3.py`；修正后的 ADP / BoltzTraP2 脚本也在其中） |
-| 初步输运（BoltzTraP2 + 剪刀） | `transport_prelim_2026-12-21/`（转换脚本 `transport_stage4_inputs/scripts/eigenval_to_gene.py`） |
-| 论文图 | `figures_paper/`（图 1–5：`make_paper_figures.py`；图 6–8：`make_transport_figures.py`） |
+| **总报告（HTML，全部数据、图和结论）** | `report/project_report.html` |
+| **全部计算的索引（按轮次、按物理量）** | `calculations/README.md`、`calculations/CALCULATION_INDEX.csv` |
+| 尚未运行的输入包 | `inputs/README.md` |
+| 32 金属审计报告和数据 | `calculations/round0_centre_start_32metals_2026-10/` |
+| 网络参考结构 | `calculations/network_reference/` |
+| Pilot 结果 | `calculations/pilot_2026-11-18/`（报告 `report/`，汇总表 `data/pilot_summary.csv`，原始输出 `calculations/`） |
+| D3 拆分脚本 | `calculations/pilot_2026-11-18/scripts/d3_decomposition.py` |
+| 第 2 轮结果 | `calculations/round2_2026-11-19/`（报告 `report/`，汇总表 `data/round2_summary.csv`） |
+| 第 3a 轮结果（s 区） | `calculations/round3a_2026-11-23/`；趋势脚本 `scripts/d3_split_and_trends.py` |
+| 第 3b 轮结果（3d） | `calculations/round3b_2026-12-04/`（不含 OUTCAR）；原始数据在 Release `round3b-2026-12-04` |
+| 全筛输入（28 种金属） | `inputs/full_screen_inputs/`（3d、4d 的网络部分已不再需要） |
+| 第 3c 轮输入（4d 精简） | `inputs/round3c_4d_isolated_inputs/` |
+| 输运第一阶段输入 | `inputs/transport_stage1_inputs/`（HSE 输入已修正） |
+| 第 4 轮结果（4d 孤立笼 + 输运第一阶段） | `calculations/round4_2026-12-14/`；DOSCAR、PROCAR、vasprun.xml 未入库（共约 12 GB，在集群工作目录） |
+| 第 5 轮结果（HSE、ADP、填充率） | `calculations/round5_2026-12-18/`；50% 密网格 vasprun.xml 在 Release `round5-2026-12-18` |
+| 第 6 轮结果（HSE、ADP、Ba 50% 能带） | `calculations/round6_2026-12-21/` |
+| 输运第四阶段输入、ADP 结果、批处理脚本 | `inputs/transport_stage4_inputs/` |
+| 输运第三阶段输入 | `inputs/transport_stage3_inputs/`（生成脚本 `make_stage3.py`；修正后的 ADP / BoltzTraP2 脚本也在其中） |
+| 初步输运（BoltzTraP2 + 剪刀） | `calculations/transport_prelim_2026-12-21/`（转换脚本 `inputs/transport_stage4_inputs/scripts/eigenval_to_gene.py`） |
+| 论文图 | `figures/`（脚本 `make_figures.py`；单个小图 `panels/`，作图数据 `data/`，拼好的图 `combined/`） |
 
 POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列出了所需的 POTCAR。在要提交的目录下运行：
 
@@ -454,3 +457,4 @@ POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列
 | 2026-12-18 | 第 5 轮完成（`dda2661`）：HSE 确认 Ca/Sr/Ba@qHP 为窄隙半导体（0.20–0.33 eV）；50% 填充有隙（PBE 0.195/0.096 eV），带隙出现在整数能带填充处；qHP 电子为准一维；修正 ADP 与 BoltzTraP2 脚本；生成第三阶段输入 |
 | 2026-12-21 | 第 6 轮完成（`c9dde82`）：HSE 隙 0% 1.468、50% 0.38–0.51、100% 0.20–0.33 eV；发现片层偶极使真空参考的 E1 不可靠，改用核处静电势；ADP 只给上限；生成第四阶段输入和输运批处理 |
 | 2026-12-21 | 本地初步输运：9 个体系的 BoltzTraP2（HSE 剪刀，常数 τ）；Ba@qHP n 型 PF/τ 最高；n 型沿 x、p 型沿 y；碱金属填充不适合；论文图 6–8 |
+| 2026-12-21 | 仓库重新整理：全部计算移入 `calculations/`（附 309 个计算的索引 `CALCULATION_INDEX.csv`），输入包移入 `inputs/`；图改为每个小图单独输出（`figures/panels/`、`figures/data/`），新增能带图（图 6）和方法图（图 1）；HTML 总报告 `report/project_report.html` |

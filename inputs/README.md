@@ -1,0 +1,17 @@
+# 输入包（提交到集群用）
+
+每个文件夹都是当时生成的一套完整输入（INCAR / POSCAR / KPOINTS / run.slurm / POTCAR_SPEC），其中有各自的 README。
+**算完的结果不在这里**，在 `../calculations/` 对应轮次中。
+
+| 输入包 | 用途 | 状态 | 结果位置 |
+|---|---|---|---|
+| `full_screen_inputs/` | 28 种金属的结构优化（块体、孤立笼、qHP、qTP2） | s 区与 3d 已算；4d 网络部分不再需要 | `round3a_2026-11-23/`、`round3b_2026-12-04/` |
+| `round3c_4d_isolated_inputs/` | 4d 金属只算孤立笼 | 已算 | `round4_2026-12-14/calculations/4d_isolated/` |
+| `transport_stage1_inputs/` | 7 个体系的 SCF、能带、密网格 DOS、Hessian、HSE | 已算 | `round4_2026-12-14/calculations/transport_stage1/` |
+| `transport_stage2_inputs/` | 25/50/75% 填充、HSE、无金属网络 ADP | 已算（25/75% 发散） | `round5_2026-12-18/` |
+| `transport_stage3_inputs/` | HSE（0/50%）、Ba50% 能带、Ca/Ba 满填 ADP | 已算 | `round6_2026-12-21/` |
+| **`transport_stage4_inputs/`** | Ca y+1% 静态、Ca50% 能带、Ba75% SCF 诊断；BoltzTraP2 + ADP 批处理脚本 | **待算** | — |
+
+POTCAR 不入库。在要提交的目录下运行：
+
+    for d in $(find . -name POTCAR_SPEC -printf '%h\n'); do (cd "$d"; for p in $(cat POTCAR_SPEC); do cat $POTDIR/$p/POTCAR; done > POTCAR); done

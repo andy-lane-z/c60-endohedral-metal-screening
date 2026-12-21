@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""Build report/project_report.html (self-contained: figures embedded) from calculations/ and figures/.
+
+usage:  python3 figures/make_figures.py && python3 report/make_report.py
+"""
+import base64, csv, io, json, os, re
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+C, FIG = f'{ROOT}/calculations', f'{ROOT}/figures'
+
+
+def rows(p):
+    return list(csv.DictReader(open(p)))
+
+
+def f(x, nd=2, sign=True):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return '—'
+    s = f'{v:+.{nd}f}' if sign else f'{v:.{nd}f}'
+    return s.replace('-', '−')
+
+
+def img(name, width=1800):
+    im = Image.open(f'{FIG}/combined/{name}.png').convert('RGB')
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'PNG', optimize=True)
+    return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
+
+
+def figure(name, cap, wide=True):
+    return (f'<figure class="{"wide" if wide else "narrow"}"><img src="{img(name)}" alt="{re.sub('<[^>]+>', '', cap.split('。')[0])}" '
+            f'loading="lazy"><figcaption>{cap}<br><span class="src">单个小图：figures/panels/{name.split("_")[0]}*；'
+            f'数据：figures/data/</span></figcaption></figure>')
+
+
+def table(head, body, cls='stack'):
+    th = ''.join(f'<th>{h}</th>' for h in head)
+    tb = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in body)
+    return f'<div class="scroll"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
+
+
+# ---------------------------------------------------------------- data
+IDX = rows(f'{C}/CALCULATION_INDEX.csv')
+STAGES = [('round0_centre_start_32metals_2026-10', '2026-10', '原 32 金属"置于笼心"筛选（审计）'),
+          ('pilot_2026-11-18', '11-18', 'Li、Mg 偏心起点 + 参考'),
+          ('round2_2026-11-19', '11-19', 'Mg@qHP 自旋态，[Li@C60]⁺ 校准'),
+          ('round3a_2026-11-23', '11-23', 's 区 8 种金属'),
+          ('round3b_2026-12-04', '12-04', '3d 金属 Sc–Zn + Cs@qHP'),
+          ('round4_2026-12-14', '12-14', '4d 孤立笼；输运第一阶段（能带、DOS、Hessian、HSE）'),
+          ('round5_2026-12-18', '12-18', '50% 填充、HSE、无金属网络 ADP'),
+          ('round6_2026-12-21', '12-21', 'HSE 0/50%、Ba50% 能带、Ca/Ba 满填 ADP')]
+stage_rows = []
+for s, d, what in STAGES:
+    R = [r for r in IDX if r['stage'] == s]
+    ok = sum(r['status'] == 'ok' for r in R)
+    stage_rows.append([d, f'<code>calculations/{s}/</code>', what, len(R), ok, len(R) - ok])
+n_all = len(IDX); n_ok = sum(r['status'] == 'ok' for r in IDX)
+
+B = {}   # binding etc. per metal from the figure data (same numbers as the plots)
+for r in rows(f'{FIG}/data/fig2_binding_energy_series.csv'):
+    B.setdefault(r['metal'], {})[r['host']] = r['binding_eV']
+for r in rows(f'{FIG}/data/fig4_polymerisation_effect.csv'):
+    B.setdefault(r['metal'], {})['poly_' + r['host']] = r['dE_poly_eV_per_cage']
+for r in rows(f'{FIG}/data/fig5_metal_position.csv'):
+    B.setdefault(r['metal'], {})['disp_' + r['host']] = r['displacement_A']
+PBE = {r['metal']: r['binding_pbe_only_eV'] for n in ('fig3a_alkali_ionisation_cost', 'fig3b_alkaline_earth_ionisation_cost')
+       for r in rows(f'{FIG}/data/{n}.csv')}
+COSTS = {r['metal']: r['ionisation_cost_eV'] for n in ('fig3a_alkali_ionisation_cost', 'fig3b_alkaline_earth_ionisation_cost')
+         for r in rows(f'{FIG}/data/{n}.csv')}
+ORDER = ['Ba', 'Sr', 'Ca', 'K', 'Cs', 'Rb', 'Na', 'Li', 'Mg', 'Be']
+TMS = ['Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Y', 'Zr', 'Nb', 'Mo', 'Tc', 'Ru', 'Rh', 'Pd', 'Ag', 'Cd']
+
+
+def verdict(m):
+    q = float(B[m].get('qHP', 99))
+    return '<b class="ok">强候选</b>' if q < -0.9 else '候选' if q < 0 else '<span class="no">排除</span>'
+
+
+sblock = [[m, f(COSTS.get(m), 2, False), f(B[m].get('iso')), '<b>' + f(B[m].get('qHP')) + '</b>', f(B[m].get('qTP2')),
+           f(PBE.get(m)), f(B[m].get('poly_qHP')), f(B[m].get('poly_qTP2')),
+           f(B[m].get('disp_qHP') or B[m].get('disp_iso'), 2, False), verdict(m)] for m in ORDER]
+ECOH = {r['metal']: r for r in rows(f'{FIG}/data/fig3c_transition_metal_cohesive_energy.csv')}
+tm = [[m, f(B.get(m, {}).get('iso')), f(B.get(m, {}).get('qHP')), f(B.get(m, {}).get('qTP2')),
+       f(ECOH[m]['Ecoh_exp_eV'], 2, False) if m in ECOH else '—', f(ECOH[m]['binding_minus_Ecoh_eV'], 1) if m in ECOH else '—',
+       f(B.get(m, {}).get('disp_iso'), 2, False)] for m in TMS]
+
+T1 = {r['system']: r for r in rows(f'{C}/round4_2026-12-14/data/transport_stage1.csv')}
+GAP = {}
+for r in rows(f'{FIG}/data/fig7a_gap_vs_filling.csv'):
+    GAP[(r['system'], r['filling_pct'], r['method'])] = r['gap_eV']
+HES = {}
+for r in rows(f'{FIG}/data/fig9_metal_modes.csv'):
+    HES.setdefault(r['system'], []).append(float(r['freq_THz']))
+elec = []
+for key, lab, fill, ne in (('qHP_pristine', 'qHP（无金属）', '0', 0), ('qTP2_pristine', 'qTP（无金属）', '0', 0),
+                           ('Ca_qHP_50', 'Ca@qHP 50%', '50', 2), ('Ba_qHP_50', 'Ba@qHP 50%', '50', 2),
+                           ('Ca_qHP', 'Ca@qHP', '100', 4), ('Sr_qHP', 'Sr@qHP', '100', 4), ('Ba_qHP', 'Ba@qHP', '100', 4),
+                           ('Na_qHP', 'Na@qHP', '100', 2), ('Cs_qHP', 'Cs@qHP', '100', 2)):
+    sysn = 'qHP' if key == 'qHP_pristine' else key.split('_')[0] + '@qHP'
+    pbe = GAP.get((sysn, fill, 'PBE')) or (T1[key]['pbe_gap'] if key in T1 else None)
+    hse = GAP.get((sysn, fill, 'HSE')) or (T1[key]['hse_gap'] if key in T1 and T1[key]['hse_gap'] else None)
+    if key in ('Na_qHP', 'Cs_qHP'):
+        pbe_s, hse_s, nat = '金属', '—', '金属，N(E<sub>F</sub>) ' + f(T1[key]['n_ef_dense'], 0, False) + ' 态/eV/胞'
+    else:
+        pbe_s, hse_s = f(pbe, 3, False), f(hse, 3, False) if hse else '—'
+        nat = '半导体' if hse or float(pbe) > 0.05 else '窄隙'
+    fr = HES.get(sysn) if fill == '100' else None
+    elec.append([lab, ne, pbe_s, '<b>' + hse_s + '</b>' if hse_s != '—' else hse_s, nat,
+                 f'{min(fr):.1f}–{max(fr):.1f}' if fr else '—'])
+
+ADPJ = {M: json.load(open(f'{C}/transport_prelim_2026-12-21/adp_{M}_qHP.json')) for M in ('Ca', 'Ba')}
+adp = []
+for r in rows(f'{C}/round5_2026-12-18/data/adp_summary.csv'):
+    for d in 'xy':
+        adp.append([r['system'].replace('_pristine', '（无金属）').replace('qTP2', 'qTP'), d, f(r[f'{d}_C2D_N_per_m'], 1, False),
+                    f(r[f'{d}_E1_e']), f(r[f'{d}_E1_h']), '真空能级（非极性片层）'])
+for M, J in ADPJ.items():
+    for d in 'xy':
+        D = J['directions'][d]; R2 = D['E1_R2']
+        bad = min(R2.values()) < 0.9
+        adp.append([f'{M}@qHP', d, f(D['C2D_N_per_m'], 1, False),
+                    f(D['E1_eV']['electron']) + f' (R² {R2["electron"]:.2f})', f(D['E1_eV']['hole']) + f' (R² {R2["hole"]:.2f})',
+                    '碳原子核处静电势' + ('，<span class="no">拟合差，不可用</span>' if bad else '')])
+
+SYS = [('qHP_pristine', 'qHP（无金属）'), ('qTP2_pristine', 'qTP（无金属）'), ('Ca_qHP', 'Ca@qHP'), ('Sr_qHP', 'Sr@qHP'),
+       ('Ba_qHP', 'Ba@qHP'), ('Ca_qHP_50pct', 'Ca@qHP 50%'), ('Ba_qHP_50pct', 'Ba@qHP 50%'), ('Na_qHP', 'Na@qHP'),
+       ('Cs_qHP', 'Cs@qHP')]
+btp = []
+for key, lab in SYS:
+    R = [r for r in rows(f'{C}/transport_prelim_2026-12-21/btp2/btp2_{key}.csv')
+         if float(r['T']) == 300 and 1e11 <= abs(float(r['n2D_cm2'])) <= 1e14]
+    cells = [lab]
+    for side in ('n', 'p'):
+        best = None
+        for r in R:
+            if (float(r['n2D_cm2']) > 0) != (side == 'n'):
+                continue
+            for comp in ('xx', 'yy'):
+                pf = float(r[f'PF_teff_{comp}_per_tau']) * 1e-14 * 1e4
+                if best is None or pf > best[0]:
+                    best = (pf, comp, float(r[f'S_{comp}_uVK']), abs(float(r['n2D_cm2'])))
+        cells += [f'<b>{best[0]:.1f}</b> ({best[1]})', f'{best[2]:+.0f}'.replace('-', '−'), f'{best[3]:.1e}'] if best else ['—'] * 3
+    btp.append(cells)
+
+# ---------------------------------------------------------------- page
+NAV = [('summary', '结论'), ('method', '方法'), ('data', '数据'), ('trap', '对称性陷阱'), ('stability', '稳定性'),
+       ('rules', '稳定性规律'), ('poly', '聚合'), ('position', '金属位置'), ('electronic', '电子结构'), ('vib', '振动'),
+       ('transport', '输运'), ('laws', '规律汇总'), ('missing', '缺少的数据'), ('files', '文件')]
+html = f'''<title>内嵌金属 C60 网络报告</title>
+<meta name="claude:search" content="计算材料研究的总报告：30 种金属内嵌于 C60 笼并组装为二维 qHP、qTP 网络的第一性原理结果。按章节给出方法、稳定性、电子结构、振动和初步热电输运的数据表与论文图，并列出规律和尚缺的数据。深色页面，图在白色卡片上。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{{color-scheme:dark;--bg:#1a0f1f;--ink:#f4eef6;--mute:#b9a9c6;--rose:#ff8fa3;--dusk:#8f7aa8;--line:#3a2a42;--card:#241729}}
+:root[data-theme=light],:root[data-theme=dark]{{color-scheme:dark}}
+*{{box-sizing:border-box;min-width:0}}
+html{{scroll-padding-top:24px}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}}
+.band{{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}}
+.in{{max-width:1240px;margin:0 auto}}
+h1{{font:300 clamp(32px,5vw,52px)/1.08 "Inter Tight",Inter,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 0 14px}}
+h2{{font:600 clamp(22px,2.6vw,30px)/1.2 "Inter Tight",Inter,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 0 12px}}
+h3{{font-size:17px;margin:26px 0 8px}}
+p,li{{max-width:75ch}}
+.lead{{font-size:18px;color:var(--mute);max-width:70ch}}
+.mute{{color:var(--mute)}} .ok{{color:var(--rose)}} .no{{color:var(--dusk)}}
+b{{font-weight:600}}
+.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:26px 0}}
+.kpi{{border-top:1px solid var(--line);padding-top:10px}}
+.kpi .v{{font:300 clamp(30px,4vw,42px)/1.05 "Inter Tight",Inter,sans-serif;color:var(--rose)}}
+.kpi .l{{font-size:14px;color:var(--mute)}}
+nav.scroll{{display:flex;gap:6px;overflow-x:auto;padding-block:10px;border-block:1px solid var(--line)}}
+nav.scroll a{{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px}}
+nav.scroll a:hover,nav.scroll a:focus-visible{{background:var(--card);outline:2px solid var(--dusk)}}
+section+section{{border-top:1px solid var(--line)}}
+figure{{margin:22px 0;background:#fff;border-radius:8px;padding:14px;color:#222}}
+figure img{{width:100%;height:auto;display:block}}
+figure.narrow{{max-width:620px}}
+figcaption{{font-size:14px;line-height:1.5;margin-top:10px;color:#333}}
+figcaption .src{{color:#777;font-size:13px}}
+.scroll{{overflow-x:auto}}
+table{{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}}
+th,td{{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}}
+th{{color:var(--mute);font-weight:600}}
+code{{overflow-wrap:anywhere;font-size:13px;color:var(--rose)}}
+.grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}}
+.note{{border-left:3px solid var(--rose);padding:6px 14px;background:var(--card);border-radius:0 6px 6px 0}}
+ol.laws li{{margin-bottom:10px}}
+.pri{{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--dusk);color:var(--ink);white-space:nowrap}}
+.pri.a{{border-color:var(--rose);color:var(--rose)}}
+@media(max-width:600px){{table{{font-size:13px}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}}.stack td{{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}}.stack td::before{{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}}.stack td:empty{{display:none}}}}
+</style>
+<script>new MutationObserver(()=>{{for(const c of document.querySelectorAll('.stack td:not([data-l])')){{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}}}).observe(document,{{childList:true,subtree:true}})</script>
+
+<header class="band" id="summary"><div class="in">
+<p class="mute">计算总报告 · 截至 2026-12-21 · 数据全部来自仓库 <code>calculations/</code></p>
+<h1>只有 s 区金属能稳定留在 C60 笼内；碱土金属填充的 qHP 是窄隙、各向异性的 n 型热电候选</h1>
+<p class="lead">30 种金属（碱金属、碱土、3d、4d）内嵌于孤立 C60 以及二维 qHP、qTP 网络，PBE+D3 结构优化、PBE / HSE06 电子结构、
+金属振动、形变势和 BoltzTraP2 输运。热输运（晶格热导）尚未计算，因此还没有 ZT。</p>
+<div class="kpis">
+<div class="kpi"><div class="v">{n_all}</div><div class="l">个 VASP 计算已入库，{n_ok} 个可用</div></div>
+<div class="kpi"><div class="v">8 / 30</div><div class="l">种金属在 qHP 中相对块体金属稳定（全为 s 区）</div></div>
+<div class="kpi"><div class="v">−1.60 eV</div><div class="l">最稳定：Ba@qHP（每个金属）</div></div>
+<div class="kpi"><div class="v">0.20–1.47</div><div class="l">eV，HSE06 带隙；填充率从 100% 降到 0% 时增大</div></div>
+<div class="kpi"><div class="v">≈ 17</div><div class="l">μW cm⁻¹ K⁻²，Ba@qHP n 型 PF（初步，τ = 10⁻¹⁴ s）</div></div>
+</div>
+{figure('fig2_binding_energy_series', '图 2　30 种金属在孤立 C<sub>60</sub>、qHP、qTP 网络中相对块体金属的结合能（每个金属，PBE+D3）。负值为稳定。只有碱金属和重碱土（Ca、Sr、Ba）为负；Be、Mg 和全部 3d、4d 金属为正。')}
+<nav class="scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in NAV)}</nav>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>主要结论</h2>
+<ol class="laws">
+<li><b>原 32 金属筛选的"20 个稳定"不成立。</b>金属放在笼心时受力按对称性为零，优化器无法离开这个驻点；改用偏心起点后，大多数金属离开笼心（图 1）。</li>
+<li><b>候选只有 s 区：</b>qHP 中 Ba −1.60、Sr −1.22、Ca −0.95、K −0.74、Cs −0.65、Rb −0.62、Na −0.35、Li −0.02 eV；Mg、Be 和全部过渡金属不稳定（+0.5 到 +6.3 eV）。</li>
+<li><b>稳定性由"失去电子的代价"决定：</b>s 区与电离能之和 + 块体结合能单调相关；过渡金属的结合能 ≈ 块体结合能 − 笼壁成键稳定化。去掉 D3 结论不变。</li>
+<li><b>转移电子有拓扑选择性：</b>碱土金属使 qHP 聚合有利 1.1–1.4 eV/2 笼，对 qTP 几乎无影响。</li>
+<li><b>带隙由电子计数决定：</b>每笼 0、1、2 个电子（0%、50%、100% 碱土填充）都有隙，HSE06 下 1.47、0.38–0.51、0.20–0.33 eV；碱金属满填（每笼 1 个电子）是金属。</li>
+<li><b>输运是准一维、各向异性的：</b>qHP 导带沿 Γ–Y 是平带，n 型沿 x、p 型沿 y；金属填充对功率因子提升有限（10–40%），作用主要是提供载流子和调节带隙。</li>
+<li><b>还不能下"好热电材料"的结论：</b>缺晶格热导、可信的弛豫时间和有限温度稳定性（见"缺少的数据"）。</li>
+</ol>
+</div></section>
+
+<section class="band" id="method"><div class="in">
+<h2>研究问题与计算方法</h2>
+<p>问题：哪些金属能放进 C<sub>60</sub> 笼内并作为二维 qHP / qTP 网络的构筑单元？笼内金属能否同时提供载流子（电输运）并散射声子（热输运）？
+范围：只研究笼内金属；只做二维网络（qHP 每胞 2 笼，qTP2 每胞 1 笼，每个笼都放一个金属；qTP1 是一维链，不做）。</p>
+{table(['项目', '设置'], [
+    ['程序与泛函', 'VASP 6.4.3；结构与能量 PBE + D3(BJ)（IVDW = 12）；带隙 HSE06（AEXX 0.25，D3 参数 VDW_A1 0.383 / A2 5.685 / S8 2.310）'],
+    ['基组', 'PAW_PBE_54，ENCUT 520 eV，PREC Accurate，LASPH，LREAL = F'],
+    ['收敛', 'EDIFF 1E-5；EDIFFG −0.02 eV/Å（块体用能量判据 1E-4 eV）'],
+    ['起点', '金属偏离笼心：孤立笼 1.0 Å（指向六元环），网络 0.8 Å（沿法向）；碳随机位移 0.02 Å'],
+    ['孤立 C<sub>60</sub>', '22 Å 立方盒，Γ 点，NUPDOWN 固定多个自旋态取最低，IDIPOL = 4'],
+    ['网络', 'c = 25 Å 固定（真空 ≥ 16 Å），只弛豫 a、b，IDIPOL = 3；k 4×3×1（qHP）/ 4×4×1（qTP2）；原胞'],
+    ['能量参考', '块体金属（每原子）；结合能 = E(网络+金属) − E(空网络) − n·E(块体)；同时给出"仅 PBE"一列'],
+    ['输运', '密网格 PBE 本征值 → BoltzTraP2（导带按 HSE 隙剪刀平移），常数 τ，片层有效厚度 7 Å；ADP 用 Takagi 二维公式'],
+], cls='')}
+</div></section>
+
+<section class="band" id="data"><div class="in">
+<h2>计算数据一览</h2>
+<p>全部 {n_all} 个计算的输入和输出都在仓库 <code>calculations/</code>，逐个计算的索引是 <code>calculations/CALCULATION_INDEX.csv</code>（路径、金属、宿主、任务、填充率、自旋、是否正常结束、Fmax、能量、磁矩、状态），按物理量查找见 <code>calculations/README.md</code>。
+"失败"包括 SCF 不收敛、作业取消和未启动；它们都留作记录，不进入结果。</p>
+{table(['日期', '文件夹', '内容', '计算数', '可用', '失败 / 待算'], stage_rows)}
+<p class="mute">另有 <code>calculations/transport_prelim_2026-12-21/</code>：BoltzTraP2 后处理和 ADP 拟合（9 个体系）。round3b 的 OUTCAR 在 GitHub Release <code>round3b-2026-12-04</code>，50% 密网格 vasprun.xml 在 Release <code>round5-2026-12-18</code>。</p>
+</div></section>
+
+<section class="band" id="trap"><div class="in">
+<h2>方法问题：笼心起点是对称性陷阱</h2>
+<p>原筛选把金属放在 I<sub>h</sub>-C<sub>60</sub> 的笼心（反演中心），受力按对称性为零。32 个计算的金属位移全都 ≤ 0.001 Å，20 个"通过"中 18 个在 5 个离子步内停止，4 个只走了一步。
+这说明 20/6/6 只是计算状态的分类，不能区分极小点、鞍点和极大点。改用偏心起点后，Li、K、Rb、Ca、Sr、Ba 和前过渡金属都离开笼心 0.4–1.8 Å。</p>
+{figure('fig1_centre_start_symmetry_trap', '图 1　(a) 笼心起点优化在停止前走的离子步数，按原分类着色。(b) 同一金属笼心起点（空心）与偏心起点（实心）的最终偏离笼心距离，对数轴；小于 10<sup>−6</sup> Å 的值画在 10<sup>−6</sup>。')}
+</div></section>
+
+<section class="band" id="stability"><div class="in">
+<h2>稳定性：哪些金属能留在笼内</h2>
+<p>结合能为每个金属原子相对块体金属的能量（eV），负值表示内嵌比块体金属 + 空网络更稳定。聚合能效应 ΔE<sub>poly</sub> 是金属使笼间成键变化的能量（eV/笼），负值表示金属让聚合更有利。</p>
+<h3>s 区（10 种）</h3>
+{table(['金属', '电离代价 ΣI+E<sub>coh</sub>', '孤立 C₆₀', 'qHP', 'qTP', '孤立 C₆₀ 仅 PBE<sup>*</sup>', 'ΔE<sub>poly</sub> qHP (eV/笼)', 'ΔE<sub>poly</sub> qTP (eV/笼)', '离笼心 (Å)', '判断'], sblock)}
+<p class="mute">* "仅 PBE"：从孤立笼结合能的每一项能量中扣除 D3 得到。离笼心距离取 qHP 中的值。结合能单位 eV/金属。</p>
+<h3>过渡金属（20 种）</h3>
+{table(['金属', '孤立 C₆₀', 'qHP', 'qTP', 'E<sub>coh</sub>（实验）', 'E<sub>bind</sub> − E<sub>coh</sub>', '离笼心 (Å)'], tm)}
+<p class="mute">3d 网络 25 个计算 SCF 不收敛（Fe、Mn、V 没有网络结果）；4d 只算孤立笼。网络与孤立笼只差约 0.5 eV，而过渡金属结合能为 +0.5 到 +6.3 eV，补算不会改变结论。</p>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+<h2>稳定性的规律</h2>
+<p>s 区：每一族内电离代价越低越稳定；碱土给出 2 个电子而电离代价不高，最稳定。去掉 D3 后 K、Rb、Cs、Ca、Sr、Ba 的结合能更负，所以稳定性不来自色散。
+过渡金属：E<sub>bind</sub> − E<sub>coh</sub> 是笼提供的稳定化。前过渡金属（Sc–V、Y–Nb）贴壁成键，得到 2–4 eV；从 Cr/Mo 起只剩约 0.4 eV，因此结合能 ≈ 块体结合能，全部为正。</p>
+{figure('fig3_stability_descriptors', '图 3　(a, b) 碱金属、碱土金属孤立笼结合能对电离代价（前 k 级电离能之和 + 块体结合能，实验值），实线 PBE+D3，虚线仅 PBE。(c) 过渡金属的 E<sub>bind</sub> − E<sub>coh</sub> 对族数，实线 3d，虚线 4d。')}
+</div></section>
+
+<section class="band" id="poly"><div class="in">
+<h2>转移电子稳定 qHP，不稳定 qTP</h2>
+<p>qHP 的笼间单键在中性时很不利（不含 D3 时每笼 +1.6 eV）；金属转移的电子正好稳定这些键。qTP 由闭壳的 [2+2] 环加成构成，加电子没有帮助。
+碱土（每笼 2 个电子）使 qHP 聚合有利 0.5–0.7 eV/笼，碱金属 0.15–0.26 eV/笼，qTP 都在 ±0.1 以内。这与实验上 qHP 由 Mg 插层富勒烯盐制得一致。</p>
+{figure('fig4_polymerisation_effect', '图 4　金属对聚合能的影响 ΔE<sub>poly</sub>（每笼）。负值表示金属使网络聚合更有利。', wide=False)}
+</div></section>
+
+<section class="band" id="position"><div class="in">
+<h2>金属在笼中的位置</h2>
+<p>重碱土偏心，且随离子增大而减小（Ca 1.1–1.25、Sr 1.0、Ba 0.7 Å）；Li 偏心 1.3–1.5 Å；K、Rb 浅偏心约 0.5 Å；Na、Cs、Mg、Be 居中。
+前过渡金属贴壁（1.4–1.8 Å），后过渡金属居中。同一金属在孤立笼、qHP、qTP 中位置相差 &lt; 0.2 Å，网络基本不改变金属的位置。Sr 的起点处受力已很小，位置可能是平坦势能面上的停顿。</p>
+{figure('fig5_metal_position', '图 5　弛豫后金属偏离笼心的距离。')}
+</div></section>
+
+<section class="band" id="electronic"><div class="in">
+<h2>电子结构：带隙由电子计数决定</h2>
+<p>碱土满填时每笼转移 2 个电子，恰好填满 C<sub>60</sub> t<sub>1u</sub> 衍生导带中的整数条，费米能落在隙中；碱金属每笼 1 个电子，费米能落在窄带中间，是金属。
+50% 碱土填充时电荷集中在一个笼上，两个笼不等价，能带分裂出隙。PBE 严重低估带隙，HSE06 确认所有碱土填充都是半导体。
+qHP 的最低导带沿 Γ–Y 几乎是平带（整段起伏 16 meV），电子只能沿 x 方向输运；碱土满填后价带顶是一条 30–110 meV 宽的窄带。</p>
+{figure('fig6_band_structures', '图 6　PBE 能带（Γ–X–U–Y–Γ）。(a) qHP，(b) qTP（无金属），(c) Na@qHP，(d) Ca@qHP，(e) Ba@qHP（满填），(f) Ba@qHP 50%。黑色为占据带，橙色为空带；半导体以价带顶为零点，金属以费米能为零点。')}
+{figure('fig7_gap_and_dos', '图 7　(a) qHP 带隙随碱土填充率的变化，实线 HSE06，虚线 PBE。(b) 费米能附近的 PBE 态密度。')}
+{table(['体系', '每胞转移电子', 'PBE 隙 (eV)', 'HSE06 隙 (eV)', '性质', '金属振动 (THz)'], elec)}
+<p class="mute">HSE06 为 4×3×1 网格（7 个 k 点），50% 为间接隙、100% 为直接隙（Γ），两者数值不宜过细比较。qTP 的 HSE 来自第 4 轮，其余来自第 5、6 轮。</p>
+</div></section>
+
+<section class="band" id="vib"><div class="in">
+<h2>振动：软的是 Ba、Cs、Na，不是"所有偏心金属"</h2>
+<p>笼固定、只让金属动的局部 Hessian：所有频率都是实数，金属位置局部稳定。Ca 偏心最多却最硬（3.5–8.3 THz），因为它贴着笼壁成键；Ba 也偏心，却最软（最低 1.2 THz）；居中的 Na、Cs 也软（1.6–2.1 THz）。
+决定频率的是金属与笼壁的成键强弱，而不是偏心本身。低频"摇荡"模式可能散射声子、降低晶格热导，但这需要完整声子计算来确认。</p>
+{figure('fig9_metal_modes', '图 9　笼内金属的振动频率（Hessian，笼固定），上方标出金属偏离笼心的距离。', wide=False)}
+</div></section>
+
+<section class="band" id="transport"><div class="in">
+<h2>输运（初步）</h2>
+<h3>形变势与弹性常数</h3>
+<p>E<sub>1</sub> 只有 0.3–0.8 eV，声学声子散射很弱，ADP 给出的弛豫时间（10<sup>−12</sup>–10<sup>−11</sup> s）只能当上限。
+金属沿片层法向偏心，片层有偶极，上下两侧真空能级不同且随应变变化（Ba 差 24 meV，Ca 84 meV），所以用碳原子核处的平均静电势作参考。</p>
+{table(['体系', '方向', 'C<sub>2D</sub> (N/m)', 'E<sub>1</sub> 电子 (eV)', 'E<sub>1</sub> 空穴 (eV)', '参考点'], adp)}
+<p class="mute">qHP（无金属）电子沿 y 的有效质量约 1500 m<sub>e</sub>（平带），二维 ADP 公式不适用。Ca 沿 y 缺 +1% 应变点（4 点拟合）。</p>
+{figure('figS1_adp_strain_fits', '图 S1　Ca@qHP（a–d）、Ba@qHP（e–h）的 ADP 应变拟合：总能对应变（二次拟合给 C<sub>2D</sub>）和带边对应变（线性拟合给 E<sub>1</sub>，图上标 R²）。')}
+<h3>Seebeck 系数与功率因子</h3>
+<p>BoltzTraP2，PBE 密网格能带、导带按 HSE 隙剪刀平移，常数 τ = 10<sup>−14</sup> s，片层有效厚度 7 Å，300 K，载流子浓度 10<sup>11</sup>–10<sup>14</sup> cm<sup>−2</sup> 内的最大值。
+<b>这些是本地计算的初步结果</b>：无金属 qHP 的数值与集群一致，其余待第四阶段集群结果核对。</p>
+{table(['体系', 'n 型最大 PF', 'S (μV/K)', 'n (cm⁻²)', 'p 型最大 PF', 'S (μV/K)', 'p (cm⁻²)'], btp)}
+<p class="mute">PF 单位 μW cm⁻¹ K⁻²（τ = 10⁻¹⁴ s；与 τ 成正比），括号内为方向。</p>
+{figure('fig8_transport_vs_density', '图 8　300 K 下 (a) n 型 |S<sub>xx</sub>|，(b) n 型 PF<sub>xx</sub>，(c) p 型 PF<sub>yy</sub> 随载流子浓度的变化。实线满填，虚线 50% 填充。')}
+<ul>
+<li>n 型沿 x、p 型沿 y 最好，与能带的准一维性一致。</li>
+<li>最高的 n 型 PF 是 Ba@qHP，比无金属 qHP 只高约 40%：功率因子的峰值主要由碳骨架导带决定。金属的作用是不用外加掺杂即可提供载流子，并调节带隙。</li>
+<li>50% 填充的 p 型几乎不导电：价带顶是一条来自金属的很窄的能带。</li>
+<li>Na、Cs 填充后是金属，S 只有约 27 μV/K，不适合做热电。</li>
+<li>带隙 0.2–0.5 eV 在 300 K 约为 8–20 k<sub>B</sub>T，双极效应小；700 K 时 Ba 满填只有约 3 k<sub>B</sub>T，高温会受双极效应限制。</li>
+</ul>
+</div></section>
+
+<section class="band" id="laws"><div class="in">
+<h2>规律汇总</h2>
+<ol class="laws">
+<li><b>对称性陷阱：</b>放在高对称驻点的原子受力为零，力判据的优化不能说明稳定性；必须从偏心起点出发，必要时算 Hessian。</li>
+<li><b>内嵌稳定性 = 进笼得到的稳定化 − 离开块体的代价。</b>s 区由电离代价（ΣI + E<sub>coh</sub>）描述；过渡金属块体结合能太大，贴壁成键也抵消不了。</li>
+<li><b>D3 不是稳定性来源：</b>重碱金属、重碱土去掉 D3 后更稳定。</li>
+<li><b>拓扑选择性：</b>转移电子稳定 qHP 的笼间单键，对 qTP 的 [2+2] 环加成无作用；电子转移、网络稳定化、导电性三者同步。</li>
+<li><b>位置：</b>重碱土偏心，偏心量随离子增大而减小；网络几乎不改变金属位置。</li>
+<li><b>电子计数：</b>整数条能带填满处出现带隙（每笼 0、1、2 个电子）；带隙随填充率单调减小但不闭合；碱金属满填是金属。</li>
+<li><b>准一维电子：</b>qHP 导带沿 Γ–Y 是平带，输运强烈各向异性（n 型沿 x、p 型沿 y）。</li>
+<li><b>振动软硬由金属–笼壁成键决定，</b>不是由偏心决定：Ba、Cs、Na 软，Ca 硬。</li>
+<li><b>热电：</b>功率因子主要由碳骨架决定，金属主要提供载流子和调带隙；有隙的碱土填充优于金属性的碱金属填充。</li>
+<li><b>声学散射弱</b>（E<sub>1</sub> 0.3–0.8 eV），迁移率将由光学声子或其他散射机制限制。</li>
+</ol>
+</div></section>
+
+<section class="band" id="missing"><div class="in">
+<h2>还缺什么数据</h2>
+<p>按对论文结论的重要性排序。<span class="pri a">必须</span> 是"热电性能"这个结论成立所需；<span class="pri">重要</span> 补全规律；<span class="pri">可选</span> 只在审稿需要时做。</p>
+{table(['优先级', '缺少的数据', '为什么需要', '怎么算 / 状态'], [
+    ['<span class="pri a">必须</span>', '晶格热导 κ<sub>L</sub>', '没有 κ<sub>L</sub> 就没有 ZT；"金属摇荡散射声子"是论文核心假设，尚未验证', 'qHP、Ba、Ca、Cs@qHP：300–700 K AIMD → 机器学习力场 → phono3py 或 HNEMD。未开始'],
+    ['<span class="pri a">必须</span>', '完整声子谱（含金属的网络）', '动力学稳定性；现在只有"笼固定"的金属局部 Hessian', '与上一项同一套力场得到。未开始'],
+    ['<span class="pri a">必须</span>', '可信的弛豫时间 / 迁移率', 'ADP 只给上限；功率因子与 τ 成正比，目前只能用常数 τ 给范围', '极性光学声子 + 声学散射（如 AMSET），或由力场计算电声耦合。未开始'],
+    ['<span class="pri a">必须</span>', '集群上的 BoltzTraP2 + ADP 结果', '核对本报告的初步输运数值', '<code>inputs/transport_stage4_inputs/</code> 第 4 部分，无需新 VASP 计算。待运行'],
+    ['<span class="pri a">必须</span>', '有限温度稳定性', '证明网络和笼内金属在室温以上保持完整', 'AIMD 300–700 K（与 κ<sub>L</sub> 的 AIMD 共用）。未开始'],
+    ['<span class="pri">重要</span>', '25%、75% 填充', '填充率曲线现在只有 0/50/100% 三个点', '第四阶段 3 个 SCF 诊断单点（Ba 75%），找出发散原因后重跑。待运行'],
+    ['<span class="pri">重要</span>', 'Ca 50% 能带路径；Ca 沿 y +1% 静态', '确认 50% 的间接隙；补齐 Ca 沿 y 的 E<sub>1</sub>（现为 4 点）', '第四阶段第 1、2 部分。待运行'],
+    ['<span class="pri">重要</span>', 'Ba 沿 y 的 E<sub>1</sub>', '现有拟合 R² 0.4–0.8，不可用', '加密应变点（±0.25%、±0.75%）或改用带边能带序号跟踪 + 核电势参考。未安排'],
+    ['<span class="pri">重要</span>', '更密网格的 HSE', '现为 4×3×1（7 个 k 点），50% 与 100% 的带边位置可能受网格影响', '6×4×1 或 HSE 能带路径（只需 Ca/Ba 50%、100%）。未安排'],
+    ['<span class="pri">重要</span>', '电荷转移量（Bader）', '定量支持"电子计数"和"拓扑选择性"规律', '需带 AECCAR0/2 的 SCF（Ca、Sr、Ba、Na、Cs@qHP）。未运行'],
+    ['<span class="pri">重要</span>', 'Sr、K、Rb 的输运；含金属 qTP 的电子结构', '目前输运只覆盖 Ca、Sr、Ba、Na、Cs@qHP，qTP 只有无金属的', '按需要选 1–2 个体系补能带 + 密网格。未安排'],
+    ['<span class="pri">可选</span>', 'Na、Cs@qHP 的自旋极化 / +U', '半满平带，N(E<sub>F</sub>) 大，可能有磁性', '2 个自旋极化 SCF。低优先'],
+    ['<span class="pri">可选</span>', '笼外（exo）竞争位', '只在论证"能否合成"时需要', '每个金属每个网络 2 个计算。按当前目标不做'],
+    ['<span class="pri">可选</span>', '3d 失败网络、Y@qHP；Sr 径向扫描', '只为补全矩阵', '不会改变结论。低优先'],
+])}
+</div></section>
+
+<section class="band" id="files"><div class="in">
+<h2>文件位置</h2>
+{table(['内容', '位置'], [
+    ['全部计算（输入 + 输出）', '<code>calculations/&lt;轮次&gt;/calculations/</code>'],
+    ['计算索引', '<code>calculations/CALCULATION_INDEX.csv</code>，说明 <code>calculations/README.md</code>'],
+    ['各轮汇总表', '<code>calculations/&lt;轮次&gt;/data/</code>'],
+    ['各轮报告', '<code>calculations/&lt;轮次&gt;/report/</code>'],
+    ['单个小图（PDF + 600 dpi PNG）', '<code>figures/panels/</code>'],
+    ['作图数据', '<code>figures/data/&lt;小图&gt;.csv</code>'],
+    ['拼好的图', '<code>figures/combined/</code>'],
+    ['作图脚本', '<code>figures/make_figures.py</code>；本报告 <code>report/make_report.py</code>'],
+    ['待算的输入包', '<code>inputs/</code>（见 <code>inputs/README.md</code>）'],
+    ['项目状态与下一步', '<code>PROJECT_STATUS.md</code>'],
+], cls='')}
+</div></section>
+'''
+open(f'{HERE}/project_report.html', 'w').write(html)
+print('report/project_report.html', round(len(html) / 1e6, 2), 'MB')
