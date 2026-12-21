@@ -349,7 +349,13 @@ def band_panel(name, d, title):
         gap = cbm - vbm
         ax.set_title(f'{title}\nPBE gap {gap:.3f} eV' if gap > 0 else f'{title}\nmetal', loc='left', fontsize=6.5,
                      color=INK2)
-        return [dict(k_index=i, k_dist_invA=float(x[i]), band=b + 1, E_minus_ref_eV=round(float(y[i, b]), 5))
+        tick = {}
+        for t, l in zip(ticks, labs):
+            tick[int(np.argmin(np.abs(x - t)))] = l
+        refname = 'VBM' if cbm > vbm else 'E_F'
+        return [dict(k_index=i, k_dist_invA=float(x[i]), k_label=tick.get(i, ''), band=b + 1,
+                     occupied=b < nocc, E_minus_ref_eV=round(float(y[i, b]), 5), energy_reference=refname,
+                     pbe_gap_eV=round(float(max(gap, 0.0)), 4))
                 for b in range(max(0, nocc - 8), min(e.shape[1], nocc + 8)) for i in range(len(x))]
     return p
 
@@ -447,7 +453,9 @@ def transport_panel(name, side, comp, qty, ylab, xlab, legend=False, note=False)
             x, y = btp_series(key, side, comp, qty)
             y = np.abs(y) if qty == 'S' else y
             ax.plot(x, y, color=col, ls=ls, lw=1.1, label=lab)
-            rows += [dict(system=key, carrier=side, component=comp, n2D_cm2=a, value=b) for a, b in zip(x, y)]
+            unit = 'uV/K (absolute value)' if qty == 'S' else 'uW cm^-1 K^-2 (tau = 1e-14 s, t_eff = 7 A)'
+            rows += [dict(system=key, carrier=side, component=comp, T_K=T0, n2D_cm2=a, quantity=qty, value=b, unit=unit)
+                     for a, b in zip(x, y)]
         ax.set_xscale('log'); ax.set_xlim(1e11, 1e14); ax.set_ylabel(ylab); ax.set_xlabel(xlab)
         if qty == 'S':
             ax.set_ylim(0, 700)
