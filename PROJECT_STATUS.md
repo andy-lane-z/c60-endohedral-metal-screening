@@ -401,8 +401,8 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 
 **第 1 步（电子筛选）：**
 1. 第四阶段的集群 BoltzTraP2 + ADP（核对初步结果）。
-2. **含金属的 qTP：** Ca、Sr、Ba@qTP 满填的 SCF + 能带 + 密网格（无金属 qTP 的 S 和 p 型 PF 是所有体系中最高的，但含金属 qTP 从未算过）。
-3. **50% 无序：** Ba 的 2×1 超胞（4 笼 2 金属）两种排列，看带隙是否保留（n 型最佳路线依赖它）。
+2. **含金属的 qTP：** Ca、Sr、Ba@qTP 满填的 SCF + 能带 + 密网格 + HSE（无金属 qTP 的 S 和 p 型 PF 是所有体系中最高的，但含金属 qTP 从未算过）。**输入已生成：`inputs/electronic_screening_inputs/A_*`（3 个文件夹）。**
+3. **50% 金属排列：** 2×1/1×2 超胞内除有序外只有两种不同排列（之字链 2/6、双排 4/6 满近邻；碳骨架有 x、y 镜面），看带隙是否保留并得到排列能差（n 型最佳路线依赖它）。**输入已生成：`inputs/electronic_screening_inputs/B_*`（2 个文件夹）。**
 4. 25%、75% 填充（第四阶段诊断后重跑），检验"填充率 = 刚性能带掺杂"。
 
 筛选标准：HSE 隙 ≥ 0.2 eV；靠填充能达到的载流子浓度下 PF 不低于无金属 qHP；结构稳定。目前最可能入选 Ba@qHP（≈ 54% n 型）和 Ca@qHP（≈ 95% p 型）；
@@ -452,6 +452,7 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 | 第 5 轮结果（HSE、ADP、填充率） | `calculations/round5_2026-12-18/`；50% 密网格 vasprun.xml 在 Release `round5-2026-12-18` |
 | 第 6 轮结果（HSE、ADP、Ba 50% 能带） | `calculations/round6_2026-12-21/` |
 | 输运第四阶段输入、ADP 结果、批处理脚本 | `inputs/transport_stage4_inputs/` |
+| 电子筛选输入（含金属 qTP、50% 排列） | `inputs/electronic_screening_inputs/`（生成脚本 `make_screening.py`） |
 | 输运第三阶段输入 | `inputs/transport_stage3_inputs/`（生成脚本 `make_stage3.py`；修正后的 ADP / BoltzTraP2 脚本也在其中） |
 | 初步输运（BoltzTraP2 + 剪刀） | `calculations/transport_prelim_2026-12-21/`（转换脚本 `inputs/transport_stage4_inputs/scripts/eigenval_to_gene.py`） |
 | 论文图 | `figures/`（脚本 `make_figures.py`；单个小图 `panels/`，作图数据 `data/`，拼好的图 `combined/`） |
@@ -477,3 +478,4 @@ POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列
 | 2026-12-21 | 本地初步输运：9 个体系的 BoltzTraP2（HSE 剪刀，常数 τ）；Ba@qHP n 型 PF/τ 最高；n 型沿 x、p 型沿 y；碱金属填充不适合；论文图 6–8 |
 | 2026-12-21 | 仓库重新整理：全部计算移入 `calculations/`（附 309 个计算的索引 `CALCULATION_INDEX.csv`），输入包移入 `inputs/`；图改为每个小图单独输出（`figures/panels/`、`figures/data/`），新增能带图（图 6）和方法图（图 1）；HTML 总报告 `report/project_report.html` |
 | 2026-12-21 | 填充率分析（4.9）：结合能与填充率无关；最佳掺杂对应 ≈ 54%（n）/ ≈ 95%（p）填充，满填 n 型峰值靠填充达不到。下一步改为"先电子筛选、再算 κ_L" |
+| 2026-12-21 | 生成电子筛选输入包 `inputs/electronic_screening_inputs/`：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格、HSE）+ Ba@qHP 50% 两种超胞排列（弛豫、SCF、DOS），共 5 个提交文件夹 |
