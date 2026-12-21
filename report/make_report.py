@@ -149,7 +149,7 @@ for key, lab in SYS:
 # ---------------------------------------------------------------- page
 NAV = [('summary', '结论'), ('method', '方法'), ('data', '数据'), ('trap', '对称性陷阱'), ('stability', '稳定性'),
        ('rules', '稳定性规律'), ('poly', '聚合'), ('position', '金属位置'), ('electronic', '电子结构'), ('vib', '振动'),
-       ('transport', '输运'), ('laws', '规律汇总'), ('missing', '缺少的数据'), ('files', '文件')]
+       ('transport', '输运'), ('filling', '填充率'), ('laws', '规律汇总'), ('missing', '缺少的数据'), ('files', '文件')]
 html = f'''<title>内嵌金属 C60 网络报告</title>
 <meta name="claude:search" content="计算材料研究的总报告：30 种金属内嵌于 C60 笼并组装为二维 qHP、qTP 网络的第一性原理结果。按章节给出方法、稳定性、电子结构、振动和初步热电输运的数据表与论文图，并列出规律和尚缺的数据。白色背景，图带细边框。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -207,7 +207,7 @@ ol.laws li{{margin-bottom:10px}}
 <div class="kpi"><div class="v">8 / 30</div><div class="l">种金属在 qHP 中相对块体金属稳定（全为 s 区）</div></div>
 <div class="kpi"><div class="v">−1.60 eV</div><div class="l">最稳定：Ba@qHP（每个金属）</div></div>
 <div class="kpi"><div class="v">0.20–1.47</div><div class="l">eV，HSE06 带隙；填充率从 100% 降到 0% 时增大</div></div>
-<div class="kpi"><div class="v">≈ 17</div><div class="l">μW cm⁻¹ K⁻²，Ba@qHP n 型 PF（初步，τ = 10⁻¹⁴ s）</div></div>
+<div class="kpi"><div class="v">≈ 15</div><div class="l">μW cm⁻¹ K⁻²，Ba/Ca@qHP 约 54% 填充时的 n 型 PF（初步，τ = 10⁻¹⁴ s）</div></div>
 </div>
 {figure('fig2_binding_energy_series', '图 2　30 种金属在孤立 C<sub>60</sub>、qHP、qTP 网络中相对块体金属的结合能（每个金属，PBE+D3）。负值为稳定。只有碱金属和重碱土（Ca、Sr、Ba）为负；Be、Mg 和全部 3d、4d 金属为正。')}
 <nav class="scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in NAV)}</nav>
@@ -222,6 +222,7 @@ ol.laws li{{margin-bottom:10px}}
 <li><b>转移电子有拓扑选择性：</b>碱土金属使 qHP 聚合有利 1.1–1.4 eV/2 笼，对 qTP 几乎无影响。</li>
 <li><b>带隙由电子计数决定：</b>每笼 0、1、2 个电子（0%、50%、100% 碱土填充）都有隙，HSE06 下 1.47、0.38–0.51、0.20–0.33 eV；碱金属满填（每笼 1 个电子）是金属。</li>
 <li><b>输运是准一维、各向异性的：</b>qHP 导带沿 Γ–Y 是平带，n 型沿 x、p 型沿 y；金属填充对功率因子提升有限（10–40%），作用主要是提供载流子和调节带隙。</li>
+<li><b>填充率就是掺杂手段：</b>每个金属的结合能与填充率无关（50% 与 100% 相差 &lt; 6 meV），填充率可以连续调节。最佳载流子浓度约 10<sup>13</sup> cm<sup>−2</sup>，相当于碱土填充 ≈ 54%（n 型，PF ≈ 15）或 ≈ 95%（p 型，Ca 的 PF ≈ 12）。</li>
 <li><b>还不能下"好热电材料"的结论：</b>缺晶格热导、可信的弛豫时间和有限温度稳定性（见"缺少的数据"）。</li>
 </ol>
 </div></section>
@@ -330,6 +331,24 @@ qHP 的最低导带沿 Γ–Y 几乎是平带（整段起伏 16 meV），电子�
 </ul>
 </div></section>
 
+<section class="band" id="filling"><div class="in">
+<h2>填充率：稳定性与掺杂</h2>
+<p><b>稳定性。</b>用已有计算（设置完全相同）比较 50% 与 100% 填充的每个金属结合能：Ca −0.951 / −0.949 eV，Ba −1.596 / −1.601 eV；
+E(50%) − [E(0%) + E(100%)]/2 = −0.002（Ca）、+0.006 eV/胞（Ba）。金属之间几乎没有相互作用，既不倾向于聚集成"满笼区 + 空笼区"，也不倾向于有序排列。
+所以填充率由合成条件决定、可以连续调节；有限温度下金属会随机分布在笼中。25%、75% 因 SCF 发散还没有数据，碱金属和 Sr 的部分填充没有算。</p>
+<p><b>掺杂。</b>碱土每个金属给 2 个电子，qHP 每胞 2 个笼，所以每胞电子数 = 4 × 填充率。BoltzTraP2 的载流子浓度轴（刚性能带）就是填充率偏离 0%、50%、100% 的量：
+1 e/胞 ≈ 6.9×10<sup>13</sup> cm<sup>−2</sup>。下表把各功率因子峰值换算成所需填充率：</p>
+{table(['出发态', '载流子', '峰值 PF', '所需填充率', '靠填充能否达到'], [
+    ['qHP 0%', 'n（x）', '12.5', '≈ 9%', '能'],
+    ['qHP 0%', 'p（y）', '14.8', '−2%', '不能（需要受主）'],
+    ['Ca / Ba 50%', 'n（x）', '14.7 / 15.1', '≈ 54%', '<b class="ok">能</b>'],
+    ['Ca / Ba 50%', 'p（y）', '≈ 0', '≈ 46%', '能，但不导电'],
+    ['Ca / Sr / Ba 100%', 'p（y）', '12.0 / 8.3 / 7.6', '≈ 95%', '<b class="ok">能</b>（也可用 Cs 替换部分 Ba）'],
+    ['Ca / Sr / Ba 100%', 'n（x）', '13.4 / 14.8 / 17.2', '≈ 104–106%', '不能（每笼最多一个金属；需栅压或三价掺杂）'],
+])}
+<p class="mute">PF 单位 μW cm⁻¹ K⁻²（300 K，τ = 10⁻¹⁴ s）。刚性能带近似：多出来的金属被当成只提供电子、不改变能带；50% 时假定金属有序（一满一空），随机分布是否保留带隙尚未计算。</p>
+</div></section>
+
 <section class="band" id="laws"><div class="in">
 <h2>规律汇总</h2>
 <ol class="laws">
@@ -348,19 +367,20 @@ qHP 的最低导带沿 Γ–Y 几乎是平带（整段起伏 16 meV），电子�
 
 <section class="band" id="missing"><div class="in">
 <h2>还缺什么数据</h2>
-<p>按对论文结论的重要性排序。<span class="pri a">必须</span> 是"热电性能"这个结论成立所需；<span class="pri">重要</span> 补全规律；<span class="pri">可选</span> 只在审稿需要时做。</p>
+<p>先用电子输运筛选（第 1 步），只给电子性能好的体系算晶格热导（第 2 步）。<span class="pri">重要</span> 补全规律；<span class="pri">可选</span> 只在审稿需要时做。结构稳定性部分失败的计算（3d 网络 25 个、Pd 高自旋 1 个、原 32 金属筛选 6 个、pilot 05）<b>不需要重算</b>：都是已排除的过渡金属或已被替代的旧计算。</p>
 {table(['优先级', '缺少的数据', '为什么需要', '怎么算 / 状态'], [
-    ['<span class="pri a">必须</span>', '晶格热导 κ<sub>L</sub>', '没有 κ<sub>L</sub> 就没有 ZT；"金属摇荡散射声子"是论文核心假设，尚未验证', 'qHP、Ba、Ca、Cs@qHP：300–700 K AIMD → 机器学习力场 → phono3py 或 HNEMD。未开始'],
-    ['<span class="pri a">必须</span>', '完整声子谱（含金属的网络）', '动力学稳定性；现在只有"笼固定"的金属局部 Hessian', '与上一项同一套力场得到。未开始'],
-    ['<span class="pri a">必须</span>', '可信的弛豫时间 / 迁移率', 'ADP 只给上限；功率因子与 τ 成正比，目前只能用常数 τ 给范围', '极性光学声子 + 声学散射（如 AMSET），或由力场计算电声耦合。未开始'],
-    ['<span class="pri a">必须</span>', '集群上的 BoltzTraP2 + ADP 结果', '核对本报告的初步输运数值', '<code>inputs/transport_stage4_inputs/</code> 第 4 部分，无需新 VASP 计算。待运行'],
-    ['<span class="pri a">必须</span>', '有限温度稳定性', '证明网络和笼内金属在室温以上保持完整', 'AIMD 300–700 K（与 κ<sub>L</sub> 的 AIMD 共用）。未开始'],
-    ['<span class="pri">重要</span>', '25%、75% 填充', '填充率曲线现在只有 0/50/100% 三个点', '第四阶段 3 个 SCF 诊断单点（Ba 75%），找出发散原因后重跑。待运行'],
+    ['<span class="pri a">第 1 步</span>', '集群上的 BoltzTraP2 + ADP 结果', '核对本报告的初步输运数值，给出带 ADP τ 的绝对值', '<code>inputs/transport_stage4_inputs/</code> 第 4 部分，无需新 VASP 计算。待运行'],
+    ['<span class="pri a">第 1 步</span>', '含金属 qTP 的电子结构与输运', 'Ca、Sr、Ba 在 qTP 中也稳定（−0.17 到 −0.99 eV），无金属 qTP 的 S 和 p 型 PF 是所有体系中最高的，但含金属 qTP 的能带从未算过', 'Ca、Sr、Ba@qTP 满填：SCF + 能带 + 密网格（9 个），最好的一个加 HSE。未安排'],
+    ['<span class="pri a">第 1 步</span>', '50% 填充时金属无序是否保留带隙', 'n 型最佳路线（≈ 54% 填充）依赖 50% 的带隙；计算中金属是有序的（一满一空）', '2×1 超胞（4 个笼、2 个金属）的两种排列，各一个 SCF + DOS（Ba）。未安排'],
+    ['<span class="pri a">第 1 步</span>', '25%、75% 填充', '检验"填充率 = 刚性能带掺杂"的假设；补全填充率曲线', '第四阶段 3 个 SCF 诊断单点（Ba 75%），找出发散原因后重跑。待运行'],
+    ['<span class="pri a">第 2 步</span>', '晶格热导 κ<sub>L</sub>（只算第 1 步选出的体系）', '没有 κ<sub>L</sub> 就没有 ZT；只给电子性能好的体系算，另加无金属 qHP 作为对照（判断金属是否降低 κ<sub>L</sub> 必须有对照）', '预计 Ba@qHP（或 Ca）+ 无金属 qHP：AIMD → 机器学习力场 → phono3py / HNEMD。一个 Ba–C 力场可同时覆盖 0/50/100% 填充'],
+    ['<span class="pri a">第 2 步</span>', '完整声子谱与有限温度稳定性', '动力学稳定性；网络和金属在室温以上保持完整', '与上一项同一套 AIMD / 力场'],
+    ['<span class="pri a">第 2 步</span>', '可信的弛豫时间', 'ADP 只给上限；功率因子与 τ 成正比', '只对选出的体系做极性光学声子散射（如 AMSET）'],
     ['<span class="pri">重要</span>', 'Ca 50% 能带路径；Ca 沿 y +1% 静态', '确认 50% 的间接隙；补齐 Ca 沿 y 的 E<sub>1</sub>（现为 4 点）', '第四阶段第 1、2 部分。待运行'],
     ['<span class="pri">重要</span>', 'Ba 沿 y 的 E<sub>1</sub>', '现有拟合 R² 0.4–0.8，不可用', '加密应变点（±0.25%、±0.75%）或改用带边能带序号跟踪 + 核电势参考。未安排'],
     ['<span class="pri">重要</span>', '更密网格的 HSE', '现为 4×3×1（7 个 k 点），50% 与 100% 的带边位置可能受网格影响', '6×4×1 或 HSE 能带路径（只需 Ca/Ba 50%、100%）。未安排'],
     ['<span class="pri">重要</span>', '电荷转移量（Bader）', '定量支持"电子计数"和"拓扑选择性"规律', '需带 AECCAR0/2 的 SCF（Ca、Sr、Ba、Na、Cs@qHP）。未运行'],
-    ['<span class="pri">重要</span>', 'Sr、K、Rb 的输运；含金属 qTP 的电子结构', '目前输运只覆盖 Ca、Sr、Ba、Na、Cs@qHP，qTP 只有无金属的', '按需要选 1–2 个体系补能带 + 密网格。未安排'],
+    ['<span class="pri">可选</span>', 'K、Rb、Li@qHP 的电子结构', '按电子计数（每胞 2 个电子）应与 Na、Cs 一样是金属，S 小', '各 1 个 SCF + DOS 确认即可。低优先'],
     ['<span class="pri">可选</span>', 'Na、Cs@qHP 的自旋极化 / +U', '半满平带，N(E<sub>F</sub>) 大，可能有磁性', '2 个自旋极化 SCF。低优先'],
     ['<span class="pri">可选</span>', '笼外（exo）竞争位', '只在论证"能否合成"时需要', '每个金属每个网络 2 个计算。按当前目标不做'],
     ['<span class="pri">可选</span>', '3d 失败网络、Y@qHP；Sr 径向扫描', '只为补全矩阵', '不会改变结论。低优先'],
