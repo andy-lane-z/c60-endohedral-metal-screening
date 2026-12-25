@@ -620,9 +620,10 @@ def p10c(fig, spec):
     return rows
 
 
-# ---------------------------------------------------------------- Fig. S1 ADP strain fits (C core-potential ref.)
+# ---------------------------------------------------------------- Fig. S1 strain fits (vacuum reference: mean of the two sides)
 def adp_points(M):
-    pts = []
+    """band edges at the k points of the unstrained edges, relative to the mean of the two vacuum levels (as in run_dpt.py)"""
+    pts, edge = [], None
     late = {'y_p1.0pct': f'{R7}/calculations/stage4/Ca_qHP_adp_strain_y_p1.0pct_static'} if M == 'Ca' else {}   # round 7
     for d in sorted(glob.glob(f'{R6}/calculations/adp_strain/{M}_qHP/*/2_static')):
         tag = d.split('/')[-2]; d = late.get(tag, d)
@@ -636,10 +637,12 @@ def adp_points(M):
                 i += 1
             i += 1; e.append([float(L[i + j].split()[1]) for j in range(nb)]); i += nb
         e = np.array(e); nocc = nel // 2; t = text(f'{d}/OUTCAR.gz')
-        blk = t[t.rfind('average (electrostatic) potential at core'):][:40000].split('\n \n')[0]
-        core = np.mean([float(x) for _, x in re.findall(r'\s+(\d+)\s+(-?\d+\.\d+)', blk)][:120])
+        vac = np.mean([float(x) for x in re.findall(r'vacuum level on the upper side and lower side of the slab\s+(\S+)\s+(\S+)', t)[-1]])
+        if edge is None:
+            assert tag == 'eps_0'                      # sorted first
+            edge = e[:, nocc - 1].argmax(), e[:, nocc].argmin()
         Etot = float(re.findall(r'energy\(sigma->0\) =\s*(-?\d+\.\d+)', t)[-1])
-        pts.append((tag, eps, Etot, e[:, nocc - 1].max() - core, e[:, nocc].min() - core))
+        pts.append((tag, eps, Etot, e[edge[0], nocc - 1] - vac, e[edge[1], nocc] - vac))
     return pts
 
 
@@ -672,7 +675,7 @@ def adp_panel(name, M, dr, what):
                 ax.plot(x, y, mk, color=METAL[M][0], ms=4, mfc='white' if k == 3 else METAL[M][0], mew=0.8,
                         label=f'{lab}: E$_1$ = {c[0]:+.2f} eV, R$^2$ = {R2:.2f}')
                 ys.append(y)
-            ax.set_ylabel('Δ(E$_{\\rm edge}$ − V$_{\\rm core}$) (meV)')
+            ax.set_ylabel('Δ(E$_{\\rm edge}$ − E$_{\\rm vac}$) (meV)')
             ax.legend(frameon=False, fontsize=5.3, loc='upper center', bbox_to_anchor=(0.5, 1.34), handletextpad=0.2)
             rows = [dict(strain_pct=a, dVB_meV=b, dCB_meV=cc) for a, b, cc in zip(x, ys[0], ys[1])]
         ax.set_xlabel(f'Strain ε$_{dr}$ (%)'); ax.set_xticks([-1, 0, 1]); ax.axhline(0, color=GRID, lw=0.5, zorder=0)
