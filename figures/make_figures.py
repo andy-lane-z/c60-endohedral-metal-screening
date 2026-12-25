@@ -19,9 +19,10 @@ from matplotlib.lines import Line2D
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = os.path.join(ROOT, 'calculations')
-R0, PIL, R3A, R3B, R4, R5, R6, TP = (f'{C}/{d}' for d in (
+R0, PIL, R3A, R3B, R4, R5, R6, R7, TS = (f'{C}/{d}' for d in (
     'round0_centre_start_32metals_2026-10', 'pilot_2026-11-18', 'round3a_2026-11-23', 'round3b_2026-12-04',
-    'round4_2026-12-14', 'round5_2026-12-18', 'round6_2026-12-21', 'transport_prelim_2026-12-21'))
+    'round4_2026-12-14', 'round5_2026-12-18', 'round6_2026-12-21', 'round7_2026-12-25',
+    'transport_screening_2026-12-25'))
 for sub in ('panels', 'data', 'combined'):
     os.makedirs(f'{HERE}/{sub}', exist_ok=True)
 
@@ -317,7 +318,14 @@ BANDS = [('fig6a_bands_qHP_pristine', f'{R4}/calculations/transport_stage1/qHP_p
          ('fig6d_bands_Ca_qHP', f'{R4}/calculations/transport_stage1/Ca_qHP/2_bands', 'Ca@qHP (100 %)'),
          ('fig6e_bands_Ba_qHP', f'{R4}/calculations/transport_stage1/Ba_qHP/2_bands', 'Ba@qHP (100 %)'),
          ('fig6f_bands_Ba_qHP_50pct', f'{R6}/calculations/bands/Ba_qHP_50pct', 'Ba@qHP (50 %)'),
-         ('fig6c_bands_Na_qHP', f'{R4}/calculations/transport_stage1/Na_qHP/2_bands', 'Na@qHP (100 %)')]
+         ('fig6c_bands_Na_qHP', f'{R4}/calculations/transport_stage1/Na_qHP/2_bands', 'Na@qHP (100 %)'),
+         ('fig6g_bands_Ca_qHP_50pct', f'{R7}/calculations/stage4/Ca_qHP_50pct_bands', 'Ca@qHP (50 %)'),
+         ('fig6h_bands_Ca_qTP2', f'{R7}/calculations/electronic/A_qTP2_Ca_full_filling/2_bands', 'Ca@qTP (100 %)'),
+         ('fig6i_bands_Sr_qTP2', f'{R7}/calculations/electronic/A_qTP2_Sr_full_filling/2_bands', 'Sr@qTP (100 %)'),
+         ('figS2_bands_Ba_qTP2', f'{R7}/calculations/electronic/A_qTP2_Ba_full_filling/2_bands', 'Ba@qTP (100 %)')]
+
+
+SEMIMETAL = {'figS2_bands_Ba_qTP2'}       # bands overlap in PBE only; 0.14 eV gap with HSE06
 
 
 def band_panel(name, d, title):
@@ -347,7 +355,7 @@ def band_panel(name, d, title):
         ax.set_xticks(ticks); ax.set_xticklabels(labs); ax.set_xlim(0, x[-1]); ax.set_ylim(-1.5, 1.5)
         ax.set_ylabel(reflab)
         gap = cbm - vbm
-        ax.set_title(f'{title}\nPBE gap {gap:.3f} eV' if gap > 0 else f'{title}\nmetal', loc='left', fontsize=6.5,
+        ax.set_title(f'{title}\nPBE gap {gap:.3f} eV' if gap > 0 else f'{title}\n{"semimetal (PBE)" if name in SEMIMETAL else "metal"}', loc='left', fontsize=6.5,
                      color=INK2)
         tick = {}
         for t, l in zip(ticks, labs):
@@ -391,7 +399,7 @@ def p7a(fig, spec):
             rows += [dict(system=f'{m}@qHP', method=meth, filling_pct=f, gap_eV=g) for f, g in pts]
     ax.set_xticks([0, 50, 100])
     ax.set_xticklabels(['0 %\n(0 e$^-$/cage)', '50 %\n(1 e$^-$/cage)', '100 %\n(2 e$^-$/cage)'])
-    ax.set_xlim(-8, 108); ax.set_ylim(0, 1.6)
+    ax.set_xlim(-8, 108); ax.set_ylim(-0.04, 1.6)
     ax.set_xlabel('Cage filling (alkaline-earth metal)'); ax.set_ylabel('Band gap (eV)')
     h = [Line2D([], [], color=PRIST, marker='D', ls='none', ms=4.5, label='qHP (no metal)')]
     h += [Line2D([], [], color=METAL[m][0], marker=METAL[m][1], ls='none', ms=4.5, label=f'{m}@qHP')
@@ -427,15 +435,56 @@ def p7b(fig, spec):
     return rows
 
 
-# ---------------------------------------------------------------- Fig. 8 Seebeck and power factor (preliminary)
+@panel('fig7c_gap_by_network', (W1 * 0.8, 2.5))
+def p7c(fig, spec):
+    ax = fig.add_subplot(spec); G = {}
+    for r in csv.DictReader(open(f'{R6}/data/gap_comparison.csv')):       # qHP: same values as fig7a
+        if r['status'].startswith('valid') and r['method'] in ('PBE dense', 'HSE06') and r['filling_pct'] in ('0', '100'):
+            m = 'none' if r['filling_pct'] == '0' else r['system'].split('_')[0]
+            G[('qHP', m, r['method'][:3])] = float(r['gap'])
+    for r in csv.DictReader(open(f'{TS}/data/scissors.csv')):
+        if r['system'].endswith('qTP2') or r['system'] == 'qTP2_pristine':
+            m = 'none' if r['system'] == 'qTP2_pristine' else r['system'].split('_')[0]
+            G[('qTP2', m, 'HSE')], G[('qTP2', m, 'PBE')] = float(r['gap_HSE_mesh_eV']), float(r['gap_PBE_dense_eV'])
+    ms = ['none', 'Ca', 'Sr', 'Ba']; rows = []
+    ax.axhline(0, color=INK2, lw=0.5)
+    ax.axhline(0.2, color=INK2, lw=0.7, ls=':')
+    ax.text(-0.42, 0.215, '0.2 eV', fontsize=6, color=INK2, va='bottom')
+    for h, dx in (('qHP', -0.13), ('qTP2', 0.13)):
+        col, mk, lab = HOST[h]
+        for i, m in enumerate(ms):
+            a, b = G[(h, m, 'PBE')], G[(h, m, 'HSE')]
+            ax.plot([i + dx] * 2, [a, b], color=col, lw=0.8, alpha=0.5, zorder=2)
+            ax.plot(i + dx, b, marker=mk, ms=4.8, color=col, mec=col, zorder=3)
+            ax.plot(i + dx, a, marker=mk, ms=4.8, mfc='white', mec=col, mew=0.9, zorder=3)
+            rows += [dict(host=h, metal=m, filling_pct=0 if m == 'none' else 100, method=q, gap_eV=round(G[(h, m, q[:3])], 4))
+                     for q in ('HSE06', 'PBE')]
+    ax.set_xticks(range(4)); ax.set_xticklabels(['no\nmetal', 'Ca\n100 %', 'Sr\n100 %', 'Ba\n100 %'])
+    ax.set_xlim(-0.5, 3.5); ax.set_ylim(-0.2, 1.65); ax.set_ylabel('Band gap (eV)')
+    ax.legend(handles=[Line2D([], [], color=HOST[h][0], marker=HOST[h][1], ls='none', ms=4.5, label=HOST[h][2]) for h in ('qHP', 'qTP2')]
+              + [Line2D([], [], color=INK2, marker='o', ls='none', ms=4, label='HSE06'),
+                 Line2D([], [], color=INK2, marker='o', mfc='white', ls='none', ms=4, label='PBE')],
+              frameon=False, loc='upper right', handletextpad=0.2)
+    grid(ax)
+    return rows
+
+
+# ---------------------------------------------------------------- Fig. 8 Seebeck and power factor
 TAU, T0 = 1e-14, 300.0
 SER = [('qHP_pristine', 'qHP (no metal)', PRIST, '-'), ('Ca_qHP', 'Ca@qHP 100 %', METAL['Ca'][0], '-'),
        ('Ba_qHP', 'Ba@qHP 100 %', METAL['Ba'][0], '-'), ('Ca_qHP_50pct', 'Ca@qHP 50 %', METAL['Ca'][0], '--'),
        ('Ba_qHP_50pct', 'Ba@qHP 50 %', METAL['Ba'][0], '--')]
+SERT = [('qTP2_pristine', 'qTP (no metal)', PRIST, '-'), ('Ca_qTP2', 'Ca@qTP 100 %', METAL['Ca'][0], '-'),
+        ('Sr_qTP2', 'Sr@qTP 100 %', METAL['Sr'][0], '-')]
+
+
+def btp_rows(key, T=T0):
+    """BoltzTraP2 rows at one temperature (HSE scissor from equal k points; run_screening.py, 'rigid')"""
+    return [r for r in csv.DictReader(text(f'{TS}/btp2/btp2_{key}_rigid.csv.gz').splitlines()) if float(r['T']) == T]
 
 
 def btp_series(key, side, comp, qty):
-    R = [r for r in csv.DictReader(open(f'{TP}/btp2/btp2_{key}.csv')) if float(r['T']) == T0]
+    R = btp_rows(key)
     n = np.array([float(r['n2D_cm2']) for r in R]); m = (n > 0) if side == 'n' else (n < 0)
     col = f'S_{comp}_uVK' if qty == 'S' else f'PF_teff_{comp}_per_tau'
     v = np.array([float(r[col]) for r in R])[m]; nn = np.abs(n[m]); o = np.argsort(nn); nn, v = nn[o], v[o]
@@ -445,11 +494,11 @@ def btp_series(key, side, comp, qty):
     return nn[w], v[w]
 
 
-def transport_panel(name, side, comp, qty, ylab, xlab, legend=False, note=False):
+def transport_panel(name, side, comp, qty, ylab, xlab, legend=False, note=False, series=SER):
     @panel(name, (W1 * 0.75, 2.4))
     def p(fig, spec):
         ax = fig.add_subplot(spec); rows = []
-        for key, lab, col, ls in SER:
+        for key, lab, col, ls in series:
             x, y = btp_series(key, side, comp, qty)
             y = np.abs(y) if qty == 'S' else y
             ax.plot(x, y, color=col, ls=ls, lw=1.1, label=lab)
@@ -460,7 +509,7 @@ def transport_panel(name, side, comp, qty, ylab, xlab, legend=False, note=False)
         if qty == 'S':
             ax.set_ylim(0, 700)
         else:
-            ax.set_ylim(0, 18)
+            ax.set_ylim(0, 30)      # same scale in all power-factor panels
         if legend:
             ax.legend(frameon=False, loc='upper right', fontsize=6)
         if note:
@@ -477,6 +526,12 @@ transport_panel('fig8b_power_factor_n_xx', 'n', 'xx', 'PF', 'PF$_{xx}$ (μW cm$^
                 'Electron density (cm$^{-2}$)', note=True)
 transport_panel('fig8c_power_factor_p_yy', 'p', 'yy', 'PF', 'PF$_{yy}$ (μW cm$^{-1}$ K$^{-2}$), p type',
                 'Hole density (cm$^{-2}$)')
+transport_panel('fig8d_seebeck_p_yy_qTP2', 'p', 'yy', 'S', '|S$_{yy}$| (μV K$^{-1}$), p type', 'Hole density (cm$^{-2}$)',
+                legend=True, series=SERT)
+transport_panel('fig8e_power_factor_p_yy_qTP2', 'p', 'yy', 'PF', 'PF$_{yy}$ (μW cm$^{-1}$ K$^{-2}$), p type',
+                'Hole density (cm$^{-2}$)', series=SERT)
+transport_panel('fig8f_power_factor_n_yy_qTP2', 'n', 'yy', 'PF', 'PF$_{yy}$ (μW cm$^{-1}$ K$^{-2}$), n type',
+                'Electron density (cm$^{-2}$)', series=SERT)
 
 
 # ---------------------------------------------------------------- Fig. 9 metal vibrational modes (rattling)
@@ -498,13 +553,81 @@ def p9(fig, spec):
     return rows
 
 
+# ---------------------------------------------------------------- Fig. 10 filling as doping
+# (system, metal, filling of the calculated cell in %, electrons per cell at 100 % filling)
+PARENT = {'qHP': [('qHP_pristine', None, 0, 4), ('Ca_qHP_50pct', 'Ca', 50, 4), ('Ba_qHP_50pct', 'Ba', 50, 4),
+                  ('Ca_qHP', 'Ca', 100, 4), ('Ba_qHP', 'Ba', 100, 4)],
+          'qTP2': [('qTP2_pristine', None, 0, 2), ('Ca_qTP2', 'Ca', 100, 2), ('Sr_qTP2', 'Sr', 100, 2)]}
+REACH = 15          # rigid band is followed this far (% filling) from each calculated cell
+
+
+def filling_panel(name, host, labels):
+    """300 K power factor against filling; the direction (xx or yy) is the better one of each branch"""
+    @panel(name, (W1 * 0.78, 2.4))
+    def p(fig, spec):
+        ax = fig.add_subplot(spec); rows = []
+        for key, m, x0, ne in PARENT[host]:
+            col = METAL[m][0] if m else PRIST
+            for car, sg in (('n', 1), ('p', -1)):       # more metal = electrons, less metal = holes
+                cand = {}
+                for r in btp_rows(key):
+                    x = x0 + 100 * float(r['dn_e_per_cell']) / ne
+                    if 0 < sg * (x - x0) <= REACH and 0 <= x <= 100:
+                        for c in ('xx', 'yy'):
+                            if sg * float(r[f'S_{c}_uVK']) < 0:         # S has the sign of the majority carrier
+                                cand.setdefault(c, []).append((x, float(r[f'PF_teff_{c}_per_tau']) * TAU * 1e4))
+                if not cand:
+                    continue
+                c = max(cand, key=lambda k: max(b for _, b in cand[k])); pts = sorted(cand[c])     # one direction per branch
+                ax.plot(*zip(*pts), color=col, lw=1.2, zorder=3)
+                rows += [dict(host=host, metal=m or 'none', calculated_filling_pct=x0, carrier=car, direction=c, filling_pct=round(a, 3),
+                              PF_uW_cmK2=round(b, 4)) for a, b in pts]
+        for x0 in sorted({q[2] for q in PARENT[host]}):
+            ax.plot(x0, 0, marker='^', ms=4, color=INK2, clip_on=False, zorder=4)
+        for x, y, s, ha in labels:
+            ax.text(x, y, s, fontsize=6, ha=ha, va='bottom', color=INK)
+        ax.set_xlim(-2, 102); ax.set_ylim(0, 30); ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_xlabel(f'Cage filling, {HOST[host][2]} (%)'); ax.set_ylabel('PF, best direction (μW cm$^{-1}$ K$^{-2}$)')
+        grid(ax)
+        return rows
+    return p
+
+
+filling_panel('fig10a_power_factor_vs_filling_qHP', 'qHP', [(2, 13.2, 'no metal\n(n)', 'left'), (55, 15.8, 'Ca, Ba\n(n)', 'center'),
+              (94, 12.6, 'Ca (p)', 'center'), (83, 3.6, 'Ba (p)', 'right')])
+filling_panel('fig10b_power_factor_vs_filling_qTP2', 'qTP2', [(6, 21.4, 'no metal\n(n)', 'left'), (93, 27.4, 'Sr (p)', 'center'),
+              (83, 20.2, 'Ca (p)', 'right'), (50, 1.0, 'not calculated', 'center')])
+
+
+@panel('fig10c_best_power_factor_vs_T', (W1 * 0.78, 2.4))
+def p10c(fig, spec):
+    ax = fig.add_subplot(spec); rows = []
+    S = {}
+    for r in csv.DictReader(open(f'{TS}/data/power_factor_summary.csv')):
+        S[(r['system'], r['hse_treatment'], r['carrier'], r['direction'], int(float(r['T_K'])))] = r
+    for key, car, dr, lab, col, mk in (('Sr_qTP2', 'p', 'yy', 'Sr@qTP, p', METAL['Sr'][0], '^'), ('Ca_qTP2', 'p', 'yy', 'Ca@qTP, p', METAL['Ca'][0], 'o'),
+                                       ('qTP2_pristine', 'n', 'yy', 'qTP + few % metal, n', PRIST, 'D'),
+                                       ('Ba_qHP_50pct', 'n', 'xx', 'Ba@qHP $\\approx$ 54 %, n', METAL['Ba'][0], 's')):
+        Ts = [300, 500, 700]
+        a, b = ([float(S[(key, h, car, dr, T)]['PF_uW_cmK2_tau1e_14']) for T in Ts] for h in ('rigid', 'hsek'))
+        ax.fill_between(Ts, a, b, color=col, alpha=0.18, lw=0, zorder=2)
+        ax.plot(Ts, a, color=col, marker=mk, ms=4, mec='white', mew=0.5, lw=1.1, label=lab, zorder=3)
+        rows += [dict(system=key, carrier=car, direction=dr, T_K=T, PF_rigid_scissor=x, PF_k_dependent_HSE=y,
+                      filling_needed_pct=S[(key, 'rigid', car, dr, T)]['filling_needed_pct']) for T, x, y in zip(Ts, a, b)]
+    ax.set_xticks([300, 500, 700]); ax.set_xlim(270, 730); ax.set_ylim(0, 62)
+    ax.set_xlabel('Temperature (K)'); ax.set_ylabel('Best reachable PF (μW cm$^{-1}$ K$^{-2}$)')
+    ax.legend(frameon=False, loc='upper left', fontsize=5.8, bbox_to_anchor=(0, 1.03), labelspacing=0.3); grid(ax)
+    return rows
+
+
 # ---------------------------------------------------------------- Fig. S1 ADP strain fits (C core-potential ref.)
 def adp_points(M):
     pts = []
+    late = {'y_p1.0pct': f'{R7}/calculations/stage4/Ca_qHP_adp_strain_y_p1.0pct_static'} if M == 'Ca' else {}   # round 7
     for d in sorted(glob.glob(f'{R6}/calculations/adp_strain/{M}_qHP/*/2_static')):
+        tag = d.split('/')[-2]; d = late.get(tag, d)
         if not os.path.exists(f'{d}/OUTCAR.gz'):
             continue
-        tag = d.split('/')[-2]
         eps = 0.0 if tag == 'eps_0' else float(tag[2:].replace('pct', '').replace('p', '+').replace('m', '-'))
         L = text(f'{d}/EIGENVAL.gz').split('\n'); nel, nk, nb = (int(float(x)) for x in L[5].split()[:3])
         e, i = [], 6
@@ -592,20 +715,24 @@ FIGS = [('fig1_centre_start_symmetry_trap', (W2, 2.3), (1, 2), ['fig1a', 'fig1b'
         ('fig3_stability_descriptors', (W2, 2.3), (1, 3), ['fig3a', 'fig3b', 'fig3c'], dict(wspace=0.42)),
         ('fig4_polymerisation_effect', (W2 * 0.62, 2.4), (1, 1), ['fig4_'], {}),
         ('fig5_metal_position', (W2, 2.3), (1, 1), ['fig5_'], {}),
-        ('fig6_band_structures', (W2, 4.8), (2, 3), ['fig6a', 'fig6b', 'fig6c', 'fig6d', 'fig6e', 'fig6f'],
-         dict(wspace=0.45, hspace=0.55)),
-        ('fig7_gap_and_dos', (W2, 2.5), (1, 2), ['fig7a', 'fig7b'], dict(wspace=0.32, width_ratios=[1, 0.85])),
-        ('fig8_transport_vs_density', (W2, 2.4), (1, 3), ['fig8a', 'fig8b', 'fig8c'], dict(wspace=0.42)),
+        ('fig6_band_structures', (W2, 7.2), (3, 3), ['fig6' + c for c in 'abcdefghi'], dict(wspace=0.45, hspace=0.55)),
+        ('fig7_gap_and_dos', (W2, 2.5), (1, 4), ['fig7a', 'fig7b', None, 'fig7c'],
+         dict(wspace=0.42, width_ratios=[1.25, 0.62, 0.3, 1.05], left=0.08, right=0.98)),
+        ('fig8_transport_vs_density', (W2, 5.0), (2, 3), ['fig8' + c for c in 'abcdef'], dict(wspace=0.42, hspace=0.42)),
         ('fig9_metal_modes', (W1, 2.4), (1, 1), ['fig9_'], {}),
-        ('figS1_adp_strain_fits', (W2, 4.2), (2, 4), ['figS1' + c for c in 'abcdefgh'], dict(wspace=0.6, hspace=0.95))]
+        ('fig10_filling_as_doping', (W2, 2.4), (1, 3), ['fig10a', 'fig10b', 'fig10c'], dict(wspace=0.42)),
+        ('figS1_adp_strain_fits', (W2, 4.2), (2, 4), ['figS1' + c for c in 'abcdefgh'], dict(wspace=0.6, hspace=0.95)),
+        ('figS2_bands_Ba_qTP2', (W1 * 0.62, 2.3), (1, 1), ['figS2_'], {})]
 for fname, size, (nr, nc), parts, kw in FIGS:
     fig = plt.figure(figsize=size); gs = fig.add_gridspec(nr, nc, **kw)
     groups = []
     for i, pre in enumerate(parts):
+        if pre is None:             # empty column: room for labels to the right of the previous panel
+            continue
         name = [p for p in pn if p.startswith(pre)][0]
         before = list(fig.axes)
         PANELS[name][0](fig, gs[i // nc, i % nc])
-        groups.append(('abcdefgh'[i], [a for a in fig.axes if a not in before]))
+        groups.append(('abcdefghi'[len(groups)], [a for a in fig.axes if a not in before]))
     if len(parts) > 1:
         letters(fig, groups)
     save(fig, f'{HERE}/combined/{fname}')

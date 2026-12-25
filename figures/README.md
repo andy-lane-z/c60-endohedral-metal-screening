@@ -17,12 +17,17 @@ PDF 为矢量（字体嵌入），PNG 为 600 dpi；宽度按双栏 180 mm / 单
 | 3 | c | 过渡金属：E_bind − E_coh 对族数（3d、4d） | 同上 |
 | 4 | — | 聚合能变化 ΔE_poly（每笼） | per_metal 表 |
 | 5 | — | 金属偏离笼心的距离 | per_metal / cases 表 |
-| 6 | a–f | PBE 能带：qHP、qTP（无金属）、Na、Ca、Ba（满填）、Ba 50% | `round4…/transport_stage1/*/2_bands`，`round6…/bands` |
+| 6 | a–i | PBE 能带：qHP、qTP（无金属）、Na、Ca、Ba@qHP（满填）、Ba 50%、Ca 50%@qHP、Ca、Sr@qTP（满填） | `round4…/transport_stage1/*/2_bands`，`round6…/bands`，`round7…/stage4/Ca_qHP_50pct_bands`，`round7…/electronic/A_qTP2_*/2_bands` |
 | 7 | a | 带隙随填充率（PBE、HSE06） | `round6…/data/gap_comparison.csv` |
 | 7 | b | 费米能附近 DOS | `round4…/data/transport_dos_near_ef.csv` |
-| 8 | a–c | 300 K 的 n 型 \|S_xx\|、n 型 PF_xx、p 型 PF_yy 随载流子浓度（初步） | `transport_prelim_2026-12-21/btp2/` |
+| 7 | c | 两种网络 0% 与 100% 填充的带隙（PBE、HSE06） | `round6…/data/gap_comparison.csv`（qHP），`transport_screening_2026-12-25/data/scissors.csv`（qTP） |
+| 8 | a–c | qHP，300 K：n 型 \|S_xx\|、n 型 PF_xx、p 型 PF_yy 随载流子浓度 | `transport_screening_2026-12-25/btp2/*_rigid.csv.gz` |
+| 8 | d–f | qTP，300 K：p 型 \|S_yy\|、p 型 PF_yy、n 型 PF_yy | 同上 |
 | 9 | — | 笼内金属的振动频率（Hessian） | `round4…/data/transport_hessian.csv` |
-| S1 | a–h | Ca、Ba@qHP 的 ADP 应变拟合（能量、带边，碳核静电势为参考） | `round6…/calculations/adp_strain/` |
+| 10 | a, b | 300 K 功率因子随填充率（刚性能带，从每个计算过的填充率外推 15%） | `transport_screening_2026-12-25/btp2/*_rigid.csv.gz` |
+| 10 | c | 靠填充能达到的最佳功率因子随温度；色带为两种 HSE 修正的差别 | `transport_screening_2026-12-25/data/power_factor_summary.csv` |
+| S1 | a–h | Ca、Ba@qHP 的 ADP 应变拟合（能量、带边，碳核静电势为参考） | `round6…/calculations/adp_strain/`；Ca 沿 y +1%：`round7…/stage4/` |
+| S2 | — | Ba@qTP（满填）的 PBE 能带 | `round7…/electronic/A_qTP2_Ba_full_filling/2_bands` |
 
 ## 绘图数据列说明（重新绘图用）
 
@@ -37,11 +42,14 @@ PDF 为矢量（字体嵌入），PNG 为 600 dpi；宽度按双栏 180 mm / 单
 | `fig3c` | metal, group, binding_eV, Ecoh_exp_eV, binding_minus_Ecoh_eV | 过渡金属：族数 3–12，E_bind − E_coh |
 | `fig4` | metal, host, dE_poly_eV_per_cage | 聚合能变化（每笼）：负值 = 金属使网络更稳定 |
 | `fig5` | metal, host, displacement_A | 金属偏离笼心 (Å) |
-| `fig6a–f` | k_index, k_dist_invA, k_label, band, occupied, E_minus_ref_eV, energy_reference, pbe_gap_eV | PBE 能带，只存 E_ref 附近 ±8 条带。k_label 非空处是高对称点（Γ–X–U–Y–Γ），画竖线用；occupied = 价带/导带着色；有带隙时以 VBM 为零点，金属（Na）以 E_F 为零点 |
+| `fig6a–i`、`figS2` | k_index, k_dist_invA, k_label, band, occupied, E_minus_ref_eV, energy_reference, pbe_gap_eV | PBE 能带，只存 E_ref 附近 ±8 条带。k_label 非空处是高对称点（Γ–X–U–Y–Γ），画竖线用；occupied = 价带/导带着色；有带隙时以 VBM 为零点，金属和半金属（Na@qHP、Ba@qTP）以 E_F 为零点 |
 | `fig7a` | system, method, filling_pct, gap_eV | 带隙随填充率，method = PBE / HSE06 |
 | `fig7b` | system, E_minus_EF_eV, dos | E_F 附近 DOS（states eV⁻¹ cell⁻¹） |
-| `fig8a–c` | system, carrier, component, T_K, n2D_cm2, quantity, value, unit | BoltzTraP2 初步输运，300 K；n2D 为载流子面密度 (cm⁻²)；S 为绝对值 (μV/K)，PF 单位 μW cm⁻¹ K⁻²（τ = 10⁻¹⁴ s，有效厚度 7 Å） |
+| `fig7c` | host, metal, filling_pct, method, gap_eV | 两种网络的带隙；负值 = 能带重叠 |
+| `fig8a–f` | system, carrier, component, T_K, n2D_cm2, quantity, value, unit | BoltzTraP2 输运，300 K，剪刀值取同一批 k 点上的 HSE 隙 − PBE 隙；n2D 为载流子面密度 (cm⁻²)；S 为绝对值 (μV/K)，PF 单位 μW cm⁻¹ K⁻²（τ = 10⁻¹⁴ s，有效厚度 7 Å） |
 | `fig9` | system, freq_THz, metal_offset_A | 笼内金属振动频率（Hessian）与金属偏心 |
+| `fig10a, b` | host, metal, calculated_filling_pct, carrier, direction, filling_pct, PF_uW_cmK2 | 每支从 calculated_filling_pct 出发；direction 为该支 PF 较大的方向；单位同 fig8 |
+| `fig10c` | system, carrier, direction, T_K, PF_rigid_scissor, PF_k_dependent_HSE, filling_needed_pct | 实线 = PF_rigid_scissor，色带另一边 = PF_k_dependent_HSE；填充率对应前者 |
 | `figS1a–h` | metal, direction, strain_pct, dE_meV（或 dVB_meV, dCB_meV） | ADP 应变：总能变化（meV/胞）与带边移动（以碳核静电势为参考）；E1 = 带边对应变的斜率 |
 
 原图配色：宿主 孤立笼 `#257de0` / qHP `#f47230` / qTP `#00b894`；Ca `#257de0`、Ba `#f47230`、Sr `#00b894`，无金属 `#4d4d4d`。字体 Liberation Sans（与 Arial 字宽相同），6.5–7.5 pt。`make_figures.py` 要读仓库里的 `calculations/`，单独拿出来不能运行；重新绘图直接读 `data/*.csv` 即可。

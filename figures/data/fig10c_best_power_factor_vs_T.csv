@@ -1,0 +1,13 @@
+system,carrier,direction,T_K,PF_rigid_scissor,PF_k_dependent_HSE,filling_needed_pct
+Sr_qTP2,p,yy,300,26.89,24.88,93.98
+Sr_qTP2,p,yy,500,38.91,39.33,92.55
+Sr_qTP2,p,yy,700,42.17,45.2,91.56
+Ca_qTP2,p,yy,300,25.36,23.34,93.54
+Ca_qTP2,p,yy,500,36.79,36.99,92.11
+Ca_qTP2,p,yy,700,39.95,42.6,91.6
+qTP2_pristine,n,yy,300,20.66,19.3,4.242
+qTP2_pristine,n,yy,500,33.12,32.53,6.792
+qTP2_pristine,n,yy,700,40.29,42.45,8.094
+Ba_qHP_50pct,n,xx,300,15.11,14.25,54.4
+Ba_qHP_50pct,n,xx,500,14.84,13.52,54.68
+Ba_qHP_50pct,n,xx,700,13.42,12.9,55.38

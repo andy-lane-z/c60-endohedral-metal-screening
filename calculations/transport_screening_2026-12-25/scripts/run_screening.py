@@ -6,7 +6,8 @@
 
 usage (repository root, needs BoltzTraP2):
     python3 calculations/transport_screening_2026-12-25/scripts/run_screening.py [--work DIR] [--jobs 4]
-Writes data/scissors.csv, data/power_factor_summary.csv, data/zt_vs_kappaL.csv and btp2/*_qTP2_*.csv.
+Writes data/scissors.csv, data/power_factor_summary.csv, data/zt_vs_kappaL.csv and btp2/btp2_<system>_rigid.csv.gz
+(all systems; metal-filled qTP2 also _hsek; read by figures/make_figures.py for Figs 8 and 10).
 """
 import argparse, csv, gzip, itertools, os, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -137,7 +138,7 @@ if __name__ == '__main__':
             for kl in (1, 3, 5, 10, 30, 100): row[f'ZT_kappaL_{kl}'] = (p * T / (ke + kl)).max()
             zt.append(row)
     write(f'{OUT}/data/power_factor_summary.csv', pf); write(f'{OUT}/data/zt_vs_kappaL.csv', zt)
-    for s in ('Ca_qTP2', 'Sr_qTP2', 'Ba_qTP2'):
-        for m in ('rigid', 'hsek'):
+    for s in SYS:
+        for m in ('rigid', 'hsek') if s in ('Ca_qTP2', 'Sr_qTP2', 'Ba_qTP2') else ('rigid',):
             with open(f'{a.work}/btp2_{s}_{m}.csv', 'rb') as fi, gzip.GzipFile(f'{OUT}/btp2/btp2_{s}_{m}.csv.gz', 'wb', mtime=0) as fo: shutil.copyfileobj(fi, fo)
     print('done:', len(pf), 'power-factor rows')
