@@ -10,8 +10,9 @@
 | `transport_stage1_inputs/` | 7 个体系的 SCF、能带、密网格 DOS、Hessian、HSE | 已算 | `round4_2026-12-14/calculations/transport_stage1/` |
 | `transport_stage2_inputs/` | 25/50/75% 填充、HSE、无金属网络 ADP | 已算（25/75% 发散） | `round5_2026-12-18/` |
 | `transport_stage3_inputs/` | HSE（0/50%）、Ba50% 能带、Ca/Ba 满填 ADP | 已算 | `round6_2026-12-21/` |
-| `transport_stage4_inputs/` | Ca y+1% 静态、Ca50% 能带、Ba75% SCF 诊断；BoltzTraP2 + ADP 批处理脚本 | 已算（Ba75% 的 T1/T2/T3 启动失败，待重投） | `round7_2026-12-25/calculations/stage4/` |
-| `electronic_screening_inputs/` | 电子筛选：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格、HSE）；Ba@qHP 50% 两种超胞排列 | A 组 12/12 已算；B 组弛豫 EDWAV 中断，待续算 | `round7_2026-12-25/calculations/electronic/` |
+| `transport_stage4_inputs/` | Ca y+1% 静态、Ca50% 能带、Ba75% SCF 诊断；BoltzTraP2 + ADP 批处理脚本 | 已算（Ba75% 的 T1/T2/T3 因 node909 的 MPI 故障未启动，不再重投） | `round7_2026-12-25/calculations/stage4/` |
+| `electronic_screening_inputs/` | 电子筛选：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格、HSE）；Ba@qHP 50% 两种超胞排列 | A 组 12/12 已算；B 组弛豫 EDWAV 中断，改由第五阶段做单点 | `round7_2026-12-25/calculations/electronic/` |
+| `transport_stage5_inputs/` | Ba@qHP 50% 两种排列的单点 + DOS；Ca/Sr/Ba@qTP2 金属振动 | **待提交** | — |
 
 POTCAR 不入库。在要提交的目录下运行：
 

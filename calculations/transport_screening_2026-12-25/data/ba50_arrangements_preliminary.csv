@@ -1,0 +1,4 @@
+arrangement,k_mesh,ionic_steps,Fmax_eVA,PBE_gap_eV,E0_eV_per_240C2Ba,dE0_vs_ordered_meV_per_Ba,dF_vs_ordered_meV_per_Ba,last_step_dE0_meV
+ordered chains (round 5 cell),4x3x1,24,0.0167,0.1023,-2152.28126,0.0,0.0,-0.32
+zigzag chains (2x1),2x3x1 (= folded 4x3x1),24,0.0252,0.0790,-2152.29937,-9.1,-8.0,-0.40
+double rows (1x2),4x2x1 (not equivalent),32,0.0310,0.0612,-2152.28618,-2.5,-3.6,-0.78

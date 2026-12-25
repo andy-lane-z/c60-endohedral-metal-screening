@@ -24,6 +24,7 @@ INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记�
 | `round6_2026-12-21/` | HSE（无金属、Ca50%、Ba50%）；Ba50% 能带；Ca/Ba@qHP 满填 ADP 应变；25/75% 重跑记录 | 46（39 / 7） | `report/` |
 | `round7_2026-12-25/` | 输运第四阶段：Ca@qHP y+1% 静态、Ca 50% 能带、Ba 75% SCF 诊断（启动失败）；电子筛选 A 组 Ca/Sr/Ba@qTP2 满填（PBE/HSE）；B 组 Ba 50% 两种排列（EDWAV 未完成） | 24（15 / 9） | `report/` |
 | `transport_prelim_2026-12-21/` | 本地 BoltzTraP2 后处理（9 个体系，HSE 剪刀，常数 τ）和 ADP 拟合 | 后处理 | `README.md` |
+| `transport_screening_2026-12-25/` | 电子筛选：10 个体系的 PF（含 Ca/Sr/Ba@qTP2，两种 HSE 修正）、ZT 对 κ_L、Ba 50% 三种排列的初步带隙和能差 | 后处理 | `README.md` |
 
 ## 按物理量查找
 
