@@ -1,0 +1,184 @@
+[0] MPI startup(): Intel(R) MPI Library, Version 2021.3  Build 20210601 (id: 6f90181f1)
+[0] MPI startup(): Copyright (C) 2003-2021 Intel Corporation.  All rights reserved.
+[0] MPI startup(): library kind: release
+[0] MPI startup(): libfabric version: 1.6.2
+[0] MPI startup(): used libfabric version support is deprecated. Please use Libfabricv1.9 or above
+[0] MPI startup(): libfabric provider: psm2
+[0] MPI startup(): File "" not found
+[0] MPI startup(): Load tuning file: "/public/software/mpi/intelmpi/2021.3.0/etc/tuning_generic_ofi.dat"
+[0] MPI startup(): Rank    Pid      Node name  Pin cpu
+[0] MPI startup(): 0       127312   node325    {64}
+[0] MPI startup(): 1       127313   node325    {65}
+[0] MPI startup(): 2       127314   node325    {66}
+[0] MPI startup(): 3       127315   node325    {67}
+[0] MPI startup(): 4       127316   node325    {96}
+[0] MPI startup(): 5       127317   node325    {97}
+[0] MPI startup(): 6       127318   node325    {98}
+[0] MPI startup(): 7       127319   node325    {99}
+[0] MPI startup(): 8       127320   node325    {0}
+[0] MPI startup(): 9       127321   node325    {1}
+[0] MPI startup(): 10      127322   node325    {2}
+[0] MPI startup(): 11      127323   node325    {3}
+[0] MPI startup(): 12      127324   node325    {16}
+[0] MPI startup(): 13      127325   node325    {17}
+[0] MPI startup(): 14      127326   node325    {18}
+[0] MPI startup(): 15      127327   node325    {19}
+[0] MPI startup(): 16      127328   node325    {32}
+[0] MPI startup(): 17      127329   node325    {33}
+[0] MPI startup(): 18      127330   node325    {34}
+[0] MPI startup(): 19      127331   node325    {35}
+[0] MPI startup(): 20      127332   node325    {48}
+[0] MPI startup(): 21      127333   node325    {49}
+[0] MPI startup(): 22      127334   node325    {50}
+[0] MPI startup(): 23      127335   node325    {51}
+[0] MPI startup(): 24      127336   node325    {80}
+[0] MPI startup(): 25      127337   node325    {81}
+[0] MPI startup(): 26      127338   node325    {82}
+[0] MPI startup(): 27      127339   node325    {83}
+[0] MPI startup(): 28      127340   node325    {112}
+[0] MPI startup(): 29      127341   node325    {113}
+[0] MPI startup(): 30      127342   node325    {114}
+[0] MPI startup(): 31      127343   node325    {115}
+[0] MPI startup(): 32      14253    node1473   {112}
+[0] MPI startup(): 33      14254    node1473   {113}
+[0] MPI startup(): 34      14255    node1473   {114}
+[0] MPI startup(): 35      14256    node1473   {115}
+[0] MPI startup(): 36      14257    node1473   {0}
+[0] MPI startup(): 37      14258    node1473   {1}
+[0] MPI startup(): 38      14259    node1473   {2}
+[0] MPI startup(): 39      14260    node1473   {3}
+[0] MPI startup(): 40      14261    node1473   {16}
+[0] MPI startup(): 41      14262    node1473   {17}
+[0] MPI startup(): 42      14263    node1473   {18}
+[0] MPI startup(): 43      14264    node1473   {19}
+[0] MPI startup(): 44      14265    node1473   {32}
+[0] MPI startup(): 45      14266    node1473   {33}
+[0] MPI startup(): 46      14267    node1473   {34}
+[0] MPI startup(): 47      14268    node1473   {35}
+[0] MPI startup(): 48      14269    node1473   {48}
+[0] MPI startup(): 49      14270    node1473   {49}
+[0] MPI startup(): 50      14271    node1473   {50}
+[0] MPI startup(): 51      14272    node1473   {51}
+[0] MPI startup(): 52      14273    node1473   {64}
+[0] MPI startup(): 53      14274    node1473   {65}
+[0] MPI startup(): 54      14275    node1473   {66}
+[0] MPI startup(): 55      14276    node1473   {67}
+[0] MPI startup(): 56      14277    node1473   {80}
+[0] MPI startup(): 57      14278    node1473   {81}
+[0] MPI startup(): 58      14279    node1473   {82}
+[0] MPI startup(): 59      14280    node1473   {83}
+[0] MPI startup(): 60      14281    node1473   {96}
+[0] MPI startup(): 61      14282    node1473   {97}
+[0] MPI startup(): 62      14283    node1473   {98}
+[0] MPI startup(): 63      14284    node1473   {99}
+[0] MPI startup(): I_MPI_ROOT=/public/software/mpi/intelmpi/2021.3.0
+[0] MPI startup(): I_MPI_MPIRUN=mpirun
+[0] MPI startup(): I_MPI_HYDRA_BOOTSTRAP_EXEC_EXTRA_ARGS=--external-launcher
+[0] MPI startup(): I_MPI_HYDRA_TOPOLIB=hwloc
+[0] MPI startup(): I_MPI_HYDRA_BOOTSTRAP=slurm
+[0] MPI startup(): I_MPI_PIN_DOMAIN=1
+[0] MPI startup(): I_MPI_INTERNAL_MEM_POLICY=default
+[0] MPI startup(): I_MPI_FABRICS=ofi
+[0] MPI startup(): I_MPI_SHM=off
+[0] MPI startup(): I_MPI_DEBUG=5
+ running   64 mpi-ranks, on    2 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    8 cores,    8 groups
+ vasp.6.4.3 19Mar24 (build Dec 24 2025 10:34:43) complex                        
+  
+ POSCAR found type information on POSCAR C Sr
+ POSCAR found :  2 types and      61 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ found WAVECAR, reading the header
+  number of k-points has changed, file:    34 present:    10
+  trying to continue reading WAVECAR, but it might fail
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ reading WAVECAR
+ the WAVECAR file was read successfully
+ initial charge from wavefunction
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          ort
+ gam= 0.000 g(H,U,f)=  0.968E+02 0.134E+02 0.983E-12 ort(H,U,f) = 0.000E+00 0.000E+00 0.000E+00
+SDA:   1    -0.545962951627E+03   -0.54596E+03    0.00000E+00  1600   0.110E+03 0.000E+00
+ gam= 0.000 trial= 0.400  step= 0.920 mean= 0.400
+ gam= 0.360 g(H,U,f)=  0.342E+02 0.544E+01 0.295E-12 ort(H,U,f) =-0.866E+01 0.668E+01 0.876E-13
+CGA:   2    -0.596082533933E+03   -0.50120E+02   -0.50667E+02  1600   0.397E+02-0.198E+01
+ gam= 0.360 trial= 0.426  step= 0.577 mean= 0.426
+ gam= 0.409 g(H,U,f)=  0.133E+02 0.295E+01 0.297E-12 ort(H,U,f) =-0.242E+01 0.323E+01-0.680E-12
+CGA:   3    -0.607406745127E+03   -0.11324E+02   -0.11240E+02  1600   0.162E+02 0.805E+00
+ gam= 0.409 trial= 0.434  step= 0.500 mean= 0.434
+ gam= 0.501 g(H,U,f)=  0.712E+01 0.100E+01 0.193E-22 ort(H,U,f) =-0.133E+01 0.145E+01-0.219E-21
+CGA:   4    -0.611552869142E+03   -0.41461E+01   -0.41397E+01  1600   0.813E+01 0.122E+00
+ gam= 0.501 trial= 0.437  step= 0.339 mean= 0.437
+ gam= 0.551 g(H,U,f)=  0.416E+01 0.315E+00 0.764E-15 ort(H,U,f) =-0.102E+01 0.104E+01-0.552E-14
+CGA:   5    -0.612939279148E+03   -0.13864E+01   -0.13888E+01  1600   0.448E+01 0.203E-01
+ gam= 0.551 trial= 0.432  step= 0.375 mean= 0.432
+ gam= 0.345 g(H,U,f)=  0.132E+01 0.228E+00 0.737E-16 ort(H,U,f) =-0.234E+00 0.255E+00-0.284E-17
+CGA:   6    -0.613779152147E+03   -0.83987E+00   -0.84123E+00  1600   0.154E+01 0.216E-01
+ gam= 0.345 trial= 0.429  step= 0.450 mean= 0.429
+ gam= 0.433 g(H,U,f)=  0.642E+00 0.275E-01 0.326E-24 ort(H,U,f) =-0.577E-01 0.679E-01-0.260E-23
+CGA:   7    -0.614128328498E+03   -0.34918E+00   -0.34902E+00  1600   0.669E+00 0.102E-01
+ gam= 0.433 trial= 0.430  step= 0.406 mean= 0.430
+ gam= 0.367 g(H,U,f)=  0.229E+00 0.168E-01 0.112E-14 ort(H,U,f) =-0.199E-01 0.224E-01 0.848E-15
+CGA:   8    -0.614265131048E+03   -0.13680E+00   -0.13684E+00  1600   0.246E+00 0.249E-02
+ gam= 0.367 trial= 0.429  step= 0.428 mean= 0.429
+ gam= 0.319 g(H,U,f)=  0.688E-01 0.939E-02 0.516E-25 ort(H,U,f) = 0.728E-02-0.650E-02-0.216E-24
+CGA:   9    -0.614317906979E+03   -0.52776E-01   -0.52776E-01  1600   0.782E-01 0.784E-03
+ gam= 0.319 trial= 0.429  step= 0.461 mean= 0.429
+ gam= 0.330 g(H,U,f)=  0.250E-01 0.803E-03 0.174E-30 ort(H,U,f) = 0.756E-03-0.355E-03 0.116E-29
+CGA:  10    -0.614336018698E+03   -0.18112E-01   -0.18105E-01  1600   0.258E-01 0.401E-03
+ gam= 0.330 trial= 0.431  step= 0.533 mean= 0.431
+ gam= 0.421 g(H,U,f)=  0.101E-01 0.800E-03 0.133E-22 ort(H,U,f) =-0.148E-03 0.284E-03-0.341E-22
+CGA:  11    -0.614342945228E+03   -0.69265E-02   -0.69193E-02  1600   0.109E-01 0.135E-03
+ gam= 0.421 trial= 0.436  step= 0.537 mean= 0.436
+ gam= 0.476 g(H,U,f)=  0.435E-02 0.821E-03 0.617E-16 ort(H,U,f) = 0.384E-03-0.370E-03 0.667E-17
+CGA:  12    -0.614345880036E+03   -0.29348E-02   -0.29342E-02  1600   0.518E-02 0.137E-04
+ gam= 0.476 trial= 0.441  step= 0.535 mean= 0.441
+ gam= 0.393 g(H,U,f)=  0.189E-02 0.148E-03 0.478E-18 ort(H,U,f) =-0.970E-05-0.151E-04-0.458E-17
+CGA:  13    -0.614347265743E+03   -0.13857E-02   -0.13869E-02  1600   0.204E-02-0.248E-04
+ gam= 0.393 trial= 0.446  step= 0.588 mean= 0.446
+ gam= 0.376 g(H,U,f)=  0.743E-03 0.219E-04 0.203E-17 ort(H,U,f) =-0.964E-04 0.575E-04-0.597E-17
+CGA:  14    -0.614347859021E+03   -0.59328E-03   -0.59608E-03  1600   0.765E-03-0.389E-04
+ gam= 0.376 trial= 0.453  step= 0.598 mean= 0.453
+ gam= 0.426 g(H,U,f)=  0.290E-03 0.355E-04 0.100E-30 ort(H,U,f) =-0.402E-04 0.700E-05-0.109E-30
+CGA:  15    -0.614348080785E+03   -0.22176E-03   -0.22418E-03  1600   0.326E-03-0.332E-04
+ gam= 0.426 trial= 0.460  step= 0.550 mean= 0.460
+ gam= 0.452 g(H,U,f)=  0.126E-03 0.215E-04 0.757E-32 ort(H,U,f) =-0.101E-04-0.133E-04-0.897E-30
+CGA:  16    -0.614348165429E+03   -0.84644E-04   -0.85698E-04  1600   0.147E-03-0.234E-04
+ gam= 0.452 trial= 0.464  step= 0.596 mean= 0.464
+ gam= 0.452 g(H,U,f)=  0.620E-04 0.451E-05 0.643E-32 ort(H,U,f) =-0.153E-04-0.330E-05-0.154E-32
+CGA:  17    -0.614348204887E+03   -0.39458E-04   -0.40678E-04  1600   0.665E-04-0.186E-04
+ gam= 0.452 trial= 0.471  step= 0.736 mean= 0.471
+ gam= 0.548 g(H,U,f)=  0.359E-04 0.563E-06 0.243E-36 ort(H,U,f) =-0.131E-04-0.333E-06-0.694E-36
+CGA:  18    -0.614348224487E+03   -0.19600E-04   -0.21377E-04  1600   0.365E-04-0.134E-04
+ gam= 0.548 trial= 0.484  step= 0.674 mean= 0.484
+ gam= 0.494 g(H,U,f)=  0.171E-04 0.907E-06 0.176E-38 ort(H,U,f) =-0.518E-05-0.253E-06-0.810E-38
+CGA:  19    -0.614348233781E+03   -0.92941E-05   -0.98088E-05  1600   0.180E-04-0.543E-05
+ gam= 0.494 trial= 0.494  step= 0.490 mean= 0.494
+ gam= 0.424 g(H,U,f)=  0.711E-05 0.536E-06 0.991E-37 ort(H,U,f) =-0.106E-06-0.110E-06 0.246E-37
+CGA:  20    -0.614348237544E+03   -0.37628E-05   -0.37626E-05  1600   0.764E-05-0.216E-06
+ gam= 0.424 trial= 0.494  step= 0.443 mean= 0.494
+ gam= 0.384 g(H,U,f)=  0.275E-05 0.178E-06 0.264E-39 ort(H,U,f) = 0.116E-05 0.279E-06 0.520E-38
+CGA:  21    -0.614348239181E+03   -0.16378E-05   -0.16739E-05  1600   0.293E-05 0.144E-05
+ gam= 0.384 trial= 0.491  step= 0.356 mean= 0.491
+ gam= 0.491 g(H,U,f)=  0.130E-05 0.136E-06 0.101E-37 ort(H,U,f) = 0.127E-05 0.186E-06-0.142E-37
+CGA:  22    -0.614348239703E+03   -0.52176E-06   -0.61987E-06  1600   0.144E-05 0.145E-05
+ gam= 0.491 trial= 0.484  step= 0.275 mean= 0.484
+ final diagonalization
+   1 F= -.62001114E+03 E0= -.62001114E+03  d E =-.942333E-33

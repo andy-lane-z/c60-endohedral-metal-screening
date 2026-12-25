@@ -1,0 +1,32 @@
+[
+  {
+    "system": "T1_algo_all (Ba 75% SCF test)",
+    "job": "30526398",
+    "status": "FAILED before SCF (no OUTCAR)",
+    "evidence": "run_checked.slurm reports mpirun exit=255; MPI ranks killed by SIGKILL on node909; no OUTCAR; retry results not in the package"
+  },
+  {
+    "system": "T2_no_dipole (Ba 75% SCF test)",
+    "job": "30526399",
+    "status": "FAILED before SCF (no OUTCAR)",
+    "evidence": "same launcher failure; no OUTCAR; retry results not in the package"
+  },
+  {
+    "system": "T3_sigma_0.10 (Ba 75% SCF test)",
+    "job": "30526400",
+    "status": "FAILED before SCF (no OUTCAR)",
+    "evidence": "same launcher failure; no OUTCAR; retry results not in the package"
+  },
+  {
+    "system": "Ba 50% zigzag (2x1)",
+    "job": "30545604",
+    "status": "EDWAV error at ionic step 25 (last completed 24)",
+    "evidence": "EDWAV internal error: the gradient is not orthogonal (rot.F:805) in vasp.log; Fmax 0.025249 eV/A; E0 -2152.29936786 eV; 2_scf/3_dense_dos not run"
+  },
+  {
+    "system": "Ba 50% double rows (1x2)",
+    "job": "30545603",
+    "status": "EDWAV error at ionic step 33 (last completed 32)",
+    "evidence": "EDWAV internal error: the gradient is not orthogonal; Fmax 0.031028 eV/A; E0 -2152.28617981 eV; 2_scf/3_dense_dos not run"
+  }
+]

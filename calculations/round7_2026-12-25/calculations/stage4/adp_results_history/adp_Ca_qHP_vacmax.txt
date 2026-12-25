@@ -1,0 +1,13 @@
+Ca_qHP: S0 = 146.24 A^2, reference = vacmax, gap at eps_0 = 0.0487 eV, missing strain points: ['y_p1.0pct']
+  electron m*_x = 0.765, m*_y = 0.627 m_e (band 251, edge at k = [0.0, 0.0, 0.0])
+  hole     m*_x = 3.707, m*_y = 0.587 m_e (band 250, edge at k = [0.0, 0.0, 0.0])
+  x (5 pts): C2D = 183.3 N/m (R2 1.000)
+     electron E1 = -0.48 eV (R2 0.993)  mu(300 K) = 3.22e+04 cm2/Vs  tau = 1.4e-11 s
+     hole     E1 = -0.51 eV (R2 0.950)  mu(300 K) = 2.75e+03 cm2/Vs  tau = 5.8e-12 s
+  y (4 pts): C2D = 148.2 N/m (R2 1.000)
+     electron E1 = +1.80 eV (R2 0.999)  mu(300 K) = 2.24e+03 cm2/Vs  tau = 7.99e-13 s
+     hole     E1 = -0.52 eV (R2 0.729)  mu(300 K) = 1.35e+04 cm2/Vs  tau = 4.51e-12 s
+  WARNING: x electron: |E1| = 0.48 eV is small; acoustic scattering is weak and the ADP mobility is an upper bound (other scattering will dominate)
+  WARNING: y hole: E1 fit R2 = 0.73 < 0.9, do not use this mobility
+  WARNING: y: 4 of 5 strain points
+written adp_Ca_qHP.json

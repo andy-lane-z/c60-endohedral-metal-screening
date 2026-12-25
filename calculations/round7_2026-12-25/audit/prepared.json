@@ -1,0 +1,43 @@
+{
+  "modes": {
+    "1_Ca_qHP_adp_y_p1.0pct_static": "single_point",
+    "2_bands_Ca_qHP_50pct": "scf_then_bands",
+    "3_scf_tests_Ba_qHP_75pct/T1_algo_all": "single_point",
+    "3_scf_tests_Ba_qHP_75pct/T2_no_dipole": "single_point",
+    "3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10": "single_point"
+  },
+  "sha256": {
+    "transport_stage4_inputs/1_Ca_qHP_adp_y_p1.0pct_static/INCAR": "aacf276258bba97e7b81e18da754a3f67ea42a523dbed907a51af8865cd42a1b",
+    "transport_stage4_inputs/1_Ca_qHP_adp_y_p1.0pct_static/POTCAR": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "transport_stage4_inputs/1_Ca_qHP_adp_y_p1.0pct_static/run_checked.slurm": "ec7ed971833b222a95fc63a618c8060ca5cee41aba6efbda6979002b48588290",
+    "transport_stage4_inputs/1_Ca_qHP_adp_y_p1.0pct_static/POSCAR": "19a9073e3bd9bb0ee13d0f9db334e2aa3be595cf0f8b5b2a9b6bae198d9c0f31",
+    "transport_stage4_inputs/1_Ca_qHP_adp_y_p1.0pct_static/POTCAR_SPEC": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "transport_stage4_inputs/1_Ca_qHP_adp_y_p1.0pct_static/KPOINTS": "96b45d829f70406215fd69cdc1669cf7cf46e5aabcf97f4c87b0fbcd6fa6baf0",
+    "transport_stage4_inputs/2_bands_Ca_qHP_50pct/INCAR.scf": "cacc3fbc6ff99336036fb0ea42e75a7b43fcb0d58ab26304ce72f078fc60bc36",
+    "transport_stage4_inputs/2_bands_Ca_qHP_50pct/INCAR.band": "cc34fea622de939b489427d3844f10c725c93e1cda51c703379e476edad2c17a",
+    "transport_stage4_inputs/2_bands_Ca_qHP_50pct/POTCAR": "62dd4e21e7a2c0c80d89155a9f30034c0413ca372e433aaa66b084a4ae4254ee",
+    "transport_stage4_inputs/2_bands_Ca_qHP_50pct/run_checked.slurm": "9f6b83a5c4fd58611096b08409c525ed39512df452d108b4c7484b829636b498",
+    "transport_stage4_inputs/2_bands_Ca_qHP_50pct/POSCAR": "4af06de31af4beba59f650aad588662131a583b0e5bdbada0fe43d046eb0e9a0",
+    "transport_stage4_inputs/2_bands_Ca_qHP_50pct/POTCAR_SPEC": "44f35fea8cfd4b5c245a83d4495a9411233a89a4413999a19aabacd921a8d648",
+    "transport_stage4_inputs/2_bands_Ca_qHP_50pct/KPOINTS.scf": "96b45d829f70406215fd69cdc1669cf7cf46e5aabcf97f4c87b0fbcd6fa6baf0",
+    "transport_stage4_inputs/2_bands_Ca_qHP_50pct/KPOINTS.band": "d1730849cc713a8315de14168ffeb457c5835c8c8c70abb1ad65d311d817e713",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T1_algo_all/INCAR": "e799cda624981f20f44cf4d90bb95cabf4a5849679b2a8c4bc421854337c752d",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T1_algo_all/POTCAR": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T1_algo_all/run_checked.slurm": "b2f40d890b77c611f5da63cf5fe239c856bfb8b534b700ae67cebeec29f66d71",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T1_algo_all/POSCAR": "0fa2292854d787e373d007c24c87d71dfcbf41e66c7a95b8f4ac81eaec232741",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T1_algo_all/POTCAR_SPEC": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T1_algo_all/KPOINTS": "939e95c699dee211b7c94ae1a3d678d44511c09179147c5e8d02ee2749c3a1fd",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T2_no_dipole/INCAR": "fd4dd8d1a60a4530ddc29553ad124c991f13edfb1d70daff1edf9e6702ee9043",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T2_no_dipole/POTCAR": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T2_no_dipole/run_checked.slurm": "df33a533f4dd8b837e5b1b7cfa77cd6e7edf443068401e47ba00928de3791400",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T2_no_dipole/POSCAR": "0fa2292854d787e373d007c24c87d71dfcbf41e66c7a95b8f4ac81eaec232741",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T2_no_dipole/POTCAR_SPEC": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T2_no_dipole/KPOINTS": "939e95c699dee211b7c94ae1a3d678d44511c09179147c5e8d02ee2749c3a1fd",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10/INCAR": "eb1a246b611f7992c7ce5d7c536a88a41afaca5ca27b0d31d75151eaa0c5da37",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10/POTCAR": "da8d90101cb5d968a6d7b12179d136958eff7ddc7f990072f73287cd4f3f02f4",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10/run_checked.slurm": "6a2d6024e362cd52040dc328098ed240c6129cb9bb6327bd074b06707e01b574",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10/POSCAR": "0fa2292854d787e373d007c24c87d71dfcbf41e66c7a95b8f4ac81eaec232741",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10/POTCAR_SPEC": "e207d1a345a0679435289114b5b2fa92be0b54fed5b1b52d1f52fd1208b20373",
+    "transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10/KPOINTS": "939e95c699dee211b7c94ae1a3d678d44511c09179147c5e8d02ee2749c3a1fd"
+  }
+}

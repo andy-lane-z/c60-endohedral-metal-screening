@@ -1,0 +1,11 @@
+batch,name,jobid
+stage4,1_Ca_qHP_adp_y_p1.0pct_static,30526395
+stage4,2_bands_Ca_qHP_50pct,30526396
+stage4,3_scf_tests_Ba_qHP_75pct/T1_algo_all,30526398
+stage4,3_scf_tests_Ba_qHP_75pct/T2_no_dipole,30526399
+stage4,3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10,30526400
+electronic_A,A_qTP2_Ba_full_filling,30544500
+electronic_A,A_qTP2_Ca_full_filling,30544501
+electronic_A,A_qTP2_Sr_full_filling,30544502
+electronic_B,B_Ba_qHP_50pct_1x2_double_rows,30545603
+electronic_B,B_Ba_qHP_50pct_2x1_zigzag_chains,30545604

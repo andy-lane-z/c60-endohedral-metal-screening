@@ -1,0 +1,123 @@
+[0] MPI startup(): Intel(R) MPI Library, Version 2021.3  Build 20210601 (id: 6f90181f1)
+[0] MPI startup(): Copyright (C) 2003-2021 Intel Corporation.  All rights reserved.
+[0] MPI startup(): library kind: release
+[0] MPI startup(): libfabric version: 1.6.2
+[0] MPI startup(): used libfabric version support is deprecated. Please use Libfabricv1.9 or above
+[0] MPI startup(): libfabric provider: psm2
+[0] MPI startup(): File "" not found
+[0] MPI startup(): Load tuning file: "/public/software/mpi/intelmpi/2021.3.0/etc/tuning_generic_ofi.dat"
+[0] MPI startup(): Rank    Pid      Node name  Pin cpu
+[0] MPI startup(): 0       72157    node323    {64}
+[0] MPI startup(): 1       72158    node323    {65}
+[0] MPI startup(): 2       72159    node323    {66}
+[0] MPI startup(): 3       72160    node323    {67}
+[0] MPI startup(): 4       72161    node323    {96}
+[0] MPI startup(): 5       72162    node323    {97}
+[0] MPI startup(): 6       72163    node323    {98}
+[0] MPI startup(): 7       72164    node323    {99}
+[0] MPI startup(): 8       72165    node323    {0}
+[0] MPI startup(): 9       72166    node323    {1}
+[0] MPI startup(): 10      72167    node323    {2}
+[0] MPI startup(): 11      72168    node323    {3}
+[0] MPI startup(): 12      72169    node323    {16}
+[0] MPI startup(): 13      72170    node323    {17}
+[0] MPI startup(): 14      72171    node323    {18}
+[0] MPI startup(): 15      72172    node323    {19}
+[0] MPI startup(): 16      72173    node323    {32}
+[0] MPI startup(): 17      72174    node323    {33}
+[0] MPI startup(): 18      72175    node323    {34}
+[0] MPI startup(): 19      72176    node323    {35}
+[0] MPI startup(): 20      72177    node323    {48}
+[0] MPI startup(): 21      72178    node323    {49}
+[0] MPI startup(): 22      72179    node323    {50}
+[0] MPI startup(): 23      72180    node323    {51}
+[0] MPI startup(): 24      72181    node323    {80}
+[0] MPI startup(): 25      72182    node323    {81}
+[0] MPI startup(): 26      72183    node323    {82}
+[0] MPI startup(): 27      72184    node323    {83}
+[0] MPI startup(): 28      72185    node323    {112}
+[0] MPI startup(): 29      72186    node323    {113}
+[0] MPI startup(): 30      72187    node323    {114}
+[0] MPI startup(): 31      72188    node323    {115}
+[0] MPI startup(): 32      47722    node1476   {112}
+[0] MPI startup(): 33      47723    node1476   {113}
+[0] MPI startup(): 34      47724    node1476   {114}
+[0] MPI startup(): 35      47725    node1476   {115}
+[0] MPI startup(): 36      47726    node1476   {0}
+[0] MPI startup(): 37      47727    node1476   {1}
+[0] MPI startup(): 38      47728    node1476   {2}
+[0] MPI startup(): 39      47729    node1476   {3}
+[0] MPI startup(): 40      47730    node1476   {16}
+[0] MPI startup(): 41      47731    node1476   {17}
+[0] MPI startup(): 42      47732    node1476   {18}
+[0] MPI startup(): 43      47733    node1476   {19}
+[0] MPI startup(): 44      47734    node1476   {32}
+[0] MPI startup(): 45      47735    node1476   {33}
+[0] MPI startup(): 46      47736    node1476   {34}
+[0] MPI startup(): 47      47737    node1476   {35}
+[0] MPI startup(): 48      47738    node1476   {48}
+[0] MPI startup(): 49      47739    node1476   {49}
+[0] MPI startup(): 50      47740    node1476   {50}
+[0] MPI startup(): 51      47741    node1476   {51}
+[0] MPI startup(): 52      47742    node1476   {64}
+[0] MPI startup(): 53      47743    node1476   {65}
+[0] MPI startup(): 54      47744    node1476   {66}
+[0] MPI startup(): 55      47745    node1476   {67}
+[0] MPI startup(): 56      47746    node1476   {80}
+[0] MPI startup(): 57      47747    node1476   {81}
+[0] MPI startup(): 58      47748    node1476   {82}
+[0] MPI startup(): 59      47749    node1476   {83}
+[0] MPI startup(): 60      47750    node1476   {96}
+[0] MPI startup(): 61      47751    node1476   {97}
+[0] MPI startup(): 62      47752    node1476   {98}
+[0] MPI startup(): 63      47753    node1476   {99}
+[0] MPI startup(): I_MPI_ROOT=/public/software/mpi/intelmpi/2021.3.0
+[0] MPI startup(): I_MPI_MPIRUN=mpirun
+[0] MPI startup(): I_MPI_HYDRA_BOOTSTRAP_EXEC_EXTRA_ARGS=--external-launcher
+[0] MPI startup(): I_MPI_HYDRA_TOPOLIB=hwloc
+[0] MPI startup(): I_MPI_HYDRA_BOOTSTRAP=slurm
+[0] MPI startup(): I_MPI_PIN_DOMAIN=1
+[0] MPI startup(): I_MPI_INTERNAL_MEM_POLICY=default
+[0] MPI startup(): I_MPI_FABRICS=ofi
+[0] MPI startup(): I_MPI_SHM=off
+[0] MPI startup(): I_MPI_DEBUG=5
+ running   64 mpi-ranks, on    2 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    8 cores,    8 groups
+ vasp.6.4.3 19Mar24 (build Dec 24 2025 10:34:43) complex                        
+  
+ POSCAR found type information on POSCAR C Ca
+ POSCAR found :  2 types and      61 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ WARNING: stress and forces are not correct
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ charge-density read from file: Ca_qTP2_100pct_1_scf                    
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.177799515267E+04    0.17780E+04   -0.93715E+04 55864   0.942E+02
+DAV:   2    -0.204010778986E+03   -0.19820E+04   -0.17931E+04 83288   0.219E+02
+DAV:   3    -0.522428837961E+03   -0.31842E+03   -0.31466E+03 70672   0.853E+01
+DAV:   4    -0.532236119557E+03   -0.98073E+01   -0.97503E+01 73728   0.181E+01
+DAV:   5    -0.532623694927E+03   -0.38758E+00   -0.38719E+00 83480   0.288E+00
+DAV:   6    -0.532630356542E+03   -0.66616E-02   -0.66601E-02 81952   0.396E-01
+DAV:   7    -0.532630507988E+03   -0.15145E-03   -0.15144E-03 83656   0.498E-02
+DAV:   8    -0.532630510847E+03   -0.28591E-05   -0.28589E-05 83232   0.756E-03
+DAV:   9    -0.532630510928E+03   -0.80327E-07   -0.80318E-07 58720   0.123E-03
+   1 F= -.53908620E+03 E0= -.53908620E+03  d E =0.000000E+00

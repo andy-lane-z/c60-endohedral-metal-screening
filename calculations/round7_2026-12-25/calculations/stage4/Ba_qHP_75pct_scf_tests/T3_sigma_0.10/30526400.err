@@ -1,0 +1,1 @@
+FAILED line=25 command=mpirun -np "$SLURM_NTASKS" /public/home/xinyuez2025/vasp6.4.3/vasp.6.4.3/bin/vasp_std > vasp.log 2>&1 exit=255

@@ -1,0 +1,148 @@
+[0] MPI startup(): Intel(R) MPI Library, Version 2021.3  Build 20210601 (id: 6f90181f1)
+[0] MPI startup(): Copyright (C) 2003-2021 Intel Corporation.  All rights reserved.
+[0] MPI startup(): library kind: release
+[0] MPI startup(): libfabric version: 1.6.2
+[0] MPI startup(): used libfabric version support is deprecated. Please use Libfabricv1.9 or above
+[0] MPI startup(): libfabric provider: psm2
+[0] MPI startup(): File "" not found
+[0] MPI startup(): Load tuning file: "/public/software/mpi/intelmpi/2021.3.0/etc/tuning_generic_ofi.dat"
+[0] MPI startup(): Rank    Pid      Node name  Pin cpu
+[0] MPI startup(): 0       40234    node323    {64}
+[0] MPI startup(): 1       40235    node323    {65}
+[0] MPI startup(): 2       40236    node323    {66}
+[0] MPI startup(): 3       40237    node323    {67}
+[0] MPI startup(): 4       40238    node323    {96}
+[0] MPI startup(): 5       40239    node323    {97}
+[0] MPI startup(): 6       40240    node323    {98}
+[0] MPI startup(): 7       40241    node323    {99}
+[0] MPI startup(): 8       40242    node323    {0}
+[0] MPI startup(): 9       40243    node323    {1}
+[0] MPI startup(): 10      40244    node323    {2}
+[0] MPI startup(): 11      40245    node323    {3}
+[0] MPI startup(): 12      40246    node323    {16}
+[0] MPI startup(): 13      40247    node323    {17}
+[0] MPI startup(): 14      40248    node323    {18}
+[0] MPI startup(): 15      40249    node323    {19}
+[0] MPI startup(): 16      40250    node323    {32}
+[0] MPI startup(): 17      40251    node323    {33}
+[0] MPI startup(): 18      40252    node323    {34}
+[0] MPI startup(): 19      40253    node323    {35}
+[0] MPI startup(): 20      40254    node323    {48}
+[0] MPI startup(): 21      40255    node323    {49}
+[0] MPI startup(): 22      40256    node323    {50}
+[0] MPI startup(): 23      40257    node323    {51}
+[0] MPI startup(): 24      40258    node323    {80}
+[0] MPI startup(): 25      40259    node323    {81}
+[0] MPI startup(): 26      40260    node323    {82}
+[0] MPI startup(): 27      40261    node323    {83}
+[0] MPI startup(): 28      40262    node323    {112}
+[0] MPI startup(): 29      40263    node323    {113}
+[0] MPI startup(): 30      40264    node323    {114}
+[0] MPI startup(): 31      40265    node323    {115}
+[0] MPI startup(): 32      14601    node1476   {112}
+[0] MPI startup(): 33      14602    node1476   {113}
+[0] MPI startup(): 34      14603    node1476   {114}
+[0] MPI startup(): 35      14604    node1476   {115}
+[0] MPI startup(): 36      14605    node1476   {0}
+[0] MPI startup(): 37      14606    node1476   {1}
+[0] MPI startup(): 38      14607    node1476   {2}
+[0] MPI startup(): 39      14608    node1476   {3}
+[0] MPI startup(): 40      14609    node1476   {16}
+[0] MPI startup(): 41      14610    node1476   {17}
+[0] MPI startup(): 42      14611    node1476   {18}
+[0] MPI startup(): 43      14612    node1476   {19}
+[0] MPI startup(): 44      14613    node1476   {32}
+[0] MPI startup(): 45      14614    node1476   {33}
+[0] MPI startup(): 46      14615    node1476   {34}
+[0] MPI startup(): 47      14616    node1476   {35}
+[0] MPI startup(): 48      14617    node1476   {48}
+[0] MPI startup(): 49      14618    node1476   {49}
+[0] MPI startup(): 50      14619    node1476   {50}
+[0] MPI startup(): 51      14620    node1476   {51}
+[0] MPI startup(): 52      14621    node1476   {64}
+[0] MPI startup(): 53      14622    node1476   {65}
+[0] MPI startup(): 54      14623    node1476   {66}
+[0] MPI startup(): 55      14624    node1476   {67}
+[0] MPI startup(): 56      14625    node1476   {80}
+[0] MPI startup(): 57      14626    node1476   {81}
+[0] MPI startup(): 58      14627    node1476   {82}
+[0] MPI startup(): 59      14628    node1476   {83}
+[0] MPI startup(): 60      14629    node1476   {96}
+[0] MPI startup(): 61      14630    node1476   {97}
+[0] MPI startup(): 62      14631    node1476   {98}
+[0] MPI startup(): 63      14632    node1476   {99}
+[0] MPI startup(): I_MPI_ROOT=/public/software/mpi/intelmpi/2021.3.0
+[0] MPI startup(): I_MPI_MPIRUN=mpirun
+[0] MPI startup(): I_MPI_HYDRA_BOOTSTRAP_EXEC_EXTRA_ARGS=--external-launcher
+[0] MPI startup(): I_MPI_HYDRA_TOPOLIB=hwloc
+[0] MPI startup(): I_MPI_HYDRA_BOOTSTRAP=slurm
+[0] MPI startup(): I_MPI_PIN_DOMAIN=1
+[0] MPI startup(): I_MPI_INTERNAL_MEM_POLICY=default
+[0] MPI startup(): I_MPI_FABRICS=ofi
+[0] MPI startup(): I_MPI_SHM=off
+[0] MPI startup(): I_MPI_DEBUG=5
+ running   64 mpi-ranks, on    2 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    8 cores,    8 groups
+ vasp.6.4.3 19Mar24 (build Dec 24 2025 10:34:43) complex                        
+  
+ POSCAR found type information on POSCAR C Ca
+ POSCAR found :  2 types and      61 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ augmentation electrons  5.972908391671639E-003
+ soft         electrons  0.000000000000000E+000
+ total        electrons  5.972908391671639E-003
+ augmentation electrons   127.213582994726     
+ soft         electrons  0.000000000000000E+000
+ total        electrons   127.213582994726     
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.226563034892E+04    0.22656E+04   -0.10110E+05 11808   0.123E+03
+DAV:   2    -0.180023976308E+03   -0.24457E+04   -0.23589E+04 15752   0.301E+02
+DAV:   3    -0.555191350289E+03   -0.37517E+03   -0.37270E+03 13408   0.120E+02
+DAV:   4    -0.569295915640E+03   -0.14105E+02   -0.13994E+02 13816   0.281E+01
+DAV:   5    -0.569907700290E+03   -0.61178E+00   -0.61044E+00 16912   0.457E+00    0.336E+01
+DAV:   6    -0.541468436945E+03    0.28439E+02   -0.28713E+01 12232   0.139E+01    0.192E+01
+DAV:   7    -0.532630638878E+03    0.88378E+01   -0.38183E+01 12224   0.138E+01    0.589E+00
+DAV:   8    -0.532628726290E+03    0.19126E-02   -0.28493E+00 12888   0.487E+00    0.150E+00
+DAV:   9    -0.532611909631E+03    0.16817E-01   -0.31574E-01 12840   0.156E+00    0.532E-01
+DAV:  10    -0.532612846153E+03   -0.93652E-03   -0.46410E-02 15360   0.506E-01    0.252E-01
+DAV:  11    -0.532614225616E+03   -0.13795E-02   -0.67502E-03 13048   0.199E-01    0.148E-01
+DAV:  12    -0.532616057561E+03   -0.18319E-02   -0.69318E-03 12528   0.157E-01    0.837E-02
+DAV:  13    -0.532620957155E+03   -0.48996E-02   -0.36443E-03 12496   0.139E-01    0.533E-02
+DAV:  14    -0.532624767685E+03   -0.38105E-02   -0.89988E-04 12304   0.731E-02    0.343E-02
+DAV:  15    -0.532626944602E+03   -0.21769E-02   -0.25226E-04 13224   0.323E-02    0.174E-02
+DAV:  16    -0.532628543350E+03   -0.15987E-02   -0.94965E-05 12664   0.179E-02    0.929E-03
+DAV:  17    -0.532629574226E+03   -0.10309E-02   -0.41399E-05 13024   0.109E-02    0.561E-03
+DAV:  18    -0.532630224778E+03   -0.65055E-03   -0.33796E-05 10912   0.846E-03    0.263E-03
+DAV:  19    -0.532630370080E+03   -0.14530E-03   -0.47495E-06 11136   0.330E-03    0.177E-03
+DAV:  20    -0.532630484204E+03   -0.11412E-03   -0.63185E-06 10136   0.339E-03    0.811E-04
+DAV:  21    -0.532630504362E+03   -0.20158E-04   -0.75034E-07  8984   0.141E-03    0.503E-04
+DAV:  22    -0.532630513945E+03   -0.95832E-05   -0.35259E-07  8008   0.927E-04    0.239E-04
+DAV:  23    -0.532630519740E+03   -0.57951E-05   -0.23021E-07  8088   0.638E-04    0.173E-04
+DAV:  24    -0.532630523476E+03   -0.37355E-05   -0.18612E-07  8048   0.495E-04    0.145E-04
+DAV:  25    -0.532630525119E+03   -0.16432E-05   -0.59907E-08  7984   0.364E-04    0.918E-05
+DAV:  26    -0.532630525936E+03   -0.81756E-06   -0.23066E-08  7680   0.238E-04
+   1 F= -.53908621E+03 E0= -.53908621E+03  d E =-.103491E-06
+ writing wavefunctions
+ augmentation electrons   8.34090773687428     
+ soft         electrons   241.673867147203     
+ total        electrons   250.014774884078     

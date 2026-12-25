@@ -1,0 +1,27 @@
+SYSTEM = Ba_qHP_75pct_T1_algo_all
+PREC = Accurate
+ENCUT = 520
+GGA = PE
+IVDW = 12                 ! DFT-D3(BJ): identical in every run that is compared
+LASPH = .TRUE.
+LREAL = .FALSE.
+ADDGRID = .TRUE.
+ISYM = 0
+LORBIT = 11
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+ISPIN = 1                 ! non-magnetic: Mg@qHP and Mg@qTP2 ground states are 0 uB; a magnetic start broke pilot run 05
+ISMEAR = 0
+SIGMA = 0.05
+NELM = 200
+ALGO = All                ! direct minimisation, no density mixing
+TIME = 0.2
+NELMIN = 6
+EDIFF = 1E-5
+LDIPOL = .TRUE.
+IDIPOL = 3                ! dipole correction along z; slab is centred at z = 0.5
+DIPOL = 0.5 0.5 0.5
+IBRION = -1
+NSW = 0                   ! single point: does the SCF converge?
+KPAR = 1
+NCORE = 8

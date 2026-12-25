@@ -1,0 +1,25 @@
+﻿目录,状态,备注,正常结束,EDIFF标记,结构收敛,离子步,Fmax_eV_A,E0_eV,B相对原胞差_eV每超胞,k点数,采样带边差_eV,最小直接差_eV,VBM_k,CBM_k
+transport_stage4_checked_20261221/transport_stage4_inputs/1_Ca_qHP_adp_y_p1.0pct_static,初检通过,,True,True,,,,-1078.61399496,,26,0.067322,0.067322,0.0000000E+00 0.0000000E+00 0.0000000E+00,0.0000000E+00 0.0000000E+00 0.0000000E+00
+transport_stage4_checked_20261221/transport_stage4_inputs/2_bands_Ca_qHP_50pct,初检通过,,True,True,,,,-1075.54857681,,160,0.195009,0.201269,0.2948718E+00 0.0000000E+00 0.0000000E+00,0.0000000E+00 0.5000000E+00 0.0000000E+00
+transport_stage4_checked_20261221/transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T1_algo_all,复核,缺OUTCAR,False,False,,,,,,,,,,
+transport_stage4_checked_20261221/transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T2_no_dipole,复核,缺OUTCAR,False,False,,,,,,,,,,
+transport_stage4_checked_20261221/transport_stage4_inputs/3_scf_tests_Ba_qHP_75pct/T3_sigma_0.10,复核,缺OUTCAR,False,False,,,,,,,,,,
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Ca_full_filling/1_scf,初检通过,,True,True,,,,-539.08621051,,34,0.114231,0.213463,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Ca_full_filling/2_bands,初检通过,,True,True,,,,-539.06655544,,160,0.114327,0.213567,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Ca_full_filling/3_dense_dos_boltztrap,初检通过,,True,True,,,,-539.08619555,,130,0.114327,0.213567,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Ca_full_filling/4_hse_gap,初检通过,,True,True,,,,-619.75633274,,10,0.461939,0.585215,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Sr_full_filling/1_scf,初检通过,,True,True,,,,-539.10611027,,34,0.008838,0.104424,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Sr_full_filling/2_bands,初检通过,,True,True,,,,-539.08544902,,160,0.008845,0.104433,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Sr_full_filling/3_dense_dos_boltztrap,初检通过,,True,True,,,,-539.10612204,,130,0.008845,0.104433,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Sr_full_filling/4_hse_gap,初检通过,,True,True,,,,-620.01113530,,10,0.337985,0.45709,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Ba_full_filling/1_scf,初检通过,,True,True,,,,-539.85359715,,34,-0.11535,0.036119,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.3750000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Ba_full_filling/2_bands,初检通过,,True,True,,,,-539.85421602,,160,-0.122093,0.005147,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.3974359E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Ba_full_filling/3_dense_dos_boltztrap,初检通过,,True,True,,,,-539.85489221,,130,-0.115358,0.029003,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.3750000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/A_qTP2_Ba_full_filling/4_hse_gap,初检通过,,True,True,,,,-620.83137483,,10,0.1406,0.247859,0.0000000E+00 0.5000000E+00 0.0000000E+00,0.5000000E+00 0.5000000E+00 0.0000000E+00
+electronic_screening_checked_20261222/electronic_screening_inputs/B_Ba_qHP_50pct_2x1_zigzag_chains/1_relax,复核,"缺正常结束标记,弛豫需复核",False,True,False,24,0.025249,-2152.29936786,,,,,,
+electronic_screening_checked_20261222/electronic_screening_inputs/B_Ba_qHP_50pct_2x1_zigzag_chains/2_scf,复核,缺OUTCAR,False,False,,,,,,,,,,
+electronic_screening_checked_20261222/electronic_screening_inputs/B_Ba_qHP_50pct_2x1_zigzag_chains/3_dos,复核,缺OUTCAR,False,False,,,,,,,,,,
+electronic_screening_checked_20261222/electronic_screening_inputs/B_Ba_qHP_50pct_1x2_double_rows/1_relax,复核,"缺正常结束标记,弛豫需复核",False,True,False,32,0.031028,-2152.28617981,,,,,,
+electronic_screening_checked_20261222/electronic_screening_inputs/B_Ba_qHP_50pct_1x2_double_rows/2_scf,复核,缺OUTCAR,False,False,,,,,,,,,,
+electronic_screening_checked_20261222/electronic_screening_inputs/B_Ba_qHP_50pct_1x2_double_rows/3_dos,复核,缺OUTCAR,False,False,,,,,,,,,,
+transport_stage4_checked_20261221/transport_stage4_inputs/2_bands_Ca_qHP_50pct/scf,初检通过,,True,True,,,,-1075.54460534,,,,,,

@@ -1,0 +1,31 @@
+SYSTEM = Ba_qHP_75pct_T3_sigma_0.10
+PREC = Accurate
+ENCUT = 520
+GGA = PE
+IVDW = 12                 ! DFT-D3(BJ): identical in every run that is compared
+LASPH = .TRUE.
+LREAL = .FALSE.
+ADDGRID = .TRUE.
+ISYM = 0
+LORBIT = 11
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+ISPIN = 1                 ! non-magnetic: Mg@qHP and Mg@qTP2 ground states are 0 uB; a magnetic start broke pilot run 05
+ISMEAR = 0
+SIGMA = 0.10              ! test: larger smearing
+ALGO = Normal
+NELM = 200
+AMIN = 0.01               ! long 2x1 cell (a = 18.4 A): damp charge sloshing
+AMIX = 0.1
+BMIX = 1.0
+NELMDL = -12              ! 12 non-self-consistent start-up steps
+! if the SCF still diverges: ALGO = All, TIME = 0.2 (and remove AMIN/AMIX/BMIX)
+NELMIN = 6
+EDIFF = 1E-5
+LDIPOL = .TRUE.
+IDIPOL = 3                ! dipole correction along z; slab is centred at z = 0.5
+DIPOL = 0.5 0.5 0.5
+IBRION = -1
+NSW = 0                   ! single point: does the SCF converge?
+KPAR = 1
+NCORE = 8

@@ -1,0 +1,41 @@
+ running   64 mpi-ranks, on    2 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    8 cores,    8 groups
+ vasp.6.4.3 19Mar24 (build Dec 24 2025 10:34:43) complex                        
+  
+ POSCAR found type information on POSCAR C Ca
+ POSCAR found :  2 types and     121 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ WARNING: stress and forces are not correct
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ charge-density read from file: Ca_qHP_50pct_scf                        
+ WARNING: random wavefunctions but no delay for mixing, default for NELMDL
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.373178058537E+04    0.37318E+04   -0.19016E+05109728   0.116E+03
+DAV:   2    -0.367851935921E+03   -0.40996E+04   -0.38163E+04163224   0.263E+02
+DAV:   3    -0.103824512273E+04   -0.67039E+03   -0.66420E+03134488   0.105E+02
+DAV:   4    -0.106095331408E+04   -0.22708E+02   -0.22523E+02140680   0.230E+01
+DAV:   5    -0.106189490882E+04   -0.94159E+00   -0.94001E+00167936   0.381E+00
+DAV:   6    -0.106191135774E+04   -0.16449E-01   -0.16435E-01164512   0.530E-01
+DAV:   7    -0.106191168804E+04   -0.33030E-03   -0.33014E-03163416   0.688E-02
+DAV:   8    -0.106191169889E+04   -0.10847E-04   -0.10845E-04167024   0.120E-02
+DAV:   9    -0.106191169932E+04   -0.42611E-06   -0.42590E-06131904   0.223E-03
+   1 F= -.10755486E+04 E0= -.10755486E+04  d E =-.534048E-12

@@ -1,0 +1,6 @@
+system,path,nk,pbe_gap,direct,vbm_k,cbm_k,compare,status
+Ca@qHP 50%,Gamma-X-U-Y-Gamma,160,0.195009,0.20126899999999992,"[0.2949, 0.0, 0.0]","[0.0, 0.5, 0.0]","dense 0.195170, 2_scf 0.195524",valid
+Ba@qHP 50%,Gamma-X-U-Y-Gamma,160,0.09551599999999993,0.12564799999999998,"[0.5, 0.0, 0.0]","[0.0, 0.5, 0.0]",dense 0.095601,valid
+Ca@qTP2,Gamma-X-U-Y-Gamma,160,0.11432700000000007,0.21356700000000006,"[0.0, 0.5, 0.0]","[0.5, 0.5, 0.0]",dense in qTP2_full_filling.csv,valid
+Sr@qTP2,Gamma-X-U-Y-Gamma,160,0.008844999999999992,0.104433,"[0.0, 0.5, 0.0]","[0.5, 0.5, 0.0]",dense in qTP2_full_filling.csv,valid
+Ba@qTP2,Gamma-X-U-Y-Gamma,160,-0.12209300000000001,0.005147000000000013,"[0.0, 0.5, 0.0]","[0.5, 0.3974, 0.0]",dense in qTP2_full_filling.csv,valid

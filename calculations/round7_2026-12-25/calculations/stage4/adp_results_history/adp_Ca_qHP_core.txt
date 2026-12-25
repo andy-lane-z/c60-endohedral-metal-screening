@@ -1,0 +1,11 @@
+Ca_qHP: S0 = 146.24 A^2, reference = core, gap at eps_0 = 0.0487 eV, missing strain points: ['y_p1.0pct']
+  electron m*_x = 0.765, m*_y = 0.627 m_e (band 251, edge at k = [0.0, 0.0, 0.0])
+  hole     m*_x = 3.707, m*_y = 0.587 m_e (band 250, edge at k = [0.0, 0.0, 0.0])
+  x (5 pts): C2D = 183.3 N/m (R2 1.000)
+     electron E1 = -0.60 eV (R2 0.999)  mu(300 K) = 2.05e+04 cm2/Vs  tau = 8.92e-12 s
+     hole     E1 = -0.63 eV (R2 0.964)  mu(300 K) = 1.8e+03 cm2/Vs  tau = 3.78e-12 s
+  y (4 pts): C2D = 148.2 N/m (R2 1.000)
+     electron E1 = +1.57 eV (R2 0.997)  mu(300 K) = 2.93e+03 cm2/Vs  tau = 1.04e-12 s
+     hole     E1 = -0.75 eV (R2 0.948)  mu(300 K) = 6.55e+03 cm2/Vs  tau = 2.19e-12 s
+  WARNING: y: 4 of 5 strain points
+written adp_Ca_qHP.json

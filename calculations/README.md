@@ -3,7 +3,7 @@
 所有已完成的 VASP 计算（输入 + 输出）都在这里，按计算轮次分文件夹；每个计算文件夹包含
 INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记录（POTCAR、WAVECAR、CHGCAR 不入库）。
 
-- **`CALCULATION_INDEX.csv`**：全部 309 个计算的一行一条索引（路径、金属、宿主、任务类型、填充率、自旋、
+- **`CALCULATION_INDEX.csv`**：全部 333 个计算的一行一条索引（路径、金属、宿主、任务类型、填充率、自旋、
   是否正常结束、离子步数、末步 SCF 步数、Fmax、能量、磁矩、状态）。用 Excel 打开后按列筛选即可找到任何计算。
   新数据上传后运行 `python3 calculations/build_index.py` 重建。
 - 状态：`ok` = 正常结束、末步 SCF 未到 NELM、弛豫的 Fmax ≤ 0.02 eV/Å；`check` = 结束但 SCF 到 NELM 或力偏大；
@@ -22,6 +22,7 @@ INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记�
 | `round4_2026-12-14/` | 4d 孤立笼（Y–Cd）；输运第一阶段：7 个体系的 SCF、能带、密网格 DOS、金属 Hessian、HSE | 61（58 / 3） | `report/` |
 | `round5_2026-12-18/` | 50% 填充（Ca、Ba）；HSE；无金属网络的 ADP 应变；25/75% 失败记录 | 52（45 / 7） | `report/` |
 | `round6_2026-12-21/` | HSE（无金属、Ca50%、Ba50%）；Ba50% 能带；Ca/Ba@qHP 满填 ADP 应变；25/75% 重跑记录 | 46（39 / 7） | `report/` |
+| `round7_2026-12-25/` | 输运第四阶段：Ca@qHP y+1% 静态、Ca 50% 能带、Ba 75% SCF 诊断（启动失败）；电子筛选 A 组 Ca/Sr/Ba@qTP2 满填（PBE/HSE）；B 组 Ba 50% 两种排列（EDWAV 未完成） | 24（15 / 9） | `report/` |
 | `transport_prelim_2026-12-21/` | 本地 BoltzTraP2 后处理（9 个体系，HSE 剪刀，常数 τ）和 ADP 拟合 | 后处理 | `README.md` |
 
 ## 按物理量查找
@@ -32,11 +33,11 @@ INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记�
 | 每个结构优化的收敛、自旋、应力、键数 | 各轮 `data/*_cases.csv`；总表 `CALCULATION_INDEX.csv` |
 | 弛豫后的结构 | 每个计算文件夹的 `CONTCAR` |
 | 块体金属参考 | `*/calculations/<M>/0_REF_<M>_bulk_metal/` |
-| PBE 能带（Γ–X–U–Y–Γ） | `round4_2026-12-14/calculations/transport_stage1/<体系>/2_bands/`，Ba 50%：`round6_2026-12-21/calculations/bands/Ba_qHP_50pct/` |
-| 密网格本征值、DOS（BoltzTraP 输入） | `round4_2026-12-14/calculations/transport_stage1/<体系>/3_dense_dos_boltztrap/`，50%：`round5_2026-12-18/calculations/filling_50pct/`（vasprun.xml 在 Release `round5-2026-12-18`） |
-| HSE06 带隙 | `round4_2026-12-14/data/transport_stage1.csv`（100%），`round6_2026-12-21/data/gap_comparison.csv`（0/50/100% 汇总） |
+| PBE 能带（Γ–X–U–Y–Γ） | `round4_2026-12-14/calculations/transport_stage1/<体系>/2_bands/`；Ba 50%：`round6_2026-12-21/calculations/bands/Ba_qHP_50pct/`；Ca 50%：`round7_2026-12-25/calculations/stage4/Ca_qHP_50pct_bands/`；qTP2 满填：`round7_2026-12-25/calculations/electronic/A_qTP2_*_full_filling/2_bands/` |
+| 密网格本征值、DOS（BoltzTraP 输入） | `round4_2026-12-14/calculations/transport_stage1/<体系>/3_dense_dos_boltztrap/`，50%：`round5_2026-12-18/calculations/filling_50pct/`（vasprun.xml 在 Release `round5-2026-12-18`），qTP2 满填：`round7_2026-12-25/calculations/electronic/A_qTP2_*_full_filling/3_dense_dos_boltztrap/`（vasprun.xml 在 Release `round7-2026-12-25`） |
+| HSE06 带隙 | `round4_2026-12-14/data/transport_stage1.csv`（100%），`round6_2026-12-21/data/gap_comparison.csv`（0/50/100% 汇总），`round7_2026-12-25/data/qTP2_full_filling.csv`（qTP2 满填） |
 | 金属振动频率（Hessian） | `round4_2026-12-14/data/transport_hessian.csv` |
-| ADP 应变（C2D、E1） | 无金属网络：`round5_2026-12-18/data/adp_summary.csv`；Ca/Ba@qHP：`round6_2026-12-21/calculations/adp_strain/`，拟合：`transport_prelim_2026-12-21/adp_*_qHP.json` |
+| ADP 应变（C2D、E1） | 无金属网络：`round5_2026-12-18/data/adp_summary.csv`；Ca/Ba@qHP：`round6_2026-12-21/calculations/adp_strain/`，拟合：`transport_prelim_2026-12-21/adp_*_qHP.json`；补 Ca y+1% 后的 5 点拟合（核处参考）：`round7_2026-12-25/data/adp_stage4_core.csv` 和 `adp_Ca_qHP.json` / `adp_Ba_qHP.json` |
 | Seebeck、电导、功率因子 | `transport_prelim_2026-12-21/btp2/btp2_<体系>.csv` |
 | 作图数据 | `../figures/data/<小图名>.csv` |
 

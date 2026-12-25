@@ -1,0 +1,203 @@
+Assertion failed in file ../../src/mpid/ch4/shm/posix/eager/include/intel_transport.c at line 402: llc_id >= 0
+/public/software/mpi/intelmpi/2021.3.0/lib/release/libmpi.so.12(MPL_backtrace_show+0x1c) [0x2aaee869f75c]
+/public/software/mpi/intelmpi/2021.3.0/lib/release/libmpi.so.12(MPIR_Assert_fail+0x21) [0x2aaee7f68171]
+/public/software/mpi/intelmpi/2021.3.0/lib/release/libmpi.so.12(+0x48552e) [0x2aaee7ee952e]
+/public/software/mpi/intelmpi/2021.3.0/lib/release/libmpi.so.12(+0x606bdb) [0x2aaee806abdb]
+/public/software/mpi/intelmpi/2021.3.0/lib/release/libmpi.so.12(+0x6f5ac6) [0x2aaee8159ac6]
+/public/software/mpi/intelmpi/2021.3.0/lib/release/libmpi.so.12(+0x1cb93c) [0x2aaee7c2f93c]
+/public/software/mpi/intelmpi/2021.3.0/lib/release/libmpi.so.12(+0x46aba6) [0x2aaee7eceba6]
+/public/software/mpi/intelmpi/2021.3.0/lib/release/libmpi.so.12(MPI_Init+0xcb) [0x2aaee7ece18b]
+/public/software/mpi/intelmpi/2021.3.0/lib/libmpifort.so.12(MPI_INIT+0x1b) [0x2aaee779cd9b]
+/public/home/xinyuez2025/vasp6.4.3/vasp.6.4.3/bin/vasp_std() [0x483eb2]
+/public/home/xinyuez2025/vasp6.4.3/vasp.6.4.3/bin/vasp_std() [0x4f088b]
+/public/home/xinyuez2025/vasp6.4.3/vasp.6.4.3/bin/vasp_std() [0x1c0813e]
+/public/home/xinyuez2025/vasp6.4.3/vasp.6.4.3/bin/vasp_std() [0x40dd62]
+/lib64/libc.so.6(__libc_start_main+0xf5) [0x2aaee97a73d5]
+/public/home/xinyuez2025/vasp6.4.3/vasp.6.4.3/bin/vasp_std() [0x40dc69]
+Abort(1) on node 63: Internal error
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 32 PID 32916 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 33 PID 32917 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 34 PID 32918 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 35 PID 32919 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 36 PID 32920 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 37 PID 32921 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 38 PID 32922 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 39 PID 32923 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 40 PID 32924 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 41 PID 32925 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 42 PID 32926 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 43 PID 32927 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 44 PID 32928 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 45 PID 32929 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 46 PID 32930 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 47 PID 32931 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 48 PID 32932 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 49 PID 32933 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 50 PID 32934 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 51 PID 32935 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 52 PID 32936 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 53 PID 32937 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 54 PID 32938 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 55 PID 32939 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 56 PID 32940 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 57 PID 32941 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 58 PID 32942 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 59 PID 32943 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 60 PID 32944 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 61 PID 32945 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 62 PID 32946 RUNNING AT node909
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================

@@ -1,6 +1,6 @@
 # 项目状态与任务目标：C60 内嵌金属 → 二维碳笼网络
 
-**最后更新：2026-12-21**（仓库已重新整理：`calculations/`、`inputs/`、`figures/`、`report/`；总报告 `report/project_report.html`） · pilot `95ef197` · 第 2 轮 `b00e9de` · 第 3a 轮 `7ac3072` · 第 3b 轮 `c219d59`（原始 OUTCAR 在 Release `round3b-2026-12-04`）· 第 4 轮 `3db1cb9`（`calculations/round4_2026-12-14/`）· 第 5 轮 `dda2661`（`calculations/round5_2026-12-18/`，Release `round5-2026-12-18`）· 第 6 轮 `c9dde82`（`calculations/round6_2026-12-21/`）
+**最后更新：2026-12-25**（仓库已重新整理：`calculations/`、`inputs/`、`figures/`、`report/`；总报告 `report/project_report.html`） · pilot `95ef197` · 第 2 轮 `b00e9de` · 第 3a 轮 `7ac3072` · 第 3b 轮 `c219d59`（原始 OUTCAR 在 Release `round3b-2026-12-04`）· 第 4 轮 `3db1cb9`（`calculations/round4_2026-12-14/`）· 第 5 轮 `dda2661`（`calculations/round5_2026-12-18/`，Release `round5-2026-12-18`）· 第 6 轮 `c9dde82`（`calculations/round6_2026-12-21/`）· 第 7 轮（`calculations/round7_2026-12-25/`，Release `round7-2026-12-25`）
 
 仓库现地址：https://github.com/andy-lane-z/c60-endohedral-metal-screening（旧地址 Andyw852 会自动跳转）
 
@@ -78,7 +78,7 @@
 | T1 | 输运第一阶段：7 个体系的静态 / 能带 / 密网格 DOS / 金属局部 Hessian / HSE（结果在 `calculations/round4_2026-12-14/`） | ✅ 基本完成；qHP 的 HSE 因缺 D3-HSE 参数失败（输入已修正，待重跑）；BoltzTraP2、Bader 未做 |
 | T2 | 输运第二阶段：HSE、纯 qHP/qTP2 的 ADP、BoltzTraP2 测试、填充率序列（结果在 `calculations/round5_2026-12-18/`） | ✅ Ca/Sr/Ba@qHP 的 HSE、ADP 36/36、50% 填充完成；纯 qHP 的 HSE（节点总线错误）、25%/75%（SCF 发散 / 启动失败）待重跑 |
 | T3 | 输运第三阶段（结果在 `calculations/round6_2026-12-21/`） | ✅ 三个 HSE、Ba 50% 能带、Ca/Ba 满填 ADP（35/36）完成；缺 Ca 沿 y +1% 静态、Ca 50% 能带（OOM）；25%/75% 再次发散 |
-| T4 | 输运第四阶段（`inputs/transport_stage4_inputs/`，5 个计算 + 输运批处理） | ⏳ **输入已就绪，待提交** |
+| T4 | 输运第四阶段 + 电子筛选（结果在 `calculations/round7_2026-12-25/`） | ✅ Ca y+1%、Ca50% 能带、qTP2 满填 HSE（Ca 0.462 / Sr 0.338 / Ba 0.141 eV）完成，ADP 补点重算；Ba75% SCF 诊断启动失败（无 OUTCAR）；B 组 Ba50% 两排列 EDWAV 未完成；BoltzTraP2 PF 待跑 |
 | T4+ | 全部体系的 BoltzTraP2 + ADP 合并、AIMD + 机器学习力场、晶格热导、ZT | 未开始 |
 
 ---
@@ -386,24 +386,24 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 
 已完成：s 区、3d、4d 的结构筛选（**候选只有 s 区：Ba、Sr、Ca、K、Cs、Rb、Na**），以及输运第一阶段。**重心是输运。**
 
-### 现在提交：`inputs/transport_stage4_inputs/`（见其中 README）
+### 第 7 轮已完成（2026-12-25，`calculations/round7_2026-12-25/`）
 
-| 部分 | 内容 | VASP 计算 |
-|---|---|---|
-| 1 | Ca@qHP 沿 y +1% 静态（弛豫已完成，直接提交） | 1 |
-| 2 | Ca 50% 能带路径（双节点，避免 OOM） | 1 |
-| 3 | Ba 75% 的 SCF 诊断单点：`ALGO = All` / 关闭偶极修正 / `SIGMA = 0.10`，各改一个变量 | 3 |
-| 4 | **输运批处理**：全部 9 个体系的 BoltzTraP2（HSE 剪刀修正）+ 常数 τ（10⁻¹⁵、10⁻¹⁴ s）+ ADP 上限 | 0 |
+- **输运第四阶段：** Ca@qHP y+1% 静态（补全 18 点 ADP）；Ca 50% 能带（0.1950 eV，与密网格差 0.16 meV）；Ba 75% 三个 SCF 诊断单点（T1 ALGO=All / T2 关偶极 / T3 SIGMA=0.10）因 MPI 启动失败无 OUTCAR，重试结果待核对。
+- **ADP（核处静电势参考，5 点）：** Ca x 183.3、Ca y 148.2、Ba x 192.9、Ba y 147.9 N/m；Ca y 补点后 E1(e) +1.543、E1(h) −0.636 eV（R² 0.998 / 0.937）；Ba y 仍不可用（R² 0.77 / 0.40）；E1 小 → ADP 只作上限。
+- **电子筛选 A 组：** Ca/Sr/Ba@qTP2 满填 12/12 完成；PBE 隙 0.114 / 0.009 / −0.115 eV（Ba 金属）；**HSE 隙 0.462 / 0.338 / 0.141 eV**（间接 Y→U）。按 0.2 eV 标准 Ca、Sr 通过，Ba 不通过；BoltzTraP2 PF 待跑。
+- **B 组：** Ba 50% 之字链（24 步）/双排（32 步）弛豫后期 EDWAV（梯度不正交），Fmax 0.025 / 0.031 eV/Å，2_scf/3_dos 未跑；无带隙、无排列能差。EDWAV 属电子/算法错误，不是结构不稳定。
+- **核对：** 交付的 24 行汇总表逐行复核，14 行有 EIGENVAL 的带隙全部与我们的重算一致（< 2e-5 eV）；14/14 正常结束 + EDIFF + 0 警告；索引更新到 333 个计算。
 
-第 4 部分不依赖前三部分，可以马上在集群上运行，它将给出第一批绝对的 Seebeck、电导和功率因子。
+### 下一步
+
+1. **BoltzTraP2 + 剪刀**：qTP2 满填 Ca/Sr/Ba（剪刀 0.348 / 0.329 / 0.256 eV）与已有 9 个体系；常数 τ = 10⁻¹⁵、10⁻¹⁴ s + ADP 上限；完成 A 组 PF 筛选（对比无金属 qTP2）。
+2. **B 组重跑**：从最后 CONTCAR 用更小 POTIM / ALGO=All；或先在最后几何做 2_scf 判断电子结构；再取带隙与排列能差。
+3. **25%/75%**：核对 T1/T2/T3 重试结果；若均不可用，放弃 25/75，用 50%/100% 刚性能带（化学势扫描）。
+4. **HSE 网格确认**：qTP2 4×4×1、qHP 4×3×1 偏粗；对 Ca/Sr@qTP2 与 Ba/Ca@qHP 做更密网格。
 
 ### 然后：先用电子输运筛选，再只给选出的体系算晶格热导
 
-**第 1 步（电子筛选）：**
-1. 第四阶段的集群 BoltzTraP2 + ADP（核对初步结果）。
-2. **含金属的 qTP：** Ca、Sr、Ba@qTP 满填的 SCF + 能带 + 密网格 + HSE（无金属 qTP 的 S 和 p 型 PF 是所有体系中最高的，但含金属 qTP 从未算过）。**输入已生成：`inputs/electronic_screening_inputs/A_*`（3 个文件夹）。**
-3. **50% 金属排列：** 2×1/1×2 超胞内除有序外只有两种不同排列（之字链 2/6、双排 4/6 满近邻；碳骨架有 x、y 镜面），看带隙是否保留并得到排列能差（n 型最佳路线依赖它）。**输入已生成：`inputs/electronic_screening_inputs/B_*`（2 个文件夹）。**
-4. 25%、75% 填充（第四阶段诊断后重跑），检验"填充率 = 刚性能带掺杂"。
+**第 1 步（电子筛选）已完成大半：** A 组 qTP2 满填的 HSE 隙已得到（Ca 0.462 / Sr 0.338 / Ba 0.141 eV，Ca/Sr 过 0.2 eV 线）；剩 A 组 BoltzTraP2 PF、B 组两排列的带隙与排列能差、25/75% 的取舍。
 
 筛选标准：HSE 隙 ≥ 0.2 eV；靠填充能达到的载流子浓度下 PF 不低于无金属 qHP；结构稳定。目前最可能入选 Ba@qHP（≈ 54% n 型）和 Ca@qHP（≈ 95% p 型）；
 碱金属（金属性，S ≈ 27 μV/K）已排除。
@@ -451,8 +451,9 @@ Ba 50% 的能带路径给出 PBE 隙 0.0955 eV，与密网格相差 0.085 meV。
 | 第 4 轮结果（4d 孤立笼 + 输运第一阶段） | `calculations/round4_2026-12-14/`；DOSCAR、PROCAR、vasprun.xml 未入库（共约 12 GB，在集群工作目录） |
 | 第 5 轮结果（HSE、ADP、填充率） | `calculations/round5_2026-12-18/`；50% 密网格 vasprun.xml 在 Release `round5-2026-12-18` |
 | 第 6 轮结果（HSE、ADP、Ba 50% 能带） | `calculations/round6_2026-12-21/` |
-| 输运第四阶段输入、ADP 结果、批处理脚本 | `inputs/transport_stage4_inputs/` |
-| 电子筛选输入（含金属 qTP、50% 排列） | `inputs/electronic_screening_inputs/`（生成脚本 `make_screening.py`） |
+| 第 7 轮结果（输运第四阶段 + 电子筛选） | `calculations/round7_2026-12-25/`（报告 `report/`，数据 `data/`，核处参考 ADP：`data/adp_stage4_core.csv`）；qTP2 密网格 vasprun.xml 在 Release `round7-2026-12-25` |
+| 输运第四阶段输入、ADP 结果、批处理脚本 | `inputs/transport_stage4_inputs/`（已运行，结果在第 7 轮） |
+| 电子筛选输入（含金属 qTP、50% 排列） | `inputs/electronic_screening_inputs/`（生成脚本 `make_screening.py`；已运行，结果在第 7 轮） |
 | 输运第三阶段输入 | `inputs/transport_stage3_inputs/`（生成脚本 `make_stage3.py`；修正后的 ADP / BoltzTraP2 脚本也在其中） |
 | 初步输运（BoltzTraP2 + 剪刀） | `calculations/transport_prelim_2026-12-21/`（转换脚本 `inputs/transport_stage4_inputs/scripts/eigenval_to_gene.py`） |
 | 论文图 | `figures/`（脚本 `make_figures.py`；单个小图 `panels/`，作图数据 `data/`，拼好的图 `combined/`） |
@@ -479,3 +480,4 @@ POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列
 | 2026-12-21 | 仓库重新整理：全部计算移入 `calculations/`（附 309 个计算的索引 `CALCULATION_INDEX.csv`），输入包移入 `inputs/`；图改为每个小图单独输出（`figures/panels/`、`figures/data/`），新增能带图（图 6）和方法图（图 1）；HTML 总报告 `report/project_report.html` |
 | 2026-12-21 | 填充率分析（4.9）：结合能与填充率无关；最佳掺杂对应 ≈ 54%（n）/ ≈ 95%（p）填充，满填 n 型峰值靠填充达不到。下一步改为"先电子筛选、再算 κ_L" |
 | 2026-12-21 | 生成电子筛选输入包 `inputs/electronic_screening_inputs/`：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格、HSE）+ Ba@qHP 50% 两种超胞排列（弛豫、SCF、DOS），共 5 个提交文件夹、18 个计算；qTP2 的 HSE 每个约 8 h，保留；B 组 242 原子只用 PBE |
+| 2026-12-25 | 第 7 轮完成（`calculations/round7_2026-12-25/`，Release `round7-2026-12-25`）：Ca y+1% 静态、Ca 50% 能带补全；ADP 用核处参考重算（Ca y 5 点）；qTP2 满填 HSE 隙 Ca 0.462 / Sr 0.338 / Ba 0.141 eV（Ca/Sr 过 0.2 eV，Ba 不过）；B 组 Ba50% 两排列 EDWAV 未完成；Ba75% SCF 诊断启动失败；计算索引更新到 333 个。总报告/论文图暂仍为第 6 轮数据，待并入 qTP2 HSE 与 ADP 更新 |
