@@ -15,6 +15,9 @@
 | `transport_stage5_inputs/` | Ba@qHP 50% 两种排列的单点 + DOS；Ca/Sr/Ba@qTP2 金属振动 | **待提交** | — |
 | `transport_stage6_dpt_inputs/` | Sr@qTP2、Ca@qTP2、Ba@qHP 50% 的应变系列，用于 DPT 弛豫时间 | **待提交** | — |
 
+**待提交的 8 个任务已整理成一个任务包**（每个任务一个文件夹，带检查、提交、查看进度、打包结果的脚本和说明）：`task_package/`，
+用 `python3 inputs/task_package/make_package.py 输出文件夹` 生成 zip。
+
 POTCAR 不入库。在要提交的目录下运行：
 
     for d in $(find . -name POTCAR_SPEC -printf '%h\n'); do (cd "$d"; for p in $(cat POTCAR_SPEC); do cat $POTDIR/$p/POTCAR; done > POTCAR); done
