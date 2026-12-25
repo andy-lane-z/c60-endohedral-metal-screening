@@ -1,5 +1,7 @@
 # 图
 
+**论文主图在 `paper/`**（脚本 `make_paper_figures.py`，图注和规划见 `paper/README.md`）；本页其余内容是总报告用的图。
+
 `python3 figures/make_figures.py` 从 `../calculations/` 读取数据，一次生成全部图：
 
 - `panels/<小图>.pdf/.png`：每个小图单独一张（无字母标号），可直接拼版；
