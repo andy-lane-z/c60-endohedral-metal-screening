@@ -164,7 +164,7 @@ and mu (1.2e4-1.5e5 cm2/Vs) are upper bounds only.
 these polar sheets: the two vacuum levels differ by 24 meV (Ba) and 84 meV (Ca) and their
 difference changes with strain. The core reference gives much better Ba x fits (R2 0.97 vs
 0.45 for electron) and is used for the final table; the Ca E1 values shift by 0.1-0.24 eV
-between the two references.*
+and the Ba E1 values by up to 0.41 eV between the two references.*
 
 **Caveats.** (i) Only acoustic phonons are included; the ADP mobility is an upper bound and
 the plan is to quote the power factor for constant tau 1e-15-1e-14 s. (ii) The full-fill
