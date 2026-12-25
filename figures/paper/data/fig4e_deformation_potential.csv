@@ -1,0 +1,10 @@
+structure,direction,E1_eV
+"qHP 0pct, n",x,-2.976
+"Ca@qHP 100pct, n",x,-1.288
+"Ba@qHP 100pct, n",x,-1.159
+"Ba@qHP 50pct, n",x,pending
+"qHP 0pct, p",y,-1.284
+"qTP 0pct, n",y,2.722
+"qTP 0pct, p",y,-2.131
+"Ca@qTP 100pct, p",y,pending
+"Sr@qTP 100pct, p",y,pending

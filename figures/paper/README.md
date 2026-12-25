@@ -1,6 +1,9 @@
 # 论文主图
 
-    python3 figures/make_paper_figures.py        # 约 10 s；图 2 的数字读自 figures/data/，先运行过 make_figures.py 即可
+    python3 figures/make_paper_figures.py [图号 …]   # 不写图号则全部重画，约 30 s；图 2、5a 的数字读自 figures/data/
+    python3 report/make_paper_report.py              # 用这些图生成主线报告 report/paper_report.html
+
+**待补数据：** 斜线区表示还没有数据。带隙和功率因子填进 `calculations/filling_series_2026-12-25/data/filling_series.csv`、形变势用 `run_dpt.py` 更新后重画，图 3g、3h、4c–f 的斜线区会自动换成数据；图 5b–d、6、7b、7c 是空框，要拿到结果后再写作图代码。
 
 `combined/` 是拼好的整图（双栏宽 180 mm，PDF 矢量 + 600 dpi PNG），`panels/` 是单个小图，`data/` 是每个小图画出的全部数字。
 配色：孤立笼 `#257de0`、qHP `#f47230`、qTP `#00b894`、金属 `#6b3fa0`（浅色 `#cbb8e3`）。
@@ -11,11 +14,11 @@
 |---|---|---|
 | 1 | 两种网络、填充率、30 种金属的筛选结果 | **完成** |
 | 2 | 结合能、电离代价规律、聚合能及其原因 | **完成** |
-| 3 | 电子计数、代表性能带、带隙随填充率 | 等 25%、75%（`inputs/transport_stage7_filling_inputs/`） |
-| 4 | 各填充率的功率因子、形变势、两种弛豫时间 | 等第五、六、七阶段输入 |
-| 5 | 金属振动、声子谱、金属的贡献 | 未开始（qHP 的局部振动频率已有） |
-| 6 | 晶格热导随温度和填充率、按频率分解、声子寿命 | 未开始 |
-| 7 | ZT 随温度；总结图：热导比值对功率因子比值（相对无金属网络） | 未开始 |
+| 3 | 电子计数、代表性能带、带隙随填充率 | 部分完成；等 25%、75% 和 qTP 50%（`inputs/transport_stage7_filling_inputs/`；25%、75% 只排了 PBE，HSE06 要另补） |
+| 4 | 各填充率的功率因子、形变势、两种弛豫时间 | 部分完成；等第六、七阶段输入 |
+| 5 | 金属振动、声子谱、金属的贡献 | (a) 完成；声子谱未开始 |
+| 6 | 晶格热导随温度和填充率、按频率分解、声子寿命 | 空框，未开始 |
+| 7 | ZT 随温度；总结图：热导比值对功率因子比值（相对无金属网络） | (a) 完成；其余等图 4 和图 6 |
 
 ## 图注（英文初稿）
 
@@ -30,8 +33,24 @@
 **d**, Change of the polymerisation energy per cage caused by the metal; negative values mean that the metal favours the network over isolated cages.
 **e**, Difference of the values in **d** between qHP and qTP. Dashed lines, rigid-band estimate: energy of one or two electrons per cage placed in the empty bands of the metal-free networks, relative to the vacuum level. Be and Mg do not follow the two-electron line, as expected if they keep their electrons.
 
+**Figure 3 | Transferred electrons fill whole bands, so partly and fully filled networks can stay semiconducting.**
+**a**–**f**, PBE bands of qHP without metal (**a**), with Ca in half (**b**) and all (**c**) of the cages, with Na in all cages (**d**), and of qTP without metal (**e**) and with Ca in all cages (**f**). Black, filled bands of the network; grey, empty bands; purple, bands that take the electrons of the metal. PBE gaps are given at the top right.
+**g**, **h**, HSE06 gap against the fraction of filled cages. Dashed line, 0.2 eV, the limit used for selection. Hatched, not calculated yet.
+
+**Figure 4 | Effect of filling on the power factor (300 K).**
+**a**, **b**, Power factor against carrier density for a relaxation time of 10⁻¹⁴ s, along *x* or *y* as marked, with the HSE06 gap applied as a rigid shift.
+**c**, **d**, Power factor of each structure at its own best carrier density and direction for the same relaxation time; filled symbols n type, open symbols p type, bars the range of two ways to apply the HSE06 correction.
+**e**, Deformation potential of the band edge. **f**, Power factor with the fixed relaxation time (open) and with that from deformation potential theory (filled), which includes acoustic phonons only and is an upper limit. In **e** and **f**, transport is along *x* for n-type qHP and along *y* otherwise. An effective thickness of 7 Å is used. Hatched, not calculated yet.
+
+**Figure 5 | Metal vibrations.** **a**, Vibrational frequencies of the metal atoms in fully filled qHP with the carbon cage fixed (two metal atoms, six modes per cell). **b**–**d**, *Pending:* phonon dispersion without metal and of the best filled structure, and projected density of states.
+
+**Figure 6 | Lattice thermal conductivity.** *Pending:* **a**, against temperature; **b**, against filling at 300 K; **c**, cumulative value against phonon frequency; **d**, phonon lifetimes.
+
+**Figure 7 | Figure of merit.** **a**, *ZT* at 700 K for assumed values of the lattice thermal conductivity, relaxation time 10⁻¹⁴ s, mean of two ways to apply the HSE06 correction. *Pending:* **b**, *ZT* against temperature; **c**, power factor and lattice thermal conductivity relative to the network without metal; above the dashed line filling is favourable (if the electronic thermal conductivity is small).
+
 ## 投稿前要核对
 
 - 图 1c 的 25%、75%（两种网络）和 qTP 50% 是待算结构的起始排列；算完后若弛豫改变了排列，要重画。
-- 图 1d 的"给出几个电子"按价电子数计，还没有 Bader 电荷验证。
+- 图 1d 的价电子数和图 3 的紫色能带都没有 Bader 电荷验证。
+- 图 4b 只画了一种 HSE 修正；换另一种时，不填的 qTP（沿 x）略高于填 Sr 的，不能据此说填满更好。
 - 图 2b 中 PBE+D3 的 Cs、Rb、K 不单调；去掉 D3 后单调。正文要写明这一点。

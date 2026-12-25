@@ -344,7 +344,7 @@ ol.laws li{{margin-bottom:10px}}
 <p>qHP 在中性时能量偏高（不含 D3 时每笼 +1.6 eV），金属转移电子后变得有利；qTP 几乎不受影响。
 碱土（每笼 2 个电子）使 qHP 聚合有利 0.5–0.7 eV/笼，碱金属 0.15–0.26 eV/笼，qTP 都在 ±0.1 以内。这与实验上 qHP 由 Mg 插层富勒烯盐制得一致。</p>
 <p><b>原因在空能带的位置。</b>qHP 的几条最低空带又低又窄，转移来的电子都能放进低能态；qTP 只有一条较宽的低空带，第二个电子要放到更高的能量。
-把电子按刚性能带填进无金属网络的空带（以真空能级为零点），qHP 比 qTP 每笼低 0.16 eV（1 个电子）、0.50 eV（2 个电子）。DFT 的 ΔE<sub>poly</sub> 之差：K、Rb、Cs 为 0.14–0.16 eV，Na、Li 为 0.22、0.28 eV，Ca、Sr、Ba 为 0.61–0.78 eV；Be、Mg 接近零，与它们不转移电子一致。
+把电子按刚性能带填进无金属网络的空带（以真空能级为零点），qHP 比 qTP 每笼低 0.16 eV（1 个电子）、0.50 eV（2 个电子）。DFT 的 ΔE<sub>poly</sub> 之差：K、Rb、Cs 为 0.14–0.16 eV，Na、Li 为 0.22、0.28 eV，Ca、Sr、Ba 为 0.61–0.78 eV；Be、Mg 接近零，与它们很难失去电子一致。
 所以刚性能带能解释重碱金属的全部、碱土的约 64–83%。笼间键长变化不到 0.02 Å，而且各组方向不一，不能说电子加强了笼间键。数据：<code>calculations/polymerisation_rigid_band_2026-12-25/</code>。</p>
 {figure('fig4_polymerisation_effect', '图 4　金属对聚合能的影响 ΔE<sub>poly</sub>（每笼）。负值表示金属使网络聚合更有利。', wide=False)}
 </div></section>

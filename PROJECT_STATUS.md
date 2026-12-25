@@ -405,7 +405,7 @@ PF 单位 μW cm⁻¹ K⁻²，τ = 10⁻¹⁴ s；范围来自两种 HSE 修正
 | 每笼电子 | 刚性能带 qHP − qTP2 (eV/笼) | DFT ΔE_poly 之差 (eV/笼) |
 |---|---|---|
 | 1 | −0.16 | K −0.16、Rb −0.15、Cs −0.14；Na −0.22、Li −0.28 |
-| 2 | −0.50 | Ba −0.61、Sr −0.71、Ca −0.78；Be +0.01、Mg +0.04（不转移电子） |
+| 2 | −0.50 | Ba −0.61、Sr −0.71、Ca −0.78；Be +0.01、Mg +0.04（很难失去电子） |
 
 - 原因是 qHP 的几条最低空带又低又窄，qTP2 只有一条较宽的低空带。换用较粗的 k 网格结果相同（差 ≤ 1 meV）。
 - 以前写的"电子稳定笼间单键"没有键长依据（笼间键长变化不到 0.02 Å，各组方向不一），已改掉。
@@ -538,7 +538,8 @@ PF 单位 μW cm⁻¹ K⁻²，τ = 10⁻¹⁴ s；范围来自两种 HSE 修正
 | 不同填充率结构的对照表 | `calculations/filling_series_2026-12-25/` |
 | 输运第七阶段输入：25/50/75% 填充（待提交） | `inputs/transport_stage7_filling_inputs/`（生成脚本 `make_stage7.py`） |
 | 初步输运（BoltzTraP2 + 剪刀） | `calculations/transport_prelim_2026-12-21/`（转换脚本 `inputs/transport_stage4_inputs/scripts/eigenval_to_gene.py`） |
-| **论文主图（图 1、2 已完成）、英文图注和七张图的规划** | `figures/paper/`（脚本 `figures/make_paper_figures.py`） |
+| **论文主线报告（大纲、七张图、图注、含义、待补清单）** | `report/paper_report.html`（脚本 `report/make_paper_report.py`） |
+| **论文主图（1、2 完成；3、4、5、7 部分；6 待算）和英文图注** | `figures/paper/`（脚本 `figures/make_paper_figures.py`） |
 | 报告图 | `figures/`（脚本 `make_figures.py`；单个小图 `panels/`，作图数据 `data/`，拼好的图 `combined/`） |
 
 POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列出了所需的 POTCAR。在要提交的目录下运行：
@@ -569,3 +570,4 @@ POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列
 | 2026-12-25 | 弛豫时间改用形变势理论（4.11）：4 个体系重算 PF、ZT；更正 E1 的能量零点（两侧真空能级平均值，取代碳核静电势），报告、图 S1 同步；生成 Sr/Ca@qTP2、Ba 50%@qHP 的应变输入 `inputs/transport_stage6_dpt_inputs/` |
 | 2026-12-25 | **更正：填充率是结构变量，不是掺杂。** 撤回"填充率就是掺杂"、"最佳填充率 54% / 94%"、"靠填充达不到"和"不再做 25%/75%"；报告、图 10、4.9–4.11 改为不同填充率的结构比较，满填 Ca、Ba@qHP 的 n 型重新列入；生成 25/50/75% 填充的输入 `inputs/transport_stage7_filling_inputs/`（10 个）和任务包 2 |
 | 2026-12-25 | 确定文章架构（7 张主图，见 `figures/paper/README.md`）；完成论文图 1（网络、填充率、金属筛选）和图 2（结合能、电离代价、聚合能及其原因）；新增刚性能带分析（4.12） |
+| 2026-12-25 | 新增论文主线报告 `report/paper_report.html`；主图 1–7 统一风格重画，缺数据处标 pending；发现缺口：25%、75% 只排了 PBE，图 3 需要的 HSE06 带隙要另准备输入 |
