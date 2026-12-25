@@ -14,9 +14,10 @@
 | `electronic_screening_inputs/` | 电子筛选：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格、HSE）；Ba@qHP 50% 两种超胞排列 | A 组 12/12 已算；B 组弛豫 EDWAV 中断，改由第五阶段做单点 | `round7_2026-12-25/calculations/electronic/` |
 | `transport_stage5_inputs/` | Ba@qHP 50% 两种排列的单点 + DOS；Ca/Sr/Ba@qTP2 金属振动 | **待提交** | — |
 | `transport_stage6_dpt_inputs/` | Sr@qTP2、Ca@qTP2、Ba@qHP 50% 的应变系列，用于 DPT 弛豫时间 | **待提交** | — |
+| `transport_stage7_filling_inputs/` | 部分填充：Ca、Ba@qHP 25%、75%；Sr、Ca@qTP2 25%、50%、75%（弛豫 → SCF → 密网格，qTP2 50% 另加 HSE） | **待提交**，先交两个试跑 | — |
 
-**待提交的 8 个任务已整理成一个任务包**（每个任务一个文件夹，带检查、提交、查看进度、打包结果的脚本和说明）：`task_package/`，
-用 `python3 inputs/task_package/make_package.py 输出文件夹` 生成 zip。
+**待提交的任务已整理成两个任务包**（每个任务一个文件夹，带检查、提交、查看进度、打包结果的脚本和说明）：`task_package/`，
+用 `python3 inputs/task_package/make_package.py 输出文件夹` 生成两个 zip：任务 01–08（第五、六阶段）和 09–18（第七阶段）。
 
 POTCAR 不入库。在要提交的目录下运行：
 

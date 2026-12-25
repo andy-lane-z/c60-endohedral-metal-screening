@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 TASKS=$(ls -d [0-9][0-9]_*/ | tr -d /)
 POINTS="eps_0 x_m1.0pct x_m0.5pct x_p0.5pct x_p1.0pct y_m1.0pct y_m0.5pct y_p0.5pct y_p1.0pct"
 steps() {                       # calculation folders of a task
-  case $1 in *_DPT_*) for e in $POINTS; do echo "$e/1_relax $e/2_static"; done;; *_hessian_*) echo vasp;; *) echo "1_scf 2_dos";; esac; }
+  case $1 in *_DPT_*) for e in $POINTS; do echo "$e/1_relax $e/2_static"; done;; *_hessian_*) echo vasp;; *_fill_*) echo "1_relax 2_scf 3_dense_dos_boltztrap"; [ -d "$1/4_hse_gap" ] && echo 4_hse_gap;; *) echo "1_scf 2_dos";; esac; }
 finished() { grep -aq "General timing" "$1/OUTCAR" 2>/dev/null; }
 step_ok() {                     # finished and converged?
   finished "$1" || return 1

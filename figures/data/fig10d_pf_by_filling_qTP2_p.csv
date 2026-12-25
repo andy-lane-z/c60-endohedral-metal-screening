@@ -1,0 +1,5 @@
+host,metal,filling_pct,carrier,direction,PF_min_uW_cmK2,PF_max_uW_cmK2
+qTP2,none,0,p,x,20.4,27.9
+qTP2,Ca,100,p,y,23.3,25.4
+qTP2,Sr,100,p,y,24.9,26.9
+qTP2,Ba,100,p,y,23.9,30.4

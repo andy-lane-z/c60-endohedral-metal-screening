@@ -1,0 +1,7 @@
+host,metal,filling_pct,carrier,direction,PF_min_uW_cmK2,PF_max_uW_cmK2
+qHP,none,0,n,x,10.6,12.5
+qHP,Ca,50,n,x,14.7,14.9
+qHP,Ba,50,n,x,14.2,15.1
+qHP,Ca,100,n,x,13.4,14.4
+qHP,Sr,100,n,x,14.8,14.9
+qHP,Ba,100,n,x,15.0,17.1

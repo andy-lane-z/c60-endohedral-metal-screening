@@ -157,11 +157,9 @@ if __name__ == '__main__':
         for T, c, a_ in itertools.product(TEMPS, 'np', 'xy'):
             q = [r for r in R if r['T_K'] == T and r['direction'] == a_ and abs(r['n2D_cm2']) <= RS.NMAX and (r['dn_e_per_cell'] > 0) == (c == 'n') and (r['S_uVK'] < 0) == (c == 'n')]
             if not q: continue
-            fl = lambda r: RS.SYS[s][2] + r['dn_e_per_cell'] / RS.EFULL[RS.net(s)]; b = max(q, key=lambda r: r['PF_uW_cmK2']); d = next(r for r in DEF[s] if (r['direction'], r['carrier']) == (a_, c))
-            o = dict(system=s, hse_treatment=mode, T_K=T, carrier=c, direction=a_, E1_eV=d['E1_vacmean_eV'], E1_R2=d['R2_vacmean'], tau_Takagi_s=d['tau_Takagi_300K_s'] * 300 / T,
-                     tau_eff_at_PFmax_s=b['tau_eff_s'], PF_uW_cmK2=b['PF_uW_cmK2'], S_uVK=b['S_uVK'], n2D_cm2=b['n2D_cm2'], kappa_e_W_mK=b['kappa_e_W_mK'],
-                     filling_needed_pct=100 * fl(b), reachable_by_filling='yes' if 0 <= fl(b) <= 1 else 'no')
-            ok = [r for r in q if 0 <= fl(r) <= 1]                     # ZT only at fillings that exist
-            for kl in KL: o[f'ZT_kappaL_{kl}'] = max((r['PF_uW_cmK2'] * 1e-4 * T / (r['kappa_e_W_mK'] + kl) for r in ok), default='')
+            b = max(q, key=lambda r: r['PF_uW_cmK2']); d = next(r for r in DEF[s] if (r['direction'], r['carrier']) == (a_, c))
+            o = dict(system=s, filling_pct=100 * RS.SYS[s][2], hse_treatment=mode, T_K=T, carrier=c, direction=a_, E1_eV=d['E1_vacmean_eV'], E1_R2=d['R2_vacmean'], tau_Takagi_s=d['tau_Takagi_300K_s'] * 300 / T,
+                     tau_eff_at_PFmax_s=b['tau_eff_s'], PF_uW_cmK2=b['PF_uW_cmK2'], S_uVK=b['S_uVK'], n2D_cm2=b['n2D_cm2'], kappa_e_W_mK=b['kappa_e_W_mK'])
+            for kl in KL: o[f'ZT_kappaL_{kl}'] = max((r['PF_uW_cmK2'] * 1e-4 * T / (r['kappa_e_W_mK'] + kl) for r in q))
             out.append(o)
     write(f'{a.out}/dpt_summary.csv', out); print('done:', len(out), 'rows')

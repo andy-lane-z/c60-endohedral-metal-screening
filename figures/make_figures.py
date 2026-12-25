@@ -553,71 +553,41 @@ def p9(fig, spec):
     return rows
 
 
-# ---------------------------------------------------------------- Fig. 10 filling as doping
-# (system, metal, filling of the calculated cell in %, electrons per cell at 100 % filling)
-PARENT = {'qHP': [('qHP_pristine', None, 0, 4), ('Ca_qHP_50pct', 'Ca', 50, 4), ('Ba_qHP_50pct', 'Ba', 50, 4),
-                  ('Ca_qHP', 'Ca', 100, 4), ('Ba_qHP', 'Ba', 100, 4)],
-          'qTP2': [('qTP2_pristine', None, 0, 2), ('Ca_qTP2', 'Ca', 100, 2), ('Sr_qTP2', 'Sr', 100, 2)]}
-REACH = 15          # rigid band is followed this far (% filling) from each calculated cell
-
-
-def filling_panel(name, host, labels):
-    """300 K power factor against filling; the direction (xx or yy) is the better one of each branch"""
-    @panel(name, (W1 * 0.78, 2.4))
+# ---------------------------------------------------------------- Fig. 10 structures with different filling
+def filling_panel(name, host, car, legend=False):
+    """300 K power factor of every calculated structure at its own best carrier density; bar = the two HSE treatments"""
+    @panel(name, (W1 * 0.95, 2.2))
     def p(fig, spec):
-        ax = fig.add_subplot(spec); rows = []
-        for key, m, x0, ne in PARENT[host]:
-            col = METAL[m][0] if m else PRIST
-            for car, sg in (('n', 1), ('p', -1)):       # more metal = electrons, less metal = holes
-                cand = {}
-                for r in btp_rows(key):
-                    x = x0 + 100 * float(r['dn_e_per_cell']) / ne
-                    if 0 < sg * (x - x0) <= REACH and 0 <= x <= 100:
-                        for c in ('xx', 'yy'):
-                            if sg * float(r[f'S_{c}_uVK']) < 0:         # S has the sign of the majority carrier
-                                cand.setdefault(c, []).append((x, float(r[f'PF_teff_{c}_per_tau']) * TAU * 1e4))
-                if not cand:
-                    continue
-                c = max(cand, key=lambda k: max(b for _, b in cand[k])); pts = sorted(cand[c])     # one direction per branch
-                ax.plot(*zip(*pts), color=col, lw=1.2, zorder=3)
-                rows += [dict(host=host, metal=m or 'none', calculated_filling_pct=x0, carrier=car, direction=c, filling_pct=round(a, 3),
-                              PF_uW_cmK2=round(b, 4)) for a, b in pts]
-        for x0 in sorted({q[2] for q in PARENT[host]}):
-            ax.plot(x0, 0, marker='^', ms=4, color=INK2, clip_on=False, zorder=4)
-        for x, y, s, ha in labels:
-            ax.text(x, y, s, fontsize=6, ha=ha, va='bottom', color=INK)
-        ax.set_xlim(-2, 102); ax.set_ylim(0, 30); ax.set_xticks([0, 25, 50, 75, 100])
-        ax.set_xlabel(f'Cage filling, {HOST[host][2]} (%)'); ax.set_ylabel('PF, best direction (μW cm$^{-1}$ K$^{-2}$)')
+        ax = fig.add_subplot(spec); rows = []; have = set(); todo = set()
+        for r in csv.DictReader(open(f'{ROOT}/calculations/filling_series_2026-12-25/data/filling_series.csv')):
+            if r['network'] != host:
+                continue
+            x = int(r['filling_pct']); m = r['metal']
+            if r['status'] != 'calculated':
+                todo.add(x); continue
+            have.add(x); a, b = float(r[f'PF_{car}_300K_min']), float(r[f'PF_{car}_300K_max'])
+            col, mk = METAL[m] if m != 'none' else (PRIST, 'D'); xx = x + {'none': 0, 'Ca': -4, 'Sr': 0, 'Ba': 4}[m]
+            ax.plot([xx, xx], [a, b], color=col, lw=2.2, alpha=0.45, solid_capstyle='round', zorder=2)
+            ax.plot(xx, (a + b) / 2, marker=mk, ms=5, color=col, mec='white', mew=0.5, zorder=3, clip_on=False)
+            rows.append(dict(host=host, metal=m, filling_pct=x, carrier=car, direction=r[f'{car}_direction'], PF_min_uW_cmK2=a, PF_max_uW_cmK2=b))
+        for x in sorted(todo - have):
+            ax.axvspan(x - 8, x + 8, color=GRID, alpha=0.45, lw=0, zorder=0)
+            ax.text(x, 15.5, 'not yet calculated', fontsize=6, color=INK2, rotation=90, ha='center', va='center')
+        ax.set_xlim(-10, 110); ax.set_ylim(0, 32); ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_xlabel(f'Filled cages in {HOST[host][2]} (%)'); ax.set_ylabel(f'PF, {car} type (μW cm$^{{-1}}$ K$^{{-2}}$)')
+        if legend:
+            ax.legend(handles=[Line2D([], [], color=PRIST, marker='D', ls='none', ms=4.5, label='no metal')]
+                      + [Line2D([], [], color=METAL[m][0], marker=METAL[m][1], ls='none', ms=4.5, label=m) for m in ('Ca', 'Sr', 'Ba')],
+                      frameon=False, loc='lower left', bbox_to_anchor=(0, 0.98), borderaxespad=0, ncol=4, handletextpad=0.1, columnspacing=0.9)
         grid(ax)
         return rows
     return p
 
 
-filling_panel('fig10a_power_factor_vs_filling_qHP', 'qHP', [(2, 13.2, 'no metal\n(n)', 'left'), (55, 15.8, 'Ca, Ba\n(n)', 'center'),
-              (94, 12.6, 'Ca (p)', 'center'), (83, 3.6, 'Ba (p)', 'right')])
-filling_panel('fig10b_power_factor_vs_filling_qTP2', 'qTP2', [(6, 21.4, 'no metal\n(n)', 'left'), (93, 27.4, 'Sr (p)', 'center'),
-              (83, 20.2, 'Ca (p)', 'right'), (50, 1.0, 'not calculated', 'center')])
-
-
-@panel('fig10c_best_power_factor_vs_T', (W1 * 0.78, 2.4))
-def p10c(fig, spec):
-    ax = fig.add_subplot(spec); rows = []
-    S = {}
-    for r in csv.DictReader(open(f'{TS}/data/power_factor_summary.csv')):
-        S[(r['system'], r['hse_treatment'], r['carrier'], r['direction'], int(float(r['T_K'])))] = r
-    for key, car, dr, lab, col, mk in (('Sr_qTP2', 'p', 'yy', 'Sr@qTP, p', METAL['Sr'][0], '^'), ('Ca_qTP2', 'p', 'yy', 'Ca@qTP, p', METAL['Ca'][0], 'o'),
-                                       ('qTP2_pristine', 'n', 'yy', 'qTP + few % metal, n', PRIST, 'D'),
-                                       ('Ba_qHP_50pct', 'n', 'xx', 'Ba@qHP $\\approx$ 54 %, n', METAL['Ba'][0], 's')):
-        Ts = [300, 500, 700]
-        a, b = ([float(S[(key, h, car, dr, T)]['PF_uW_cmK2_tau1e_14']) for T in Ts] for h in ('rigid', 'hsek'))
-        ax.fill_between(Ts, a, b, color=col, alpha=0.18, lw=0, zorder=2)
-        ax.plot(Ts, a, color=col, marker=mk, ms=4, mec='white', mew=0.5, lw=1.1, label=lab, zorder=3)
-        rows += [dict(system=key, carrier=car, direction=dr, T_K=T, PF_rigid_scissor=x, PF_k_dependent_HSE=y,
-                      filling_needed_pct=S[(key, 'rigid', car, dr, T)]['filling_needed_pct']) for T, x, y in zip(Ts, a, b)]
-    ax.set_xticks([300, 500, 700]); ax.set_xlim(270, 730); ax.set_ylim(0, 62)
-    ax.set_xlabel('Temperature (K)'); ax.set_ylabel('Best reachable PF (μW cm$^{-1}$ K$^{-2}$)')
-    ax.legend(frameon=False, loc='upper left', fontsize=5.8, bbox_to_anchor=(0, 1.03), labelspacing=0.3); grid(ax)
-    return rows
+filling_panel('fig10a_pf_by_filling_qHP_n', 'qHP', 'n', legend=True)
+filling_panel('fig10b_pf_by_filling_qHP_p', 'qHP', 'p')
+filling_panel('fig10c_pf_by_filling_qTP2_n', 'qTP2', 'n')
+filling_panel('fig10d_pf_by_filling_qTP2_p', 'qTP2', 'p')
 
 
 # ---------------------------------------------------------------- Fig. S1 strain fits (vacuum reference: mean of the two sides)
@@ -723,7 +693,7 @@ FIGS = [('fig1_centre_start_symmetry_trap', (W2, 2.3), (1, 2), ['fig1a', 'fig1b'
          dict(wspace=0.42, width_ratios=[1.25, 0.62, 0.3, 1.05], left=0.08, right=0.98)),
         ('fig8_transport_vs_density', (W2, 5.0), (2, 3), ['fig8' + c for c in 'abcdef'], dict(wspace=0.42, hspace=0.42)),
         ('fig9_metal_modes', (W1, 2.4), (1, 1), ['fig9_'], {}),
-        ('fig10_filling_as_doping', (W2, 2.4), (1, 3), ['fig10a', 'fig10b', 'fig10c'], dict(wspace=0.42)),
+        ('fig10_filling_series', (W2, 4.9), (2, 2), ['fig10a', 'fig10b', 'fig10c', 'fig10d'], dict(wspace=0.28, hspace=0.45)),
         ('figS1_adp_strain_fits', (W2, 4.2), (2, 4), ['figS1' + c for c in 'abcdefgh'], dict(wspace=0.6, hspace=0.95)),
         ('figS2_bands_Ba_qTP2', (W1 * 0.62, 2.3), (1, 1), ['figS2_'], {})]
 for fname, size, (nr, nc), parts, kw in FIGS:

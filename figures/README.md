@@ -24,8 +24,7 @@ PDF 为矢量（字体嵌入），PNG 为 600 dpi；宽度按双栏 180 mm / 单
 | 8 | a–c | qHP，300 K：n 型 \|S_xx\|、n 型 PF_xx、p 型 PF_yy 随载流子浓度 | `transport_screening_2026-12-25/btp2/*_rigid.csv.gz` |
 | 8 | d–f | qTP，300 K：p 型 \|S_yy\|、p 型 PF_yy、n 型 PF_yy | 同上 |
 | 9 | — | 笼内金属的振动频率（Hessian） | `round4…/data/transport_hessian.csv` |
-| 10 | a, b | 300 K 功率因子随填充率（刚性能带，从每个计算过的填充率外推 15%） | `transport_screening_2026-12-25/btp2/*_rigid.csv.gz` |
-| 10 | c | 靠填充能达到的最佳功率因子随温度；色带为两种 HSE 修正的差别 | `transport_screening_2026-12-25/data/power_factor_summary.csv` |
+| 10 | a–d | 不同填充率结构的功率因子（300 K，各取自己的最佳载流子浓度）：qHP n、qHP p、qTP n、qTP p；竖条为两种 HSE 修正的范围，灰色为尚未计算 | `filling_series_2026-12-25/data/filling_series.csv` |
 | S1 | a–h | Ca、Ba@qHP 的应变拟合（能量、带边，两侧真空能级平均值为参考） | `round6…/calculations/adp_strain/`；Ca 沿 y +1%：`round7…/stage4/` |
 | S2 | — | Ba@qTP（满填）的 PBE 能带 | `round7…/electronic/A_qTP2_Ba_full_filling/2_bands` |
 
@@ -48,8 +47,7 @@ PDF 为矢量（字体嵌入），PNG 为 600 dpi；宽度按双栏 180 mm / 单
 | `fig7c` | host, metal, filling_pct, method, gap_eV | 两种网络的带隙；负值 = 能带重叠 |
 | `fig8a–f` | system, carrier, component, T_K, n2D_cm2, quantity, value, unit | BoltzTraP2 输运，300 K，剪刀值取同一批 k 点上的 HSE 隙 − PBE 隙；n2D 为载流子面密度 (cm⁻²)；S 为绝对值 (μV/K)，PF 单位 μW cm⁻¹ K⁻²（τ = 10⁻¹⁴ s，有效厚度 7 Å） |
 | `fig9` | system, freq_THz, metal_offset_A | 笼内金属振动频率（Hessian）与金属偏心 |
-| `fig10a, b` | host, metal, calculated_filling_pct, carrier, direction, filling_pct, PF_uW_cmK2 | 每支从 calculated_filling_pct 出发；direction 为该支 PF 较大的方向；单位同 fig8 |
-| `fig10c` | system, carrier, direction, T_K, PF_rigid_scissor, PF_k_dependent_HSE, filling_needed_pct | 实线 = PF_rigid_scissor，色带另一边 = PF_k_dependent_HSE；填充率对应前者 |
+| `fig10a–d` | host, metal, filling_pct, carrier, direction, PF_min_uW_cmK2, PF_max_uW_cmK2 | 每行一个计算过的结构；min/max 为两种 HSE 修正；direction 为 PF 较大的方向；单位同 fig8 |
 | `figS1a–h` | metal, direction, strain_pct, dE_meV（或 dVB_meV, dCB_meV） | ADP 应变：总能变化（meV/胞）与带边移动（固定在未应变带边的 k 点，以两侧真空能级平均值为参考）；E1 = 带边对应变的斜率 |
 
 原图配色：宿主 孤立笼 `#257de0` / qHP `#f47230` / qTP `#00b894`；Ca `#257de0`、Ba `#f47230`、Sr `#00b894`，无金属 `#4d4d4d`。字体 Liberation Sans（与 Arial 字宽相同），6.5–7.5 pt。`make_figures.py` 要读仓库里的 `calculations/`，单独拿出来不能运行；重新绘图直接读 `data/*.csv` 即可。

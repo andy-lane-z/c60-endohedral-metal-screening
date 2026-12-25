@@ -163,23 +163,25 @@ for key, lab in SYS:
     for side in ('n', 'p'):
         d = max((k[4] for k in PF if k[0] == key and k[1] == 'rigid' and k[2] == 300 and k[3] == side), key=lambda c: pf(key, side, c))
         r = PF[(key, 'rigid', 300, side, d)]
-        fill = f'{float(r["filling_needed_pct"]):.0f}%'.replace('-', '−')
         cells += [f'<b>{pf(key, side, d):.1f}</b> / {pf(key, side, d, h="hsek"):.1f} ({d[0]})', f'{float(r["S_uVK"]):+.0f}'.replace('-', '−'),
-                  fill if r['reachable_by_filling'] == 'yes' else f'<span class="no">{fill}，达不到</span>']
+                  f'{abs(float(r["n2D_cm2"])) / 1e13:.1f}']
     btp.append(cells)
-GAPH = {r['system']: r for r in rows(f'{TS}/scissors.csv')}
-reach = []
-for key, car, d, lab in (('Sr_qTP2', 'p', 'yy', '<b>Sr@qTP</b>'), ('Ca_qTP2', 'p', 'yy', '<b>Ca@qTP</b>'), ('Ba_qTP2', 'p', 'yy', 'Ba@qTP'),
-                         ('qTP2_pristine', 'n', 'yy', 'qTP + 少量碱土'), ('Ba_qHP_50pct', 'n', 'xx', 'Ba@qHP 50% 附近'),
-                         ('Ca_qHP_50pct', 'n', 'xx', 'Ca@qHP 50% 附近'), ('qHP_pristine', 'n', 'xx', 'qHP + 少量碱土'), ('Ca_qHP', 'p', 'yy', 'Ca@qHP')):
-    assert PF[(key, 'rigid', 300, car, d)]['reachable_by_filling'] == 'yes'
-    F2 = [float(PF[(key, h, 300, car, d)]['filling_needed_pct']) for h in ('rigid', 'hsek')]
-    reach.append([lab, f'{car}，{d[0]}', '≈ ' + span(*F2, 0) + '%'] + [span(pf(key, car, d, T), pf(key, car, d, T, 'hsek')) for T in (300, 500, 700)]
-                 + [span(float(GAPH[key]['gap_HSE_mesh_eV']), float(GAPH[key]['gap_HSE_interpolated_dense_eV']), 2)])
+FS = rows(f'{C}/filling_series_2026-12-25/data/filling_series.csv')          # one row per structure
+HOSTN = {'qHP': 'qHP', 'qTP2': 'qTP'}
+DPT_READY = {('qTP2', 'Sr', '100'), ('qTP2', 'Ca', '100'), ('qHP', 'Ba', '50')}         # strain inputs prepared (stage 6)
+fill = []
+for r in FS:
+    if r['status'] != 'calculated': continue
+    rng = lambda q, tag, nd: span(float(r[f'PF_{q}_{tag}_min']), float(r[f'PF_{q}_{tag}_max']), nd) if r.get(f'PF_{q}_{tag}_min') else ('<span class="no">待算</span>' if (r['network'], r['metal'], r['filling_pct']) in DPT_READY else '—')
+    fill.append([f'<b>{HOSTN[r["network"]]} 0%</b>（不填）' if r['metal'] == 'none' else f'{r["metal"]}@{HOSTN[r["network"]]} <b>{r["filling_pct"]}%</b>', f(r['binding_eV_per_metal'], 3) if r['binding_eV_per_metal'] else '—',
+                 f'{float(r["a_A"]):.3f} × {float(r["b_A"]):.3f}', f(r['gap_HSE_eV'], 2, False), rng('n', '300K', 1) + f'（{r["n_direction"]}）', rng('p', '300K', 1) + f'（{r["p_direction"]}）',
+                 rng('n', '700K', 1), rng('p', '700K', 1), rng('n', '300K_DPT', 0), rng('p', '300K_DPT', 0)])
+n_todo = sum(r['status'] != 'calculated' for r in FS)
 KL = (1, 3, 5, 10, 30, 100)
 zt = []
-for key, car, d, lab in (('Sr_qTP2', 'p', 'yy', 'Sr@qTP，p 型，沿 y'), ('qTP2_pristine', 'n', 'yy', 'qTP + 少量碱土，n 型，沿 y'),
-                         ('Ba_qHP_50pct', 'n', 'xx', 'Ba@qHP 50% 附近，n 型，沿 x')):
+for key, car, d, lab in (('Sr_qTP2', 'p', 'yy', 'Sr@qTP 100%，p 型，沿 y'), ('qTP2_pristine', 'n', 'yy', 'qTP 0%，n 型，沿 y'),
+                         ('qTP2_pristine', 'p', 'xx', 'qTP 0%，p 型，沿 x'), ('Ba_qHP', 'n', 'xx', 'Ba@qHP 100%，n 型，沿 x'),
+                         ('Ba_qHP_50pct', 'n', 'xx', 'Ba@qHP 50%，n 型，沿 x')):
     for T in (300, 700):
         a, b = (ZT[(key, h, T, car, d)] for h in ('rigid', 'hsek'))
         zt.append([lab, T] + [span(float(a[f'ZT_kappaL_{k}']), float(b[f'ZT_kappaL_{k}']), 2 if k < 30 else 3) for k in KL])
@@ -188,17 +190,20 @@ arr = [[ARR[r['arrangement']], f(r['PBE_gap_eV'], 3, False), f(r['dE0_vs_ordered
         f(r['Fmax_eVA'], 3, False)] for r in rows(f'{TS}/ba50_arrangements_preliminary.csv')]
 
 dpt = []
-for key, car, d, lab in (('qTP2_pristine', 'n', 'x', 'qTP + 少量碱土'), ('Ba_qHP', 'p', 'y', 'Ba@qHP'), ('Ca_qHP', 'p', 'y', 'Ca@qHP'),
-                         ('qTP2_pristine', 'n', 'y', 'qTP + 少量碱土'), ('qHP_pristine', 'n', 'x', 'qHP + 少量碱土')):
+for key, car, d, lab in (('qHP_pristine', 'n', 'x', 'qHP 0%'), ('Ca_qHP', 'n', 'x', 'Ca@qHP 100%'), ('Ba_qHP', 'n', 'x', 'Ba@qHP 100%'),
+                         ('qHP_pristine', 'p', 'y', 'qHP 0%'), ('Ca_qHP', 'p', 'y', 'Ca@qHP 100%'), ('Ba_qHP', 'p', 'y', 'Ba@qHP 100%（拟合差）'),
+                         ('qTP2_pristine', 'n', 'y', 'qTP 0%'), ('qTP2_pristine', 'p', 'y', 'qTP 0%'), ('qTP2_pristine', 'n', 'x', 'qTP 0%（不可信）')):
     a, b, a7, b7 = (DPT[key, h, T, car, d] for T in (300, 700) for h in ('rigid', 'hsek'))
-    assert a['reachable_by_filling'] == b['reachable_by_filling'] == 'yes'
     g = lambda u, v, k, nd=0: span(float(u[k]), float(v[k]), nd)
     dpt.append([lab, f'{car}，{d}', f(a['E1_eV']), span(*(1e14 * float(q['tau_eff_at_PFmax_s']) for q in (a, b)), 0 if float(a['tau_eff_at_PFmax_s']) > 1e-13 else 1),
                 span(pf(key, car, d * 2), pf(key, car, d * 2, h='hsek')), '<b>' + g(a, b, 'PF_uW_cmK2') + '</b>', g(a7, b7, 'PF_uW_cmK2'), g(a, b, 'kappa_e_W_mK', 1)]
                + [g(a, b, f'ZT_kappaL_{k}', 2) for k in (5, 30, 100)])
-for lab, q in (('<b>Sr@qTP</b>', 'p，y'), ('<b>Ca@qTP</b>', 'p，y'), ('Ba@qHP 50% 附近', 'n，x')):
-    s, h = {'<b>Sr@qTP</b>': ('Sr_qTP2', 'yy'), '<b>Ca@qTP</b>': ('Ca_qTP2', 'yy')}.get(lab, ('Ba_qHP_50pct', 'xx'))
-    dpt.append([lab, q, '<span class="no">待算</span>', '—', span(pf(s, q[0], h), pf(s, q[0], h, h='hsek'))] + ['—'] * 6)
+for lab, s, q, d in (('<b>Sr@qTP 100%</b>', 'Sr_qTP2', 'p', 'y'), ('<b>Ca@qTP 100%</b>', 'Ca_qTP2', 'p', 'y'), ('Ba@qHP 50%', 'Ba_qHP_50pct', 'n', 'x'), ('Ca@qHP 50%', 'Ca_qHP_50pct', 'n', 'x')):
+    dpt.append([lab, f'{q}，{d}', '<span class="no">待算</span>', '—', span(pf(s, q, d * 2), pf(s, q, d * 2, h='hsek'))] + ['—'] * 6)
+tau = {k: float(r['tau_eff_at_PFmax_s']) for k, r in DPT.items() if k[2] == 300}
+tau_ratio = lambda skip: max(v for k, v in tau.items() if not skip(k)) / min(v for k, v in tau.items() if not skip(k))
+TR_ALL, TR_OK = tau_ratio(lambda k: False), tau_ratio(lambda k: k[0] == 'qTP2_pristine' and k[3:] == ('n', 'x'))
+print('tau ratio', round(TR_ALL), round(TR_OK))
 
 # ---------------------------------------------------------------- page
 NAV = [('summary', '结论'), ('method', '方法'), ('data', '数据'), ('trap', '对称性陷阱'), ('stability', '稳定性'),
@@ -261,7 +266,7 @@ ol.laws li{{margin-bottom:10px}}
 <div class="kpi"><div class="v">8 / 30</div><div class="l">种金属在 qHP 中相对块体金属稳定（全为 s 区）</div></div>
 <div class="kpi"><div class="v">−1.60 eV</div><div class="l">最稳定：Ba@qHP（每个金属）</div></div>
 <div class="kpi"><div class="v">0.14–1.52</div><div class="l">eV，HSE06 带隙（碱土填充 100% 到 0%，两种网络）</div></div>
-<div class="kpi"><div class="v">{span(pf('Sr_qTP2', 'p', 'yy'), pf('Sr_qTP2', 'p', 'yy', h='hsek'), 0)}</div><div class="l">μW cm⁻¹ K⁻²，Sr@qTP 约 94% 填充时的 p 型 PF（300 K，沿 y，假设 τ = 10⁻¹⁴ s）</div></div>
+<div class="kpi"><div class="v">{span(pf('Sr_qTP2', 'p', 'yy'), pf('Sr_qTP2', 'p', 'yy', h='hsek'), 0)}</div><div class="l">μW cm⁻¹ K⁻²，Sr@qTP（每笼都填）的 p 型 PF，已算结构中最高的一组（300 K，沿 y，假设 τ = 10⁻¹⁴ s）</div></div>
 </div>
 {figure('fig2_binding_energy_series', '图 2　30 种金属在孤立 C<sub>60</sub>、qHP、qTP 网络中相对块体金属的结合能（每个金属，PBE+D3）。负值为稳定。只有碱金属和重碱土（Ca、Sr、Ba）为负；Be、Mg 和全部 3d、4d 金属为正。')}
 <nav class="scroll">{''.join(f'<a href="#{a}">{b}</a>' for a, b in NAV)}</nav>
@@ -275,10 +280,11 @@ ol.laws li{{margin-bottom:10px}}
 <li><b>稳定性由"失去电子的代价"决定：</b>s 区与电离能之和 + 块体结合能单调相关；过渡金属的结合能 ≈ 块体结合能 − 笼壁成键稳定化。去掉 D3 结论不变。</li>
 <li><b>转移电子有拓扑选择性：</b>碱土金属使 qHP 聚合有利 1.1–1.4 eV/2 笼，对 qTP 几乎无影响。</li>
 <li><b>带隙由电子计数决定：</b>每笼 0、1、2 个电子（0%、50%、100% 碱土填充）都有隙。HSE06 下 qHP 为 1.47、0.38–0.51、0.20–0.33 eV；qTP 无金属时 1.52 eV，满填 Ca 0.46、Sr 0.34、Ba 0.14 eV。碱金属满填（每笼 1 个电子）是金属。</li>
-<li><b>固定 τ = 10⁻¹⁴ s 时，功率因子最高的是 Sr@qTP 和 Ca@qTP：</b>空穴沿 y 输运，约 94% 填充（不超过 100%，不需要额外掺杂），300 K 为 23–27 μW cm⁻¹ K⁻²，约是 Ba@qHP（≈ 54% 填充，n 型）的 1.7 倍，700 K 时约 3 倍。Ba@qTP 的带隙低于 0.2 eV，不入选。这个排序还要用各体系自己的弛豫时间确认，见下一条。</li>
-<li><b>弛豫时间改用形变势理论（DPT）后，排序会变：</b>已有应变数据的 4 个体系中，τ 为 10⁻¹⁴–10⁻¹¹ s，随体系和方向相差约 200 倍（去掉最不可信的一种情形仍约 30 倍）；300 K 时 Ca@qHP 的 p 型超过几乎不填金属的 qTP，与固定 τ 的结论相反。Sr、Ca@qTP 还没有应变计算，不能参加这个比较。DPT 只含声学声子，给出的是上限。</li>
-<li><b>填充率就是掺杂手段：</b>qHP 中每个 Ca、Ba 的结合能与填充率无关（50% 与 100% 相差 &lt; 6 meV；qTP 的部分填充没有算），Ba 50%@qHP 的三种排列能量相差 &lt; 10 meV/Ba 且都有带隙（初步）。各体系功率因子的峰值离 0%、50% 或 100% 相差不到 10 个百分点。</li>
-<li><b>只看功率因子不足以证明"填金属有用"：</b>固定 τ 时，Sr、Ca@qTP 只比几乎不填金属的 qTP 高 20–30%（300 K），700 K 时基本持平。填金属的价值要靠降低晶格热导来体现，而晶格热导还没有算；若 τ = 10⁻¹⁴ s，700 K 要 ZT ≈ 0.5，晶格热导需 ≲ 5 W m⁻¹ K⁻¹；τ 更长时要求会放宽。</li>
+<li><b>填充率是结构变量：</b>不填、填 25%、50%、75% 和每个笼都填，是不同的材料，各自在自己的最佳载流子浓度下比较。已算的有 qHP 0%、50%、100% 和 qTP 0%、100%；<b>qHP 的 25%、75% 和 qTP 的 25%、50%、75% 还没有结果，所以现在不能说哪种填充最好</b>。</li>
+<li><b>已算的点里，填充对两种网络的作用不同（固定 τ = 10⁻¹⁴ s，300 K）：</b>qHP 的 n 型功率因子从 11–13 升到 14–15（50%）和 13–17（100%），p 型从 15 降到 50% 时的几乎为零，满填时为 6–12。qTP 满填与不填基本相同（p 型 23–30 对 20–28，n 型 19–24 对 19–21，μW cm⁻¹ K⁻²）。</li>
+<li><b>固定 τ 时 qTP 高于 qHP：</b>带隙合格（≥ 0.2 eV）的结构中，满填的 Sr、Ca@qTP（p 型，23–27）与不填的 qTP（p 型，20–28）最高，qHP 最好的是满填 Ba（n 型，15–17，带隙刚好在线上）。Ba@qTP 带隙只有 0.14 eV，不合格。</li>
+<li><b>弛豫时间改用形变势理论（DPT）后，排序会变：</b>已有应变数据的 4 个结构中，τ 为 10⁻¹⁴–10⁻¹¹ s，随结构、载流子和方向相差约 {TR_ALL:.0f} 倍（去掉最不可信的一种情形仍约 {TR_OK:.0f} 倍）。300 K 时 qHP 反而高于不填的 qTP；满填 Ca、Ba 的 qHP 的 n 型比不填的高约 20 倍，因为形变势小得多。Sr、Ca@qTP 和所有部分填充的结构还没有应变计算。DPT 只含声学声子，给出的是上限。</li>
+<li><b>只看功率因子还不能证明"填金属有用"：</b>固定 τ 时 qTP 填不填差别很小，填金属的价值可能要靠降低晶格热导来体现，而晶格热导还没有算。若 τ = 10⁻¹⁴ s，700 K 要 ZT ≈ 0.5，晶格热导需 ≲ 5 W m⁻¹ K⁻¹；τ 更长时要求会放宽。</li>
 <li><b>还不能下"好热电材料"的结论：</b>缺晶格热导、可信的弛豫时间和有限温度稳定性（见"缺少的数据"）。</li>
 </ol>
 </div></section>
@@ -286,7 +292,7 @@ ol.laws li{{margin-bottom:10px}}
 <section class="band" id="method"><div class="in">
 <h2>研究问题与计算方法</h2>
 <p>问题：哪些金属能放进 C<sub>60</sub> 笼内并作为二维 qHP / qTP 网络的构筑单元？笼内金属能否同时提供载流子（电输运）并散射声子（热输运）？
-范围：只研究笼内金属；只做二维网络（qHP 每胞 2 笼，qTP2 每胞 1 笼，每个笼都放一个金属；qTP1 是一维链，不做）。</p>
+范围：只研究笼内金属；只做二维网络（qHP 每胞 2 笼，qTP2 每胞 1 笼；qTP1 是一维链，不做）。30 种金属的筛选中每个笼都放一个金属；对留下的 Ca、Sr、Ba 再比较只填一部分笼的结构。</p>
 {table(['项目', '设置'], [
     ['程序与泛函', 'VASP 6.4.3；结构与能量 PBE + D3(BJ)（IVDW = 12）；带隙 HSE06（AEXX 0.25，D3 参数 VDW_A1 0.383 / A2 5.685 / S8 2.310）'],
     ['基组', 'PAW_PBE_54，ENCUT 520 eV，PREC Accurate，LASPH，LREAL = F'],
@@ -304,7 +310,7 @@ ol.laws li{{margin-bottom:10px}}
 <p>全部 {n_all} 个计算的输入和输出都在仓库 <code>calculations/</code>，逐个计算的索引是 <code>calculations/CALCULATION_INDEX.csv</code>（路径、金属、宿主、任务、填充率、自旋、是否正常结束、Fmax、能量、磁矩、状态），按物理量查找见 <code>calculations/README.md</code>。
 "失败"包括 SCF 不收敛、作业取消和未启动；它们都留作记录，不进入结果。</p>
 {table(['日期', '文件夹', '内容', '计算数', '可用', '失败 / 待算'], stage_rows)}
-<p class="mute">后处理（无新 VASP 计算）：<code>calculations/transport_screening_2026-12-25/</code> 是固定 τ 的功率因子、ZT 和 Ba 50% 排列结果（10 个体系）；<code>calculations/transport_dpt_2026-12-25/</code> 是形变势理论（DPT）的弛豫时间和由此得到的输运（4 个体系）；<code>calculations/transport_prelim_2026-12-21/</code> 是更早的一版，只有 Na、Cs@qHP 仍引用它。
+<p class="mute">后处理（无新 VASP 计算）：<code>calculations/transport_screening_2026-12-25/</code> 是固定 τ 的功率因子、ZT 和 Ba 50% 排列结果（10 个体系）；<code>calculations/transport_dpt_2026-12-25/</code> 是形变势理论（DPT）的弛豫时间和由此得到的输运（4 个体系）；<code>calculations/filling_series_2026-12-25/</code> 是不同填充率结构的对照表；<code>calculations/transport_prelim_2026-12-21/</code> 是更早的一版，只有 Na、Cs@qHP 仍引用它。
 大文件在 GitHub Release：round3b 的 OUTCAR 在 <code>round3b-2026-12-04</code>，50% 密网格 vasprun.xml 在 <code>round5-2026-12-18</code>，qTP 满填密网格 vasprun.xml 在 <code>round7-2026-12-25</code>。</p>
 </div></section>
 
@@ -377,24 +383,26 @@ qHP 的最低导带沿 Γ–Y 几乎是平带（整段起伏 16 meV），电子�
 <p class="mute">更正：本报告以前的版本对 Ca、Ba@qHP 用碳原子核处静电势作零点，沿 x 得到 |E<sub>1</sub>| 0.3–0.6 eV，偏小，τ 因此偏大 4–13 倍。金属偏心使片层带偶极，应变引起的偶极电势在上下两侧反号、远处为零，所以两侧平均才是公共零点；换用后沿 x 的拟合 R² 也从 0.93–1.00 提高到 0.99–1.00。</p>
 {figure('figS1_adp_strain_fits', '图 S1　Ca@qHP（a–d）、Ba@qHP（e–h）的应变拟合：总能对应变（二次拟合给 C<sub>2D</sub>）和带边对应变（线性拟合给 E<sub>1</sub>，图上标 R²；以两侧真空能级平均值为零点）。')}
 <h3>用 DPT 弛豫时间得到的功率因子</h3>
-<p>把 τ 代入 BoltzTraP2 时不再假设能带是抛物线：1/τ(E) = 2πk<sub>B</sub>T E<sub>1</sub><sup>2</sup> g(E) / (ħC<sub>2D</sub>)，g 为态密度；对单个抛物能谷与上面的公式相同。下表只列靠填充能达到的情形。</p>
+<p>把 τ 代入 BoltzTraP2 时不再假设能带是抛物线：1/τ(E) = 2πk<sub>B</sub>T E<sub>1</sub><sup>2</sup> g(E) / (ħC<sub>2D</sub>)，g 为态密度；对单个抛物能谷与上面的公式相同。每个结构取自己的最佳载流子浓度（10<sup>14</sup> cm<sup>−2</sup> 以内）；百分数是填充率。</p>
 {table(['体系', '载流子、方向', 'E<sub>1</sub> (eV)', 'τ (10⁻¹⁴ s)', 'PF，固定 τ', 'PF，DPT 300 K', 'PF，DPT 700 K', 'κ<sub>e</sub> 300 K', 'ZT，κ<sub>L</sub> = 5', 'ZT，κ<sub>L</sub> = 30', 'ZT，κ<sub>L</sub> = 100'], dpt)}
-<p class="mute">PF 单位 μW cm⁻¹ K⁻²，κ 单位 W m⁻¹ K⁻¹；ZT 为 300 K，κ<sub>L</sub> 是假设值；范围来自两种 HSE 修正。“+ 少量碱土”用无金属网络的能带和形变势（刚性能带近似）。</p>
+<p class="mute">PF 单位 μW cm⁻¹ K⁻²，κ 单位 W m⁻¹ K⁻¹；ZT 为 300 K，κ<sub>L</sub> 是假设值；范围来自两种 HSE 修正。Ca@qHP 50% 和 25%、75% 的应变输入还没有准备，等它们的能带结果出来后再决定。</p>
 <ul>
 <li><b>这些数值是上限，不能当作预测值。</b>几百到几千的 PF 远高于常见热电材料（约几十），很可能是因为只计入声学声子，τ 偏长。金属带正电、笼带负电，极性光学声子散射预计不可忽略，但还没有算。</li>
-<li><b>排序对 τ 很敏感。</b>固定 τ 时 qTP（n，y）高于 Ca@qHP（p，y）；用 DPT 后 300 K 反过来，700 K 又恢复。</li>
+<li><b>排序对 τ 很敏感。</b>固定 τ 时不填的 qTP（n，y）高于 qHP 的所有结构；用 DPT 后 300 K 时它低于满填 Ca、Ba@qHP 的 n 型和不填 qHP 的 p 型。</li>
+<li><b>填金属改变了 qHP 的形变势。</b>n 型沿 x 的 E<sub>1</sub> 从 −2.98 eV（不填）减小到 −1.29（Ca）和 −1.16 eV（Ba），τ 增大约 20 倍；p 型沿 y 的 PF 则从约 2000 降到 600–1100。部分填充的结构必须自己算，不能插值。</li>
 <li><b>E<sub>1</sub> 接近零时 DPT 失去意义。</b>qTP 电子沿 x 的 E<sub>1</sub> 只有 −0.38 eV，τ 按 1/E<sub>1</sub><sup>2</sup> 放大，这一行最不可信。Ba@qHP 空穴沿 y 的拟合 R² 只有 0.83，也只供参考。</li>
 <li><b>不能用无金属网络的形变势代替填金属的：</b>在 qHP 上检验，Ca 沿 y 的导带 E<sub>1</sub> 连符号都相反（−1.47 对 +1.34 eV）。Sr、Ca@qTP 必须单独计算，输入已备好。</li>
 </ul>
 <h3>固定弛豫时间下的 Seebeck 系数与功率因子</h3>
 <p>为了在同一条件下比较全部 10 个体系，这里 τ 都取同一个值。BoltzTraP2，PBE 密网格能带加 HSE 修正，常数 τ = 10<sup>−14</sup> s，片层有效厚度 7 Å，载流子浓度 10<sup>14</sup> cm<sup>−2</sup> 以内、Seebeck 符号与载流子类型一致时的最大值。
-下表为 300 K。每格两个数是两种 HSE 修正的结果（导带平移 / 随 k 修正），差别反映 HSE 处理方式的不确定度；S 和填充率取前一种。"达不到"指所需填充率小于 0% 或大于 100%。</p>
-{table(['体系', 'n 型最大 PF', 'S (μV/K)', '所需填充率', 'p 型最大 PF', 'S (μV/K)', '所需填充率'], btp)}
+下表为 300 K。每格两个数是两种 HSE 修正的结果（导带平移 / 随 k 修正），差别反映 HSE 处理方式的不确定度；S 和载流子浓度取前一种。</p>
+<p>载流子浓度与填充率是两回事：0%、50%、100% 的碱土填充都恰好填满整数条能带，本身是半导体；要到功率因子的峰值，每种结构都需要再加约 10<sup>13</sup> cm<sup>−2</sup> 的载流子（例如栅压）。</p>
+{table(['体系', 'n 型最大 PF', 'S (μV/K)', 'n (10¹³ cm⁻²)', 'p 型最大 PF', 'S (μV/K)', 'p (10¹³ cm⁻²)'], btp)}
 <p class="mute">PF 单位 μW cm⁻¹ K⁻²，与 τ 成正比；括号内为方向。Na、Cs@qHP 是金属，S 只有约 −27 μV/K，PF &lt; 1，不列入。</p>
 {figure('fig8_transport_vs_density', '图 8　300 K 下 Seebeck 系数和功率因子随载流子浓度的变化（导带平移的 HSE 修正）。上排 qHP：(a) n 型 |S<sub>xx</sub>|，(b) n 型 PF<sub>xx</sub>，(c) p 型 PF<sub>yy</sub>，实线无金属和满填，虚线 50% 填充。下排 qTP：(d) p 型 |S<sub>yy</sub>|，(e) p 型 PF<sub>yy</sub>，(f) n 型 PF<sub>yy</sub>。所有 PF 图用同一纵轴范围。')}
 <ul>
-<li><b>满填 qTP 的空穴最好：</b>Sr 24.9–26.9、Ca 23.3–25.4，都沿 y。S 与无金属 qTP 几乎相同，PF 提高来自电导。Ba@qTP 的 PF 也高，但两种修正相差大（23.9 / 30.4），带隙又低于 0.2 eV，不入选。</li>
-<li><b>qHP：</b>n 型沿 x、p 型沿 y 最好，与能带的准一维性一致。最高的 n 型 PF 是 Ba@qHP 满填，但峰值需要约 106% 填充，达不到；能达到的是 Ba、Ca 约 54% 填充，约 15。</li>
+<li><b>满填 qTP 的空穴最好：</b>Sr 24.9–26.9、Ca 23.3–25.4，都沿 y。不填的 qTP 沿 x 为 20.4–27.9，两者的范围重叠，不能说填金属提高了 PF。Ba@qTP 的 PF 也高，但两种修正相差大（23.9 / 30.4），带隙又低于 0.2 eV，不合格。</li>
+<li><b>qHP：</b>n 型沿 x、p 型沿 y 最好，与能带的准一维性一致。n 型最高的是满填 Ba@qHP（15.0–17.1），50% 的 Ca、Ba 约 14–15，不填的 10.6–12.5。</li>
 <li><b>各向异性强：</b>300 K 时满填 qTP 的空穴在垂直方向（x）的 PF 只有沿 y 的 1/5–1/7，700 K 时差别更大（1/8–1/17），多晶或多畴样品会低很多。</li>
 <li>50% 填充的 p 型几乎不导电：价带顶是一条来自金属的很窄的能带。</li>
 <li><b>高温：</b>700 K 时 Sr、Ca@qTP 的带隙仍有 5.6、7.7 k<sub>B</sub>T，PF 继续升到 40–45；满填 Ba@qHP 只有约 3 k<sub>B</sub>T，Ca@qHP 的 p 型 PF 从约 10–12 降到约 6。</li>
@@ -402,22 +410,30 @@ qHP 的最低导带沿 Γ–Y 几乎是平带（整段起伏 16 meV），电子�
 <h3>需要多低的晶格热导</h3>
 <p>τ 固定后，ZT 只取决于晶格热导 κ<sub>L</sub>。下表的 κ<sub>L</sub> 是<b>假设值</b>，不是计算结果；τ 固定为 10<sup>−14</sup> s，因此只说明量级；τ 更长时，同样的 ZT 允许更高的 κ<sub>L</sub>。</p>
 {table(['体系', 'T (K)'] + [f'κ<sub>L</sub> = {k}' for k in KL], zt)}
-<p class="mute">κ<sub>L</sub> 单位 W m⁻¹ K⁻¹。相同 κ<sub>L</sub> 下，700 K 时 Sr@qTP 与几乎不填金属的 qTP 的 ZT 基本相同：填金属只有在降低 κ<sub>L</sub> 时才有好处。</p>
+<p class="mute">κ<sub>L</sub> 单位 W m⁻¹ K⁻¹。相同 κ<sub>L</sub> 下，700 K 时满填 Sr@qTP 与不填的 qTP 的 ZT 相近：在 qTP 中，填金属主要要靠降低 κ<sub>L</sub> 才有好处。</p>
 </div></section>
 
 <section class="band" id="filling"><div class="in">
-<h2>填充率：稳定性与掺杂</h2>
-<p><b>稳定性。</b>用已有计算（设置完全相同）比较 50% 与 100% 填充的每个金属结合能：Ca −0.951 / −0.949 eV，Ba −1.596 / −1.601 eV；
-E(50%) − [E(0%) + E(100%)]/2 = −0.002（Ca）、+0.006 eV/胞（Ba）。金属之间几乎没有相互作用，既不倾向于聚集成"满笼区 + 空笼区"，也不倾向于有序排列。
-所以填充率由合成条件决定、可以连续调节；有限温度下金属会随机分布在笼中。25%、75% 因 SCF 不收敛没有数据，已决定不再做：最佳填充率在 54% 和 94% 附近，没有结论依赖这两个点。碱金属和 Sr 的部分填充、qTP 的部分填充没有算。</p>
-<p><b>排列。</b>Ba 50%@qHP 的三种排列都有带隙，能量相差小于室温 k<sub>B</sub>T（26 meV），所以 50% 的带隙不依赖某一种有序排列。这是<b>初步值</b>，取自中断的弛豫的最后一步；正式单点尚未运行。</p>
+<h2>不同填充率的结构比较</h2>
+<p>不填、填一部分笼和每个笼都填是不同的结构：晶格、能带、带隙和形变势都不同，所以每种填充率都要单独计算再比较。
+下表每行是一个算过的结构，功率因子取它自己的最佳载流子浓度和较好的方向。</p>
+{table(['结构', '结合能 (eV/金属)', 'a × b (Å)', 'HSE 隙 (eV)', 'n 型 PF 300 K', 'p 型 PF 300 K', 'n 型 700 K', 'p 型 700 K', 'n 型 DPT 300 K', 'p 型 DPT 300 K'], fill)}
+<p class="mute">PF 单位 μW cm⁻¹ K⁻²；前四列 PF 固定 τ = 10⁻¹⁴ s，后两列用 DPT 的 τ（上限）；括号内为方向；范围来自两种 HSE 修正。0.0 表示该类型在 10<sup>14</sup> cm<sup>−2</sup> 以内几乎没有可用的功率因子。DPT 两列取与 300 K 固定 τ 相同的方向；“待算”为输入已备好，“—”为没有安排。</p>
+{figure('fig10_filling_series', '图 10　不同填充率结构的功率因子（300 K，τ = 10⁻¹⁴ s，各取自己的最佳载流子浓度）。(a) qHP n 型，(b) qHP p 型，(c) qTP n 型，(d) qTP p 型。每个点是一个单独计算的结构，竖条是两种 HSE 修正的范围；同一填充率的不同金属左右错开。灰色区域是还没有计算结果的填充率。')}
+<h3>已经能看出的</h3>
+<ul>
+<li><b>稳定性几乎不随填充率变化。</b>qHP 中 50% 与 100% 的每个金属结合能：Ca −0.940 / −0.953 eV，Ba −1.585 / −1.605 eV。50% 的能量比"一半满笼、一半空笼"的平均值高 6（Ca）、10 meV/笼（Ba），小于室温 k<sub>B</sub>T（26 meV），所以能量上没有明显偏向哪种填充。</li>
+<li><b>qHP 的带隙随填充率减小：</b>1.47 → 0.51 / 0.38 → 0.33 / 0.20 eV（0% → 50% → 100%，Ca / Ba）。同时 a、b 都略微变长（0.3–0.8%）。</li>
+<li><b>qHP 填金属利于 n 型、不利于 p 型。</b>50% 的 p 型几乎不导电，因为价带顶是一条来自金属的很窄的能带。50% 与 100% 的 n 型在 300 K 很接近，700 K 时 100% 更高（14–18 对 13）。</li>
+<li><b>qTP 填满与不填的 PF 相近，</b>填金属把最好的 p 型方向从 x 换成 y。</li>
+</ul>
+<h3>还缺的：25%、50%、75%</h3>
+<p>qHP 的 25%、75% 算过两轮，都在第一个离子步发散（密度混合时电荷来回振荡），不是结构问题。同样大小的 Ba 50% 超胞改用直接最小化（ALGO = All）后收敛，所以新输入全部改用它；但这在 25%、75% 上还没有验证，先交两个试跑。qTP 的部分填充以前没有算过。
+{n_todo} 个结构的输入已备好（<code>inputs/transport_stage7_filling_inputs/</code>）：Ca、Ba@qHP 的 25%、75%，Sr、Ca@qTP 的 25%、50%、75%。25%、75% 的晶胞有 240 个碳原子，先只算 PBE；它们是半导体还是金属，要等计算结果。</p>
+<h3>金属怎么排列</h3>
+<p>同一填充率可以有不同排列。Ba 50%@qHP 的三种排列都有带隙，能量相差小于室温 k<sub>B</sub>T，所以 50% 的带隙不依赖某一种有序排列，室温下金属很可能无序分布。这是<b>初步值</b>，取自中断的弛豫的最后一步；正式单点尚未运行。</p>
 {table(['Ba 50% 的排列', 'PBE 隙 (eV)', '能量差 (meV/Ba)', 'Fmax (eV/Å)'], arr, cls='')}
-<p><b>掺杂。</b>碱土每个金属给 2 个电子：qHP 每胞 2 个笼，每胞电子数 = 4 × 填充率；qTP 每胞 1 个笼，每胞电子数 = 2 × 填充率。BoltzTraP2 的载流子浓度轴（刚性能带）就是填充率偏离 0%、50%、100% 的量：
-1 e/胞相当于 qHP 6.9×10<sup>13</sup>、qTP 1.22×10<sup>14</sup> cm<sup>−2</sup>。下表只列靠填充能达到的峰值：</p>
-{table(['体系', '载流子、方向', '所需填充率 (300 K)', 'PF 300 K', '500 K', '700 K', 'HSE 隙 (eV)'], reach)}
-<p class="mute">PF 单位 μW cm⁻¹ K⁻²（τ = 10⁻¹⁴ s），范围来自两种 HSE 修正；带隙范围为 HSE 网格值与插值到密网格的值。</p>
-{figure('fig10_filling_as_doping', '图 10　填充率作为掺杂手段。(a) qHP、(b) qTP 的 300 K 功率因子随填充率的变化，每条曲线从一个计算过的填充率（横轴上的三角）出发，按刚性能带外推 15%，取该支较好的方向；n 表示比该填充率多放金属，p 表示少放。(c) 靠填充能达到的最佳功率因子随温度的变化，线为导带平移，色带为与随 k 修正的差别。')}
-<p class="mute">无金属网络的 p 型峰值（qHP 14.8、qTP 20.4–27.9）需要受主，满填的 n 型峰值（13–24）需要约 104–106% 填充，靠碱土填充都达不到。刚性能带近似：多出或缺少的金属只改变电子数、不改变能带，也没有计入无序散射。</p>
+<p class="mute">本节的结合能取自静态计算（qHP 8×6×1，qTP 8×8×1）；以前的版本用弛豫时的较粗网格，50% 的结合能因此低约 10 meV（Ca −0.951，Ba −1.596 eV）。Sr@qHP 的部分填充没有安排，Ca、Ba 已覆盖两端。</p>
 </div></section>
 
 <section class="band" id="laws"><div class="in">
@@ -428,32 +444,32 @@ E(50%) − [E(0%) + E(100%)]/2 = −0.002（Ca）、+0.006 eV/胞（Ba）。金�
 <li><b>D3 不是稳定性来源：</b>重碱金属、重碱土去掉 D3 后更稳定。</li>
 <li><b>拓扑选择性：</b>转移电子稳定 qHP 的笼间单键，对 qTP 的 [2+2] 环加成无作用；电子转移、网络稳定化、导电性三者同步。</li>
 <li><b>位置：</b>重碱土偏心，偏心量随离子增大而减小；网络几乎不改变金属位置。</li>
-<li><b>电子计数：</b>整数条能带填满处出现带隙（每笼 0、1、2 个电子）；qHP 的带隙随填充率单调减小但不闭合；满填时两种网络的带隙都按 Ca &gt; Sr &gt; Ba 减小；碱金属满填是金属。</li>
+<li><b>电子计数：</b>整数条能带填满处出现带隙（每笼 0、1、2 个电子）；qHP 的带隙按 0%、50%、100% 减小但不闭合；满填时两种网络的带隙都按 Ca &gt; Sr &gt; Ba 减小；碱金属满填是金属。</li>
 <li><b>输运各向异性：</b>qHP 导带沿 Γ–Y 是平带，n 型沿 x、p 型沿 y；满填 qTP 的空穴沿 y，垂直方向的 PF 只有 1/5–1/7（300 K）。</li>
 <li><b>振动软硬由金属–笼壁成键决定，</b>不是由偏心决定：Ba、Cs、Na 软，Ca 硬。</li>
-<li><b>热电：</b>功率因子主要由碳骨架决定，qTP 高于 qHP；金属主要提供载流子和调带隙，PF 比几乎不填金属的同一网络只高约 20–40%（300 K）。有隙的碱土填充优于金属性的碱金属填充。</li>
+<li><b>热电：</b>固定 τ 时功率因子主要由碳骨架决定，qTP 高于 qHP；填碱土使 qHP 的 n 型提高约 10–40%（300 K），对 qTP 影响很小。有隙的碱土填充优于金属性的碱金属填充。</li>
 <li><b>填金属的 qHP 声学散射较弱</b>（E<sub>1</sub> 0.6–1.3 eV，无金属 qHP 为 1.0–3.0 eV），迁移率更可能由光学声子或其他散射机制限制。</li>
 </ol>
 </div></section>
 
 <section class="band" id="missing"><div class="in">
 <h2>还缺什么数据</h2>
-<p>电子输运筛选（第 1 步）已完成，入选 Sr、Ca@qTP，备选 Ba、Ca 50%@qHP；下面标"第 1 步"的是收尾计算。之后只给入选体系算晶格热导（第 2 步）。<span class="pri">重要</span> 补全规律；<span class="pri">可选</span> 只在审稿需要时做。结构稳定性部分失败的计算（3d 网络 25 个、Pd 高自旋 1 个、原 32 金属筛选 6 个、pilot 05）<b>不需要重算</b>：都是已排除的过渡金属或已被替代的旧计算。</p>
+<p>目前 Sr、Ca@qTP（满填）只是初步领先，还没有最终选定：要先补齐部分填充的结构和形变势（第 1 步），再给选出的结构算晶格热导（第 2 步）。<span class="pri">重要</span> 补全规律；<span class="pri">可选</span> 只在审稿需要时做。结构稳定性部分失败的计算（3d 网络 25 个、Pd 高自旋 1 个、原 32 金属筛选 6 个、pilot 05）<b>不需要重算</b>：都是已排除的过渡金属或已被替代的旧计算。</p>
 {table(['优先级', '缺少的数据', '为什么需要', '怎么算 / 状态'], [
-    ['<span class="pri a">第 1 步</span>', 'Sr、Ca@qTP 和 Ba 50%@qHP 的形变势', '弛豫时间用 DPT 时，主力候选必须有自己的 C<sub>2D</sub> 和 E<sub>1</sub>；排序和先算谁的 κ<sub>L</sub> 都取决于它', '每个体系 9 个应变点（弛豫 + 静态）。输入已备好（<code>inputs/transport_stage6_dpt_inputs/</code>），待提交'],
+    ['<span class="pri a">第 1 步</span>', '部分填充的结构：Ca、Ba@qHP 25%、75%；Sr、Ca@qTP 25%、50%、75%', '填充率是要比较的结构变量；没有这些点就不能说填多少最好', '每个结构：弛豫 → SCF → 密网格 DOS（qTP 50% 另加 HSE）。输入已备好（<code>inputs/transport_stage7_filling_inputs/</code>），待提交；先交两个试跑'],
+    ['<span class="pri a">第 1 步</span>', 'Sr、Ca@qTP（满填）和 Ba 50%@qHP 的形变势', '弛豫时间用 DPT 时，每个候选必须有自己的 C<sub>2D</sub> 和 E<sub>1</sub>；排序和先算谁的 κ<sub>L</sub> 都取决于它', '每个体系 9 个应变点（弛豫 + 静态）。输入已备好（<code>inputs/transport_stage6_dpt_inputs/</code>），待提交'],
     ['<span class="pri a">第 1 步</span>', 'Ba 50% 两种排列的正式带隙和能量', '现有数值取自中断的弛豫，双排的 k 网格也与有序排列不等价', '两个单点 + DOS，不再弛豫。输入已备好（<code>inputs/transport_stage5_inputs/</code>），待提交'],
     ['<span class="pri a">第 1 步</span>', 'Ca、Sr、Ba@qTP 的金属振动', '确认金属位置在 qTP 中局部稳定；低频模式的高低也用来决定先算 Sr 还是 Ca 的 κ<sub>L</sub>', '3 个局部 Hessian，同一输入包，待提交'],
-    ['<span class="pri a">第 2 步</span>', '晶格热导 κ<sub>L</sub>：Sr@qTP + 无金属 qTP（对照）', '没有 κ<sub>L</sub> 就没有 ZT；填金属是否有用取决于它能否降低 κ<sub>L</sub>，必须有同一网络的对照。Sr 的结合能（−0.51 eV）比 Ca（−0.17 eV）稳得多，每胞只有 61 个原子。最终选哪个体系等 DPT 结果确认', 'AIMD → 机器学习力场 → phono3py / HNEMD。之后再做 Ba 50%@qHP。未开始'],
+    ['<span class="pri a">第 2 步</span>', '晶格热导 κ<sub>L</sub>：Sr@qTP + 无金属 qTP（对照）', '没有 κ<sub>L</sub> 就没有 ZT；填金属是否有用取决于它能否降低 κ<sub>L</sub>，必须有同一网络的对照。Sr 的结合能（−0.51 eV）比 Ca（−0.17 eV）稳得多，每胞只有 61 个原子。最终选哪个金属、哪种填充率，等第 1 步结果确认', 'AIMD → 机器学习力场 → phono3py / HNEMD。之后再做选出的 qHP 结构。未开始'],
     ['<span class="pri a">第 2 步</span>', '完整声子谱与有限温度稳定性', '动力学稳定性；网络和金属在室温以上保持完整', '与上一项同一套 AIMD / 力场'],
-    ['<span class="pri a">第 2 步</span>', '声学声子以外的散射', 'DPT 只含声学声子，τ 是上限；功率因子与 τ 成正比，κ<sub>e</sub> 也是', '对入选体系加极性光学声子散射（如 AMSET，需要介电常数和 Born 电荷）。未安排'],
-    ['<span class="pri">重要</span>', '更密网格的 HSE', '现为 4×3×1 / 4×4×1；Sr、Ca@qTP 的带边在 Y、U，已在网格上，不急', '只对最终入选体系做一次 6×6×1 复核。未安排'],
-    ['<span class="pri">重要</span>', 'Ba@qHP 空穴沿 y 的 E<sub>1</sub>', '固定 k 点跟踪后电子已可用（R² 1.00），空穴 R² 仍只有 0.83', '加密应变点（±0.25%、±0.75%）。只有 Ba@qHP 重新成为候选时才需要'],
+    ['<span class="pri a">第 2 步</span>', '声学声子以外的散射', 'DPT 只含声学声子，τ 是上限；功率因子与 τ 成正比，κ<sub>e</sub> 也是', '对选出的结构加极性光学声子散射（如 AMSET，需要介电常数和 Born 电荷）。未安排'],
+    ['<span class="pri">重要</span>', '更密网格的 HSE', '现为 4×3×1 / 4×4×1；Sr、Ca@qTP 的带边在 Y、U，已在网格上，不急', '只对最终选出的结构做一次 6×6×1 复核；25%、75% 若带隙在 0.2 eV 附近，再补 HSE。未安排'],
+    ['<span class="pri">重要</span>', 'Ba@qHP 空穴沿 y 的 E<sub>1</sub>', '固定 k 点跟踪后电子已可用（R² 1.00），空穴 R² 仍只有 0.83', '加密应变点（±0.25%、±0.75%）。只有 Ba@qHP 的 p 型进入候选时才需要'],
     ['<span class="pri">重要</span>', '电荷转移量（Bader）', '定量支持"电子计数"和"拓扑选择性"规律', '需带 AECCAR0/2 的 SCF（Ca、Sr、Ba、Na、Cs@qHP 和 Ca、Sr、Ba@qTP）。未运行'],
     ['<span class="pri">可选</span>', 'K、Rb、Li@qHP 的电子结构', '按电子计数（每胞 2 个电子）应与 Na、Cs 一样是金属，S 小', '各 1 个 SCF + DOS 确认即可。低优先'],
     ['<span class="pri">可选</span>', 'Na、Cs@qHP 的自旋极化 / +U', '半满平带，N(E<sub>F</sub>) 大，可能有磁性', '2 个自旋极化 SCF。低优先'],
     ['<span class="pri">可选</span>', '笼外（exo）竞争位', '只在论证"能否合成"时需要', '每个金属每个网络 2 个计算。按当前目标不做'],
     ['<span class="pri">可选</span>', '3d 失败网络、Y@qHP；Sr 径向扫描', '只为补全矩阵', '不会改变结论。低优先'],
-    ['不做', '25%、75% 填充', '最佳填充率在 ≈ 54% 和 ≈ 94%，没有结论依赖这两个点', 'Ba 75% 的 3 个诊断单点因 MPI 启动失败没有结果，不重投'],
 ])}
 </div></section>
 
