@@ -57,7 +57,7 @@
 
 **Figure S6.** (a) Effective deformation potential, which combines longitudinal and transverse acoustic phonons of all directions. (b) Power factor for a fixed relaxation time (open) and with DPT (filled).
 
-**Figure S7.** Arrangements of the metal atoms for filled shares of 25–100% (drawn with VESTA). “Start” marks starting structures of calculations that are still running.
+**Figure S7.** Arrangements of the metal atoms for filled shares of 25–100% (drawn with VESTA). “Start” marks starting structures of calculations that have not been done yet.
 
 **Figure S8.** *ZT* against an assumed lattice thermal conductivity, with a fixed relaxation time of 10 fs at (a) 300 K and (b) 700 K and with (c) DPT at 700 K.
 

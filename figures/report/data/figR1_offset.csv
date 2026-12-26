@@ -1,0 +1,31 @@
+metal,start_at_center_A,C60_A,qHP_A,qTP2_A
+Li,0.0,1.4975,1.331,1.4332
+Na,0.0,0.05949,0.08638,0.01484
+K,0.0,0.5075,0.5448,0.5079
+Rb,0.0,0.4288,0.4585,0.4576
+Cs,not calculated,0.01364,0.01063,0.0123
+Be,0.0,0.01933,0.02311,0.02308
+Mg,0.0,0.02056,0.01399,0.009577
+Ca,0.0,1.2485,1.0762,1.2271
+Sr,0.0,0.9836,1.0034,0.9703
+Ba,not calculated,0.7026,0.7266,0.6805
+Sc,0.000101,1.6128,not calculated,1.5961
+Ti,0.000142,1.8075,not calculated,1.7128
+V,1.7e-05,1.8802,not calculated,not calculated
+Cr,0.0,1.9332,0.02121,0.0112
+Mn,0.000168,1.0608,not calculated,not calculated
+Fe,0.000949,1.8622,not calculated,not calculated
+Co,3e-06,0.02845,0.0266,0.01765
+Ni,not calculated,not calculated,not calculated,0.02553
+Cu,0.0,0.02114,not calculated,0.01868
+Zn,0.0,0.009951,0.01104,0.01169
+Y,5e-05,1.4306,not calculated,not calculated
+Zr,0.000754,1.6627,not calculated,not calculated
+Nb,6.1e-05,1.7491,not calculated,not calculated
+Mo,0.0,1.8358,not calculated,not calculated
+Tc,0.0,1.8191,not calculated,not calculated
+Ru,4e-06,1.6785,not calculated,not calculated
+Rh,0.0,0.01193,not calculated,not calculated
+Pd,0.0,0.01829,not calculated,not calculated
+Ag,3e-06,0.003792,not calculated,not calculated
+Cd,0.0,0.00307,not calculated,not calculated

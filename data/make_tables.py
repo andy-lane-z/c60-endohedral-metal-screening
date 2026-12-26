@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Summary tables of the whole project: one CSV per quantity, one Excel workbook, and the list of columns.
-    python3 data/make_tables.py          (about half a minute; needs numpy, and openpyxl for the workbook)
+    python3 data/make_tables.py          (a few seconds; needs numpy, and openpyxl for the workbook)
 
 Energies, geometries, gaps and vibrations are read from the raw VASP output in calculations/ and compared with the
 tables of the single rounds (every difference is printed).  Transport numbers come from the BoltzTraP2 result tables.
@@ -207,10 +207,10 @@ def transport():
     for r in rows(f'{C}/{SCREEN}/data/power_factor_summary.csv'):
         z = ZT[r['system'], r['hse_treatment'], r['T_K'], r['carrier'], r['direction']]; same('power factor ' + ' '.join(list(r.values())[:6]), num(r['PF_uW_cmK2_tau1e_14']), num(z['PFmax_uW_cmK2']), 1e-9)
         out.append(dict(**ident(r['system']), relaxation_time='fixed 10 fs', hse_correction=HSE[r['hse_treatment']], T_K=num(r['T_K']), carrier=Q[r['carrier']], direction=r['direction'][0], PF_uW_cmK2=num(r['PF_uW_cmK2_tau1e_14']), S_uV_K=num(r['S_uVK']),
-                        density_cm2=abs(num(r['n2D_cm2'])), tau_s=1e-14, kappa_e_W_mK=num(z['kappa_e_at_PFmax_W_mK']), **{f'ZT_at_kappaL_{k}': num(z[f'ZT_kappaL_{k}']) for k in KL}))
+                        density_cm2=abs(num(r['n2D_cm2'])), tau_fs=10., kappa_e_W_mK=num(z['kappa_e_at_PFmax_W_mK']), **{f'ZT_at_kappaL_{k}': num(z[f'ZT_kappaL_{k}']) for k in KL}))
     for r in rows(f'{C}/{DPT}/data/dpt_summary.csv'):
         out.append(dict(**ident(r['system']), relaxation_time='DPT', hse_correction=HSE[r['hse_treatment']], T_K=num(r['T_K']), carrier=Q[r['carrier']], direction=r['direction'], PF_uW_cmK2=num(r['PF_uW_cmK2']), S_uV_K=num(r['S_uVK']),
-                        density_cm2=abs(num(r['n2D_cm2'])), tau_s=num(r['tau_eff_at_PFmax_s']), kappa_e_W_mK=num(r['kappa_e_W_mK']), **{f'ZT_at_kappaL_{k}': num(r[f'ZT_kappaL_{k}']) for k in KL}))
+                        density_cm2=abs(num(r['n2D_cm2'])), tau_fs=num(r['tau_eff_at_PFmax_s']) * 1e15, kappa_e_W_mK=num(r['kappa_e_W_mK']), **{f'ZT_at_kappaL_{k}': num(r[f'ZT_kappaL_{k}']) for k in KL}))
     return sorted(out, key=lambda o: (where_net((o['network'], o['metal'], o['filling_pct'])), o['relaxation_time'] != 'DPT', o['T_K'], o['carrier'], o['direction'], o['hse_correction'] != 'rigid shift'))
 
 
@@ -347,7 +347,7 @@ TABLES = [
         'band_edge_at': ('带边位置', '', 'PBE'), 'band_edge_from_vacuum_eV': ('带边能级，相对真空 (eV)', P2, 'PBE'), 'mass_x': ('有效质量 x (m0)', P2, 'PBE'), 'mass_y': ('有效质量 y (m0)', P2, 'PBE'), 'note': ('说明', '', '')}),
     ('07_transport', '07 输运', '功率因子和 ZT', 'BoltzTraP2，厚度 7 Å，浓度不超过 10¹⁴ cm⁻²。κL 是假设值，ZT 只说明需要多低的 κL。DPT 只含声学声子，是上限', {
         **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'relaxation_time': ('弛豫时间', '', 'fixed 10 fs = 统一假设 10⁻¹⁴ s；DPT = 由形变势算出'), 'hse_correction': ('HSE06 修正', '', 'rigid shift 整体平移，k-dependent 随 k 变化'), 'T_K': ('温度 (K)', P0, ''), 'carrier': ID['carrier'], 'direction': ID['direction'],
-        'PF_uW_cmK2': ('功率因子 (μW cm⁻¹ K⁻²)', '0.0', '最佳浓度处'), 'S_uV_K': ('Seebeck (μV/K)', P0, '功率因子最大处'), 'density_cm2': ('载流子浓度 (cm⁻²)', '0.00E+00', '功率因子最大处'), 'tau_s': ('平均弛豫时间 (s)', '0.0E+00', '功率因子最大处'), 'kappa_e_W_mK': ('电子热导 (W/mK)', P2, '功率因子最大处'),
+        'PF_uW_cmK2': ('功率因子 (μW cm⁻¹ K⁻²)', '0.0', '最佳浓度处'), 'S_uV_K': ('Seebeck (μV/K)', P0, '功率因子最大处'), 'density_cm2': ('载流子浓度 (cm⁻²)', '0.00E+00', '功率因子最大处'), 'tau_fs': ('平均弛豫时间 (fs)', '0.0', '功率因子最大处'), 'kappa_e_W_mK': ('电子热导 (W/mK)', P2, '功率因子最大处'),
         **{f'ZT_at_kappaL_{k}': (f'ZT，κL = {k}', P2 if k < 30 else P3, '假设的晶格热导，W/mK；取 ZT 最大的浓度') for k in KL}}),
     ('08_lattice_heat_conduction', '08 晶格热导文献值', '不填金属的 qHP 的晶格热导（文献，300 K）', '两篇计算相差约 20–40 倍，还没有定论；填金属后的值没有算过', {
         'system': ('体系', '', ''), 'direction': ID['direction'], 'kappa_W_mK': ('κL (W/mK)', P1, ''), 'error_W_mK': ('误差', P1, ''), 'thickness_A': ('厚度 (Å)', P2, '换算体热导用的厚度'), 'kind': ('来源类型', '', ''), 'method': ('方法', '', ''), 'reference': ('文献', '', ''), 'doi': ('DOI', '', '')}),
@@ -384,7 +384,8 @@ def write_csv(name, data, cols):
     def cell(k, v):
         if v is None: return ''
         if not isinstance(v, (float, np.floating)): return v
-        return f'{v:.8f}' if k == 'E0_eV' else '0' if abs(v) < 1e-9 else f'{v:.4g}' if cols[k][1].endswith('E+00') or abs(v) < 0.1 else f'{round(float(v), 5 if "gap" in k else 4):.9g}'
+        t = f'{v:.8f}' if k == 'E0_eV' else '0' if abs(v) < 1e-9 else f'{v:.4g}' if cols[k][1].endswith('E+00') or abs(v) < 0.1 else f'{round(float(v), 5 if "gap" in k else 4):.9g}'
+        assert abs(float(t) - v) <= max(2e-3 * abs(v), 1e-9), (name, k, v, t); return t
     extra = {k for o in data for k in o} - set(cols); assert not extra, (name, extra)
     with open(f'{HERE}/{name}.csv', 'w', newline='') as fh:
         w = csv.writer(fh, lineterminator='\n'); w.writerow(cols); w.writerows([cell(k, o.get(k)) for k in cols] for o in data)
