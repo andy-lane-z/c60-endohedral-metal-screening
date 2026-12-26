@@ -67,7 +67,7 @@ def pf_table():
             r['system'], r['hse_treatment'], r['T_K'], r['carrier'], r['direction'], f(r['E1_eV'], 3),
             f(r['E1_R2'], 3), sci(r['tau_Takagi_s']), sci(r['tau_eff_at_PFmax_s']), f(r['PF_uW_cmK2'], 1),
             f(r['S_uVK'], 1), sci(r['n2D_cm2'], 2), f(r['kappa_e_W_mK'], 2), f(r['ZT_kappaL_5'], 2)))
-    (D / 'dpt_pf.md').write_text('\n'.join(lines) + '\n')
+    (D / 'dpt_stage5_pf.md').write_text('\n'.join(lines) + '\n')
     return '\n'.join(lines)
 
 
@@ -97,6 +97,8 @@ def hessian_comp_table():
 
 if __name__ == '__main__':
     print(ver_table()); print()
+    print(strain_table()); print()
     print(fits_table()); print()
+    print(pf_table()); print()
     print(hessian_table()); print()
     print(hessian_comp_table())

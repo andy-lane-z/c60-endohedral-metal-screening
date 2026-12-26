@@ -214,7 +214,7 @@ dominated by the small E1; they are not predictions.*
 *Table 4. DPT transport summary for the two new systems at 300 K. "fixed-τ PF" is the
 τ = 1e-14 s value from the power-factor screening (best direction: x for electrons, y
 for holes). The full 300/500/700 K table with S, n_2D, κ_e and ZT(k_L) is in
-data/dpt_pf.csv.*
+data/dpt_stage5_pf.csv.*
 
 Interpretation:
 
@@ -232,7 +232,7 @@ Interpretation:
    bound.
 3. **ZT(k_L = 5 W m⁻¹ K⁻¹, 300 K)** follows the same pattern: n-x 0.53–0.70 (Sr/Ca),
    p-x 0.30–0.60, p-y 3.5–11.1 (upper bounds). The p-y values are not predictive for the
-   same reason. The full ZT(k_L) columns are in data/dpt_pf.csv.
+   same reason. The full ZT(k_L) columns are in data/dpt_stage5_pf.csv.
 4. **Sr vs Ca:** the two are similar; Ca has slightly larger E1 in the reliable x
    directions (shorter τ, lower PF), while Sr's smaller gap makes its E1 (and the p-y
    upper bound) more extreme. For the reliable n-x/x-p directions Sr is slightly ahead.
