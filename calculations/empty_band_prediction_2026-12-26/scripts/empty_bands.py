@@ -102,6 +102,7 @@ def neutral(net, metal, outcar):
 
 def write(name, rows):
     f = lambda v: f'{v + 0.0:.4g}' if isinstance(v, (float, np.floating)) else v
+    os.makedirs(OUT, exist_ok=True)
     with open(f'{OUT}/{name}.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows([{k: f(v) for k, v in r.items()} for r in rows])
     print(f'\n{name}'); print(*rows[0], sep=','); [print(*map(f, r.values()), sep=',') for r in rows]
