@@ -613,3 +613,4 @@ POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列
 | 2026-12-25 | 新增论文主线报告 `report/paper_report.html`；主图 1–7 统一风格重画，缺数据处标 pending；发现缺口：25%、75% 只排了 PBE，图 3 需要的 HSE06 带隙要另准备输入 |
 | 2026-12-26 | 第 8 轮完成（`calculations/round8_2026-12-26/`）：Sr/Ca@qTP2 形变势（9 点×2，全部收敛）与 qTP2 金属 Hessian（Ca/Sr/Ba，无虚频）；DPT 并入 6 个体系，n-x PF 126–162 / 113–147，p-y 标为小 E1 上限；Sr 拉伸下带边重叠、Ca 始终有隙；Ba50% 06/07 在 ALGO=Normal 下发散，改用 1b_scf_algo_all 重试；索引 372 个；论文图 4e/4f、5a 与两份报告更新 |
 | 2026-12-26 | **更正 DPT 弛豫时间：** 计入所有传播方向的纵波和横波声子（以前只用输运方向的 E1）。Ca@qTP2 p，y 从 2×10⁴ 降到 459–514，Sr@qTP2 p，y 降到 368–491，Ca@qHP n，x 降到 455–618，Ba@qHP n，x 基本不变；图 4、5、两份报告和各表同步。第 8 轮原始输出独立复核全部一致。新增 06/07 的重试脚本 `run_retry_1b.slurm` |
+| 2026-12-26 | 剩下的 13 个任务（06–18）重新打包：`python3 inputs/task_package/make_package.py 输出文件夹 C60_next_tasks_2026-12-26`，说明见 `inputs/task_package/README_next.md`；06、07 跳过发散的 `1_scf` 并加上发散自动停止 |

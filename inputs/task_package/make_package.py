@@ -2,7 +2,9 @@
 """Zips of the calculations still to be run, one numbered folder per job.
     python3 inputs/task_package/make_package.py OUTPUT_FOLDER
 Package 1 (tasks 01-08): transport_stage5_inputs and transport_stage6_dpt_inputs; package 2 (09-18): partly filled
-networks, transport_stage7_filling_inputs.  Inputs are copied unchanged.
+networks, transport_stage7_filling_inputs.  Inputs are copied unchanged.  Package 3: everything left after round 8
+(06-18); 06 and 07 skip the SCF that diverged (run_retry_1b.slurm becomes run.slurm, 1_scf is left out).
+    python3 inputs/task_package/make_package.py OUTPUT_FOLDER C60_next_tasks_2026-12-26      (this package only)
 """
 import os, shutil, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); INP = os.path.dirname(HERE); S5, S6, S7 = 'transport_stage5_inputs', 'transport_stage6_dpt_inputs', 'transport_stage7_filling_inputs'
@@ -14,13 +16,19 @@ FILL = ['Sr_qTP2_50pct', 'Ca_qTP2_50pct', 'Sr_qTP2_25pct', 'Sr_qTP2_75pct', 'Ca_
         'Ca_qHP_25pct', 'Ca_qHP_75pct', 'Ba_qHP_25pct', 'Ba_qHP_75pct']
 PACKAGES = [('C60_tasks_2026-12-25', TASKS, 'README.md'),
             ('C60_filling_tasks_2026-12-25', [(f'{9 + i:02d}_fill_{s}', S7, s) for i, s in enumerate(FILL)], 'README_filling.md')]
-out = os.path.abspath(sys.argv[1])
+PACKAGES.append(('C60_next_tasks_2026-12-26', TASKS[5:] + PACKAGES[1][1], 'README_next.md'))
+out = os.path.abspath(sys.argv[1]); only = sys.argv[2:]
 for name, tasks, readme in PACKAGES:
+    if only and name not in only:
+        continue
     top = f'{out}/{name}'
     if os.path.exists(top):
         sys.exit(f'{top} exists; choose another folder')
     for new, stage, old in tasks:
-        shutil.copytree(f'{INP}/{stage}/{old}', f'{top}/{new}', ignore=shutil.ignore_patterns('POTCAR', 'WAVECAR', 'CHGCAR', 'OUTCAR'))
+        shutil.copytree(f'{INP}/{stage}/{old}', f'{top}/{new}', ignore=shutil.ignore_patterns('POTCAR', 'WAVECAR', 'CHGCAR', 'OUTCAR', 'run_retry_1b.slurm'))
+        retry = f'{INP}/{stage}/{old}/run_retry_1b.slurm'
+        if name.startswith('C60_next') and os.path.exists(retry):
+            shutil.copy(retry, f'{top}/{new}/run.slurm'); shutil.rmtree(f'{top}/{new}/1_scf')
     for f in ('common.sh', '1_prepare.sh', '2_submit.sh', '3_check.sh', '4_collect.sh'):
         shutil.copy(f'{HERE}/{f}', top)
     shutil.copy(f'{HERE}/{readme}', f'{top}/README.md')
