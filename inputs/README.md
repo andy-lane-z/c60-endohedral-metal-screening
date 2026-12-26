@@ -15,9 +15,12 @@
 | `transport_stage5_inputs/` | Ba@qHP 50% 两种排列的单点 + DOS；Ca/Sr/Ba@qTP2 金属振动 | **部分完成**：金属振动 3/3 已算；Ba50% 单点 + DOS 在 ALGO=Normal 下发散（~10⁸ eV），保留原始输出，改用 1b_scf_algo_all 重试 | `round8_2026-12-26/`（振动）；Ba50% 待重试 |
 | `transport_stage6_dpt_inputs/` | Sr@qTP2、Ca@qTP2、Ba@qHP 50% 的应变系列，用于 DPT 弛豫时间 | **部分完成**：Sr@qTP2、Ca@qTP2 已算；Ba@qHP 50% 待算 | `round8_2026-12-26/`；`transport_dpt_2026-12-25/` |
 | `transport_stage7_filling_inputs/` | 部分填充：Ca、Ba@qHP 25%、75%；Sr、Ca@qTP2 25%、50%、75%（弛豫 → SCF → 密网格，qTP2 50% 另加 HSE） | **待提交**，先交两个试跑 | — |
+| `transport_stage8_check_inputs/` | 论文的两个补充计算：Sr@qHP 填 50%（弛豫 → SCF → 能带 → 密网格 → HSE）；Na@qHP 的三种自旋状态（两个笼相反、无磁矩、相同），PBE 起步，HSE06 | **待提交** | — |
 
-**待提交的任务已整理成两个任务包**（每个任务一个文件夹，带检查、提交、查看进度、打包结果的脚本和说明）：`task_package/`，
-用 `python3 inputs/task_package/make_package.py 输出文件夹` 生成两个 zip：任务 01–08（第五、六阶段）和 09–18（第七阶段）。
+**待提交的任务已整理成任务包**（每个任务一个文件夹，带检查、提交、查看进度、打包结果的脚本和说明）：`task_package/`。
+还没算的在两个包里，互不影响：`C60_next_tasks_2026-12-26`（任务 06–18，第五至七阶段）和 `C60_check_tasks_2026-12-26`（任务 19–22，第八阶段）。
+生成：`python3 inputs/task_package/make_package.py 输出文件夹 包名`。
+`task_package/cage_weights.py` 在集群上把 PROCAR 算成小表（每条能带有多少在哪个笼上），不用传 PROCAR。
 
 POTCAR 不入库。在要提交的目录下运行：
 

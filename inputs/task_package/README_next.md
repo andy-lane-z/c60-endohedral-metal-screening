@@ -63,7 +63,7 @@ bash 3_check.sh
 bash 4_collect.sh
 ```
 
-`results/` 里的 `.tar.gz` 就是要传回来的文件，不含 POTCAR。
+把 `results/` 里的文件全部传回来，不含 POTCAR。
 
 ## 出问题时
 

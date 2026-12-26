@@ -30,4 +30,4 @@
 
 ## 可以免费补上的证据
 
-计算时设了 `LORBIT = 11`，所以集群上应当已有 `PROCAR`。拷回 Ca、Ba@qHP 50% 和 Na@qHP 能带计算目录里的 `PROCAR`，就能直接看出电子在哪个笼里，不用重算。
+计算时设了 `LORBIT = 11`，所以集群上应当已有 `PROCAR`。在集群上对 Ca、Ba@qHP 50% 和 Na@qHP 的能带计算目录运行 `inputs/task_package/cage_weights.py`，传回它写出的小表，就能直接看出电子在哪个笼里，不用重算。

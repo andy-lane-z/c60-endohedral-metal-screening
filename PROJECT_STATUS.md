@@ -90,6 +90,7 @@
 | T5 | 输运第五阶段（输入 `inputs/transport_stage5_inputs/`；结果在 `calculations/round8_2026-12-26/`） | ✅ Ca/Sr/Ba@qTP2 金属振动 3/3 完成（无虚频）；Ba50% 两排列单点 + DOS 在 ALGO=Normal 下发散（BRMIX / Sub-Space-Matrix not hermitian，约 10⁸ eV），已停止、保留原始输出，改用 1b_scf_algo_all 重试 |
 | T6 | DPT 弛豫时间（4.11、4.13；输入 `inputs/transport_stage6_dpt_inputs/`） | ✅ 6 个体系完成（Sr/Ca@qTP2 于 2026-12-26 第 8 轮加入）；Ba@qHP 50% 待算 |
 | T7 | 部分填充的结构（4.9；输入 `inputs/transport_stage7_filling_inputs/`） | 待提交：Ca、Ba@qHP 25%、75%，Sr、Ca@qTP2 25%、50%、75%，共 10 个作业；先交两个试跑 |
+| T8 | 论文的两个补充计算（输入 `inputs/transport_stage8_check_inputs/`） | 待提交：Sr@qHP 50%；Na@qHP 的三种自旋状态（PBE、HSE06），共 4 个作业（任务 19–22） |
 | T4+ | AIMD + 机器学习力场、晶格热导、ZT | 未开始 |
 
 ---
@@ -538,8 +539,11 @@ PF 单位 μW cm⁻¹ K⁻²，τ = 10⁻¹⁴ s；范围来自两种 HSE 修正
 1. **Ba 50% 06/07 重试：用 `run_retry_1b.slurm`，不要直接重投 `run.slurm`**（后者会先重跑发散的 `1_scf`）。成功后由 2_dos 给出带隙与排列能差，确认第 7 轮的初步值（两种排列有隙、与有序排列能差 < 10 meV/Ba）；若仍发散，先关掉偶极校正收敛一次，再打开续算，或调 AMIX/BMIX/SIGMA。原始输出保留。
 2. **DPT：Sr/Ca@qTP2 已完成（4.13）；Ba@qHP 50% 仍待算**（约 2 天，`inputs/transport_stage6_dpt_inputs/Ba_qHP_50pct`）。
 3. **定 κ_L：** 先做 **Sr@qTP2 + 无金属 qTP2（对照）**（带隙 0.338 eV、1.36 THz、结合能 −0.51 eV、每胞 61 原子）；Ba@qHP（0.203 eV、1.23 THz）其次，Ca@qHP（0.327 eV、3.48 THz）作对照。Ba@qTP2 最软但带隙 0.141 eV 不过线。
-4. **拷回 `PROCAR`（不用重算）：** Ca、Ba@qHP 50% 和 Na@qHP 的能带计算目录。能直接证明两个电子在哪个笼里（论文图 3）。
-5. **论文新增的两个小计算（输入未准备）：** Sr@qHP 50%（回应 *J. Phys. Chem. C* 2026 那篇）；Na@qHP 两个笼自旋相反的单点，最好加 HSE06（回答是不是 Mott 绝缘体）。
+4. **用 `PROCAR` 证明电子在哪个笼里（不用重算，也不用传 PROCAR）：** 在集群上对 Ca、Ba@qHP 50% 和 Na@qHP 的能带目录运行 `inputs/task_package/cage_weights.py`，只传回小表（论文图 3）。
+5. **论文的两个补充计算（输入已备好，任务 19–22，包 `C60_check_tasks_2026-12-26`）：**
+   - **19：Sr@qHP 50%**，配方与 Ca、Ba 50% 相同（弛豫 → SCF → 能带 → 密网格 → HSE06）。回应 *J. Phys. Chem. C* 2026, 130, 7900：那篇用 SIESTA 和单 ζ 基组，得到金属。
+   - **20–22：Na@qHP** 两个笼自旋相反、没有磁矩、自旋相同，都用 PBE 的无磁几何。20 有带隙且能量比 21 低 10 meV/胞以上，说明 HSE06 里是绝缘体；22 也有带隙才叫 Mott 型。
+     HSE06 网格 3×2×1：用 PBE 能带估计，半满的两条带的能量误差约 1 meV/胞（2×2×1 是 −27.5）。只比较了原胞里的两种自旋排列。
 6. **提交 `inputs/transport_stage7_filling_inputs/`（10 个作业）：** Ca、Ba@qHP 25%、75%，Sr、Ca@qTP2 25%、50%、75%。先交 `Ba_qHP_25pct` 和 `Sr_qTP2_50pct` 两个试跑，
    第一个离子步能完成再交其余 8 个（`ALGO = All` 在 25%/75% 上还没有验证）。T1–T3 不用重投。
 7. **HSE 更密网格不急：** Ca/Sr@qTP2 的带边在高对称点 Y、U，已在 4×4×1 网格上。只对最终选出的结构做一次 6×6×1 复核；25%/75% 若 PBE 结果接近 0.2 eV 标准，再决定是否补 HSE。
@@ -603,6 +607,7 @@ PF 单位 μW cm⁻¹ K⁻²，τ = 10⁻¹⁴ s；范围来自两种 HSE 修正
 | 输运第六阶段输入：DPT 应变系列（Sr/Ca@qTP2 已算；Ba@qHP 50% 待提交） | `inputs/transport_stage6_dpt_inputs/`（生成脚本 `make_stage6.py`） |
 | 不同填充率结构的对照表 | `calculations/filling_series_2026-12-25/` |
 | 输运第七阶段输入：25/50/75% 填充（待提交） | `inputs/transport_stage7_filling_inputs/`（生成脚本 `make_stage7.py`） |
+| 第八阶段输入：Sr@qHP 50%、Na@qHP 自旋状态（待提交） | `inputs/transport_stage8_check_inputs/`（生成脚本 `make_stage8.py`）；说明 `inputs/task_package/README_check.md` |
 | 初步输运（BoltzTraP2 + 剪刀） | `calculations/transport_prelim_2026-12-21/`（转换脚本 `inputs/transport_stage4_inputs/scripts/eigenval_to_gene.py`） |
 | **论文主线报告（JPCL 版：主线、题目、摘要、五张图、规范核对、待补清单）** | `report/paper_report.html`（脚本 `report/make_paper_report.py`） |
 | **论文图（正文 5 张，SI 8 张，TOC 草图）和英文图注** | `figures/paper/`（脚本 `figures/make_paper_figures.py`、`figures/make_si_figures.py`，样式 `figures/paper_style.py`）；图 3、5 等数据 |
@@ -643,3 +648,4 @@ POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列
 | 2026-12-26 | **更正 DPT 弛豫时间：** 计入所有传播方向的纵波和横波声子（以前只用输运方向的 E1）。Ca@qTP2 p，y 从 2×10⁴ 降到 459–514，Sr@qTP2 p，y 降到 368–491，Ca@qHP n，x 降到 455–618，Ba@qHP n，x 基本不变；图 4、5、两份报告和各表同步。第 8 轮原始输出独立复核全部一致。新增 06/07 的重试脚本 `run_retry_1b.slurm` |
 | 2026-12-26 | 剩下的 13 个任务（06–18）重新打包：`python3 inputs/task_package/make_package.py 输出文件夹 C60_next_tasks_2026-12-26`，说明见 `inputs/task_package/README_next.md`；06、07 跳过发散的 `1_scf` 并加上发散自动停止 |
 | 2026-12-26 | **论文改为 JPCL 版：** 主线从“筛选 → ZT”改为“空网络的能带预测填充后的行为”（4.14，无新计算）；正文由 7 张图改为 5 张，另有 8 张 SI 图和 TOC 草图，全部重画，结构图改用 VESTA；旧的七张图可在 git 历史中找到。新增 ACS 规范核对和 AI 政策提醒；新增待办：拷回 PROCAR、Sr@qHP 50%、Na@qHP 自旋反平行 |
+| 2026-12-26 | 准备好论文的两个补充计算（任务 19–22，`inputs/transport_stage8_check_inputs/`）：Sr@qHP 50% 和 Na@qHP 的三种自旋状态；新增 `cage_weights.py`（PROCAR → 笼权重小表）和 `summary.py`（能量、带隙、每个笼的自旋矩）。没有新结果 |

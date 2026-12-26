@@ -44,7 +44,7 @@ bash 2_submit.sh 17 09
 bash 2_submit.sh all
 ```
 
-查看进度，以及算完后打包（结果在 `results/`，传给我即可，算完几个先传几个）：
+查看进度，以及算完后打包（把 `results/` 里的文件全部传给我，算完几个先传几个）：
 
 ```bash
 bash 3_check.sh

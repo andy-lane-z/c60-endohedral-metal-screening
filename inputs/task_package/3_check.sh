@@ -12,4 +12,8 @@ for d in $list; do
     *_hessian_*) [ $ok = $n ] && grep -aE '^ *[0-9]+ f(/i|  )=' "$d/vasp/OUTCAR" | sed 's/^/      /';;
     *_SCF_DOS_*) [ $ok -ge 1 ] && { s=1_scf; grep -aqs "aborting loop because EDIFF is reached" "$d/1_scf/OUTCAR" || s=1b_scf_algo_all; echo "      $s: $(tail -1 "$d/$s/OSZICAR")"; };;
   esac
+  if [ -s "$d/steps.txt" ] && command -v python3 > /dev/null; then      # energy, gap and spin of the finished steps
+    list2=$(for s in $(steps "$d"); do case $s in *_start) ;; *) finished "$d/$s" && echo "$d/$s";; esac; done)
+    [ -n "$list2" ] && python3 -B summary.py $list2
+  fi
 done
