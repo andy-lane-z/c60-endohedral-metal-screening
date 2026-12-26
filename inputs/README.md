@@ -1,27 +1,53 @@
-# 输入包（提交到集群用）
+# 提交到集群的输入
 
-每个文件夹都是当时生成的一套完整输入（INCAR / POSCAR / KPOINTS / run.slurm / POTCAR_SPEC），其中有各自的 README。
-**算完的结果不在这里**，在 `../calculations/` 对应轮次中。
+**算完的结果不在这里，在 [`../calculations/`](../calculations/README.md)。** POTCAR 不入库。
 
-| 输入包 | 用途 | 状态 | 结果位置 |
+## 等计算的任务
+
+共 17 个任务，分在两个压缩包里，没有重复，可以同时算。一个文件夹 = 一个任务 = 提交一次作业。
+
+| 包 | 任务 | 说明 |
+|---|---|---|
+| `C60_next_tasks_2026-12-26` | 06–18：Ba@qHP 填一半的两种排列和应变；Ca、Ba@qHP 和 Ca、Sr@qTP2 的 25%、50%、75% | [`task_package/README_next.md`](task_package/README_next.md) |
+| `C60_tasks_19-22_Sr50_Na_spin` | 19–22：Sr@qHP 填一半；Na@qHP 的三种自旋状态 | [`task_package/README_check.md`](task_package/README_check.md) |
+
+生成压缩包：
+
+```bash
+python3 inputs/task_package/make_package.py 输出文件夹 C60_next_tasks_2026-12-26
+```
+
+```bash
+python3 inputs/task_package/make_package.py 输出文件夹 C60_tasks_19-22_Sr50_Na_spin
+```
+
+包里有准备 POTCAR（`1_prepare.sh`）、提交（`2_submit.sh`）、看进度（`3_check.sh`）和打包结果（`4_collect.sh`）的脚本，按说明一步步做即可。
+
+- **先交** 17、09、06、07、08；17 和 09 正常开始后，再交 10–16、18。19–22 随时可交。
+- 06、07 上次发散，包里已换成新脚本。不要重投集群上旧文件夹里的 `run.slurm`。
+- `cage_weights.py`：在集群上把旧的 PROCAR 算成小表，看电子在哪个笼里，不用重算。
+
+每个任务要得到什么，见[总报告](../report/project_report.pdf)第 11 节或 [`../data/13_pending_tasks.csv`](../data/13_pending_tasks.csv)。
+
+## 全部输入包
+
+| 文件夹 | 内容 | 状态 | 结果在哪一轮 |
 |---|---|---|---|
-| `full_screen_inputs/` | 28 种金属的结构优化（块体、孤立笼、qHP、qTP2） | s 区与 3d 已算；4d 网络部分不再需要 | `round3a_2026-11-23/`、`round3b_2026-12-04/` |
-| `round3c_4d_isolated_inputs/` | 4d 金属只算孤立笼 | 已算 | `round4_2026-12-14/calculations/4d_isolated/` |
-| `transport_stage1_inputs/` | 7 个体系的 SCF、能带、密网格 DOS、Hessian、HSE | 已算 | `round4_2026-12-14/calculations/transport_stage1/` |
-| `transport_stage2_inputs/` | 25/50/75% 填充、HSE、无金属网络 ADP | 已算（25/75% 发散） | `round5_2026-12-18/` |
-| `transport_stage3_inputs/` | HSE（0/50%）、Ba50% 能带、Ca/Ba 满填 ADP | 已算 | `round6_2026-12-21/` |
-| `transport_stage4_inputs/` | Ca y+1% 静态、Ca50% 能带、Ba75% SCF 诊断；BoltzTraP2 + ADP 批处理脚本 | 已算（Ba75% 的 T1/T2/T3 因 node909 的 MPI 故障未启动，不再重投） | `round7_2026-12-25/calculations/stage4/` |
-| `electronic_screening_inputs/` | 电子筛选：Ca/Sr/Ba@qTP2 满填（SCF、能带、密网格、HSE）；Ba@qHP 50% 两种超胞排列 | A 组 12/12 已算；B 组弛豫 EDWAV 中断，改由第五阶段做单点 | `round7_2026-12-25/calculations/electronic/` |
-| `transport_stage5_inputs/` | Ba@qHP 50% 两种排列的单点 + DOS；Ca/Sr/Ba@qTP2 金属振动 | **部分完成**：金属振动 3/3 已算；Ba50% 单点 + DOS 在 ALGO=Normal 下发散（~10⁸ eV），保留原始输出，改用 1b_scf_algo_all 重试 | `round8_2026-12-26/`（振动）；Ba50% 待重试 |
-| `transport_stage6_dpt_inputs/` | Sr@qTP2、Ca@qTP2、Ba@qHP 50% 的应变系列，用于 DPT 弛豫时间 | **部分完成**：Sr@qTP2、Ca@qTP2 已算；Ba@qHP 50% 待算 | `round8_2026-12-26/`；`transport_dpt_2026-12-25/` |
-| `transport_stage7_filling_inputs/` | 部分填充：Ca、Ba@qHP 25%、75%；Sr、Ca@qTP2 25%、50%、75%（弛豫 → SCF → 密网格，qTP2 50% 另加 HSE） | **待提交**，先交两个试跑 | — |
-| `transport_stage8_check_inputs/` | 论文的两个补充计算：Sr@qHP 填 50%（弛豫 → SCF → 能带 → 密网格 → HSE）；Na@qHP 的三种自旋状态（两个笼相反、无磁矩、相同），PBE 起步，HSE06 | **待提交** | — |
+| `full_screen_inputs/` | 28 种金属的块体、孤立笼、qHP、qTP2 优化 | 碱金属、碱土和 3d 已算；4d 的网络没有算 | 3a、3b |
+| `round3c_4d_isolated_inputs/` | 4d 金属的孤立笼 | 已算 | 4 |
+| `transport_stage1_inputs/` | 7 个网络的能带、密网格、振动、HSE06 | 已算 | 4 |
+| `transport_stage2_inputs/` | 填一部分笼、HSE06、空网络的应变 | 已算；25%、75% 发散，改用第七阶段的输入 | 5 |
+| `transport_stage3_inputs/` | HSE06、Ba 填一半的能带、Ca 和 Ba@qHP 的应变 | 已算 | 6 |
+| `transport_stage4_inputs/` | 补 Ca 的一个应变点、Ca 填一半的能带 | 已算；Ba 75% 的三个试算没有启动，不再需要 | 7 |
+| `electronic_screening_inputs/` | Ca、Sr、Ba@qTP2 的能带、密网格、HSE06；Ba 填一半的两种排列 | 前者已算；后者没有完成，改由任务 06、07 算 | 7 |
+| `transport_stage5_inputs/` | Ca、Sr、Ba@qTP2 的振动；Ba 填一半的两种排列 | 振动已算；**排列等计算（06、07）** | 8 |
+| `transport_stage6_dpt_inputs/` | Ca、Sr@qTP2 和 Ba@qHP 填一半的应变 | 前两个已算；**后一个等计算（08）** | 8 |
+| `transport_stage7_filling_inputs/` | 填 25%、50%、75% 的结构 | **等计算（09–18）** | — |
+| `transport_stage8_check_inputs/` | Sr@qHP 填一半；Na@qHP 的自旋状态 | **等计算（19–22）** | — |
+| `task_package/` | 把等计算的任务打成压缩包的脚本和说明 | — | — |
 
-**待提交的任务已整理成任务包**（每个任务一个文件夹，带检查、提交、查看进度、打包结果的脚本和说明）：`task_package/`。
-还没算的在两个包里，互不影响：`C60_next_tasks_2026-12-26`（任务 06–18，第五至七阶段）和 `C60_tasks_19-22_Sr50_Na_spin`（任务 19–22，第八阶段）。
-生成：`python3 inputs/task_package/make_package.py 输出文件夹 包名`。
-`task_package/cage_weights.py` 在集群上把 PROCAR 算成小表（每条能带有多少在哪个笼上），不用传 PROCAR。
+单独使用某个文件夹时，先在要提交的目录下生成 POTCAR（`POTCAR_SPEC` 写明用哪些赝势）：
 
-POTCAR 不入库。在要提交的目录下运行：
-
-    for d in $(find . -name POTCAR_SPEC -printf '%h\n'); do (cd "$d"; for p in $(cat POTCAR_SPEC); do cat $POTDIR/$p/POTCAR; done > POTCAR); done
+```bash
+for d in $(find . -name POTCAR_SPEC -printf '%h\n'); do (cd "$d"; for p in $(cat POTCAR_SPEC); do cat $POTDIR/$p/POTCAR; done > POTCAR); done
+```

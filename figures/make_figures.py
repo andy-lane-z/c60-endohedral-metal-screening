@@ -4,9 +4,9 @@
 usage (from anywhere):  python3 figures/make_figures.py
 
 Every panel is drawn by its own function and written three times:
-  figures/panels/<panel>.pdf/.png     the single panel (no panel letter)
-  figures/data/<panel>.csv            every number plotted in that panel
-  figures/combined/<figure>.pdf/.png  the assembled multi-panel figure (with letters)
+  figures/old_style/panels/<panel>.pdf/.png     the single panel (no panel letter)
+  figures/data/<panel>.csv                      every number plotted in that panel; also read by data/make_tables.py and the newer figure scripts
+  figures/old_style/combined/<figure>.pdf/.png  the assembled multi-panel figure (with letters)
 All inputs are read from calculations/ (see calculations/README.md).
 PDF is vector (fonts embedded as TrueType); PNG is 600 dpi.
 """
@@ -23,7 +23,7 @@ R0, PIL, R3A, R3B, R4, R5, R6, R7, R8, TS = (f'{C}/{d}' for d in (
     'round0_centre_start_32metals_2026-10', 'pilot_2026-11-18', 'round3a_2026-11-23', 'round3b_2026-12-04',
     'round4_2026-12-14', 'round5_2026-12-18', 'round6_2026-12-21', 'round7_2026-12-25',
     'round8_2026-12-26', 'transport_screening_2026-12-25'))
-for sub in ('panels', 'data', 'combined'):
+for sub in ('old_style/panels', 'data', 'old_style/combined'):
     os.makedirs(f'{HERE}/{sub}', exist_ok=True)
 
 mpl.rcParams.update({
@@ -686,7 +686,7 @@ DATA = {}
 for name, (fn, size) in PANELS.items():
     fig = plt.figure(figsize=size); gs = fig.add_gridspec(1, 1)
     rows = fn(fig, gs[0]); DATA[name] = rows
-    save(fig, f'{HERE}/panels/{name}')
+    save(fig, f'{HERE}/old_style/panels/{name}')
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with open(f'{HERE}/data/{name}.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(rows)
@@ -718,5 +718,5 @@ for fname, size, (nr, nc), parts, kw in FIGS:
         groups.append(('abcdefghi'[len(groups)], [a for a in fig.axes if a not in before]))
     if len(parts) > 1:
         letters(fig, groups)
-    save(fig, f'{HERE}/combined/{fname}')
+    save(fig, f'{HERE}/old_style/combined/{fname}')
 print(f'{len(PANELS)} panels and {len(FIGS)} combined figures written to {HERE}')

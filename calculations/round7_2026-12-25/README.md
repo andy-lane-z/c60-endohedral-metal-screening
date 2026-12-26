@@ -1,6 +1,6 @@
 # Round 7 results, 2026-12-25: transport stage 4 and electronic screening
 
-> **更正（2026-12-25，见 `PROJECT_STATUS.md` 第 5 节第 14 条）：** B 组的初步带隙和排列能可以从 1_relax 的 OUTCAR 提取；续算不要再用 `ALGO = All`；T1/T2/T3 的失败原因是 node909 上的 Intel MPI 断言（`llc_id >= 0`），不是 VASP；A 组 PF 已算，见 `calculations/transport_screening_2026-12-25/`。Ba@qTP2 的剪刀值应为 0.225 eV（同一批 k 点）。
+> **更正（2026-12-25，见 `docs/PROJECT_HISTORY.md` 第 5 节第 14 条）：** B 组的初步带隙和排列能可以从 1_relax 的 OUTCAR 提取；续算不要再用 `ALGO = All`；T1/T2/T3 的失败原因是 node909 上的 Intel MPI 断言（`llc_id >= 0`），不是 VASP；A 组 PF 已算，见 `calculations/transport_screening_2026-12-25/`。Ba@qTP2 的剪刀值应为 0.225 eV（同一批 k 点）。
 
 This folder contains the reviewed package C60_review_20261225_141854_001762 (47 MB zip,
 660 MB extracted): two batches of calculations.

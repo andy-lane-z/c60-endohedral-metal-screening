@@ -4,5 +4,8 @@
 cd "$(dirname "$0")" || exit 1
 CHROME=${CHROME:-$(command -v chromium || command -v chromium-browser || command -v google-chrome || echo /opt/pw-browsers/chromium)}
 for name in project_report paper_report; do
-  "$CHROME" --headless --no-sandbox --no-pdf-header-footer --print-to-pdf="$name.pdf" "file://$PWD/$name.html" 2>/dev/null; ls -lh "$name.pdf" | awk '{print $9, $5}'
+  rm -f "$name.pdf"; "$CHROME" --headless --no-sandbox --no-pdf-header-footer --print-to-pdf="$name.pdf" "file://$PWD/$name.html" 2>/dev/null
+  # the export time is taken out, so that an unchanged report stays an unchanged file
+  python3 -c "import re,sys; p=sys.argv[1]; b=open(p,'rb').read(); open(p,'wb').write(re.sub(rb'(Date \(D:)\d{14}', rb'\g<1>20260101000000', b))" "$name.pdf" || exit 1
+  echo "report/$name.pdf"
 done

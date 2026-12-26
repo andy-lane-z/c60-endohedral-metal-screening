@@ -7,4 +7,4 @@
 | `15_isolated_C60_Li_cation_inside_check` | [Li@C60]+ (`NELECT = 240`, plain Li POTCAR); Li+ should end up off-centre |
 
 All other settings are identical to the pilot. 13 and 14 add `KPAR = 4` (parallelisation only,
-so energies stay comparable). Pass criteria and context: [../PROJECT_STATUS.md](../../../PROJECT_STATUS.md), section 6.
+so energies stay comparable). Pass criteria and context: [PROJECT_HISTORY.md](../../../docs/PROJECT_HISTORY.md), section 6.

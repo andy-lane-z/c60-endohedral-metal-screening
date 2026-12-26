@@ -63,6 +63,6 @@ PF 单位 μW cm⁻¹ K⁻²。最后一列是 2026-12-26 以前的算法，只�
 ## 缺什么
 
 - **Ba@qHP 50% 还没有应变计算**（输入在 `inputs/transport_stage6_dpt_inputs/Ba_qHP_50pct`）；Sr@qTP2、Ca@qTP2 已在第 8 轮完成。25%/75% 的输入已备好（`inputs/transport_stage7_filling_inputs/`，先试跑 Ba_qHP_25pct 和 Sr_qTP2_50pct），等它们的能带结果出来后再决定是否做应变。
-- 不能用无金属网络的 E1 代替：在 qHP 上检验（`scripts/test_pristine_proxy.py`），Ca 沿 y 的导带用无金属网络估计为 −1.47 eV，实际为 +1.34 eV。
+- 不要用无金属网络**原来的**带边代替：Ca 沿 y 的导带这样估计为 −1.47 eV，实际为 +1.34 eV（`scripts/test_pristine_proxy.py`）。改用接收电子之后成为带边的那几条带，误差降到 0.42 eV（原来 1.24 eV），见 [`../empty_band_prediction_2026-12-26/`](../empty_band_prediction_2026-12-26/README.md)；最后选出的结构仍要自己算应变。
 - 填金属网络自己的 C66（剪切应变 ±0.5%、±1%，每个体系 4 个点）；现在用无金属网络的文献值。
 - 要得到可用于预测的 τ，还需要极性光学声子散射（如 AMSET，需介电常数和 Born 有效电荷）。

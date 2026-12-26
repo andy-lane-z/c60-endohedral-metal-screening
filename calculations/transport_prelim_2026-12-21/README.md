@@ -1,5 +1,7 @@
 # 初步输运（2026-12-21，本地计算）
 
+> **已被 [`../transport_screening_2026-12-25/`](../transport_screening_2026-12-25/README.md) 取代**（同一批 k 点上的 HSE06 修正，数值略有不同），形变势见 [`../transport_dpt_2026-12-25/`](../transport_dpt_2026-12-25/README.md)。只有 Na、Cs@qHP 的曲线还在使用。
+
 BoltzTraP2 on the PBE dense-mesh eigenvalues from rounds 4–5 (EIGENVAL converted to GENE format with
 `inputs/transport_stage4_inputs/scripts/eigenval_to_gene.py`). Conduction bands are shifted to the HSE06 gap.
 Constant τ; sheet quantities use an effective thickness of 7 Å.
