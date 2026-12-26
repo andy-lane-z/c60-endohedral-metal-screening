@@ -44,11 +44,14 @@ def fig(k, path, alt, cap):
 
 
 # ---------------------------------------------------------------- tables
+strain_task = lambda k: [t for t in PEND if key(t) == k and 'strained' in t['calculation']]
+
+
 def coverage():
     out = []
     for k, r in N.items():
-        p = [t for t in PEND if key(t) == k]; no_ = lambda s: TODO('任务 ' + '、'.join(f'{int(t["task"]):02d}' for t in s)) if s else '—'; new = r['status'] != 'calculated'; own = [t for t in p if int(t['task']) not in (6, 7, 8)]
-        out.append([name(*k), num(f(r['electrons_per_cage']), 1), *(['✓' if r[c] else no_(own) if new else '—'] [0] for c in ('a_A', 'gap_PBE_eV')), '✓' if r['gap_HSE06_eV'] else no_([t for t in own if 'HSE06' in t['calculation']]), '✓' if r['PF_electrons_10fs_min'] else no_(own) if new else '金属', '✓' if r['PF_electrons_DPT_min'] else no_([t for t in p if int(t['task']) == 8]), '✓' if r['lowest_metal_mode_THz'] else '' if k[1] == 'none' else '—'])
+        p = [t for t in PEND if key(t) == k]; no_ = lambda s: TODO('任务 ' + '、'.join(f'{int(t["task"]):02d}' for t in s)) if s else '—'; new = r['status'] != 'calculated'; own = [t for t in p if int(t['task']) not in (6, 7) and 'strained' not in t['calculation']]
+        out.append([name(*k), num(f(r['electrons_per_cage']), 1), *(['✓' if r[c] else no_(own) if new else '—'] [0] for c in ('a_A', 'gap_PBE_eV')), '✓' if r['gap_HSE06_eV'] else no_([t for t in own if 'HSE06' in t['calculation']]), '✓' if r['PF_electrons_10fs_min'] else no_(own) if new else '金属', '✓' if r['PF_electrons_DPT_min'] else no_(strain_task(k)), '✓' if r['lowest_metal_mode_THz'] else '' if k[1] == 'none' else '—'])
     return table(['结构', '电子/笼', '结构优化', 'PBE 能带', 'HSE06 带隙', '功率因子，10 fs', '功率因子，DPT', '金属振动'], out, 't o')
 
 
@@ -57,7 +60,7 @@ def transport():
     for k in done:
         if not N[k]['PF_electrons_10fs_min']: continue
         c = [name(*k)]
-        for q in (el, ho): d = way(*k, q); has = (*k, DPT, 300, q, d) in T; c += [d, pf(*k, q, FIX), f'<b>{pf(*k, q)}</b>' if has else TODO('任务 08') if k == ('qHP', 'Ba', 50) else '—', num(f(E1[(*k, q, d)]['E1_effective_eV'])) if has else '—']
+        for q in (el, ho): d = way(*k, q); has = (*k, DPT, 300, q, d) in T; c += [d, pf(*k, q, FIX), f'<b>{pf(*k, q)}</b>' if has else TODO(f'任务 {int(strain_task(k)[0]["task"]):02d}') if strain_task(k) else '—', num(f(E1[(*k, q, d)]['E1_effective_eV'])) if has else '—']
         out.append(c)
     return table(['结构', '电子：方向', '10 fs', 'DPT', '等效 E₁ (eV)', '空穴：方向', '10 fs', 'DPT', '等效 E₁ (eV)'], out, 'o')
 
@@ -89,7 +92,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 ], 't w')}
 
 <h2 id="s2">2 算了哪些，还缺哪些</h2>
-<p>不填、填一部分笼、每个笼都填，是不同的结构，要分别计算再比较。下表列出 {len(N)} 个网络结构：{len(done)} 个已算，{len(wait)} 个待算。✓ 已算；{TODO('任务 09')} 输入已备好，等计算；— 没有安排。</p>
+<p>不填、填一部分笼、每个笼都填，是不同的结构，要分别计算再比较。下表列出 {len(N)} 个网络结构：{len(done)} 个已算，{len(wait)} 个待算。✓ 已算；{TODO('任务 09')} 等计算（09–24 的输入已备好，25–35 要等前一步算完）；— 没有安排。</p>
 {coverage()}
 <p>Na、Cs@qHP 在 PBE 下是金属，功率因子小于 1 {PFU}，没有列入。另外，30 种金属的筛选（每个笼都填）中，孤立 C₆₀ 有 {sum(B[m]["binding_C60_eV"] != "" for m in B)} 种、qHP 有 {sum(B[m]["binding_qHP_eV"] != "" for m in B)} 种、qTP2 有 {sum(B[m]["binding_qTP2_eV"] != "" for m in B)} 种得到结果。晶格热导一个都没有算。</p>
 
@@ -184,25 +187,34 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
     '<b>厚度不一致。</b>这里用 7 Å，两组热导文献约用 8.8 Å，直接比较前要换算。')}
 
 <h2 id="s11">11 还缺什么</h2>
-<h3>输入已备好，等计算</h3>
+<p><b>顺序：先把每个结构算到同一水平，再选结构做更精细的计算。</b></p>
+<ol><li><b>做完前面的计算：</b>任务 06–24，输入已备好。</li>
+<li><b>做完第一级（L1）电子输运：</b>任务 25–35，给新算出的结构补形变势；没有带隙的不算。L1 就是第 8 节的方法：BoltzTraP2 能带，加形变势给出的弛豫时间。</li>
+<li><b>选结构：</b>HSE06 带隙不小于 0.2 eV；在同一种网络里比较 300 K 的功率因子，两种弛豫时间都看；相近时选金属振动低于 2 THz 的。每种网络选 1–2 个，加上空网络作对照。</li>
+<li><b>只对选中的结构做第二级（L2）电子输运和晶格热导率。</b>L2 再加上极性光学声子和杂质的散射。</li></ol>
+<h3>等计算的任务</h3>
 {table(['顺序', '任务', '结构', '得到什么'], [
     [NW('第一批'), '17', 'Ba@qHP 25%', 'PBE 带隙和 10 fs 的功率因子；先试跑这类大晶胞'],
     [NW('第一批'), '09', 'Sr@qTP2 50%', '同上，另加 HSE06 带隙；qTP2 填一半的第一个结果'],
     [NW('第一批'), '06、07', 'Ba@qHP 50% 的之字链、双排', '带隙是否依赖排列；上次发散，包里已换成新脚本'],
     [NW('第一批'), '08', 'Ba@qHP 50%，9 个应变点', '填一半时的形变势和 DPT 功率因子'],
+    [NW('第一批'), '23、24', 'Sr@qHP 100%、Ca@qHP 50%，5 个应变点', '形变势和 DPT 功率因子'],
     [NW('第二批'), '10', 'Ca@qTP2 50%', '带隙（HSE06）和 10 fs 的功率因子'],
     [NW('第二批'), '11–16、18', 'Sr、Ca@qTP2 和 Ca@qHP 的 25%、75%，Ba@qHP 75%', 'PBE 带隙和 10 fs 的功率因子'],
     ['随时', '19', 'Sr@qHP 50%', '能带、HSE06 带隙；文献认为它是金属'],
     ['随时', '20–22', 'Na@qHP，两个笼自旋相反、没有磁矩、自旋相同', 'HSE06 下是不是绝缘体'],
     ['随时', '小脚本', 'Ca、Ba@qHP 50% 和 Na@qHP 的能带目录', '用 ' + code('cage_weights.py') + ' 读旧的 PROCAR，直接看电子在哪个笼里，不用重算'],
+    [NW('09、10、19 之后'), '25–27', 'Sr、Ca@qTP2 50% 和 Sr@qHP 50%，5 个应变点', '形变势和 DPT 功率因子；HSE06 带隙不到 0.2 eV 的不算'],
+    [NW('11–18 之后'), '28–35', '填 25%、75% 的 8 个结构，5 个应变点', '同上；这些结构没有 HSE06，PBE 没有带隙的不算'],
 ], 't o')}
 <p>第一批的 17 和 09 正常开始后，再交第二批。打包、提交和传回的方法见 {code('inputs/README.md')}。</p>
-<h3>还没有准备输入</h3>
+<p>5 个应变点（0、±1%）够用：把已算完的 6 个结构改用 5 个点，每个结构最好的通道不变，300 K 时它的功率因子只变 {span(*five())}%。</p>
+<h3>选出结构以后再做，或者还要决定</h3>
 {table(['计算', '为什么需要'], [
-    ['晶格热导：空 qHP、空 qTP2、Ba@qHP、Ca 或 Sr@qTP2', '没有它就没有 ZT；填金属有没有用，要和空网络比'],
-    ['声学声子以外的散射（如极性光学声子）', 'DPT 只含声学声子，绝对值偏高'],
-    ['25%、75% 的 HSE06 带隙', '这些任务目前只算 PBE'],
-    ['Ca@qHP 50%、Sr@qHP 和 Ba@qTP2 的形变势', '只有选中它们时才需要'],
+    ['L2 电子输运：选中的结构和对应的空网络', 'DPT 只含声学声子，绝对值偏高'],
+    ['晶格热导率：同上', '没有它就没有 ZT；填金属有没有用，要和空网络比'],
+    ['25%、75% 的 HSE06 带隙', '这些任务目前只算 PBE；入选的要补'],
+    ['Ba@qTP2 50%', '填满时带隙只有 ' + gap('qTP2', 'Ba', 100) + ' eV；qHP 填一半的带隙比填满大，qTP2 是否也这样，看 09、10 的结果再定'],
     ['Y@qHP、Sc@qHP', '确认过渡金属里有没有例外（见第 10 节）'],
 ], 't w')}
 <p>其余失败的计算不用重算：3d 金属的网络、Pd 的高自旋态和最早的 32 种金属筛选都不影响结论。</p>
