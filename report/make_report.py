@@ -67,6 +67,7 @@ STAGE = [('round0_centre_start_32metals_2026-10', '最早的 32 种金属筛选�
 cnt = Counter((r['stage'], r['status'] == 'ok') for r in IDX); assert {r['stage'] for r in IDX} == {s for s, _ in STAGE}
 NAV = [('s1', '1 结论和把握'), ('s2', '2 算了哪些'), ('s3', '3 方法'), ('s4', '4 哪些金属留得住'), ('s5', '5 金属的位置'), ('s6', '6 电子去了哪里'), ('s7', '7 填充率和带隙'), ('s8', '8 功率因子'), ('s9', '9 振动和热'), ('s10', '10 引用时要注意'), ('s11', '11 还缺什么'), ('s12', '12 全部计算'), ('s13', '13 文件')]
 lk = lambda h, ms: [f(B[m][f'linking_{h}_eV_per_cage']) for m in ms]; ZT1 = lambda n, m, c: span(*both(n, m, 100, c, FIX, k='ZT_at_kappaL_1'), 1); hop = lambda c: lambda r: (r['network'], r['carrier']) == ('qHP', c)
+d3 = lambda ms: (lambda v: (min(v), max(v)))([abs(f(B[m]['binding_qHP_eV']) - f(B[m]['binding_qHP_noD3_eV'])) for m in ms]); assert all(f(B[m]['binding_qHP_noD3_eV']) < 0 for m in STAY)
 CR = [num(f(B['Cr'][f'offset_{h}_A']), 2) for h in ('C60', 'qHP')]; vib = lambda n, m: span(min(V[n, m]), max(V[n, m]), 1)
 
 body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p class="sub">截至 2026-12-26。{n_all} 个 VASP 计算，{n_ok} 个可用，另有 {len(PEND)} 个等待计算。所有数字来自 {code("data/")} 的总表。</p>
@@ -173,7 +174,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 {fig('zt', 'paper/si/figS8_ZT', '不同弛豫时间和温度下的 ZT', 'ZT 随假设的晶格热导的变化。(a, b) 固定 10 fs，300 K 和 700 K；(c) DPT，700 K。红线是 ZT = 1。')}
 
 <h2 id="s10">10 引用这些数字时要注意</h2>
-{UL('<b>结合能有约 0.3–0.5 eV 的不确定度，</b>因为块体金属也加了 D3，晶格偏小。Li（−0.02 eV）只能算勉强。',
+{UL(f'<b>结合能与色散修正（D3）有关。</b>加和不加 D3，qHP 中 Ca、Sr、Ba 相差 {span(*d3(AE), 2)} eV，碱金属相差 {span(*d3(ALK), 2)} eV；8 种金属的符号都不变。Li（{bind("Li")} eV）只能算勉强。',
     f'<b>Y 还不能完全排除。</b>它在孤立笼中是 +{bind("Y", "C60")} eV，网络没有算过；qHP 会给 Ca、Sr、Ba 额外的 {span(*sorted(-x for x in lk("qHP", AE))[::2], 1)} eV，如果 Y 也是这样，就可能刚好留得住。',
     '<b>Na@qHP 是金属，这是 PBE 的结果。</b>半满的带很窄，电子关联可能让它变成绝缘体；任务 20–22 用来回答这个问题。',
     '<b>Ba@qHP 的带隙刚好在 0.2 eV：</b>HSE06 网格上为 0.203 eV，插值到密网格为 0.196 eV。',

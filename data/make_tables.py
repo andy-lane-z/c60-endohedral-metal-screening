@@ -6,7 +6,7 @@ Energies, geometries, gaps and vibrations are read from the raw VASP output in c
 tables of the single rounds (every difference is printed).  Transport numbers come from the BoltzTraP2 result tables.
 Do not edit the CSV files by hand: correct the source, then run this script again.
 """
-import csv, gzip, os, re, sys
+import csv, gzip, os, re, sys, zipfile
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); C = f'{ROOT}/calculations'
@@ -391,6 +391,15 @@ def write_csv(name, data, cols):
         w = csv.writer(fh, lineterminator='\n'); w.writerow(cols); w.writerows([cell(k, o.get(k)) for k in cols] for o in data)
 
 
+def fixed_time(path):
+    """take the time of writing out of the workbook, so that unchanged tables give an unchanged file"""
+    with zipfile.ZipFile(path) as z: parts = [(i.filename, z.read(i)) for i in z.infolist()]
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        for name, data in parts:
+            if name == 'docProps/core.xml': data = re.sub(rb'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', b'2026-01-01T00:00:00Z', data)
+            z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
+
+
 def workbook(out):
     try:
         from openpyxl import Workbook
@@ -438,9 +447,9 @@ def workbook(out):
     for name, title, head, note, cols, data in out: sheet(title, head, note, cols, data, chinese)
     def typed(o): return {k: (float(v) if '.' in v or 'E' in v else int(v)) if re.fullmatch(r'-?\.?\d+(\.\d*)?(E[+-]\d+)?', v) else v for k, v in o.items()}
     sheet('14 计算索引', '全部 VASP 计算', '一行一个计算；同 calculations/CALCULATION_INDEX.csv', {k: (v, {'E0_eV': '0.000000', 'fmax_eVA': '0.0000', 'mag_uB': P2}.get(k, P0), '') for k, v in INDEX.items()}, [typed(o) for o in index], lambda v: {'True': '是', 'False': '否'}.get(v, v))
-    from datetime import datetime, timezone
-    W.properties.creator = 'data/make_tables.py'; W.properties.title = 'C60 endohedral metal networks: data'; W.properties.created = W.properties.modified = datetime.fromtimestamp(int(os.environ.get('SOURCE_DATE_EPOCH', 1798256800)), timezone.utc).replace(tzinfo=None)
+    W.properties.creator = 'data/make_tables.py'; W.properties.title = 'C60 endohedral metal networks: data'
     W.save(f'{HERE}/C60_data.xlsx')
+    fixed_time(f'{HERE}/C60_data.xlsx')
 
 
 if __name__ == '__main__':
