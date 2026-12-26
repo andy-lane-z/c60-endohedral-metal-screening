@@ -1,6 +1,6 @@
 # 项目状态与任务目标：C60 内嵌金属 → 二维碳笼网络
 
-**最后更新：2026-12-25**（仓库已重新整理：`calculations/`、`inputs/`、`figures/`、`report/`；总报告 `report/project_report.html`） · pilot `95ef197` · 第 2 轮 `b00e9de` · 第 3a 轮 `7ac3072` · 第 3b 轮 `c219d59`（原始 OUTCAR 在 Release `round3b-2026-12-04`）· 第 4 轮 `3db1cb9`（`calculations/round4_2026-12-14/`）· 第 5 轮 `dda2661`（`calculations/round5_2026-12-18/`，Release `round5-2026-12-18`）· 第 6 轮 `c9dde82`（`calculations/round6_2026-12-21/`）· 第 7 轮（`calculations/round7_2026-12-25/`，Release `round7-2026-12-25`）
+**最后更新：2026-12-26**（仓库已重新整理：`calculations/`、`inputs/`、`figures/`、`report/`；总报告 `report/project_report.html`） · pilot `95ef197` · 第 2 轮 `b00e9de` · 第 3a 轮 `7ac3072` · 第 3b 轮 `c219d59`（原始 OUTCAR 在 Release `round3b-2026-12-04`）· 第 4 轮 `3db1cb9`（`calculations/round4_2026-12-14/`）· 第 5 轮 `dda2661`（`calculations/round5_2026-12-18/`，Release `round5-2026-12-18`）· 第 6 轮 `c9dde82`（`calculations/round6_2026-12-21/`）· 第 7 轮（`calculations/round7_2026-12-25/`，Release `round7-2026-12-25`）· 第 8 轮（`calculations/round8_2026-12-26/`）
 
 仓库现地址：https://github.com/andy-lane-z/c60-endohedral-metal-screening（旧地址 Andyw852 会自动跳转）
 
@@ -79,8 +79,8 @@
 | T2 | 输运第二阶段：HSE、纯 qHP/qTP2 的 ADP、BoltzTraP2 测试、填充率序列（结果在 `calculations/round5_2026-12-18/`） | ✅ Ca/Sr/Ba@qHP 的 HSE、ADP 36/36、50% 填充完成；纯 qHP 的 HSE（节点总线错误）、25%/75%（SCF 发散 / 启动失败）待重跑 |
 | T3 | 输运第三阶段（结果在 `calculations/round6_2026-12-21/`） | ✅ 三个 HSE、Ba 50% 能带、Ca/Ba 满填 ADP（35/36）完成；缺 Ca 沿 y +1% 静态、Ca 50% 能带（OOM）；25%/75% 再次发散 |
 | T4 | 输运第四阶段 + 电子筛选（结果在 `calculations/round7_2026-12-25/`） | ✅ Ca y+1%、Ca50% 能带、qTP2 满填 HSE（Ca 0.462 / Sr 0.338 / Ba 0.141 eV）完成，ADP 补点重算；Ba75% SCF 诊断启动失败（node909 的 MPI 故障，不是 VASP）；B 组 Ba50% 两排列弛豫中断，但已提取初步带隙和排列能；A 组 PF 已算（4.10） |
-| T5 | 输运第五阶段（输入 `inputs/transport_stage5_inputs/`） | 待提交：Ba50% 两排列的单点 + DOS；Ca/Sr/Ba@qTP2 金属振动 |
-| T6 | DPT 弛豫时间（4.11；输入 `inputs/transport_stage6_dpt_inputs/`） | 4 个已有体系完成；Sr/Ca@qTP2、Ba 50%@qHP 的应变系列待提交 |
+| T5 | 输运第五阶段（输入 `inputs/transport_stage5_inputs/`；结果在 `calculations/round8_2026-12-26/`） | ✅ Ca/Sr/Ba@qTP2 金属振动 3/3 完成（无虚频）；Ba50% 两排列单点 + DOS 在 ALGO=Normal 下发散（BRMIX / Sub-Space-Matrix not hermitian，约 10⁸ eV），已停止、保留原始输出，改用 1b_scf_algo_all 重试 |
+| T6 | DPT 弛豫时间（4.11、4.13；输入 `inputs/transport_stage6_dpt_inputs/`） | ✅ 6 个体系完成（Sr/Ca@qTP2 于 2026-12-26 第 8 轮加入）；Ba@qHP 50% 待算 |
 | T7 | 部分填充的结构（4.9；输入 `inputs/transport_stage7_filling_inputs/`） | 待提交：Ca、Ba@qHP 25%、75%，Sr、Ca@qTP2 25%、50%、75%，共 10 个作业；先交两个试跑 |
 | T4+ | AIMD + 机器学习力场、晶格热导、ZT | 未开始 |
 
@@ -398,6 +398,8 @@ PF 单位 μW cm⁻¹ K⁻²，τ = 10⁻¹⁴ s；范围来自两种 HSE 修正
 3. **DPT 是上限：** 不含极性光学声子、无序和极化子。论文里 PF、ZT 应同时给出 DPT 值（上限）和固定 τ 的值（保守对照）。
 4. **Sr、Ca@qTP2 和 Ba 50%@qHP 缺应变计算**，也不能用无金属网络的 E1 代替（检验失败，连符号都可能相反）。
 
+> 2026-12-26 更新：Sr、Ca@qTP2 已补上（4.13），DPT 现在 6 个体系；Ba@qHP 50% 仍缺。
+
 ### 4.12 为什么转移电子稳定 qHP 而不稳定 qTP（2026-12-25，`calculations/polymerisation_rigid_band_2026-12-25/`）
 
 把 1 或 2 个电子/笼按刚性能带填进无金属网络的空带（真空能级为零点），比较 qHP 与 qTP2：
@@ -409,6 +411,33 @@ PF 单位 μW cm⁻¹ K⁻²，τ = 10⁻¹⁴ s；范围来自两种 HSE 修正
 
 - 原因是 qHP 的几条最低空带又低又窄，qTP2 只有一条较宽的低空带。换用较粗的 k 网格结果相同（差 ≤ 1 meV）。
 - 以前写的"电子稳定笼间单键"没有键长依据（笼间键长变化不到 0.02 Å，各组方向不一），已改掉。
+
+### 4.13 第 8 轮：Sr/Ca@qTP2 的 DPT 应变与 qTP2 金属振动（2026-12-26，`calculations/round8_2026-12-26/`）
+
+**Sr@qTP2、Ca@qTP2 形变势**（9 个应变点，每点 1_relax + 2_static；全部正常收敛；E1 用两侧真空能级平均值为零点）：
+
+| 体系 | C2D (N/m) x / y | E1(e) x / y (eV) | E1(h) x / y (eV) | τ_Takagi 300 K，n x / p x / p y (s) |
+|---|---|---|---|---|
+| Sr@qTP2 | 143.3 / 145.6 | −3.50 / −3.83 | −1.92 / +0.97 | 1.36×10⁻¹³ / 5.3×10⁻¹³ / 2.1×10⁻¹² |
+| Ca@qTP2 | 144.2 / 146.5 | −3.47 / −3.57 | −2.24 / +0.28 | 1.15×10⁻¹³ / 3.9×10⁻¹³ / 2.5×10⁻¹¹ |
+
+- **DPT PF（300 K，μW cm⁻¹ K⁻²，rigid–hsek 范围）：** n 型沿 x 126–162（Sr）/ 113–147（Ca）；p 型沿 x 77–115 / 54–85；p 型沿 y 的形式值 1635–2177 / 20720–23240。
+- **p 型 y 是小 E1 上限：** E1 只有 +0.97 / +0.28 eV，τ 被 1/E1² 放大到 2–25 ps，PF 和 ZT 只能当形式上限，不能当预测；可靠的 p 型方向是 x。n 型沿 x 的 E1 ≈ −3.5 eV（R² ≥ 0.998），是最可信的方向；此时 PF 仍低于满填 Ca/Ba@qHP 的 n 型（927–1637）。
+- **Sr 在拉伸下 PBE 带边重叠：** x +1.0%（−2.3 meV）、y +0.5%（−11.9 meV）、y +1.0%（−36.9 meV）；eps_0 +15.6 meV，压缩可到 +57.6 meV。**Ca 所有 ±1% 应变下都是正带隙**（77.4–154.1 meV；eps_0 116.8 meV）。输运用未应变能带；E1 拟合跨过 Sr 带隙接近零的区域，R² 仍 ≥ 0.975，但 Sr 的 E1 不如 Ca 稳。
+- **数据已并入** `transport_dpt_2026-12-25/`（6 个体系）、`filling_series_2026-12-25/data/filling_series.csv`（qTP2 Sr/Ca 的 DPT 列）、论文图 4e/4f 与报告。
+
+**qTP2 金属振动**（IBRION = 5，NFREE = 2，只动金属；3 个运行全部正常，9/9 模式为实数）：
+
+| 金属 | qTP2 模式 (THz) | 特征 | qHP 最低 (THz) | qTP2 最低 (THz) |
+|---|---|---|---|---|
+| Ca | 3.195 / 3.338 / 8.275 | 两个面内 + 一个面外 | 3.483 | 3.195 |
+| Sr | 1.356 / 1.422 / 4.595 | 两个面内 + 一个面外 | 1.838 | 1.356 |
+| Ba | 0.828 / 0.852 / 2.948 | 两个面内（转 ~27°）+ 一个面外 | 1.232 | 0.828 |
+
+- 无虚频 → 金属在笼内局部稳定；qTP2 比 qHP 软 0.3–0.5 THz；三个金属都是面内软、面外硬。
+- **κ_L 候选：** Sr@qTP2（带隙 0.338 eV，1.36 THz）最优先；Ba@qHP（0.203 eV，1.23 THz）其次；Ca@qHP（0.327 eV，3.48 THz）作对照；Ba@qTP2 最软（0.83 THz）但带隙 0.141 eV 不过线。完整声子谱仍需计算。
+
+**Ba 50% 两排列 SCF/DOS（任务 06/07）：** 在 ALGO=Normal 下运行约 15/17 h 后电子发散（能量 ~10⁸ eV；一个反复 BRMIX，另一个报 "Sub-Space-Matrix is not hermitian"），已停止并保留原始输出；改用 1b_scf_algo_all 重试，结果待回。**目前没有确认的带隙与排列能差**；第 7 轮由不完整弛豫得到的初步值（两种排列有隙、与有序排列能差 < 10 meV/Ba）仍只是初步。
 
 ---
 
@@ -469,12 +498,18 @@ PF 单位 μW cm⁻¹ K⁻²，τ = 10⁻¹⁴ s；范围来自两种 HSE 修正
 - **B 组：** Ba 50% 之字链（24 步）/双排（32 步）弛豫后期 EDWAV（梯度不正交），Fmax 0.025 / 0.031 eV/Å，2_scf/3_dos 未跑；无带隙、无排列能差。EDWAV 属电子/算法错误，不是结构不稳定。
 - **核对：** 交付的 24 行汇总表逐行复核，14 行有 EIGENVAL 的带隙全部与我们的重算一致（< 2e-5 eV）；14/14 正常结束 + EDIFF + 0 警告；索引更新到 333 个计算。
 
+### 第 8 轮已完成（2026-12-26，`calculations/round8_2026-12-26/`）
+
+- **DPT：** Sr/Ca@qTP2 各 9 点全部收敛；C2D 143.3 / 145.6、144.2 / 146.5 N/m；E1（真空均值）见 4.13；n-x PF 126–162 / 113–147；p-y 是小 E1 上限，不能当预测；Sr 拉伸下带边重叠、Ca 始终有隙。
+- **qTP2 Hessian：** Ca 3.195 / 3.338 / 8.275、Sr 1.356 / 1.422 / 4.595、Ba 0.828 / 0.852 / 2.948 THz；无虚频；比 qHP 软 0.3–0.5 THz；κ_L 候选 Sr@qTP2、Ba@qHP、Ca@qHP。
+- **Ba50% 06/07：** ALGO=Normal 下 15/17 h 后电子发散（~10⁸ eV；BRMIX / Sub-Space-Matrix not hermitian），已停止并保留输出；改用 1b_scf_algo_all 重试，结果待回；无确认带隙/排列能。
+- **核对：** 36 个 DPT run + 3 个 Hessian 全部正常；独立重算 C2D/E1 与 transport_dpt 8/8 一致；索引 372 个；DPT（6 体系）、filling_series 的 DPT 列、论文图 4/5 与报告已更新。
+
 ### 下一步
 
-1. **提交 `inputs/transport_stage5_inputs/`（5 个作业）：** Ba 50% 两种排列的单点 + DOS（不再弛豫，各约半天到一天）；Ca/Sr/Ba@qTP2 的金属振动（各 < 1 h）。
-2. **提交 `inputs/transport_stage6_dpt_inputs/` 的 `Sr_qTP2`、`Ca_qTP2`（各约 7–9 h）**，`Ba_qHP_50pct`（约 2 天）可以晚一点。算完用 `run_dpt.py --add` 得到 DPT 弛豫时间，再定排序。
-3. **定 κ_L 的体系（等第 2 步确认）。** 目前倾向先做 **Sr@qTP2 + 无金属 qTP2（对照）**：PF 最高、带隙过线、结合能（−0.51 eV）比 Ca（−0.17 eV）稳得多，
-   每胞只有 61 个原子（qHP 是 122）。之后再做 Ba 50%@qHP。第 1、2 步的结果出来后确认是 Sr 还是 Ca。
+1. **Ba 50% 06/07 重试（1b_scf_algo_all）。** 成功后 1_scf → 2_dos 给出带隙与排列能差，确认第 7 轮的初步值（两种排列有隙、与有序排列能差 < 10 meV/Ba）；若仍发散，检查 AMIX/BMIX/ALGO/SIGMA，或先在最后几何做单点 SCF。原始输出保留。
+2. **DPT：Sr/Ca@qTP2 已完成（4.13）；Ba@qHP 50% 仍待算**（约 2 天，`inputs/transport_stage6_dpt_inputs/Ba_qHP_50pct`）。若不做，p 型只报 x 方向上限，并说明 y 方向 E1 很小。
+3. **定 κ_L：** 先做 **Sr@qTP2 + 无金属 qTP2（对照）**（带隙 0.338 eV、1.36 THz、结合能 −0.51 eV、每胞 61 原子）；Ba@qHP（0.203 eV、1.23 THz）其次，Ca@qHP（0.327 eV、3.48 THz）作对照。Ba@qTP2 最软但带隙 0.141 eV 不过线。
 4. **提交 `inputs/transport_stage7_filling_inputs/`（10 个作业）：** Ca、Ba@qHP 25%、75%，Sr、Ca@qTP2 25%、50%、75%。先交 `Ba_qHP_25pct` 和 `Sr_qTP2_50pct` 两个试跑，
    第一个离子步能完成再交其余 8 个（`ALGO = All` 在 25%/75% 上还没有验证）。T1–T3 不用重投。
 5. **HSE 更密网格不急：** Ca/Sr@qTP2 的带边在高对称点 Y、U，已在 4×4×1 网格上。只对最终选出的结构做一次 6×6×1 复核；25%/75% 若 PBE 结果接近 0.2 eV 标准，再决定是否补 HSE。
@@ -528,13 +563,14 @@ PF 单位 μW cm⁻¹ K⁻²，τ = 10⁻¹⁴ s；范围来自两种 HSE 修正
 | 第 5 轮结果（HSE、ADP、填充率） | `calculations/round5_2026-12-18/`；50% 密网格 vasprun.xml 在 Release `round5-2026-12-18` |
 | 第 6 轮结果（HSE、ADP、Ba 50% 能带） | `calculations/round6_2026-12-21/` |
 | 第 7 轮结果（输运第四阶段 + 电子筛选） | `calculations/round7_2026-12-25/`（报告 `report/`，数据 `data/`，核处参考 ADP：`data/adp_stage4_core.csv`）；qTP2 密网格 vasprun.xml 在 Release `round7-2026-12-25` |
+| 第 8 轮结果（Sr/Ca@qTP2 DPT、qTP2 金属振动） | `calculations/round8_2026-12-26/`（报告 `report/`，数据 `data/`；DPT 拟合与输运在 `transport_dpt_2026-12-25/`） |
 | 输运第四阶段输入、ADP 结果、批处理脚本 | `inputs/transport_stage4_inputs/`（已运行，结果在第 7 轮） |
 | 电子筛选输入（含金属 qTP、50% 排列） | `inputs/electronic_screening_inputs/`（生成脚本 `make_screening.py`；已运行，结果在第 7 轮） |
 | 输运第三阶段输入 | `inputs/transport_stage3_inputs/`（生成脚本 `make_stage3.py`；修正后的 ADP / BoltzTraP2 脚本也在其中） |
 | 电子输运筛选（10 个体系，两种 HSE 修正；Ba 50% 排列初步值） | `calculations/transport_screening_2026-12-25/` |
-| 输运第五阶段输入（待提交） | `inputs/transport_stage5_inputs/`（生成脚本 `make_stage5.py`） |
-| DPT 弛豫时间与输运（4 个体系） | `calculations/transport_dpt_2026-12-25/` |
-| 输运第六阶段输入：DPT 应变系列（待提交） | `inputs/transport_stage6_dpt_inputs/`（生成脚本 `make_stage6.py`） |
+| 输运第五阶段输入（金属振动已算；Ba50% 单点/DOS 待 1b_scf_algo_all 重试） | `inputs/transport_stage5_inputs/`（生成脚本 `make_stage5.py`） |
+| DPT 弛豫时间与输运（6 个体系） | `calculations/transport_dpt_2026-12-25/` |
+| 输运第六阶段输入：DPT 应变系列（Sr/Ca@qTP2 已算；Ba@qHP 50% 待提交） | `inputs/transport_stage6_dpt_inputs/`（生成脚本 `make_stage6.py`） |
 | 不同填充率结构的对照表 | `calculations/filling_series_2026-12-25/` |
 | 输运第七阶段输入：25/50/75% 填充（待提交） | `inputs/transport_stage7_filling_inputs/`（生成脚本 `make_stage7.py`） |
 | 初步输运（BoltzTraP2 + 剪刀） | `calculations/transport_prelim_2026-12-21/`（转换脚本 `inputs/transport_stage4_inputs/scripts/eigenval_to_gene.py`） |
@@ -571,3 +607,4 @@ POTCAR、WAVECAR、CHGCAR 不入库。每个计算目录里的 `POTCAR_SPEC` 列
 | 2026-12-25 | **更正：填充率是结构变量，不是掺杂。** 撤回"填充率就是掺杂"、"最佳填充率 54% / 94%"、"靠填充达不到"和"不再做 25%/75%"；报告、图 10、4.9–4.11 改为不同填充率的结构比较，满填 Ca、Ba@qHP 的 n 型重新列入；生成 25/50/75% 填充的输入 `inputs/transport_stage7_filling_inputs/`（10 个）和任务包 2 |
 | 2026-12-25 | 确定文章架构（7 张主图，见 `figures/paper/README.md`）；完成论文图 1（网络、填充率、金属筛选）和图 2（结合能、电离代价、聚合能及其原因）；新增刚性能带分析（4.12） |
 | 2026-12-25 | 新增论文主线报告 `report/paper_report.html`；主图 1–7 统一风格重画，缺数据处标 pending；发现缺口：25%、75% 只排了 PBE，图 3 需要的 HSE06 带隙要另准备输入 |
+| 2026-12-26 | 第 8 轮完成（`calculations/round8_2026-12-26/`）：Sr/Ca@qTP2 形变势（9 点×2，全部收敛）与 qTP2 金属 Hessian（Ca/Sr/Ba，无虚频）；DPT 并入 6 个体系，n-x PF 126–162 / 113–147，p-y 标为小 E1 上限；Sr 拉伸下带边重叠、Ca 始终有隙；Ba50% 06/07 在 ALGO=Normal 下发散，改用 1b_scf_algo_all 重试；索引 372 个；论文图 4e/4f、5a 与两份报告更新 |

@@ -3,7 +3,7 @@
 所有已完成的 VASP 计算（输入 + 输出）都在这里，按计算轮次分文件夹；每个计算文件夹包含
 INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记录（POTCAR、WAVECAR、CHGCAR 不入库）。
 
-- **`CALCULATION_INDEX.csv`**：全部 333 个计算的一行一条索引（路径、金属、宿主、任务类型、填充率、自旋、
+- **`CALCULATION_INDEX.csv`**：全部 372 个计算的一行一条索引（路径、金属、宿主、任务类型、填充率、自旋、
   是否正常结束、离子步数、末步 SCF 步数、Fmax、能量、磁矩、状态）。用 Excel 打开后按列筛选即可找到任何计算。
   新数据上传后运行 `python3 calculations/build_index.py` 重建。
 - 状态：`ok` = 正常结束、末步 SCF 未到 NELM、弛豫的 Fmax ≤ 0.02 eV/Å；`check` = 结束但 SCF 到 NELM 或力偏大；
@@ -23,6 +23,7 @@ INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记�
 | `round5_2026-12-18/` | 50% 填充（Ca、Ba）；HSE；无金属网络的 ADP 应变；25/75% 失败记录 | 52（45 / 7） | `report/` |
 | `round6_2026-12-21/` | HSE（无金属、Ca50%、Ba50%）；Ba50% 能带；Ca/Ba@qHP 满填 ADP 应变；25/75% 重跑记录 | 46（39 / 7） | `report/` |
 | `round7_2026-12-25/` | 输运第四阶段：Ca@qHP y+1% 静态、Ca 50% 能带、Ba 75% SCF 诊断（启动失败）；电子筛选 A 组 Ca/Sr/Ba@qTP2 满填（PBE/HSE）；B 组 Ba 50% 两种排列（EDWAV 未完成） | 24（15 / 9） | `report/` |
+| `round8_2026-12-26/` | 输运第五阶段：Sr/Ca@qTP2 形变势应变系列（各 9 点）；qTP2 金属局部 Hessian（Ca/Sr/Ba）；Ba 50% 两排列 SCF/DOS 待重试 | 39（39 / 0） | `report/` |
 | `transport_prelim_2026-12-21/` | 本地 BoltzTraP2 后处理（9 个体系，HSE 剪刀，常数 τ）和 ADP 拟合 | 后处理 | `README.md` |
 | `polymerisation_rigid_band_2026-12-25/` | 为什么转移电子稳定 qHP 而不稳定 qTP：刚性能带估计与 DFT 聚合能之差的对比 | 后处理 | `scripts/rigid_band.py` |
 | `filling_series_2026-12-25/` | 不同填充率结构的对照表（结合能、晶格、带隙、PF；待算的填充率也列出） | 后处理 | `scripts/collect.py` |
@@ -39,9 +40,10 @@ INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记�
 | PBE 能带（Γ–X–U–Y–Γ） | `round4_2026-12-14/calculations/transport_stage1/<体系>/2_bands/`；Ba 50%：`round6_2026-12-21/calculations/bands/Ba_qHP_50pct/`；Ca 50%：`round7_2026-12-25/calculations/stage4/Ca_qHP_50pct_bands/`；qTP2 满填：`round7_2026-12-25/calculations/electronic/A_qTP2_*_full_filling/2_bands/` |
 | 密网格本征值、DOS（BoltzTraP 输入） | `round4_2026-12-14/calculations/transport_stage1/<体系>/3_dense_dos_boltztrap/`，50%：`round5_2026-12-18/calculations/filling_50pct/`（vasprun.xml 在 Release `round5-2026-12-18`），qTP2 满填：`round7_2026-12-25/calculations/electronic/A_qTP2_*_full_filling/3_dense_dos_boltztrap/`（vasprun.xml 在 Release `round7-2026-12-25`） |
 | HSE06 带隙 | `round4_2026-12-14/data/transport_stage1.csv`（100%），`round6_2026-12-21/data/gap_comparison.csv`（0/50/100% 汇总），`round7_2026-12-25/data/qTP2_full_filling.csv`（qTP2 满填） |
-| 金属振动频率（Hessian） | `round4_2026-12-14/data/transport_hessian.csv` |
+| 金属振动频率（Hessian） | qHP：`round4_2026-12-14/data/transport_hessian.csv`；qTP2：`round8_2026-12-26/data/hessian_qTP2.csv`（对比：`hessian_comparison.csv`） |
 | ADP 应变（C2D、E1） | 无金属网络：`round5_2026-12-18/data/adp_summary.csv`；Ca/Ba@qHP：`round6_2026-12-21/calculations/adp_strain/`，拟合：`transport_prelim_2026-12-21/adp_*_qHP.json`；补 Ca y+1% 后的 5 点拟合（核处参考）：`round7_2026-12-25/data/adp_stage4_core.csv` 和 `adp_Ca_qHP.json` / `adp_Ba_qHP.json` |
-| Seebeck、电导、功率因子 | `transport_screening_2026-12-25/btp2/btp2_<体系>_rigid.csv.gz`（10 个体系，剪刀值已更正，报告和论文图用这一版）；汇总 `transport_screening_2026-12-25/data/`；Na、Cs@qHP 只在旧版 `transport_prelim_2026-12-21/btp2/` |
+| Seebeck、电导、功率因子 | `transport_screening_2026-12-25/btp2/btp2_<体系>_rigid.csv.gz`（10 个体系，固定 τ，剪刀值已更正，报告和论文图用这一版）；汇总 `transport_screening_2026-12-25/data/`；DPT τ：`transport_dpt_2026-12-25/data/dpt_summary.csv`（6 个体系）；Na、Cs@qHP 只在旧版 `transport_prelim_2026-12-21/btp2/` |
+| 形变势 E1 / DPT 弛豫时间 | `transport_dpt_2026-12-25/data/deformation_potentials.csv`、`dpt_summary.csv`（6 个体系）；应变原始数据：`round5/6/7/8` 的 `adp_strain`/`dpt`；qTP2 的 C2D/E1 表：`round8_2026-12-26/data/dpt_stage5_fits.csv` |
 | DPT 弛豫时间与由此得到的 PF、ZT | `transport_dpt_2026-12-25/data/`（4 个体系；E1 以两侧真空能级平均值为参考，取代上一行的核处参考值） |
 | 作图数据 | `../figures/data/<小图名>.csv` |
 

@@ -6,5 +6,5 @@ structure,direction,PF_fixed_tau_min,PF_fixed_tau_max,PF_DPT_min,PF_DPT_max
 "qHP 0pct, p",y,14.76,14.83,2005.0,2127.0
 "qTP 0pct, n",y,19.3,20.66,318.8,393.0
 "qTP 0pct, p",y,12.5,16.46,226.7,248.8
-"Ca@qTP 100pct, p",y,23.34,25.36,pending,pending
-"Sr@qTP 100pct, p",y,24.88,26.89,pending,pending
+"Ca@qTP 100pct, p",y,23.34,25.36,20720.0,23240.0
+"Sr@qTP 100pct, p",y,24.88,26.89,1635.0,2177.0

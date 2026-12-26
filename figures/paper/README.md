@@ -3,7 +3,7 @@
     python3 figures/make_paper_figures.py [图号 …]   # 不写图号则全部重画，约 30 s；图 2、5a 的数字读自 figures/data/
     python3 report/make_paper_report.py              # 用这些图生成主线报告 report/paper_report.html
 
-**待补数据：** 斜线区表示还没有数据。带隙和功率因子填进 `calculations/filling_series_2026-12-25/data/filling_series.csv`、形变势用 `run_dpt.py` 更新后重画，图 3g、3h、4c–f 的斜线区会自动换成数据；图 5b–d、6、7b、7c 是空框，要拿到结果后再写作图代码。
+**待补数据：** 斜线区表示还没有数据。带隙和功率因子填进 `calculations/filling_series_2026-12-25/data/filling_series.csv`、形变势用 `run_dpt.py` 更新后重画，图 3g、3h、4c–f 的斜线区会自动换成数据。第 8 轮已并入 Sr、Ca@qTP2 的形变势（图 4e、4f）和 qTP2 金属模式（图 5a）；Ba@qHP 50% 形变势与 Ba 50% 排列的 SCF/DOS 仍待补；图 5b–d、6、7b、7c 是空框，要拿到结果后再写作图代码。
 
 `combined/` 是拼好的整图（双栏宽 180 mm，PDF 矢量 + 600 dpi PNG），`panels/` 是单个小图，`data/` 是每个小图画出的全部数字。
 配色：孤立笼 `#257de0`、qHP `#f47230`、qTP `#00b894`、金属 `#6b3fa0`（浅色 `#cbb8e3`）。
@@ -40,9 +40,9 @@
 **Figure 4 | Effect of filling on the power factor (300 K).**
 **a**, **b**, Power factor against carrier density for a relaxation time of 10⁻¹⁴ s, along *x* or *y* as marked, with the HSE06 gap applied as a rigid shift.
 **c**, **d**, Power factor of each structure at its own best carrier density and direction for the same relaxation time; filled symbols n type, open symbols p type, bars the range of two ways to apply the HSE06 correction.
-**e**, Deformation potential of the band edge. **f**, Power factor with the fixed relaxation time (open) and with that from deformation potential theory (filled), which includes acoustic phonons only and is an upper limit. In **e** and **f**, transport is along *x* for n-type qHP and along *y* otherwise. An effective thickness of 7 Å is used. Hatched, not calculated yet.
+**e**, Deformation potential of the band edge. **f**, Power factor with the fixed relaxation time (open) and with that from deformation potential theory (filled), which includes acoustic phonons only and is an upper limit. In **e** and **f**, transport is along *x* for n-type qHP and along *y* otherwise. An effective thickness of 7 Å is used. For Sr, Ca@qTP (p, y) the deformation potential is small (0.97, 0.28 eV), so the DPT power factor there is a formal upper bound, not a prediction. Hatched, not calculated yet.
 
-**Figure 5 | Metal vibrations.** **a**, Vibrational frequencies of the metal atoms in fully filled qHP with the carbon cage fixed (two metal atoms, six modes per cell). **b**–**d**, *Pending:* phonon dispersion without metal and of the best filled structure, and projected density of states.
+**Figure 5 | Metal vibrations.** **a**, Vibrational frequencies of the metal atoms with the carbon cage fixed: qHP (open, two metal atoms, six modes per cell) and qTP2 (filled, one metal atom, three modes per cell; only Ca, Sr, Ba). **b**–**d**, *Pending:* phonon dispersion without metal and of the best filled structure, and projected density of states.
 
 **Figure 6 | Lattice thermal conductivity.** *Pending:* **a**, against temperature; **b**, against filling at 300 K; **c**, cumulative value against phonon frequency; **d**, phonon lifetimes.
 

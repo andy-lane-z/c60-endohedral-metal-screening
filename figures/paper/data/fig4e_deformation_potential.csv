@@ -6,5 +6,5 @@ structure,direction,E1_eV
 "qHP 0pct, p",y,-1.284
 "qTP 0pct, n",y,2.722
 "qTP 0pct, p",y,-2.131
-"Ca@qTP 100pct, p",y,pending
-"Sr@qTP 100pct, p",y,pending
+"Ca@qTP 100pct, p",y,0.2818
+"Sr@qTP 100pct, p",y,0.9698

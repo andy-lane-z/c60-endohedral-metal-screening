@@ -447,10 +447,11 @@ def p4f(fig, spec):
         f = sorted(float(PS[s, h, '300', c, d]['PF_uW_cmK2_tau1e_14']) for h in ('rigid', 'hsek')); col = colour(s); y = np.sqrt(f[0] * f[1])
         D = [DP.get((s, h, '300', c, d)) for h in ('rigid', 'hsek')]; q = sorted(float(r['PF_uW_cmK2']) for r in D) if all(D) else None
         if q: z = np.sqrt(q[0] * q[1]); ax.plot([y, z], [i, i], color=light(col, 0.6), lw=1.6, zorder=2); ax.scatter([z], [i], s=26, color=col, edgecolor='white', linewidth=0.5, zorder=5)
-        else: rowpending(ax, i, 60, 3000, ax.transData, True)
+        else: rowpending(ax, i, 60, 30000, ax.transData, True)
         ax.scatter([y], [i], s=22, facecolor='white', edgecolor=col, linewidth=1.0, zorder=5)
         out.append(dict(structure=lab.replace(' %', 'pct'), direction=d, PF_fixed_tau_min=f[0], PF_fixed_tau_max=f[1], PF_DPT_min=q[0] if q else 'pending', PF_DPT_max=q[1] if q else 'pending'))
-    ax.set_xscale('log'); ax.set_xlim(6, 5000); rowaxis(ax, False); ax.set_xlabel(PFLAB); ax.set_title('PF for two relaxation times', loc='left', fontsize=7)
+    ax.set_xscale('log'); ax.set_xlim(6, 60000); rowaxis(ax, False); ax.set_xlabel(PFLAB); ax.set_title('PF for two relaxation times', loc='left', fontsize=7)
+    ax.annotate('Ca p y: E1 0.28 eV\nupper bound', xy=(21000, 7), xytext=(1200, 6.65), fontsize=5.6, color=INK2, va='center', arrowprops=dict(arrowstyle='->', lw=0.5, color=INK2))
     ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=4.2, mfc='white', mec=INK2, label='$\\tau$ = 10$^{-14}$ s'), Line2D([], [], ls='none', marker='o', ms=4.6, color=INK2, mec='white', mew=0.5, label='$\\tau$ from DPT')], frameon=False, ncol=2, loc='lower right', bbox_to_anchor=(1.01, 1.005), borderaxespad=0, handletextpad=0.1, columnspacing=0.9)
     return out
 
@@ -460,9 +461,14 @@ def p4f(fig, spec):
 def p5a(fig, spec):
     ax = fig.add_subplot(spec); R = rows_of(f'{HERE}/data/fig9_metal_modes.csv'); so = ['Ca', 'Sr', 'Ba', 'Na', 'Cs']
     for i, m in enumerate(so):
-        y = [float(r['freq_THz']) for r in R if r['system'] == f'{m}@qHP']; ax.plot([i, i], [min(y), max(y)], color=METAL_L, lw=1.6, zorder=2); ax.scatter([i] * len(y), y, s=22, color=METAL, edgecolor='white', linewidth=0.5, zorder=3)
-    ax.set_xticks(range(5)); ax.set_xticklabels(so); ax.set_xlim(-0.5, 4.5); ax.set_ylim(0, 9); ax.set_ylabel('Frequency (THz)'); ax.set_title('Metal modes in qHP, cage fixed', loc='left', fontsize=7)
-    return [dict(metal=r['system'].split('@')[0], freq_THz=r['freq_THz'], metal_offset_A=r['metal_offset_A']) for r in R]
+        y = [float(r['freq_THz']) for r in R if r['system'] == f'{m}@qHP']
+        ax.plot([i - 0.13] * 2, [min(y), max(y)], color=METAL_L, lw=1.3, zorder=2); ax.scatter([i - 0.13] * len(y), y, s=18, facecolor='white', edgecolor=METAL, linewidth=0.9, zorder=3)
+        z = [float(r['freq_THz']) for r in R if r['system'] == f'{m}@qTP2']
+        if z:
+            ax.plot([i + 0.13] * 2, [min(z), max(z)], color=METAL_L, lw=1.3, zorder=2); ax.scatter([i + 0.13] * len(z), z, s=20, color=METAL, edgecolor='white', linewidth=0.4, zorder=4)
+    ax.set_xticks(range(5)); ax.set_xticklabels(so); ax.set_xlim(-0.5, 4.5); ax.set_ylim(0, 9); ax.set_ylabel('Frequency (THz)'); ax.set_title('Metal modes, cage fixed: qHP / qTP2', loc='left', fontsize=7)
+    ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=3.2, mfc='white', mec=METAL, label='qHP'), Line2D([], [], ls='none', marker='o', ms=3.4, color=METAL, label='qTP2')], frameon=False, ncol=2, loc='upper right', bbox_to_anchor=(1.01, 0.98), handletextpad=0.1, columnspacing=0.8)
+    return [dict(metal=r['system'].split('@')[0], host=r['host'], freq_THz=r['freq_THz'], metal_offset_A=r['metal_offset_A']) for r in R]
 
 
 def empty(name, title, xl, yl, note):

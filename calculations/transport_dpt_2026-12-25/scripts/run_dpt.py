@@ -29,7 +29,9 @@ HB2_ME = 7.619964                                                               
 SERIES = {'qHP_pristine': 'round5_2026-12-18/calculations/transport_stage2/adp_strain/qHP_pristine',
           'qTP2_pristine': 'round5_2026-12-18/calculations/transport_stage2/adp_strain/qTP2_pristine',
           'Ca_qHP': 'round6_2026-12-21/calculations/adp_strain/Ca_qHP',
-          'Ba_qHP': 'round6_2026-12-21/calculations/adp_strain/Ba_qHP'}
+          'Ba_qHP': 'round6_2026-12-21/calculations/adp_strain/Ba_qHP',
+          'Sr_qTP2': 'round8_2026-12-26/calculations/dpt/Sr_qTP2',
+          'Ca_qTP2': 'round8_2026-12-26/calculations/dpt/Ca_qTP2'}
 LATE = {('Ca_qHP', 'y_p1.0pct'): 'round7_2026-12-25/calculations/stage4/Ca_qHP_adp_strain_y_p1.0pct_static'}
 REFS = {'vacmean': lambda r: 0.5 * (r['up'] + r['lo']), 'core': lambda r: r['core'], 'upper': lambda r: r['up'], 'lower': lambda r: r['lo']}
 TEMPS = (300., 500., 700.); KL = (1, 3, 5, 10, 30, 100)

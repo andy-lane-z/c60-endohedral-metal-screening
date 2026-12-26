@@ -12,7 +12,7 @@
 
 | 文件夹 | 内容 |
 |---|---|
-| [`calculations/`](calculations/README.md) | 全部已完成的计算（输入 + 输出），按轮次分文件夹；`CALCULATION_INDEX.csv` 是全部 333 个计算的索引 |
+| [`calculations/`](calculations/README.md) | 全部已完成的计算（输入 + 输出），按轮次分文件夹；`CALCULATION_INDEX.csv` 是全部 372 个计算的索引 |
 | [`figures/`](figures/README.md) | 论文图：`panels/` 每个小图单独一张，`data/` 每个小图的作图数据，`combined/` 拼好的图；脚本 `make_figures.py` |
 | [`inputs/`](inputs/README.md) | 提交到集群用的输入包（transport stage 1–4、electronic screening 等；第 7 轮已运行） |
 | `report/` | 总报告及其生成脚本 `make_report.py` |
@@ -28,7 +28,7 @@
 POTCAR、WAVECAR、CHGCAR 不入库（VASP 许可 / 体积）。部分大文件在 GitHub Releases：`round3b-2026-12-04`（3d 的 OUTCAR）、
 `round5-2026-12-18`（50% 填充的密网格 vasprun.xml）、`round7-2026-12-25`（qTP2 满填的 3 个密网格 vasprun.xml）。
 
-## 主要结论（截至 2026-12-25）
+## 主要结论（截至 2026-12-26）
 
 1. 原 32 金属"置于笼心"的筛选不能说明稳定性：笼心受力按对称性为零。改用偏心起点。
 2. 只有 s 区金属能稳定内嵌：qHP 中 Ba −1.60、Sr −1.22、Ca −0.95、K −0.74、Cs −0.65、Rb −0.62、Na −0.35、Li −0.02 eV/金属；
@@ -43,4 +43,12 @@ POTCAR、WAVECAR、CHGCAR 不入库（VASP 许可 / 体积）。部分大文件�
    E1 很小，ADP 迁移率只作上限；Ba y 的带边拟合 R² 0.40–0.77，不可用。Ba 50% 的两种新排列（之字链、双排）在弛豫后期
    EDWAV 中断（24/32 步，Fmax 0.025/0.031 eV/Å）；由末步得到初步值：两种排列都有带隙，与有序排列的能差 < 10 meV/Ba。
 
-第 7 轮（输运第四阶段 + 电子筛选）的详细结果见 [`calculations/round7_2026-12-25/README.md`](calculations/round7_2026-12-25/README.md)。
+8. 满填 Sr/Ca@qTP2 的形变势（第 8 轮）：C2D 143.3 / 145.6（Sr x/y）、144.2 / 146.5 N/m（Ca x/y）；E1(e) −3.50 / −3.47 eV（x）、−3.83 / −3.57 eV（y），比 qHP 满填大 2–3 倍。
+   用 DPT 的 τ，n 型沿 x 的 PF 为 126–162（Sr）/ 113–147（Ca）μW cm⁻¹ K⁻²（仍低于满填 Ca/Ba@qHP 的 927–1637），p 型沿 x 为 77–115 / 54–85；
+   p 型沿 y 的 E1 只有 0.97 / 0.28 eV，τ 和 PF 是 1/E1² 放大的形式上限，不能当预测。Sr@qTP2 在拉伸下 PBE 带边重叠（x +1%、y +0.5%、y +1%），Ca 始终有隙。
+9. qTP2 金属局部振动（第 8 轮，笼固定）：Ca 3.19 / 3.34 / 8.27、Sr 1.36 / 1.42 / 4.60、Ba 0.83 / 0.85 / 2.95 THz，无虚频；qTP2 比 qHP 软 0.3–0.5 THz。
+   Ba 最软但 qTP2 带隙仅 0.141 eV；Sr@qTP2（带隙 0.338 eV，1.36 THz）与 Ba@qHP（0.203 eV，1.23 THz）是 κ_L 的首选候选。Ba 50% 两种排列的 SCF/DOS（06/07）在 ALGO=Normal 下电子发散
+   （约 10⁸ eV；BRMIX / Sub-Space-Matrix not hermitian），已停止并保留原始输出，改用 1b_scf_algo_all 重试；暂无确认的带隙与排列能差。
+
+第 7 轮（输运第四阶段 + 电子筛选）见 [`calculations/round7_2026-12-25/README.md`](calculations/round7_2026-12-25/README.md)；
+第 8 轮（Sr/Ca@qTP2 形变势 + qTP2 金属振动）见 [`calculations/round8_2026-12-26/README.md`](calculations/round8_2026-12-26/README.md)。

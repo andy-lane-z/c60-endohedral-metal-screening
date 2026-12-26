@@ -19,10 +19,10 @@ from matplotlib.lines import Line2D
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = os.path.join(ROOT, 'calculations')
-R0, PIL, R3A, R3B, R4, R5, R6, R7, TS = (f'{C}/{d}' for d in (
+R0, PIL, R3A, R3B, R4, R5, R6, R7, R8, TS = (f'{C}/{d}' for d in (
     'round0_centre_start_32metals_2026-10', 'pilot_2026-11-18', 'round3a_2026-11-23', 'round3b_2026-12-04',
     'round4_2026-12-14', 'round5_2026-12-18', 'round6_2026-12-21', 'round7_2026-12-25',
-    'transport_screening_2026-12-25'))
+    'round8_2026-12-26', 'transport_screening_2026-12-25'))
 for sub in ('panels', 'data', 'combined'):
     os.makedirs(f'{HERE}/{sub}', exist_ok=True)
 
@@ -540,16 +540,26 @@ def p9(fig, spec):
     ax = fig.add_subplot(spec); rows = []; H = {}
     for r in csv.DictReader(open(f'{R4}/data/transport_hessian.csv')):
         H.setdefault(r['system'], []).append(float(r['freq_thz']))
-    so = ['Ca', 'Sr', 'Ba', 'Na', 'Cs']
+    for r in csv.DictReader(open(f'{R8}/data/hessian_qTP2.csv')):
+        H.setdefault(r['system'], []).append(float(r['freq_THz']))
+    so = ['Ca', 'Sr', 'Ba', 'Na', 'Cs']; dq = {'Ca': 1.227, 'Sr': 0.970, 'Ba': 0.681}
     for i, m in enumerate(so):
         fr = H[f'{m}_qHP']
-        ax.scatter([i] * len(fr), fr, s=160, color=HOST['qHP'][0], marker='_', linewidth=1.4, zorder=3)
-        ax.text(i, 9.0, f'{D[m]["disp_qHP"]:.2f} Å', ha='center', fontsize=6, color=INK2)
-        rows += [dict(system=f'{m}@qHP', freq_THz=x, metal_offset_A=D[m]['disp_qHP']) for x in fr]
-    ax.text(-0.45, 9.7, 'metal offset from cage centre:', fontsize=6, color=INK2)
-    ax.set_xticks(range(len(so))); ax.set_xticklabels([f'{m}@qHP' for m in so])
-    ax.set_xlim(-0.5, len(so) - 0.5); ax.set_ylim(0, 10.3)
+        ax.scatter([i - 0.14] * len(fr), fr, s=34, facecolor='white', edgecolor=HOST['qHP'][0], linewidth=1.0, zorder=3)
+        rows += [dict(system=f'{m}@qHP', host='qHP', freq_THz=x, metal_offset_A=D[m]['disp_qHP']) for x in fr]
+        if f'{m}_qTP2' in H:
+            ft = H[f'{m}_qTP2']
+            ax.scatter([i + 0.14] * len(ft), ft, s=36, color=HOST['qTP2'][0], edgecolor='white', linewidth=0.5, zorder=3)
+            ax.text(i, 9.5, f'{D[m]["disp_qHP"]:.2f} / {dq[m]:.2f} Å', ha='center', fontsize=5.6, color=INK2)
+            rows += [dict(system=f'{m}@qTP2', host='qTP2', freq_THz=x, metal_offset_A=dq[m]) for x in ft]
+        else:
+            ax.text(i, 9.2, f'{D[m]["disp_qHP"]:.2f} Å', ha='center', fontsize=6, color=INK2)
+    ax.text(-0.45, 10.2, 'metal offset from cage centre: qHP / qTP2', fontsize=6, color=INK2)
+    ax.set_xticks(range(len(so))); ax.set_xticklabels(so)
+    ax.set_xlim(-0.5, len(so) - 0.5); ax.set_ylim(0, 10.8)
     ax.set_ylabel('Metal vibrational frequency (THz)'); grid(ax)
+    ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=4, mfc='white', mec=HOST['qHP'][0], label='qHP'),
+                       Line2D([], [], ls='none', marker='o', ms=4, color=HOST['qTP2'][0], label='qTP2')], frameon=False, ncol=2, loc='upper right', bbox_to_anchor=(0.99, 0.86))
     return rows
 
 

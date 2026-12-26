@@ -17,7 +17,7 @@ ZT = {(r['system'], r['hse_treatment'], r['T_K'], r['carrier'], r['direction'][0
 B = {(r['metal'], r['host']): float(r['binding_eV']) for r in rows(f'{ROOT}/figures/data/fig2_binding_energy_series.csv')}
 RB = {r['metal']: r for r in rows(f'{C}/polymerisation_rigid_band_2026-12-25/data/rigid_band.csv')}
 F5 = {}
-for r in rows(f'{P}/data/fig5a_metal_frequencies.csv'): F5.setdefault(r['metal'], []).append(float(r['freq_THz']))
+for r in rows(f'{P}/data/fig5a_metal_frequencies.csv'): F5.setdefault((r['metal'], r['host']), []).append(float(r['freq_THz']))
 flat = [float(r['E_eV']) for r in rows(f'{P}/data/fig3b_bands_Ca_qHP_50pct.csv') if r['kind'] == 'metal electrons']; FLAT = 1000 * (max(flat) - min(flat))
 
 TODO = lambda t='待补': f'<span class="todo">{t}</span>'
@@ -26,7 +26,7 @@ span = lambda a, b, d=0: num(a, d) if num(a, d) == num(b, d) else f'{num(a, d)}�
 gap = lambda n, m, q: float(FS[n, m, q]['gap_HSE_eV'])
 two = lambda T, k, key, d: span(*sorted(float(T[(k[0], h) + k[1:]][key]) for h in ('rigid', 'hsek')), d)
 pf = lambda n, m, q, c, T='300K': span(float(FS[n, m, q][f'PF_{c}_{T}_min']), float(FS[n, m, q][f'PF_{c}_{T}_max']), 0)
-fr = lambda m: span(min(F5[m]), max(F5[m]), 1)
+fr = lambda m, host='qHP': span(min(F5[m, host]), max(F5[m, host]), 1)
 
 
 def table(head, body, cls='', first=True):
@@ -44,7 +44,7 @@ def note(how, items, head='含义'):
     return f'<div class="note"><h3>说明</h3><p>{how}</p><h3>{head}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul></div>'
 
 
-STRAIN = {('qTP2', 'Sr', 100), ('qTP2', 'Ca', 100), ('qHP', 'Ba', 50)}      # strain series whose input is ready (tasks 01, 02, 08)
+STRAIN = {('qHP', 'Ba', 50)}      # strain series still pending (task 08); Sr/Ca@qTP2 done in round 8
 
 
 def filling_table():
@@ -121,21 +121,23 @@ html = f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta n
 {note('功率因子 PF 越高，电学性能越好。(e) 的形变势表示晶格伸缩时带边移动多少，越小，电子被声学声子散射得越弱。(f) 中空心点是固定 τ，实心点是形变势给出的 τ，两者之间的距离反映 τ 带来的不确定性。(e, f) 中 qHP n 型沿 x，其余沿 y。', [
     f"<b>qHP：n 型变好，p 型变差。</b>n 型从 {pf('qHP', 'none', 0, 'n')} 升到 13–17；p 型从 {pf('qHP', 'none', 0, 'p')} 降到 6–12，50% 时接近零（单位 μW cm⁻¹ K⁻²）。",
     f"<b>qTP：填满后没有明确变化。</b>p 型 Sr 100% 为 {pf('qTP2', 'Sr', 100, 'p')}，不填为 {pf('qTP2', 'none', 0, 'p')}，范围重叠。(b) 只画了其中一种 HSE 修正，换另一种时不填的反而略高，所以不能据此说填 Sr 更好。",
-    f"<b>哪种网络更好，取决于弛豫时间。</b>固定 τ 时 qTP 高；换成形变势的 τ，qHP 反而高：Ba 100% n 型为 {span(float(FS['qHP', 'Ba', 100]['PF_n_300K_DPT_min']), float(FS['qHP', 'Ba', 100]['PF_n_300K_DPT_max']))}，不填的 qTP 为 {two(DP, ('qTP2_pristine', '300', 'p', 'y'), 'PF_uW_cmK2', 0)}（p 型）和 {two(DP, ('qTP2_pristine', '300', 'n', 'y'), 'PF_uW_cmK2', 0)}（n 型）。",
+    f"<b>哪种网络更好，取决于弛豫时间和载流子类型。</b>固定 τ 时 qTP 的 p 型略高；换成形变势的 τ，n 型仍是 qHP 高：满填 Ca、Ba@qHP 为 {span(float(FS['qHP', 'Ca', 100]['PF_n_300K_DPT_min']), float(FS['qHP', 'Ba', 100]['PF_n_300K_DPT_max']))}，而 Sr、Ca@qTP 的 n 型（沿 x，E1 ≈ −3.5 eV，最可信的方向）只有 {span(float(FS['qTP2', 'Ca', 100]['PF_n_300K_DPT_min']), float(FS['qTP2', 'Sr', 100]['PF_n_300K_DPT_max']))}；不填的 qTP 为 {two(DP, ('qTP2_pristine', '300', 'p', 'y'), 'PF_uW_cmK2', 0)}（p 型）和 {two(DP, ('qTP2_pristine', '300', 'n', 'y'), 'PF_uW_cmK2', 0)}（n 型）。p 型不同：qHP 不填为 {span(float(FS['qHP', 'none', 0]['PF_p_300K_DPT_min']), float(FS['qHP', 'none', 0]['PF_p_300K_DPT_max']))}，Sr@qTP 为 {span(float(FS['qTP2', 'Sr', 100]['PF_p_300K_DPT_min']), float(FS['qTP2', 'Sr', 100]['PF_p_300K_DPT_max']))}（E1 仅 0.97 eV，上限），Ca@qTP 的形式值 {span(float(FS['qTP2', 'Ca', 100]['PF_p_300K_DPT_min']), float(FS['qTP2', 'Ca', 100]['PF_p_300K_DPT_max']))} 来自 E1 0.28 eV，是模型失效的信号，不能当预测。",
     '<b>填 Ca、Ba 减弱了 qHP 中电子受到的散射。</b>n 型的形变势从 2.98 降到 1.29 和 1.16 eV，按形变势计算的功率因子因此提高约 20 倍。',
+    '<b>qTP 中 Sr、Ca 的 n 型沿 x 更可信，p 型沿 y 的 E1 很小。</b>E1(e) = −3.50（Sr）/ −3.47（Ca）eV 给出 τ ≈ 1.2–1.4×10⁻¹³ s、PF 113–162；p 型沿 y 的 E1 只有 +0.97（Sr）/ +0.28（Ca）eV，τ 被 1/E1² 放大到 2–25 ps，PF 只能当形式上限。Sr 在拉伸下 PBE 带边重叠（x +1%、y +0.5%、y +1%），Ca 始终有隙；输运用未应变能带。',
     '<b>形变势的结果是上限。</b>它没有计入极性光学声子、无序和极化子，正文应同时给出两种 τ 的结果。'])}
 {filling_table()}
-<p>PF 单位 μW cm⁻¹ K⁻²，300 K，取各自最佳的载流子浓度和方向。结合能用更密的 k 网格重算，与图 2 相差约 0.01 eV。“未安排”表示还没有准备应变计算，等前几列的结果出来再决定算不算。</p>
+<p>PF 单位 μW cm⁻¹ K⁻²，300 K，取各自最佳的载流子浓度和方向。结合能用更密的 k 网格重算，与图 2 相差约 0.01 eV。“未安排”表示还没有准备应变计算，等前几列的结果出来再决定算不算。Sr、Ca@qTP 的 p 型 DPT 值沿 y，E1 只有 0.97 / 0.28 eV，是 1/E1² 放大的声学声子上限，不能当预测；其 n 型沿 x 的 126–162 / 113–147 更可信。Ba@qHP 50% 的 DPT 仍未算。</p>
 {box('(c, d) 的部分填充结构；(e, f) 的 Sr、Ca@qTP 100% 和 Ba@qHP 50%。其中 Sr、Ca@qTP 最关键，它们决定 qTP 是否仍然领先。')}
 
 <h2 id="s7">7 图 5：金属在笼内的振动</h2>
-{fig(5, 'fig5_metal_vibrations_and_phonons', '金属在 qHP 笼内的振动频率和待补的声子谱', '(a) qHP 中金属的振动频率，计算时固定碳笼，只让金属动。(b, c) 不填金属和最佳填充结构的声子谱。(d) 按元素投影的声子态密度。')}
-{note('每个点是一个振动模式；每胞有两个金属，共 6 个模式，频率接近的点会重叠。频率越低，金属在笼里越“软”。', [
-    f"<b>Ba、Na、Cs 最软，Ca 最硬。</b>频率范围：Ba {fr('Ba')}，Na {fr('Na')}，Cs {fr('Cs')}，Sr {fr('Sr')}，Ca {fr('Ca')} THz。",
+{fig(5, 'fig5_metal_vibrations_and_phonons', '金属在 qHP / qTP 笼内的振动频率和待补的声子谱', '(a) 金属的振动频率，计算时固定碳笼，只让金属动：空心为 qHP（每胞 2 个金属，6 个模式），实心为 qTP2（每胞 1 个金属，3 个模式）。(b, c) 不填金属和最佳填充结构的声子谱。(d) 按元素投影的声子态密度。')}
+{note('每个点是一个振动模式；qHP 每胞两个金属共 6 个模式，qTP2 每胞一个金属共 3 个模式，频率接近的点会重叠。频率越低，金属在笼里越“软”。', [
+    f"<b>Ba 最软，Ca 最硬。</b>qHP：Ba {fr('Ba')}，Na {fr('Na')}，Cs {fr('Cs')}，Sr {fr('Sr')}，Ca {fr('Ca')} THz；qTP2：Ba {fr('Ba', 'qTP2')}，Sr {fr('Sr', 'qTP2')}，Ca {fr('Ca', 'qTP2')} THz。qTP2 的金属模式比 qHP 软 0.3–0.5 THz。",
     '<b>偏离笼心不等于软。</b>Ca 偏离 1.08 Å 却最硬，因为它贴着笼壁；Cs 几乎在笼心，却很软。决定频率的是金属与笼壁结合得多紧。',
-    '<b>为什么看低频：</b>晶格传热通常主要靠低频声子。金属的振动落在低频区，才有机会散射它们。Ba 既软又最稳定，最值得继续算，但它的带隙处在临界（图 3g）。',
-    '<b>金属的位置是稳定的，</b>所有频率都是实数。'])}
-{box('(b–d) 需要完整的声子计算，能看出金属振动是否真的与传热的声子混合。qTP 中 Sr、Ca、Ba 的振动频率也还没算，算完加进 (a)。')}
+    '<b>面内软、面外硬。</b>三个金属都是两个面内模式最低、一个面外模式最高；Ba 在 qTP2 中的两个面内模式是 0.83/0.85 THz 的近简并双峰，方向偏离 x/y 约 27°。',
+    '<b>为什么看低频：</b>晶格传热通常主要靠低频声子。金属的振动落在低频区，才有机会散射它们。Ba 既软又最稳定，但它的带隙处在临界（图 3g）；Sr@qTP 带隙 0.34 eV 且 1.36 THz，是另一个候选。',
+    '<b>金属的位置是稳定的，</b>所有频率都是实数；但这只说明局部稳定，完整声子谱仍需计算。'])}
+{box('(b–d) 需要完整的声子计算，能看出金属振动是否真的与传热的声子混合。qTP2 中 Sr、Ca、Ba 的频率已加入 (a)（第 8 轮）。')}
 
 <h2 id="s8">8 图 6：晶格热导</h2>
 {fig(6, 'fig6_lattice_thermal_conductivity', '晶格热导的四个待补小图', '计划的内容。(a) κ<sub>L</sub> 随温度的变化。(b) 300 K 的 κ<sub>L</sub> 随填充率的变化。(c) κ<sub>L</sub> 按声子频率的累积。(d) 声子寿命。')}
@@ -169,13 +171,11 @@ html = f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta n
     ['3g、3h', 'qTP 50% 的 HSE06 带隙', '任务 09、10'],
     ['3g、3h', '25%、75% 的 HSE06 带隙', '任务 11–18 只算 PBE；HSE06 要另准备输入'],
     ['4c、4d', '25%、75% 和 qTP 50% 的功率因子', '任务 09–18 的密网格结果'],
-    ['4e、4f', 'Sr、Ca@qTP 100% 的形变势（最优先）', '任务 01、02'],
-    ['4e、4f', 'Ba@qHP 50% 的形变势', '任务 08'],
-    ['5a', 'qTP 中 Sr、Ca、Ba 的振动频率', '任务 03–05'],
+    ['4e、4f', 'Ba@qHP 50% 的形变势', '任务 08（输入已备好）'],
     ['5b–d、6', '完整声子谱和晶格热导', '还没有输入；先算不填金属的 qHP、qTP'],
     ['7b、7c', 'ZT 随温度的变化、总结图', '图 4 和图 6 完成后合成'],
 ], 't w')}
-<p>任务 01–08 在任务包 1，09–18 在任务包 2，先试跑 17 和 09。任务 06、07（Ba 50% 的另外两种排列）用于补充材料。带隙、功率因子和形变势填进数据表后重跑脚本，图 3、4 的斜线区和第 6 节表格会自动换成数据；图 5–7 的空框要拿到结果后再画。</p>
+<p>任务 01–05 已完成（第 8 轮，<code>calculations/round8_2026-12-26/</code>）：Sr、Ca@qTP 的形变势和 qTP2 的金属振动已并入图 4、图 5 和第 6 节表格。任务 06、07（Ba 50% 的另外两种排列）在 ALGO = Normal 下电子发散（约 10⁸ eV；BRMIX / Sub-Space-Matrix is not hermitian），已停止并保留原始输出，改用 1b_scf_algo_all 重试；任务 08（Ba@qHP 50% 形变势）待算。任务 09–18 在任务包 2，先试跑 17 和 09。</p>
 
 <h2 id="s12">12 文件</h2>
 {table(['内容', '位置'], [

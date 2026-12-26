@@ -1,0 +1,17 @@
+[
+  {
+    "system": "06_SCF_DOS_Ba50_zigzag",
+    "status": "not in this delivery; diverged under ALGO=Normal",
+    "evidence": "collaborator: ran ~15 h, SCF energies reached ~1e8 eV, repeated BRMIX; job stopped and raw output kept; retry planned with the 1b_scf_algo_all fallback"
+  },
+  {
+    "system": "07_SCF_DOS_Ba50_double_rows",
+    "status": "not in this delivery; diverged under ALGO=Normal",
+    "evidence": "collaborator: ran ~17 h, SCF energies reached ~1e8 eV, error \"Sub-Space-Matrix is not hermitian\"; job stopped and raw output kept; retry planned with 1b_scf_algo_all"
+  },
+  {
+    "system": "08_DPT_Ba50_qHP",
+    "status": "not yet run",
+    "evidence": "Ba@qHP 50% strain series; input in inputs/transport_stage6_dpt_inputs/Ba_qHP_50pct"
+  }
+]
