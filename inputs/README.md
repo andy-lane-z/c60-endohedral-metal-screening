@@ -18,7 +18,7 @@
 | `transport_stage8_check_inputs/` | 论文的两个补充计算：Sr@qHP 填 50%（弛豫 → SCF → 能带 → 密网格 → HSE）；Na@qHP 的三种自旋状态（两个笼相反、无磁矩、相同），PBE 起步，HSE06 | **待提交** | — |
 
 **待提交的任务已整理成任务包**（每个任务一个文件夹，带检查、提交、查看进度、打包结果的脚本和说明）：`task_package/`。
-还没算的在两个包里，互不影响：`C60_next_tasks_2026-12-26`（任务 06–18，第五至七阶段）和 `C60_check_tasks_2026-12-26`（任务 19–22，第八阶段）。
+还没算的在两个包里，互不影响：`C60_next_tasks_2026-12-26`（任务 06–18，第五至七阶段）和 `C60_tasks_19-22_Sr50_Na_spin`（任务 19–22，第八阶段）。
 生成：`python3 inputs/task_package/make_package.py 输出文件夹 包名`。
 `task_package/cage_weights.py` 在集群上把 PROCAR 算成小表（每条能带有多少在哪个笼上），不用传 PROCAR。
 

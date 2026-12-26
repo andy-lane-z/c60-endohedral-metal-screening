@@ -18,7 +18,7 @@ FILL = ['Sr_qTP2_50pct', 'Ca_qTP2_50pct', 'Sr_qTP2_25pct', 'Sr_qTP2_75pct', 'Ca_
 PACKAGES = [('C60_tasks_2026-12-25', TASKS, 'README.md'),
             ('C60_filling_tasks_2026-12-25', [(f'{9 + i:02d}_fill_{s}', S7, s) for i, s in enumerate(FILL)], 'README_filling.md')]
 PACKAGES.append(('C60_next_tasks_2026-12-26', TASKS[5:] + PACKAGES[1][1], 'README_next.md'))
-PACKAGES.append(('C60_check_tasks_2026-12-26', [('19_fill_Sr_qHP_50pct', S8, 'Sr_qHP_50pct')] +
+PACKAGES.append(('C60_tasks_19-22_Sr50_Na_spin', [('19_fill_Sr_qHP_50pct', S8, 'Sr_qHP_50pct')] +
                  [(f'{20 + i}_spin_Na_qHP_{s}', S8, f'Na_qHP_{s}') for i, s in enumerate(('antiparallel', 'nonmagnetic', 'parallel'))], 'README_check.md'))
 out = os.path.abspath(sys.argv[1]); only = sys.argv[2:]
 for name, tasks, readme in PACKAGES:
