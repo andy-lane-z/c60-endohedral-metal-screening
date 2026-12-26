@@ -1,0 +1,14 @@
+structure,direction,E1_all_directions_eV,E1_along_transport_eV
+"qHP, electrons",x,3.332,-2.976
+"Ca@qHP, electrons",x,1.838,-1.288
+"Ba@qHP, electrons",x,1.153,-1.159
+"Ba@qHP 50%, electrons",x,pending,pending
+"qHP, holes",y,1.197,-1.284
+"Ca@qHP, holes",y,1.088,-0.8413
+"Ba@qHP, holes",y,0.734,-0.6294
+"qTP2, electrons",y,2.694,2.722
+"Ca@qTP2, electrons",x,3.559,-3.474
+"Sr@qTP2, electrons",x,3.679,-3.496
+"qTP2, holes",x,2.924,-3.099
+"Ca@qTP2, holes",y,1.894,0.2818
+"Sr@qTP2, holes",y,2.042,0.9698

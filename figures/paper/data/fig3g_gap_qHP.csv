@@ -1,0 +1,12 @@
+network,metal,filling_pct,gap_HSE_eV
+qHP,none,0,1.468
+qHP,Ca,25,pending
+qHP,Ba,25,pending
+qHP,Ca,50,0.51
+qHP,Ba,50,0.378
+qHP,Ca,75,pending
+qHP,Ba,75,pending
+qHP,Ca,100,0.328
+qHP,Sr,100,0.247
+qHP,Ba,100,0.203
+qHP,Na,100,metal (PBE and symmetry)

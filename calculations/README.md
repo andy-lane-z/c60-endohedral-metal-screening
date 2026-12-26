@@ -27,6 +27,8 @@ INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记�
 | `transport_prelim_2026-12-21/` | 本地 BoltzTraP2 后处理（9 个体系，HSE 剪刀，常数 τ）和 ADP 拟合 | 后处理 | `README.md` |
 | `polymerisation_rigid_band_2026-12-25/` | 为什么转移电子稳定 qHP 而不稳定 qTP：刚性能带估计与 DFT 聚合能之差的对比 | 后处理 | `scripts/rigid_band.py` |
 | `filling_series_2026-12-25/` | 不同填充率结构的对照表（结合能、晶格、带隙、PF；待算的填充率也列出） | 后处理 | `scripts/collect.py` |
+| `transport_dpt_2026-12-25/` | 形变势理论（DPT）的弛豫时间，以及由此得到的 PF、ZT（6 个体系） | 后处理 | `README.md` |
+| `empty_band_prediction_2026-12-26/` | 空网络的能带能预测填充后的什么：能带形状、网络偏好、形变势、半填充模型（论文新主线） | 后处理 | `README.md` |
 | `transport_screening_2026-12-25/` | 电子筛选：10 个体系的 PF（含 Ca/Sr/Ba@qTP2，两种 HSE 修正）、ZT 对 κ_L、Ba 50% 三种排列的初步带隙和能差 | 后处理 | `README.md` |
 
 ## 按物理量查找

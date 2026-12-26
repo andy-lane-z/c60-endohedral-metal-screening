@@ -1,0 +1,7 @@
+network,metal,k_points,rms_taken_HSE_eV,next_gap_of_empty_network_HSE_eV,gap_calculated_HSE_eV
+qHP,Ca,7,0.05967,0.01513,0.3275
+qHP,Sr,7,0.04513,0.01513,0.2471
+qHP,Ba,7,0.04199,0.01513,0.2026
+qTP2,Ca,10,0.0232,-0.1032,0.4619
+qTP2,Sr,10,0.01556,-0.1032,0.338
+qTP2,Ba,10,0.01135,-0.1032,0.1406

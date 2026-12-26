@@ -1,0 +1,5 @@
+network,metal,carrier,total,band_shape,coupling,states
+qTP2,Ca,n,0.34,1.074,0.55,0.576
+qTP2,Sr,n,0.356,1.059,0.511,0.658
+qTP2,Ca,p,2.627,1.02,2.411,1.068
+qTP2,Sr,p,2.299,1.084,2.062,1.028

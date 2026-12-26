@@ -1,0 +1,14 @@
+structure,direction,PF_10fs_min,PF_10fs_max,PF_DPT_min,PF_DPT_max
+"qHP, electrons",x,10.64,12.51,42.01,45.99
+"Ca@qHP, electrons",x,13.36,14.45,455.1,617.6
+"Ba@qHP, electrons",x,15.04,17.14,1207.0,1653.0
+"Ba@qHP 50%, electrons",x,14.25,15.11,pending,pending
+"qHP, holes",y,14.76,14.83,2308.0,2449.0
+"Ca@qHP, holes",y,9.607,11.98,347.9,358.9
+"Ba@qHP, holes",y,7.037,7.46,553.0,835.2
+"qTP2, electrons",y,19.3,20.66,325.5,401.1
+"Ca@qTP2, electrons",x,20.83,22.07,107.9,140.1
+"Sr@qTP2, electrons",x,20.7,21.59,113.4,146.0
+"qTP2, holes",x,20.4,27.89,169.1,202.3
+"Ca@qTP2, holes",y,23.34,25.36,458.7,514.5
+"Sr@qTP2, holes",y,24.88,26.89,368.5,490.8

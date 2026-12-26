@@ -1,0 +1,5 @@
+network,metal,D_eV,rms_eV,rms_with_D_0_eV,gap_model_eV,gap_DFT_PBE_eV
+qHP,Ca,0.2984,0.04571,0.152,0.2209,0.195
+qTP2,Ca,0.2984,,,0.2834,pending
+qHP,Ba,0.1998,0.03516,0.1021,0.1224,0.09552
+qTP2,Ba,0.1998,,,0.1848,pending

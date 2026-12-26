@@ -1,0 +1,9 @@
+network,metal,filling_pct,space_group,number,largest_splitting_on_XU_eV,largest_splitting_on_UY_eV
+qHP,none,0,Pmna,53,0.001245,0.001245
+qHP,Na,100,Pma2,28,0.006831,0.001959
+qHP,Cs,100,Pmna,53,0.002801,0.002801
+qHP,Ca,100,Pma2,28,0.1205,0.000522
+qHP,Sr,100,Pma2,28,0.06129,0.000552
+qHP,Ba,100,Pma2,28,0.03538,0.0009
+qHP,Ca,50,Pm,6,0.4039,0.4039
+qHP,Ba,50,Pm,6,0.2673,0.2846

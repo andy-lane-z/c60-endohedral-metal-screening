@@ -1,6 +1,6 @@
 # 图
 
-**论文主图在 `paper/`**（脚本 `make_paper_figures.py`，图注和规划见 `paper/README.md`）；本页其余内容是总报告用的图。
+**论文图在 `paper/`**（正文图 `make_paper_figures.py`，SI 图 `make_si_figures.py`，样式 `paper_style.py`，结构图 `vesta_structures.py`；图注和规格见 `paper/README.md`）。本页其余内容是总报告用的图。
 
 `python3 figures/make_figures.py` 从 `../calculations/` 读取数据，一次生成全部图：
 

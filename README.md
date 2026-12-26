@@ -6,6 +6,7 @@
 **先看这里：**
 
 - **[report/project_report.html](report/project_report.html)**：总报告（下载后用浏览器打开）。包括全部数据、图、结论、规律，以及还缺哪些数据。
+- **[report/paper_report.html](report/paper_report.html)**：论文主线报告（*J. Phys. Chem. Lett.* 版）。包括主线、题目、摘要、五张正文图和图注、投稿规范核对、待补清单。
 - **[PROJECT_STATUS.md](PROJECT_STATUS.md)**：项目状态、下一步、各轮更正记录（各方同步用）。
 
 ## 目录
@@ -13,13 +14,15 @@
 | 文件夹 | 内容 |
 |---|---|
 | [`calculations/`](calculations/README.md) | 全部已完成的计算（输入 + 输出），按轮次分文件夹；`CALCULATION_INDEX.csv` 是全部 372 个计算的索引 |
-| [`figures/`](figures/README.md) | 论文图：`panels/` 每个小图单独一张，`data/` 每个小图的作图数据，`combined/` 拼好的图；脚本 `make_figures.py` |
+| [`figures/paper/`](figures/paper/README.md) | **论文图**：5 张正文图、8 张 SI 图、TOC 草图、VESTA 结构文件和英文图注 |
+| [`figures/`](figures/README.md) | 总报告用的图：`panels/` 每个小图单独一张，`data/` 每个小图的作图数据，`combined/` 拼好的图；脚本 `make_figures.py` |
 | [`inputs/`](inputs/README.md) | 提交到集群用的输入包（transport stage 1–4、electronic screening 等；第 7 轮已运行） |
-| `report/` | 总报告及其生成脚本 `make_report.py` |
+| `report/` | 总报告（`make_report.py`）和论文主线报告（`make_paper_report.py`） |
 
 重新生成图和报告：
 
     python3 figures/make_figures.py && python3 report/make_report.py
+    python3 figures/make_paper_figures.py && python3 figures/make_si_figures.py && python3 report/make_paper_report.py
 
 新一轮数据上传后重建计算索引：
 
@@ -33,7 +36,8 @@ POTCAR、WAVECAR、CHGCAR 不入库（VASP 许可 / 体积）。部分大文件�
 1. 原 32 金属"置于笼心"的筛选不能说明稳定性：笼心受力按对称性为零。改用偏心起点。
 2. 只有 s 区金属能稳定内嵌：qHP 中 Ba −1.60、Sr −1.22、Ca −0.95、K −0.74、Cs −0.65、Rb −0.62、Na −0.35、Li −0.02 eV/金属；
    Mg、Be 和全部 3d、4d 金属不稳定。
-3. 稳定性由金属失去电子的代价决定；转移的电子稳定 qHP 的笼间键，对 qTP 无影响。
+3. 稳定性由金属失去电子的代价决定。转移的电子住进网络原有的空能带；qHP 的空能带更低，所以更受益。
+   只看不填金属的网络，就能预测填充后的能带形状和新带边的形变势，见 [`calculations/empty_band_prediction_2026-12-26/`](calculations/empty_band_prediction_2026-12-26/README.md)。
 4. 碱土填充 qHP 在 HSE06 下是窄隙半导体（0.20–0.51 eV），碱金属填充是金属；qHP 电子是准一维的。
 5. 初步输运：Ba@qHP n 型功率因子约 17 μW cm⁻¹ K⁻²（τ = 10⁻¹⁴ s）。晶格热导尚未计算，还没有 ZT。
 6. qTP2 满填 Ca/Sr/Ba 的 HSE06 隙为 0.462 / 0.338 / 0.141 eV（间接，VBM 在 Y、CBM 在 U）；PBE 下 Ba@qTP2 是金属。

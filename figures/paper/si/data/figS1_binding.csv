@@ -1,0 +1,91 @@
+metal,host,binding_eV
+Li,iso,0.244
+Li,qHP,-0.02
+Li,qTP2,0.261
+Na,iso,-0.09
+Na,qHP,-0.351
+Na,qTP2,-0.13
+K,iso,-0.567
+K,qHP,-0.736
+K,qTP2,-0.579
+Rb,iso,-0.462
+Rb,qHP,-0.618
+Rb,qTP2,-0.469
+Cs,iso,-0.513
+Cs,qHP,-0.648
+Cs,qTP2,-0.508
+Be,iso,3.486
+Be,qHP,3.448
+Be,qTP2,3.437
+Mg,iso,1.506
+Mg,qHP,1.428
+Mg,qTP2,1.392
+Ca,iso,-0.263
+Ca,qHP,-0.949
+Ca,qTP2,-0.168
+Sr,iso,-0.601
+Sr,qHP,-1.223
+Sr,qTP2,-0.513
+Ba,iso,-1.061
+Ba,qHP,-1.601
+Ba,qTP2,-0.994
+Sc,iso,0.835
+Sc,qHP,not calculated
+Sc,qTP2,1.139
+Ti,iso,2.215
+Ti,qHP,not calculated
+Ti,qTP2,2.703
+V,iso,3.23
+V,qHP,not calculated
+V,qTP2,not calculated
+Cr,iso,4.096
+Cr,qHP,3.57
+Cr,qTP2,3.605
+Mn,iso,3.774
+Mn,qHP,not calculated
+Mn,qTP2,not calculated
+Fe,iso,4.141
+Fe,qHP,not calculated
+Fe,qTP2,not calculated
+Co,iso,4.566
+Co,qHP,4.341
+Co,qTP2,4.397
+Ni,iso,not calculated
+Ni,qHP,not calculated
+Ni,qTP2,4.539
+Cu,iso,3.395
+Cu,qHP,not calculated
+Cu,qTP2,3.308
+Zn,iso,0.923
+Zn,qHP,0.888
+Zn,qTP2,0.868
+Y,iso,0.495
+Y,qHP,not calculated
+Y,qTP2,not calculated
+Zr,iso,2.23
+Zr,qHP,not calculated
+Zr,qTP2,not calculated
+Nb,iso,4.34
+Nb,qHP,not calculated
+Nb,qTP2,not calculated
+Mo,iso,5.308
+Mo,qHP,not calculated
+Mo,qTP2,not calculated
+Tc,iso,6.024
+Tc,qHP,not calculated
+Tc,qTP2,not calculated
+Ru,iso,6.259
+Ru,qHP,not calculated
+Ru,qTP2,not calculated
+Rh,iso,5.318
+Rh,qHP,not calculated
+Rh,qTP2,not calculated
+Pd,iso,3.179
+Pd,qHP,not calculated
+Pd,qTP2,not calculated
+Ag,iso,2.555
+Ag,qHP,not calculated
+Ag,qTP2,not calculated
+Cd,iso,0.801
+Cd,qHP,not calculated
+Cd,qTP2,not calculated

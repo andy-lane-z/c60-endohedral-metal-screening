@@ -1,0 +1,10 @@
+system,x_label,direction,kappa_W_mK,error_W_mK,thickness_A,kind,source
+qHP,qHP,x,3.1,0.3,8.8,published,"Mortazavi 2023, arXiv 2307.06209, machine-learning potential"
+qHP,qHP,y,6.1,0.5,8.8,published,"Mortazavi 2023, arXiv 2307.06209, machine-learning potential"
+qHP,qHP,x,137,7,8.785,published,"Dong 2022, arXiv 2208.03982, neuroevolution potential (parallel to the [2+2] links)"
+qHP,qHP,y,102,3,8.785,published,"Dong 2022, arXiv 2208.03982, neuroevolution potential"
+qHP,qHP,average,2.7,1.0,,experiment,"Meirzadeh 2023, few-layer sheet"
+Ba@qHP,Ba@qHP,x,,,7,pending,this work
+qTP2,qTP2,y,,,7,pending,this work
+Ca@qTP2,Ca@qTP2,y,,,7,pending,this work
+Sr@qTP2,Sr@qTP2,y,,,7,pending,this work

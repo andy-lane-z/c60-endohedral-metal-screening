@@ -1,0 +1,5 @@
+network,metal,highest_filled_bands,width_of_filled_eV,width_of_first_empty_eV,width_of_first_empty_in_empty_network_eV,gap_between_them_eV
+qHP,Be,2,0.1975,0.0822,0.08379,0.8027
+qTP2,Be,1,0.1762,0.5233,0.5216,0.9599
+qHP,Mg,2,0.1723,0.0807,0.08379,0.1119
+qTP2,Mg,1,0.1018,0.5242,0.5216,0.064
