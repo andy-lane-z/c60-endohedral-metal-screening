@@ -21,8 +21,10 @@ Band edges are followed at fixed k and band index (the k point and band of the u
 
 usage (repository root, needs BoltzTraP2; about 40 s):
     python3 calculations/transport_dpt_2026-12-25/scripts/run_dpt.py [--work DIR] [--jobs 4] [--add Sr_qTP2=FOLDER ...]
+                                                                          [--one-percent [--out DIR]]
 FOLDER holds eps_0, x_*, y_*, each with 2_static/ (OUTCAR and EIGENVAL, plain or .gz; POSCAR).  Names as in
 run_screening.py.  Once new series are in the repository, move them from --add to SERIES below.
+--one-percent uses only the points 0 and +-1 % (all that tasks 23-35 have): shows what the +-0.5 % points change.
 """
 import argparse, csv, glob, gzip, itertools, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -162,12 +164,15 @@ def write(path, rows, z=False):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--work', default='tmp/dpt'); ap.add_argument('--jobs', type=int, default=4)
-    ap.add_argument('--add', nargs='*', default=[]); ap.add_argument('--out', default=f'{OUT}/data'); a = ap.parse_args()
+    ap.add_argument('--add', nargs='*', default=[]); ap.add_argument('--out', default=f'{OUT}/data')
+    ap.add_argument('--one-percent', action='store_true'); a = ap.parse_args()
+    assert not (a.one_percent and a.out == f'{OUT}/data'), 'give --out DIR as well, so that the published tables stay'
     SERIES.update({s: os.path.abspath(d) for s, d in (x.split('=') for x in a.add)}); os.makedirs(a.out, exist_ok=True)
     os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1'); os.makedirs(a.work, exist_ok=True)
     with ProcessPoolExecutor(a.jobs) as ex:
         pts = {s: {} for s in SERIES}
-        for s, t, v in ex.map(strain_point, [(s, d) for s, r in SERIES.items() for d in sorted(glob.glob(os.path.join(CALC, r, '*/2_static')))]): pts[s][t] = v
+        for s, t, v in ex.map(strain_point, [(s, d) for s, r in SERIES.items() for d in sorted(glob.glob(os.path.join(CALC, r, '*/2_static')))
+                                              if not (a.one_percent and '0.5pct' in d)]): pts[s][t] = v
         DEF = {s: deformation(s, D) for s, D in pts.items()}; write(f'{a.out}/deformation_potentials.csv', sum(DEF.values(), []))
         jobs = []
         for s in SERIES:

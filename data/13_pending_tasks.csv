@@ -16,3 +16,16 @@ task,batch,network,metal,filling_pct,calculation,gives,inputs
 20,any time,qHP,Na,100,"opposite spins in the two cages, PBE then HSE06",is Na@qHP a Mott insulator,inputs/transport_stage8_check_inputs/Na_qHP_antiparallel
 21,any time,qHP,Na,100,"no moment, HSE06",reference for task 20,inputs/transport_stage8_check_inputs/Na_qHP_nonmagnetic
 22,any time,qHP,Na,100,"parallel spins, HSE06",control for task 20,inputs/transport_stage8_check_inputs/Na_qHP_parallel
+23,1,qHP,Sr,100,5 strained cells,"deformation potentials, PF with DPT",inputs/transport_stage9_dpt_inputs/Sr_qHP
+24,1,qHP,Ca,50,5 strained cells,"deformation potentials, PF with DPT",inputs/transport_stage9_dpt_inputs/Ca_qHP_50pct
+25,after task 09,qTP2,Sr,50,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+26,after task 10,qTP2,Ca,50,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+27,after task 19,qHP,Sr,50,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+28,after task 11,qTP2,Sr,25,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+29,after task 12,qTP2,Sr,75,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+30,after task 13,qTP2,Ca,25,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+31,after task 14,qTP2,Ca,75,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+32,after task 15,qHP,Ca,25,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+33,after task 16,qHP,Ca,75,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+34,after task 17,qHP,Ba,25,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py
+35,after task 18,qHP,Ba,75,5 strained cells; only if the network has a gap,"deformation potentials, PF with DPT",inputs/task_package/make_dpt.py

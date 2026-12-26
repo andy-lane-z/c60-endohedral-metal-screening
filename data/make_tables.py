@@ -164,8 +164,9 @@ for m, b in (('Ca', f'{R7}/calculations/stage4/Ca_qHP_50pct_bands'), ('Ba', f'{R
     NET['qHP', m, 50] = (f'{m}_qHP_50pct', f'{F5 % m}/2_scf', b, f'{F5 % m}/3_dense_dos_boltztrap', f'{H6}/{m}_qHP_50pct')
 KEY = {v[0]: k for k, v in NET.items()}; where_net = lambda k: (list(CAGES).index(k[0]), ['none', 'Na', 'Cs', 'Ca', 'Sr', 'Ba'].index(k[1]), k[2])
 ident = lambda s: dict(zip(('network', 'metal', 'filling_pct'), KEY[s]))
-S5, S6, S7, S8 = ('inputs/transport_stage5_inputs', 'inputs/transport_stage6_dpt_inputs', 'inputs/transport_stage7_filling_inputs', 'inputs/transport_stage8_check_inputs')
-SER, ALL = 'relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)', 'relaxation, SCF, dense mesh, HSE06 (gap, PF at 10 fs)'
+S5, S6, S7, S8, S9 = ('inputs/transport_stage5_inputs', 'inputs/transport_stage6_dpt_inputs', 'inputs/transport_stage7_filling_inputs', 'inputs/transport_stage8_check_inputs', 'inputs/transport_stage9_dpt_inputs')
+SER, ALL = 'relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)', 'relaxation, SCF, dense mesh, HSE06 (gap, PF at 10 fs)'; STRAIN, GIVES_DPT = '5 strained cells', 'deformation potentials, PF with DPT'
+sys.dont_write_bytecode = True; sys.path.insert(0, f'{ROOT}/inputs/task_package'); from make_dpt import NUMBER        # tasks 25-35: which finished task each one needs    # noqa: E402
 TASKS = [(6, '1', 'qHP', 'Ba', 50, 'zigzag chains: SCF and dense mesh; the first try diverged, start again with run_retry_1b.slurm', 'does the 50 % gap depend on the arrangement', f'{S5}/1_Ba50_zigzag_2x1'),
          (7, '1', 'qHP', 'Ba', 50, 'double rows: SCF and dense mesh; the first try diverged, start again with run_retry_1b.slurm', 'does the 50 % gap depend on the arrangement', f'{S5}/1_Ba50_double_rows_1x2'),
          (8, '1', 'qHP', 'Ba', 50, '9 strained cells', 'deformation potentials, PF with DPT at 50 %', f'{S6}/Ba_qHP_50pct'),
@@ -175,11 +176,13 @@ TASKS = [(6, '1', 'qHP', 'Ba', 50, 'zigzag chains: SCF and dense mesh; the first
          (17, '1', 'qHP', 'Ba', 25, SER, 'gap and PF; test of the new inputs', f'{S7}/Ba_qHP_25pct'), (18, '2', 'qHP', 'Ba', 75, SER, 'gap and PF', f'{S7}/Ba_qHP_75pct'),
          (19, 'any time', 'qHP', 'Sr', 50, 'relaxation, SCF, bands, dense mesh, HSE06', 'gap at 50 % Sr; the literature calls this structure a metal', f'{S8}/Sr_qHP_50pct'),
          (20, 'any time', 'qHP', 'Na', 100, 'opposite spins in the two cages, PBE then HSE06', 'is Na@qHP a Mott insulator', f'{S8}/Na_qHP_antiparallel'),
-         (21, 'any time', 'qHP', 'Na', 100, 'no moment, HSE06', 'reference for task 20', f'{S8}/Na_qHP_nonmagnetic'), (22, 'any time', 'qHP', 'Na', 100, 'parallel spins, HSE06', 'control for task 20', f'{S8}/Na_qHP_parallel')]
+         (21, 'any time', 'qHP', 'Na', 100, 'no moment, HSE06', 'reference for task 20', f'{S8}/Na_qHP_nonmagnetic'), (22, 'any time', 'qHP', 'Na', 100, 'parallel spins, HSE06', 'control for task 20', f'{S8}/Na_qHP_parallel'),
+         (23, '1', 'qHP', 'Sr', 100, STRAIN, GIVES_DPT, f'{S9}/Sr_qHP'), (24, '1', 'qHP', 'Ca', 50, STRAIN, GIVES_DPT, f'{S9}/Ca_qHP_50pct')]
+TASKS += [(new, f'after task {old}', *next(t for t in TASKS if t[0] == int(old))[2:5], STRAIN + '; only if the network has a gap', GIVES_DPT, 'inputs/task_package/make_dpt.py') for old, new in sorted(NUMBER.items(), key=lambda x: x[1])]
 
 
 def pending():
-    for t in TASKS: assert os.path.isdir(f'{ROOT}/{t[-1]}'), t[-1]
+    for t in TASKS: assert os.path.exists(f'{ROOT}/{t[-1]}'), t[-1]
     return [dict(zip(('task', 'batch', 'network', 'metal', 'filling_pct', 'calculation', 'gives', 'inputs'), t)) for t in TASKS]
 
 
@@ -360,16 +363,16 @@ TABLES = [
         'metal': ('金属', '', ''), 'valence_electrons': ('价电子数', P0, ''), 'linking_qHP_eV_per_cage': ('成键能变化 qHP (eV/笼)', P3, '同 01 表'), 'linking_qTP2_eV_per_cage': ('成键能变化 qTP2 (eV/笼)', P3, '同 01 表'), 'DFT_qHP_minus_qTP2_eV': ('DFT：qHP − qTP2 (eV/笼)', P3, ''), 'empty_bands_qHP_minus_qTP2_eV': ('空带预测：qHP − qTP2 (eV/笼)', P3, '同价电子数的金属预测值相同'), 'gives_its_electrons': ('是否交出电子', '', 'Be、Mg 不交出，预测对它们不适用')}),
     ('12_empty_network_couplings', '12 预测 形变势', '空网络的能带能否预测填充后的等效 E1', '预测值取自空网络中接收电子后成为带边的能带；最后两列是误用空网络原来的带边', {
         **{k: ID[k] for k in ('network', 'metal', 'filling_pct', 'carrier', 'direction')}, 'E1_calculated_eV': ('实际 (eV)', P2, '填充后的网络自己算出的等效 E1；有效质量取法不同，与 06 表最多差 0.01 eV'), 'E1_expected_eV': ('预测 (eV)', P2, ''), 'error_eV': ('误差 (eV)', P2, ''), 'E1_own_edges_of_empty_network_eV': ('空网络原来的带边 (eV)', P2, ''), 'error_if_own_edges_eV': ('用它的误差 (eV)', P2, '')}),
-    ('13_pending_tasks', '13 待算任务', '还没有结果的计算（输入都已备好）', '打包和提交方法见 inputs/README.md', {
-        'task': ('编号', '00', ''), 'batch': ('批次', '', '1 = 先交，2 = 17 和 09 试跑正常后再交，any time = 随时可交'), **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'calculation': ('算什么', '', ''), 'gives': ('用来回答什么', '', ''), 'inputs': ('输入文件夹', '', '')})]
+    ('13_pending_tasks', '13 待算任务', '还没有结果的计算（06–24 的输入已备好；25–35 等前一步算完，用脚本生成）', '打包和提交方法见 inputs/README.md', {
+        'task': ('编号', '00', ''), 'batch': ('批次', '', '1 = 先交，2 = 17 和 09 试跑正常后再交，any time = 随时可交，after task N = 任务 N 算完后生成输入'), **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'calculation': ('算什么', '', ''), 'gives': ('用来回答什么', '', ''), 'inputs': ('输入文件夹或生成脚本', '', '')})]
 INDEX = {'stage': '轮次', 'path': '路径（calculations/ 下）', 'metal': '金属', 'host': '宿主', 'task': '任务', 'filling_pct': '填充率 (%)', 'spin': '自旋设置', 'nsw': 'NSW', 'functional': '泛函', 'outputs': '保存的输出', 'normal_end': '正常结束', 'n_ionic': '离子步数', 'last_scf_steps': '末步电子步数', 'nelm': 'NELM',
          'scf_at_nelm': '电子步到上限', 'fmax_eVA': '最大受力 (eV/Å)', 'E0_eV': 'E0 (eV)', 'mag_uB': '磁矩 (μB)', 'status': '状态'}
 ZH = {'yes': '是', 'no': '否', 'electrons': '电子', 'holes': '空穴', 'none': '无', 'calculated': '已算', 'not yet calculated': '待算', 'alkali': '碱金属', 'alkaline earth': '碱土金属', 'bulk metal': '块体金属', 'isolated C60': '孤立 C60', 'C60': '孤立 C60', 'semiconductor': '半导体', 'metal in PBE': '金属（PBE）', 'borderline (0.2 eV)': '边缘（约 0.2 eV）',
-      'gap below 0.2 eV': '带隙不足 0.2 eV', 'fixed 10 fs': '固定 10 fs', 'rigid shift': '整体平移', 'k-dependent': '随 k 变化', 'not calculated': '未算', 'high spin': '高自旋', 'low spin': '低自旋', 'nonmagnetic': '无磁', 'any time': '随时', 'experiment': '实验', 'calculation': '计算',
+      'gap below 0.2 eV': '带隙不足 0.2 eV', 'fixed 10 fs': '固定 10 fs', 'rigid shift': '整体平移', 'k-dependent': '随 k 变化', 'not calculated': '未算', 'high spin': '高自旋', 'low spin': '低自旋', 'nonmagnetic': '无磁', 'any time': '随时', **{f'after task {old}': f'{old} 算完后' for old in NUMBER}, 'experiment': '实验', 'calculation': '计算',
       'flat band: the mass along y has no meaning': '平带，y 方向质量无意义', 'E1 fit poor (R2 < 0.9)': 'E1 拟合差（R² < 0.9）', 'E1 fit poor (R2 < 0.9); flat band: the mass along y has no meaning': 'E1 拟合差（R² < 0.9）；平带，y 方向质量无意义',
       'ordered chains (round 5 cell)': '直链（第 5 轮的结构）', 'zigzag chains (2x1)': '之字链（2×1）', 'double rows (1x2)': '双排（1×2）', '2x3x1 (= folded 4x3x1)': '2×3×1（与 4×3×1 等价）', '4x2x1 (not equivalent)': '4×2×1（不等价）', '4x3x1': '4×3×1', 'qHP: not calculated; qTP2: not calculated': 'qHP、qTP2 没有算'}
 ZH_TASK = {SER: '弛豫、SCF、密网格（得 PBE 带隙、10 fs 的 PF）', ALL: '弛豫、SCF、密网格、HSE06（得带隙、10 fs 的 PF）', 'gap and PF': '带隙和功率因子', 'gap and PF; test of the new inputs': '带隙和功率因子；兼作新输入的试跑', 'zigzag chains: SCF and dense mesh; the first try diverged, start again with run_retry_1b.slurm': '之字链排列的 SCF 和密网格；第一次发散，用 run_retry_1b.slurm 重算',
-           'double rows: SCF and dense mesh; the first try diverged, start again with run_retry_1b.slurm': '双排排列的 SCF 和密网格；第一次发散，用 run_retry_1b.slurm 重算', 'does the 50 % gap depend on the arrangement': '填一半时带隙是否依赖排列', '9 strained cells': '9 个应变点', 'deformation potentials, PF with DPT at 50 %': '填一半时的形变势和 DPT 功率因子',
+           'double rows: SCF and dense mesh; the first try diverged, start again with run_retry_1b.slurm': '双排排列的 SCF 和密网格；第一次发散，用 run_retry_1b.slurm 重算', 'does the 50 % gap depend on the arrangement': '填一半时带隙是否依赖排列', '9 strained cells': '9 个应变点', STRAIN: '5 个应变点', STRAIN + '; only if the network has a gap': '5 个应变点；有带隙才算', GIVES_DPT: '形变势和 DPT 功率因子', 'deformation potentials, PF with DPT at 50 %': '填一半时的形变势和 DPT 功率因子',
            'first qTP2 network with half of the cages filled': '第一个填一半的 qTP2 网络', 'relaxation, SCF, bands, dense mesh, HSE06': '弛豫、SCF、能带、密网格、HSE06', 'gap at 50 % Sr; the literature calls this structure a metal': 'Sr 填一半有没有带隙；文献说这个结构是金属', 'opposite spins in the two cages, PBE then HSE06': '两个笼自旋相反，先 PBE 再 HSE06',
            'is Na@qHP a Mott insulator': 'Na@qHP 是不是 Mott 绝缘体', 'no moment, HSE06': '没有磁矩，HSE06', 'reference for task 20': '任务 20 的参考', 'parallel spins, HSE06': '两个笼自旋相同，HSE06', 'control for task 20': '任务 20 的对照'}
 
