@@ -79,7 +79,7 @@ bash 4_collect.sh
 |---|---|
 | DPT 任务超时或中断 | 再运行一次 `2_submit.sh`，已完成的步骤会跳过，弛豫从最后的结构继续 |
 | 某个应变点"未收敛" | 再提交一次；第二次仍不行就停下，把结果打包发给我 |
-| `06`、`07` 的 `1_scf` 不收敛 | 不用管，脚本会自动改跑 `1b_scf_algo_all` |
+| `06`、`07` 的 `1_scf` 发散 | 停掉，把 `transport_stage5_inputs/` 对应文件夹的 `run_retry_1b.slurm` 放进任务文件夹提交，它只跑 `1b_scf_algo_all` → `2_dos`；重投 `run.slurm` 会先再发散一次 |
 | `vasp.log` 里有 `llc_id >= 0` | 节点的 MPI 故障，不是输入问题。看 `.out` 里的节点名，加到 `run.slurm` 的 `--exclude` 后重新提交 |
 | 内存不足（OOM） | 把 `run.slurm` 的 `--mem` 调大，或节点数加倍 |
 
