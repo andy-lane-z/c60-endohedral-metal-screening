@@ -45,6 +45,8 @@ The full analysis is in **report/round3b_2026-12-04_results.md**.
     report/round3b_2026-12-04_results.md   full report
     data/round3b_cases.csv / .json         per-case results and status
     data/round3b_per_metal.csv / .json     per-metal summary
+    data/round3b_d3_energies.csv           total energy and its D3 part of every run (from the OUTCAR files in the
+                                           release), written by scripts/d3_energies_from_release.py
     data/round3b_per_metal.md              Appendix A, generated
     data/round3b_cases.md                  Appendix B, generated
     data/round3b_status_matrix.md          Appendix C, generated

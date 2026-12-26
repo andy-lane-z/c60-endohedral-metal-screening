@@ -1,0 +1,6 @@
+system,direction,kappa_W_mK,error_W_mK,thickness_A,kind,method,reference,doi
+qHP (no metal),x,3.1,0.3,8.8,calculation,machine-learning potential,"Mortazavi et al., Carbon 2023, 213, 118293",10.1016/j.carbon.2023.118293
+qHP (no metal),y,6.1,0.5,8.8,calculation,machine-learning potential,"Mortazavi et al., Carbon 2023, 213, 118293",10.1016/j.carbon.2023.118293
+qHP (no metal),x,137,7,8.785,calculation,neuroevolution potential (parallel to the [2+2] links),"Dong et al., Int. J. Heat Mass Transfer 2023, 206, 123943",10.1016/j.ijheatmasstransfer.2023.123943
+qHP (no metal),y,102,3,8.785,calculation,neuroevolution potential,"Dong et al., Int. J. Heat Mass Transfer 2023, 206, 123943",10.1016/j.ijheatmasstransfer.2023.123943
+qHP (no metal),average,2.7,1,,experiment,few-layer sheet,"Meirzadeh et al., Nature 2023, 613, 71",10.1038/s41586-022-05401-w

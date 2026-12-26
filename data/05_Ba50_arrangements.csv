@@ -1,0 +1,4 @@
+network,metal,filling_pct,arrangement,energy_vs_ordered_meV_per_Ba,gap_PBE_eV,Fmax_eV_A,k_mesh
+qHP,Ba,50,ordered chains (round 5 cell),0,0.1023,0.0167,4x3x1
+qHP,Ba,50,zigzag chains (2x1),-9.1,0.079,0.0252,2x3x1 (= folded 4x3x1)
+qHP,Ba,50,double rows (1x2),-2.5,0.0612,0.031,4x2x1 (not equivalent)

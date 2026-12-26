@@ -1,0 +1,126 @@
+metal,host,filling_pct,spin_start,moment_uB,lowest,above_lowest_eV,n_metal,E0_eV,E_D3_eV,a_A,b_A,c_A,area_per_cage_A2,metal_offset_A,shortest_MC_A,longest_CC_A,n_CC_bonds,Fmax_eV_A,folder
+none,isolated C60,,,0,yes,0,0,-536.15027197,-5.0321,,,,,,,1.4535,90,0.0083,calculations/pilot_2026-11-18/calculations/08_REF_isolated_C60_no_metal
+none,qHP,0,,0,yes,0,0,-1072.43348944,-13.403,9.1444,15.8615,,72.522,,,1.6093,188,0.0132,calculations/pilot_2026-11-18/calculations/09_REF_qHP_network_no_metal
+none,qTP2,0,,0,yes,0,0,-536.75153767,-6.2439,9.0131,9.1081,,82.0923,,,1.5992,94,0.0177,calculations/pilot_2026-11-18/calculations/10_REF_qTP2_network_no_metal
+Li,bulk metal,,,,yes,0,1,-2.07637641,-0.1863,2.8801,2.8801,2.8801,,,,,,0,calculations/pilot_2026-11-18/calculations/11_REF_Li_bulk_metal
+Li,isolated C60,,,1,yes,0,1,-537.98262999,-5.1453,,,,,1.4975,2.2603,1.4693,90,0.0195,calculations/pilot_2026-11-18/calculations/01_isolated_C60_Li_inside
+Li,qHP,100,,1.69,yes,0,2,-1076.62648816,-13.5546,9.1573,15.9241,,72.9108,1.331,2.1712,1.6173,188,0.0177,calculations/pilot_2026-11-18/calculations/04_qHP_network_Li_inside_cage
+Li,qTP2,100,,0,yes,0,1,-538.56729431,-6.3434,9.0344,9.0873,,82.0981,1.4332,2.1728,1.6017,94,0.0179,calculations/pilot_2026-11-18/calculations/06_qTP2_network_Li_inside_cage
+Na,bulk metal,,,,yes,0,1,-1.46894726,-0.1685,3.5283,3.5283,3.5283,,,,,,0,calculations/round3a_2026-11-23/calculations/Na/0_REF_Na_bulk_metal
+Na,isolated C60,,,1,yes,0,1,-537.70875648,-5.4535,,,,,0.05949,3.4947,1.4624,90,0.0168,calculations/round3a_2026-11-23/calculations/Na/1_isolated_C60_Na_inside
+Na,qHP,100,,0,yes,0,2,-1076.07379714,-14.2148,9.1632,15.9357,,73.0107,0.08638,3.4456,1.6177,188,0.0179,calculations/round3a_2026-11-23/calculations/Na/2_qHP_Na_inside_cage
+Na,qTP2,100,,0,yes,0,1,-538.35021861,-6.6889,9.0394,9.0911,,82.1784,0.01484,3.5195,1.6031,94,0.0164,calculations/round3a_2026-11-23/calculations/Na/2_qTP2_Na_inside_cage
+K,bulk metal,,,,yes,0,1,-1.16393594,-0.1218,4.4666,4.4666,4.4666,,,,,,0,calculations/round3a_2026-11-23/calculations/K/0_REF_K_bulk_metal
+K,isolated C60,,,1,yes,0,1,-537.88154482,-4.9278,,,,,0.5075,3.092,1.4625,90,0.0195,calculations/round3a_2026-11-23/calculations/K/1_isolated_C60_K_inside
+K,qHP,100,,0,yes,0,2,-1076.23392755,-13.0779,9.1695,15.947,,73.1133,0.5448,3.0574,1.6192,188,0.0181,calculations/round3a_2026-11-23/calculations/K/2_qHP_K_inside_cage
+K,qTP2,100,,0,yes,0,1,-538.49425500,-6.1483,9.0377,9.0909,,82.1611,0.5079,3.0416,1.604,94,0.0156,calculations/round3a_2026-11-23/calculations/K/2_qTP2_K_inside_cage
+Rb,bulk metal,,,,yes,0,1,-1.04049652,-0.1073,4.8195,4.8195,4.8195,,,,,,0,calculations/round3a_2026-11-23/calculations/Rb/0_REF_Rb_bulk_metal
+Rb,isolated C60,,,1,yes,0,1,-537.65303568,-4.7006,,,,,0.4288,3.1674,1.463,90,0.0183,calculations/round3a_2026-11-23/calculations/Rb/1_isolated_C60_Rb_inside
+Rb,qHP,100,,-0.01,yes,0,2,-1075.75011448,-12.669,9.1594,15.9311,,72.9591,0.4585,3.1245,1.6171,188,0.0164,calculations/round3a_2026-11-23/calculations/Rb/2_qHP_Rb_inside_cage
+Rb,qTP2,100,,0,yes,0,1,-538.26131001,-5.9439,9.0305,9.0855,,82.0469,0.4576,3.0974,1.6023,94,0.0186,calculations/round3a_2026-11-23/calculations/Rb/2_qTP2_Rb_inside_cage
+Cs,bulk metal,,,,yes,0,1,-0.94369610,-0.09249,5.2352,5.2352,5.2352,,,,,,0,calculations/round3a_2026-11-23/calculations/Cs/0_REF_Cs_bulk_metal
+Cs,isolated C60,,,1,yes,0,1,-537.60736274,-4.5298,,,,,0.01364,3.5366,1.4583,90,0.0194,calculations/round3a_2026-11-23/calculations/Cs/1_isolated_C60_Cs_inside
+Cs,qHP,100,,0,yes,0,2,-1075.61762502,-12.311,9.1628,15.9384,,73.0202,0.01063,3.4883,1.6175,188,0.0184,calculations/round3b_2026-12-04/calculations/Cs/2_qHP_Cs_inside_cage
+Cs,qTP2,100,,0,yes,0,1,-538.20312209,-5.7599,9.0305,9.0859,,82.0498,0.0123,3.5173,1.6037,94,0.0178,calculations/round3a_2026-11-23/calculations/Cs/2_qTP2_Cs_inside_cage
+Be,bulk metal,,,,yes,0,2,-8.26638271,-0.7555,2.2182,2.2182,3.496,,,,,,0,calculations/round3a_2026-11-23/calculations/Be/0_REF_Be_bulk_metal
+Be,isolated C60,,0 unpaired,0,yes,0,1,-536.79707047,-5.8465,,,,,0.01933,3.5365,1.4546,90,0.0177,calculations/round3a_2026-11-23/calculations/Be/1_isolated_C60_Be_inside_0unpaired
+Be,isolated C60,,2 unpaired,2,no,0.2989,1,-536.49820720,-5.2079,,,,,1.9051,1.9484,1.4745,90,0.0172,calculations/round3a_2026-11-23/calculations/Be/1_isolated_C60_Be_inside_2unpaired
+Be,qHP,100,,,yes,0,2,-1073.80372005,-15.0951,9.1411,15.8653,,72.5135,0.02311,3.4862,1.6097,188,0.0197,calculations/round3a_2026-11-23/calculations/Be/2_qHP_Be_inside_cage
+Be,qTP2,100,,,yes,0,1,-537.44812867,-7.0774,9.0088,9.1056,,82.0302,0.02308,3.5007,1.5987,94,0.0192,calculations/round3a_2026-11-23/calculations/Be/2_qTP2_Be_inside_cage
+Mg,bulk metal,,,,yes,0,2,-3.59443895,-0.6004,3.1346,3.1346,5.0946,,,,,,0,calculations/pilot_2026-11-18/calculations/12_REF_Mg_bulk_metal
+Mg,isolated C60,,0 unpaired,0,yes,0,1,-536.44158178,-5.914,,,,,0.02056,3.5358,1.456,90,0.0153,calculations/pilot_2026-11-18/calculations/02_isolated_C60_Mg_inside_0unpaired
+Mg,isolated C60,,2 unpaired,2,no,0.6985,1,-535.74304800,-5.3815,,,,,1.0556,2.6203,1.4701,90,0.019,calculations/pilot_2026-11-18/calculations/03_isolated_C60_Mg_inside_2unpaired
+Mg,qHP,100,nonmagnetic,,yes,0,2,-1073.17263396,-15.2481,9.145,15.8892,,72.6535,0.01399,3.4733,1.6124,188,0.0188,calculations/round2_2026-11-19/calculations/13_qHP_network_Mg_inside_cage_restart_nonmagnetic
+Mg,qHP,100,2 unpaired,2,no,0.06548,2,-1073.10715524,-15.2366,9.1495,15.9012,,72.7437,0.02172,3.4845,1.6135,188,0.0192,calculations/round2_2026-11-19/calculations/14_qHP_network_Mg_inside_cage_restart_2unpaired
+Mg,qTP2,100,,0,yes,0,1,-537.15694918,-7.164,9.0105,9.1071,,82.0598,0.009577,3.5157,1.5974,94,0.0179,calculations/pilot_2026-11-18/calculations/07_qTP2_network_Mg_inside_cage
+Ca,bulk metal,,,,yes,0,1,-2.16420578,-0.2416,3.841,3.841,3.841,,,,,,0,calculations/round3a_2026-11-23/calculations/Ca/0_REF_Ca_bulk_metal
+Ca,isolated C60,,0 unpaired,0,yes,0,1,-538.57702717,-5.2501,,,,,1.2485,2.4209,1.4802,90,0.0194,calculations/round3a_2026-11-23/calculations/Ca/1_isolated_C60_Ca_inside_0unpaired
+Ca,isolated C60,,2 unpaired,2,no,0.05005,1,-538.52697308,-5.2411,,,,,1.2295,2.5106,1.4597,90,0.0143,calculations/round3a_2026-11-23/calculations/Ca/1_isolated_C60_Ca_inside_2unpaired
+Ca,qHP,50,,,yes,0,1,-1075.54822972,-13.6369,9.157,15.8985,,72.7913,1.0789,2.4276,1.62,188,0.0157,calculations/round5_2026-12-18/calculations/filling_50pct/Ca_qHP_50pct/1_relax
+Ca,qHP,100,,,yes,0,2,-1078.65979139,-13.8625,9.1748,15.9398,,73.1219,1.0762,2.4271,1.6204,188,0.0197,calculations/round3a_2026-11-23/calculations/Ca/2_qHP_Ca_inside_cage
+Ca,qTP2,100,,,yes,0,1,-539.08335841,-6.4557,9.0539,9.0754,,82.1681,1.2271,2.4217,1.6033,94,0.0151,calculations/round3a_2026-11-23/calculations/Ca/2_qTP2_Ca_inside_cage
+Sr,bulk metal,,,,yes,0,1,-1.83888848,-0.2056,4.1949,4.1949,4.1949,,,,,,0,calculations/round3a_2026-11-23/calculations/Sr/0_REF_Sr_bulk_metal
+Sr,isolated C60,,2 unpaired,2,yes,0,1,-538.58984781,-5.1796,,,,,0.9836,2.7096,1.4588,90,0.0191,calculations/round3a_2026-11-23/calculations/Sr/1_isolated_C60_Sr_inside_2unpaired
+Sr,isolated C60,,0 unpaired,0,no,0.02786,1,-538.56198838,-5.1799,,,,,0.9824,2.7071,1.4613,90,0.0181,calculations/round3a_2026-11-23/calculations/Sr/1_isolated_C60_Sr_inside_0unpaired
+Sr,qHP,100,,,yes,0,2,-1078.55627144,-13.6961,9.1758,15.9621,,73.232,1.0034,2.6645,1.6225,188,0.0191,calculations/round3a_2026-11-23/calculations/Sr/2_qHP_Sr_inside_cage
+Sr,qTP2,100,,,yes,0,1,-539.10367588,-6.4007,9.06,9.0818,,82.2813,0.9703,2.6445,1.604,94,0.018,calculations/round3a_2026-11-23/calculations/Sr/2_qTP2_Sr_inside_cage
+Ba,bulk metal,,,,yes,0,1,-2.11147192,-0.2085,4.2733,4.2733,4.2733,,,,,,0,calculations/round3a_2026-11-23/calculations/Ba/0_REF_Ba_bulk_metal
+Ba,isolated C60,,2 unpaired,2,yes,0,1,-539.32266980,-5.1074,,,,,0.7026,2.9415,1.4592,90,0.0179,calculations/round3a_2026-11-23/calculations/Ba/1_isolated_C60_Ba_inside_2unpaired
+Ba,isolated C60,,0 unpaired,0,no,0.004446,1,-539.31822384,-5.1178,,,,,0.7094,2.9149,1.4782,90,0.0139,calculations/round3a_2026-11-23/calculations/Ba/1_isolated_C60_Ba_inside_0unpaired
+Ba,qHP,50,,,yes,0,1,-1076.14062936,-13.4725,9.1595,15.9212,,72.9148,0.7283,2.906,1.6256,188,0.0167,calculations/round5_2026-12-18/calculations/filling_50pct/Ba_qHP_50pct/1_relax
+Ba,qHP,100,,,yes,0,2,-1079.85918746,-13.5482,9.179,15.9837,,73.3569,0.7266,2.9023,1.6258,188,0.0158,calculations/round3a_2026-11-23/calculations/Ba/2_qHP_Ba_inside_cage
+Ba,qTP2,100,,,yes,0,1,-539.85748062,-6.3717,9.0664,9.0894,,82.4083,0.6805,2.9028,1.6022,94,0.0158,calculations/round3a_2026-11-23/calculations/Ba/2_qTP2_Ba_inside_cage
+Sc,bulk metal,,,,yes,0,2,-13.29420763,-0.8164,3.2696,3.2696,5.0685,,,,,,0,calculations/round3b_2026-12-04/calculations/Sc/0_REF_Sc_bulk_metal
+Sc,isolated C60,,1 unpaired,1,yes,0,1,-541.96224942,-5.3206,,,,,1.6128,2.1823,1.475,90,0.0157,calculations/round3b_2026-12-04/calculations/Sc/1_isolated_C60_Sc_inside_1unpaired
+Sc,isolated C60,,3 unpaired,3,no,0.28,1,-541.68220594,-5.3293,,,,,1.5952,2.2593,1.471,90,0.0186,calculations/round3b_2026-12-04/calculations/Sc/1_isolated_C60_Sc_inside_3unpaired
+Sc,qTP2,100,,0,yes,0,1,-542.25984991,-6.5248,9.0704,9.0927,,82.4751,1.5961,2.1522,1.6269,94,0.0126,calculations/round3b_2026-12-04/calculations/Sc/2_qTP2_Sc_inside_cage
+Ti,bulk metal,,,,yes,0,2,-16.91112745,-1.2716,2.8838,2.8838,4.5742,,,,,,0,calculations/round3b_2026-12-04/calculations/Ti/0_REF_Ti_bulk_metal
+Ti,isolated C60,,0 unpaired,0,yes,0,1,-542.39130702,-5.3494,,,,,1.8075,2.1198,1.4788,90,0.0168,calculations/round3b_2026-12-04/calculations/Ti/1_isolated_C60_Ti_inside_0unpaired
+Ti,isolated C60,,2 unpaired,2,no,0.1279,1,-542.26341474,-5.3654,,,,,1.7617,2.0894,1.4771,90,0.0129,calculations/round3b_2026-12-04/calculations/Ti/1_isolated_C60_Ti_inside_2unpaired
+Ti,isolated C60,,4 unpaired,4,no,0.8323,1,-541.55904884,-5.3791,,,,,1.6995,2.1688,1.4752,90,0.0191,calculations/round3b_2026-12-04/calculations/Ti/1_isolated_C60_Ti_inside_4unpaired
+Ti,qTP2,100,low spin,2,yes,0,1,-542.50451065,-6.5738,9.046,9.0942,,82.2662,1.7128,2.0594,1.5997,94,0.0192,calculations/round3b_2026-12-04/calculations/Ti/2_qTP2_Ti_inside_cage_low_spin
+Ti,qTP2,100,high spin,2,no,0.0004281,1,-542.50408259,-6.5734,9.0463,9.0946,,82.2731,1.7121,2.0588,1.6,94,0.014,calculations/round3b_2026-12-04/calculations/Ti/2_qTP2_Ti_inside_cage_high_spin
+V,bulk metal,,,,yes,0,1,-9.68783410,-0.7115,2.5577,2.5577,2.5577,,,,,,0,calculations/round3b_2026-12-04/calculations/V/0_REF_V_bulk_metal
+V,isolated C60,,1 unpaired,1,yes,0,1,-542.60794020,-5.3073,,,,,1.8802,2.065,1.4786,90,0.0182,calculations/round3b_2026-12-04/calculations/V/1_isolated_C60_V_inside_1unpaired
+V,isolated C60,,3 unpaired,3,no,0.6592,1,-541.94878091,-5.3375,,,,,1.7849,2.0085,1.4878,90,0.0164,calculations/round3b_2026-12-04/calculations/V/1_isolated_C60_V_inside_3unpaired
+V,isolated C60,,5 unpaired,5,no,1.3956,1,-541.21229281,-5.3711,,,,,1.6225,2.1417,1.4764,90,0.0194,calculations/round3b_2026-12-04/calculations/V/1_isolated_C60_V_inside_5unpaired
+Cr,bulk metal,,,0,yes,0,2,-20.00442281,-1.0316,2.811,2.811,2.811,,,,,,0,calculations/round3b_2026-12-04/calculations/Cr/0_REF_Cr_bulk_metal
+Cr,isolated C60,,0 unpaired,0,yes,0,1,-542.05684797,-5.2586,,,,,1.9332,2.0234,1.4752,90,0.0164,calculations/round3b_2026-12-04/calculations/Cr/1_isolated_C60_Cr_inside_0unpaired
+Cr,isolated C60,,2 unpaired,2,no,0.2317,1,-541.82513810,-5.276,,,,,1.8436,2.0641,1.4932,90,0.0155,calculations/round3b_2026-12-04/calculations/Cr/1_isolated_C60_Cr_inside_2unpaired
+Cr,qHP,100,high spin,11.28,yes,0,2,-1085.29860859,-15.7919,9.1456,15.8597,,72.5233,0.02121,3.4827,1.6102,188,0.0192,calculations/round3b_2026-12-04/calculations/Cr/2_qHP_Cr_inside_cage_high_spin
+Cr,qHP,100,low spin,11.28,no,3.445e-05,2,-1085.29857414,-15.7916,9.1457,15.8594,,72.5225,0.02256,3.4817,1.6105,188,0.0183,calculations/round3b_2026-12-04/calculations/Cr/2_qHP_Cr_inside_cage_low_spin
+Cr,qTP2,100,low spin,5.96,yes,0,1,-543.14892250,-7.419,9.0089,9.1027,,82.0046,0.0112,3.5203,1.5952,94,0.0153,calculations/round3b_2026-12-04/calculations/Cr/2_qTP2_Cr_inside_cage_low_spin
+Cr,qTP2,100,high spin,5.96,no,3.723e-05,1,-543.14888527,-7.4197,9.0089,9.1021,,81.9997,0.01502,3.5152,1.5951,94,0.0186,calculations/round3b_2026-12-04/calculations/Cr/2_qTP2_Cr_inside_cage_high_spin
+Mn,bulk metal,,,0,yes,0,2,-18.62681550,-0.7394,2.5419,2.5419,3.4106,,,,,,0,calculations/round3b_2026-12-04/calculations/Mn/0_REF_Mn_bulk_metal
+Mn,isolated C60,,5 unpaired,5,yes,0,1,-541.68973856,-5.6018,,,,,1.0608,2.5081,1.4724,90,0.019,calculations/round3b_2026-12-04/calculations/Mn/1_isolated_C60_Mn_inside_5unpaired
+Mn,isolated C60,,7 unpaired,7,no,0.08651,1,-541.60322703,-5.6179,,,,,1.0187,2.647,1.4711,90,0.0192,calculations/round3b_2026-12-04/calculations/Mn/1_isolated_C60_Mn_inside_7unpaired
+Fe,bulk metal,,,2.15,yes,0,1,-8.60629270,-0.3674,2.4313,2.4313,2.4313,,,,,,0,calculations/round3b_2026-12-04/calculations/Fe/0_REF_Fe_bulk_metal
+Fe,isolated C60,,2 unpaired,2,yes,0,1,-540.61511454,-5.2427,,,,,1.8622,2.0424,1.482,90,0.017,calculations/round3b_2026-12-04/calculations/Fe/1_isolated_C60_Fe_inside_2unpaired
+Fe,isolated C60,,0 unpaired,0,no,0.4252,1,-540.18995354,-5.2359,,,,,1.9133,2.0086,1.4822,90,0.0149,calculations/round3b_2026-12-04/calculations/Fe/1_isolated_C60_Fe_inside_0unpaired
+Co,bulk metal,,,3.16,yes,0,2,-14.92141296,-0.8619,2.4678,2.4678,3.9841,,,,,,0,calculations/round3b_2026-12-04/calculations/Co/0_REF_Co_bulk_metal
+Co,isolated C60,,3 unpaired,3,yes,0,1,-539.04507579,-6.1022,,,,,0.02845,3.5276,1.4555,90,0.0195,calculations/round3b_2026-12-04/calculations/Co/1_isolated_C60_Co_inside_3unpaired
+Co,qHP,100,low spin,0,yes,0,2,-1078.67350663,-15.6685,9.1447,15.8536,,72.4886,0.0266,3.4776,1.6108,188,0.0193,calculations/round3b_2026-12-04/calculations/Co/2_qHP_Co_inside_cage_low_spin
+Co,qHP,100,high spin,6.04,no,0.007222,2,-1078.66628436,-15.6691,9.1457,15.851,,72.4842,0.02254,3.4785,1.6106,188,0.0168,calculations/round3b_2026-12-04/calculations/Co/2_qHP_Co_inside_cage_high_spin
+Co,qTP2,100,high spin,-3.07,yes,0,1,-539.81498693,-7.3565,9.0088,9.1007,,81.9859,0.01765,3.5146,1.5956,94,0.0163,calculations/round3b_2026-12-04/calculations/Co/2_qTP2_Co_inside_cage_high_spin
+Co,qTP2,100,low spin,1.24,no,0.4527,1,-539.36230665,-7.3573,9.0057,9.1012,,81.9627,0.008857,3.5227,1.595,94,0.018,calculations/round3b_2026-12-04/calculations/Co/2_qTP2_Co_inside_cage_low_spin
+Ni,bulk metal,,,0.61,yes,0,1,-5.94083806,-0.4795,2.4587,2.4587,2.4587,,,,,,0,calculations/round3b_2026-12-04/calculations/Ni/0_REF_Ni_bulk_metal
+Ni,qTP2,100,low spin,0,yes,0,1,-538.15378976,-7.396,9.0072,9.1034,,81.996,0.02553,3.499,1.5963,94,0.0169,calculations/round3b_2026-12-04/calculations/Ni/2_qTP2_Ni_inside_cage_low_spin
+Cu,bulk metal,,,,yes,0,1,-4.31889754,-0.6069,2.5235,2.5235,2.5235,,,,,,0,calculations/round3b_2026-12-04/calculations/Cu/0_REF_Cu_bulk_metal
+Cu,isolated C60,,,1,yes,0,1,-537.07462253,-5.8589,,,,,0.02114,3.5334,1.4546,90,0.0199,calculations/round3b_2026-12-04/calculations/Cu/1_isolated_C60_Cu_inside
+Cu,qTP2,100,,1,yes,0,1,-537.76259769,-7.1025,9.0085,9.1055,,82.0276,0.01868,3.5072,1.5977,94,0.0196,calculations/round3b_2026-12-04/calculations/Cu/2_qTP2_Cu_inside_cage
+Zn,bulk metal,,,,yes,0,2,-3.04538669,-0.8645,2.6438,2.6438,4.6837,,,,,,0,calculations/round3b_2026-12-04/calculations/Zn/0_REF_Zn_bulk_metal
+Zn,isolated C60,,,0,yes,0,1,-536.74946927,-5.9296,,,,,0.009951,3.5455,1.4548,90,0.0167,calculations/round3b_2026-12-04/calculations/Zn/1_isolated_C60_Zn_inside
+Zn,qHP,100,,0,yes,0,2,-1073.70355508,-15.2936,9.1415,15.8679,,72.528,0.01104,3.4906,1.61,188,0.0153,calculations/round3b_2026-12-04/calculations/Zn/2_qHP_Zn_inside_cage
+Zn,qTP2,100,,0,yes,0,1,-537.40593616,-7.1742,9.0086,9.106,,82.0327,0.01169,3.5139,1.5987,94,0.0185,calculations/round3b_2026-12-04/calculations/Zn/2_qTP2_Zn_inside_cage
+Y,bulk metal,,,,yes,0,2,-13.55212682,-0.7014,3.6063,3.6063,5.5778,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Y/0_REF_Y_bulk_metal
+Y,isolated C60,,1 unpaired,1,yes,0,1,-542.43098427,-5.3205,,,,,1.4306,2.3142,1.4758,90,0.0199,calculations/round4_2026-12-14/calculations/4d_isolated/Y/1_isolated_C60_Y_inside_1unpaired
+Y,isolated C60,,3 unpaired,3,no,0.2406,1,-542.19039945,-5.3048,,,,,1.4212,2.3995,1.4701,90,0.0117,calculations/round4_2026-12-14/calculations/4d_isolated/Y/1_isolated_C60_Y_inside_3unpaired
+Zr,bulk metal,,,,yes,0,2,-18.11525381,-1.0972,3.1863,3.1863,5.1077,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Zr/0_REF_Zr_bulk_metal
+Zr,isolated C60,,0 unpaired,0,yes,0,1,-542.97751276,-5.348,,,,,1.6627,2.238,1.4815,90,0.0194,calculations/round4_2026-12-14/calculations/4d_isolated/Zr/1_isolated_C60_Zr_inside_0unpaired
+Zr,isolated C60,,2 unpaired,2,no,0.2954,1,-542.68209306,-5.3605,,,,,1.6512,2.1956,1.4826,90,0.0157,calculations/round4_2026-12-14/calculations/4d_isolated/Zr/1_isolated_C60_Zr_inside_2unpaired
+Zr,isolated C60,,4 unpaired,4,no,1.2455,1,-541.73199272,-5.3627,,,,,1.5887,2.2827,1.4801,90,0.0171,calculations/round4_2026-12-14/calculations/4d_isolated/Zr/1_isolated_C60_Zr_inside_4unpaired
+Nb,bulk metal,,,,yes,0,1,-10.83147296,-0.7523,2.8399,2.8399,2.8399,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Nb/0_REF_Nb_bulk_metal
+Nb,isolated C60,,1 unpaired,1,yes,0,1,-542.64183903,-5.4168,,,,,1.7491,2.1777,1.4875,90,0.0168,calculations/round4_2026-12-14/calculations/4d_isolated/Nb/1_isolated_C60_Nb_inside_1unpaired
+Nb,isolated C60,,3 unpaired,3,no,0.8144,1,-541.82739858,-5.4398,,,,,1.6949,2.1155,1.5,90,0.0194,calculations/round4_2026-12-14/calculations/4d_isolated/Nb/1_isolated_C60_Nb_inside_3unpaired
+Nb,isolated C60,,5 unpaired,5,no,1.8844,1,-540.75746640,-5.4602,,,,,1.5875,2.1502,1.4901,90,0.0191,calculations/round4_2026-12-14/calculations/4d_isolated/Nb/1_isolated_C60_Nb_inside_5unpaired
+Mo,bulk metal,,,,yes,0,1,-11.64155273,-0.7288,2.7102,2.7102,2.7102,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Mo/0_REF_Mo_bulk_metal
+Mo,isolated C60,,0 unpaired,0,yes,0,1,-542.48403400,-5.3774,,,,,1.8358,2.108,1.4858,90,0.0172,calculations/round4_2026-12-14/calculations/4d_isolated/Mo/1_isolated_C60_Mo_inside_0unpaired
+Mo,isolated C60,,2 unpaired,2,no,0.8187,1,-541.66534425,-5.384,,,,,1.8154,2.085,1.4961,90,0.0156,calculations/round4_2026-12-14/calculations/4d_isolated/Mo/1_isolated_C60_Mo_inside_2unpaired
+Mo,isolated C60,,6 unpaired,6,no,1.2459,1,-541.23814356,-6.117,,,,,0.006467,3.5422,1.4591,90,0.0198,calculations/round4_2026-12-14/calculations/4d_isolated/Mo/1_isolated_C60_Mo_inside_6unpaired
+Tc,bulk metal,,,,yes,0,2,-21.98021579,-1.2953,2.7262,2.7262,4.3711,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Tc/0_REF_Tc_bulk_metal
+Tc,isolated C60,,1 unpaired,1,yes,0,1,-541.11685707,-5.3877,,,,,1.8191,2.0516,1.4928,90,0.0189,calculations/round4_2026-12-14/calculations/4d_isolated/Tc/1_isolated_C60_Tc_inside_1unpaired
+Tc,isolated C60,,5 unpaired,5,no,0.4018,1,-540.71507036,-6.4274,,,,,0.01537,3.5351,1.4584,90,0.0197,calculations/round4_2026-12-14/calculations/4d_isolated/Tc/1_isolated_C60_Tc_inside_5unpaired
+Tc,isolated C60,,3 unpaired,3,no,0.7979,1,-540.31898369,-5.4309,,,,,1.6244,2.1997,1.4904,90,0.0189,calculations/round4_2026-12-14/calculations/4d_isolated/Tc/1_isolated_C60_Tc_inside_3unpaired
+Ru,bulk metal,,,,yes,0,2,-19.71651283,-1.2616,2.6978,2.6978,4.264,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Ru/0_REF_Ru_bulk_metal
+Ru,isolated C60,,2 unpaired,2,yes,0,1,-539.74922716,-5.4194,,,,,1.6785,2.149,1.4898,90,0.0185,calculations/round4_2026-12-14/calculations/4d_isolated/Ru/1_isolated_C60_Ru_inside_2unpaired
+Ru,isolated C60,,4 unpaired,4,no,0.4246,1,-539.32466471,-6.1439,,,,,0.00471,3.5506,1.4552,90,0.0174,calculations/round4_2026-12-14/calculations/4d_isolated/Ru/1_isolated_C60_Ru_inside_4unpaired
+Ru,isolated C60,,0 unpaired,0,no,0.6297,1,-539.11954346,-5.6386,,,,,1.3389,2.2624,1.4886,90,0.0139,calculations/round4_2026-12-14/calculations/4d_isolated/Ru/1_isolated_C60_Ru_inside_0unpaired
+Rh,bulk metal,,,,yes,0,1,-7.90202997,-0.6522,2.6826,2.6826,2.6826,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Rh/0_REF_Rh_bulk_metal
+Rh,isolated C60,,1 unpaired,1,yes,0,1,-538.73397179,-6.2632,,,,,0.01193,3.5415,1.455,90,0.0172,calculations/round4_2026-12-14/calculations/4d_isolated/Rh/1_isolated_C60_Rh_inside_1unpaired
+Rh,isolated C60,,3 unpaired,3,no,0.9525,1,-537.78151512,-5.7468,,,,,0.926,2.6919,1.4699,90,0.0166,calculations/round4_2026-12-14/calculations/4d_isolated/Rh/1_isolated_C60_Rh_inside_3unpaired
+Pd,bulk metal,,,,yes,0,1,-5.87467625,-0.6714,2.7484,2.7484,2.7484,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Pd/0_REF_Pd_bulk_metal
+Pd,isolated C60,,0 unpaired,0,yes,0,1,-538.84545302,-6.2008,,,,,0.01829,3.5377,1.4546,90,0.0198,calculations/round4_2026-12-14/calculations/4d_isolated/Pd/1_isolated_C60_Pd_inside_0unpaired
+Ag,bulk metal,,,,yes,0,1,-3.29431754,-0.5958,2.8783,2.8783,2.8783,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Ag/0_REF_Ag_bulk_metal
+Ag,isolated C60,,,1,yes,0,1,-536.88952255,-5.8886,,,,,0.003792,3.5526,1.4555,90,0.0196,calculations/round4_2026-12-14/calculations/4d_isolated/Ag/1_isolated_C60_Ag_inside
+Cd,bulk metal,,,,yes,0,2,-2.35523519,-0.89,2.9765,2.9765,5.6111,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Cd/0_REF_Cd_bulk_metal
+Cd,isolated C60,,,0,yes,0,1,-536.52641664,-5.9521,,,,,0.00307,3.5574,1.4572,90,0.0192,calculations/round4_2026-12-14/calculations/4d_isolated/Cd/1_isolated_C60_Cd_inside

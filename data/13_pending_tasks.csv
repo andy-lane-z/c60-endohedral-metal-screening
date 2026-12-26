@@ -1,0 +1,18 @@
+task,batch,network,metal,filling_pct,calculation,gives,inputs
+6,1,qHP,Ba,50,"zigzag chains: SCF and dense mesh; the first try diverged, start again with run_retry_1b.slurm",does the 50 % gap depend on the arrangement,inputs/transport_stage5_inputs/1_Ba50_zigzag_2x1
+7,1,qHP,Ba,50,"double rows: SCF and dense mesh; the first try diverged, start again with run_retry_1b.slurm",does the 50 % gap depend on the arrangement,inputs/transport_stage5_inputs/1_Ba50_double_rows_1x2
+8,1,qHP,Ba,50,9 strained cells,"deformation potentials, PF with DPT at 50 %",inputs/transport_stage6_dpt_inputs/Ba_qHP_50pct
+9,1,qTP2,Sr,50,"relaxation, SCF, dense mesh, HSE06 (gap, PF at 10 fs)",first qTP2 network with half of the cages filled,inputs/transport_stage7_filling_inputs/Sr_qTP2_50pct
+10,2,qTP2,Ca,50,"relaxation, SCF, dense mesh, HSE06 (gap, PF at 10 fs)",gap and PF,inputs/transport_stage7_filling_inputs/Ca_qTP2_50pct
+11,2,qTP2,Sr,25,"relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)",gap and PF,inputs/transport_stage7_filling_inputs/Sr_qTP2_25pct
+12,2,qTP2,Sr,75,"relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)",gap and PF,inputs/transport_stage7_filling_inputs/Sr_qTP2_75pct
+13,2,qTP2,Ca,25,"relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)",gap and PF,inputs/transport_stage7_filling_inputs/Ca_qTP2_25pct
+14,2,qTP2,Ca,75,"relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)",gap and PF,inputs/transport_stage7_filling_inputs/Ca_qTP2_75pct
+15,2,qHP,Ca,25,"relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)",gap and PF,inputs/transport_stage7_filling_inputs/Ca_qHP_25pct
+16,2,qHP,Ca,75,"relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)",gap and PF,inputs/transport_stage7_filling_inputs/Ca_qHP_75pct
+17,1,qHP,Ba,25,"relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)",gap and PF; test of the new inputs,inputs/transport_stage7_filling_inputs/Ba_qHP_25pct
+18,2,qHP,Ba,75,"relaxation, SCF, dense mesh (PBE gap, PF at 10 fs)",gap and PF,inputs/transport_stage7_filling_inputs/Ba_qHP_75pct
+19,any time,qHP,Sr,50,"relaxation, SCF, bands, dense mesh, HSE06",gap at 50 % Sr; the literature calls this structure a metal,inputs/transport_stage8_check_inputs/Sr_qHP_50pct
+20,any time,qHP,Na,100,"opposite spins in the two cages, PBE then HSE06",is Na@qHP a Mott insulator,inputs/transport_stage8_check_inputs/Na_qHP_antiparallel
+21,any time,qHP,Na,100,"no moment, HSE06",reference for task 20,inputs/transport_stage8_check_inputs/Na_qHP_nonmagnetic
+22,any time,qHP,Na,100,"parallel spins, HSE06",control for task 20,inputs/transport_stage8_check_inputs/Na_qHP_parallel

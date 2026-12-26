@@ -1,0 +1,17 @@
+network,metal,filling_pct,carrier,direction,E1_calculated_eV,E1_expected_eV,error_eV,E1_own_edges_of_empty_network_eV,error_if_own_edges_eV
+qHP,Ca,100,electrons,x,1.838,1.901,0.063,3.332,1.494
+qHP,Ca,100,electrons,y,1.746,1.465,-0.281,2.986,1.24
+qHP,Ca,100,holes,x,1.316,1.447,0.131,1.132,-0.184
+qHP,Ca,100,holes,y,1.088,1.701,0.613,1.197,0.109
+qHP,Ba,100,electrons,x,1.151,1.901,0.75,3.332,2.181
+qHP,Ba,100,electrons,y,0.9245,1.465,0.5405,2.986,2.0615
+qHP,Ba,100,holes,x,0.9513,1.447,0.4957,1.132,0.1807
+qHP,Ba,100,holes,y,0.734,1.701,0.967,1.197,0.463
+qTP2,Ca,100,electrons,x,3.559,3.71,0.151,1.632,-1.927
+qTP2,Ca,100,electrons,y,3.59,3.629,0.039,2.694,-0.896
+qTP2,Ca,100,holes,x,2.302,2.492,0.19,2.924,0.622
+qTP2,Ca,100,holes,y,1.894,2.059,0.165,2.466,0.572
+qTP2,Sr,100,electrons,x,3.679,3.71,0.031,1.632,-2.047
+qTP2,Sr,100,electrons,y,3.821,3.629,-0.192,2.694,-1.127
+qTP2,Sr,100,holes,x,2.139,2.492,0.353,2.924,0.785
+qTP2,Sr,100,holes,y,2.042,2.059,0.017,2.466,0.424
