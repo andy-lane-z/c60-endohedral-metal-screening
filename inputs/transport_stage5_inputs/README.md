@@ -28,3 +28,8 @@
     for d in 1_* 2_*; do (cd $d; for p in $(cat POTCAR_SPEC); do cat $POTDIR/$p/POTCAR; done > POTCAR; sbatch run.slurm); done
 
 上传时请保留：INCAR、KPOINTS、POSCAR、OSZICAR、OUTCAR、EIGENVAL、vasp.log、Slurm 的 .out/.err。
+
+## 重试 Ba 50% 的两种排列（2026-12-26）
+
+第一次运行时 `1_scf`（ALGO = Normal）电子步发散。**不要直接重投 `run.slurm`**：它会先重跑 `1_scf`，再花十几个小时才轮到 `1b_scf_algo_all`。
+改用 `run_retry_1b.slurm`，只跑 `1b_scf_algo_all` → `2_dos`。前 30 个电子步能量没有稳定下降就停掉。

@@ -417,7 +417,7 @@ pf_panel('fig4c_pf_by_filling_qHP', 'qHP'); pf_panel('fig4d_pf_by_filling_qTP', 
 DP = {(r['system'], r['hse_treatment'], r['T_K'], r['carrier'], r['direction']): r for r in rows_of(f'{C}/transport_dpt_2026-12-25/data/dpt_summary.csv')}
 PS = {(r['system'], r['hse_treatment'], r['T_K'], r['carrier'], r['direction'][0]): r for r in rows_of(f'{C}/transport_screening_2026-12-25/data/power_factor_summary.csv')}
 TAU_ROWS = [('qHP_pristine', 'n', 'x', 'qHP 0 %, n'), ('Ca_qHP', 'n', 'x', 'Ca@qHP 100 %, n'), ('Ba_qHP', 'n', 'x', 'Ba@qHP 100 %, n'), ('Ba_qHP_50pct', 'n', 'x', 'Ba@qHP 50 %, n'), ('qHP_pristine', 'p', 'y', 'qHP 0 %, p'),
-            ('qTP2_pristine', 'n', 'y', 'qTP 0 %, n'), ('qTP2_pristine', 'p', 'y', 'qTP 0 %, p'), ('Ca_qTP2', 'p', 'y', 'Ca@qTP 100 %, p'), ('Sr_qTP2', 'p', 'y', 'Sr@qTP 100 %, p')]
+            ('qTP2_pristine', 'n', 'y', 'qTP 0 %, n'), ('Ca_qTP2', 'n', 'x', 'Ca@qTP 100 %, n'), ('Sr_qTP2', 'n', 'x', 'Sr@qTP 100 %, n'), ('qTP2_pristine', 'p', 'x', 'qTP 0 %, p'), ('Ca_qTP2', 'p', 'y', 'Ca@qTP 100 %, p'), ('Sr_qTP2', 'p', 'y', 'Sr@qTP 100 %, p')]
 colour = lambda s: HOST['qTP2'][0] if 'qTP' in s else HOST['qHP'][0]
 
 
@@ -429,29 +429,28 @@ def rowpending(ax, i, x0, x1, tr, log=False):
     ax.add_patch(Rectangle((x0, i - 0.32), x1 - x0, 0.64, transform=tr, facecolor='white', edgecolor='#c4c4c4', hatch='/////', lw=0, zorder=1)); ax.text((x0 * x1) ** 0.5 if log else (x0 + x1) / 2, i, 'pending', transform=tr, ha='center', va='center', fontsize=6, color=INK2, zorder=6, bbox=dict(fc='white', ec='none', pad=0.8))
 
 
-@panel('fig4e_deformation_potential', (W2 * 0.45, 2.3))
+@panel('fig4e_deformation_potential', (W2 * 0.45, 2.6))
 def p4e(fig, spec):
     ax = fig.add_subplot(spec); out = []
     for i, (s, c, d, lab) in enumerate(TAU_ROWS):
-        r = DP.get((s, 'rigid', '300', c, d)); e = abs(float(r['E1_eV'])) if r else None
+        r = DP.get((s, 'rigid', '300', c, d)); e = float(r['E1_eff_eV']) if r else None
         if r: ax.barh(i, e, height=0.62, color=colour(s), lw=0, zorder=3); ax.text(e + 0.06, i, f'{e:.2f}', va='center', fontsize=6.5)
         else: rowpending(ax, i, 0, 1.5, ax.transData)
-        out.append(dict(structure=lab.replace(' %', 'pct'), direction=d, E1_eV=float(r['E1_eV']) if r else 'pending'))
-    rowaxis(ax, True); ax.set_xlim(0, 3.6); ax.set_xlabel('|$E_1$| (eV)'); ax.set_title('Deformation potential', loc='left', fontsize=7); return out
+        o = DP.get((s, 'rigid', '300', c, 'y' if d == 'x' else 'x')); out.append(dict(structure=lab.replace(' %', 'pct'), direction=d, E1_all_phonon_directions_eV=e if r else 'pending', E1_along_transport_eV=float(r['E1_eV']) if r else 'pending', E1_perpendicular_eV=float(o['E1_eV']) if o else 'pending'))
+    rowaxis(ax, True); ax.set_xlim(0, 4.2); ax.set_xlabel('Effective $E_1$ (eV)'); ax.set_title('Deformation potential, all phonon directions', loc='left', fontsize=7); return out
 
 
-@panel('fig4f_pf_two_relaxation_times', (W2 * 0.45, 2.3))
+@panel('fig4f_pf_two_relaxation_times', (W2 * 0.45, 2.6))
 def p4f(fig, spec):
     ax = fig.add_subplot(spec); out = []
     for i, (s, c, d, lab) in enumerate(TAU_ROWS):
         f = sorted(float(PS[s, h, '300', c, d]['PF_uW_cmK2_tau1e_14']) for h in ('rigid', 'hsek')); col = colour(s); y = np.sqrt(f[0] * f[1])
         D = [DP.get((s, h, '300', c, d)) for h in ('rigid', 'hsek')]; q = sorted(float(r['PF_uW_cmK2']) for r in D) if all(D) else None
         if q: z = np.sqrt(q[0] * q[1]); ax.plot([y, z], [i, i], color=light(col, 0.6), lw=1.6, zorder=2); ax.scatter([z], [i], s=26, color=col, edgecolor='white', linewidth=0.5, zorder=5)
-        else: rowpending(ax, i, 60, 30000, ax.transData, True)
+        else: rowpending(ax, i, 60, 3000, ax.transData, True)
         ax.scatter([y], [i], s=22, facecolor='white', edgecolor=col, linewidth=1.0, zorder=5)
         out.append(dict(structure=lab.replace(' %', 'pct'), direction=d, PF_fixed_tau_min=f[0], PF_fixed_tau_max=f[1], PF_DPT_min=q[0] if q else 'pending', PF_DPT_max=q[1] if q else 'pending'))
-    ax.set_xscale('log'); ax.set_xlim(6, 60000); rowaxis(ax, False); ax.set_xlabel(PFLAB); ax.set_title('PF for two relaxation times', loc='left', fontsize=7)
-    ax.annotate('Ca p y: E1 0.28 eV\nupper bound', xy=(21000, 7), xytext=(1200, 6.65), fontsize=5.6, color=INK2, va='center', arrowprops=dict(arrowstyle='->', lw=0.5, color=INK2))
+    ax.set_xscale('log'); ax.set_xlim(6, 5000); rowaxis(ax, False); ax.set_xlabel(PFLAB); ax.set_title('PF for two relaxation times', loc='left', fontsize=7)
     ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=4.2, mfc='white', mec=INK2, label='$\\tau$ = 10$^{-14}$ s'), Line2D([], [], ls='none', marker='o', ms=4.6, color=INK2, mec='white', mew=0.5, label='$\\tau$ from DPT')], frameon=False, ncol=2, loc='lower right', bbox_to_anchor=(1.01, 1.005), borderaxespad=0, handletextpad=0.1, columnspacing=0.9)
     return out
 
@@ -466,8 +465,8 @@ def p5a(fig, spec):
         z = [float(r['freq_THz']) for r in R if r['system'] == f'{m}@qTP2']
         if z:
             ax.plot([i + 0.13] * 2, [min(z), max(z)], color=METAL_L, lw=1.3, zorder=2); ax.scatter([i + 0.13] * len(z), z, s=20, color=METAL, edgecolor='white', linewidth=0.4, zorder=4)
-    ax.set_xticks(range(5)); ax.set_xticklabels(so); ax.set_xlim(-0.5, 4.5); ax.set_ylim(0, 9); ax.set_ylabel('Frequency (THz)'); ax.set_title('Metal modes, cage fixed: qHP / qTP2', loc='left', fontsize=7)
-    ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=3.2, mfc='white', mec=METAL, label='qHP'), Line2D([], [], ls='none', marker='o', ms=3.4, color=METAL, label='qTP2')], frameon=False, ncol=2, loc='upper right', bbox_to_anchor=(1.01, 0.98), handletextpad=0.1, columnspacing=0.8)
+    ax.set_xticks(range(5)); ax.set_xticklabels(so); ax.set_xlim(-0.5, 4.5); ax.set_ylim(0, 9); ax.set_ylabel('Frequency (THz)'); ax.set_title('Metal modes, cage fixed', loc='left', fontsize=7)
+    ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=3.2, mfc='white', mec=METAL, label='qHP'), Line2D([], [], ls='none', marker='o', ms=3.4, color=METAL, label='qTP')], frameon=False, ncol=2, loc='upper right', bbox_to_anchor=(1.01, 0.98), handletextpad=0.1, columnspacing=0.8)
     return [dict(metal=r['system'].split('@')[0], host=r['host'], freq_THz=r['freq_THz'], metal_offset_A=r['metal_offset_A']) for r in R]
 
 

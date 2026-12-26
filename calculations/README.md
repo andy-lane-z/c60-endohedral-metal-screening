@@ -44,7 +44,7 @@ INCAR / POSCAR / KPOINTS / OSZICAR / CONTCAR / OUTCAR.gz / vasp.log / Slurm 记�
 | ADP 应变（C2D、E1） | 无金属网络：`round5_2026-12-18/data/adp_summary.csv`；Ca/Ba@qHP：`round6_2026-12-21/calculations/adp_strain/`，拟合：`transport_prelim_2026-12-21/adp_*_qHP.json`；补 Ca y+1% 后的 5 点拟合（核处参考）：`round7_2026-12-25/data/adp_stage4_core.csv` 和 `adp_Ca_qHP.json` / `adp_Ba_qHP.json` |
 | Seebeck、电导、功率因子 | `transport_screening_2026-12-25/btp2/btp2_<体系>_rigid.csv.gz`（10 个体系，固定 τ，剪刀值已更正，报告和论文图用这一版）；汇总 `transport_screening_2026-12-25/data/`；DPT τ：`transport_dpt_2026-12-25/data/dpt_summary.csv`（6 个体系）；Na、Cs@qHP 只在旧版 `transport_prelim_2026-12-21/btp2/` |
 | 形变势 E1 / DPT 弛豫时间 | `transport_dpt_2026-12-25/data/deformation_potentials.csv`、`dpt_summary.csv`（6 个体系）；应变原始数据：`round5/6/7/8` 的 `adp_strain`/`dpt`；qTP2 的 C2D/E1 表：`round8_2026-12-26/data/dpt_stage5_fits.csv` |
-| DPT 弛豫时间与由此得到的 PF、ZT | `transport_dpt_2026-12-25/data/`（4 个体系；E1 以两侧真空能级平均值为参考，取代上一行的核处参考值） |
+| DPT 弛豫时间与由此得到的 PF、ZT | `transport_dpt_2026-12-25/data/`（6 个体系；E1 以两侧真空能级平均值为参考，计入所有方向的纵波和横波声子） |
 | 作图数据 | `../figures/data/<小图名>.csv` |
 
 尚未运行的输入包在 `../inputs/`。

@@ -5,13 +5,21 @@
 2. tau       Takagi formula, tau = hbar^3 C2D / (kB T m_d E1^2), and the same theory without the parabolic-band
              assumption, 1/tau_a(E) = 2 pi kB T E1_a^2 g(E) / (hbar C2D_a), g = DOS per spin, area and energy
              (identical to Takagi for one parabolic valley, g = m_d / 2 pi hbar^2)
-3. transport BoltzTraP2 bands with tau_a(E): S, sigma, kappa_e, PF and ZT(kappa_L)
+3. all q     a carrier moving along a is scattered by phonons travelling in every direction, not only along a, so E1_a^2/C2D_a
+             is replaced by  2 <Qa^2/Q^2 [E_LA(th)^2/C_LA(th) + E_TA(th)^2/C66]>  (average over the scattering vectors q of an
+             elliptical valley; Q = q in the coordinates where the valley is a circle), with
+             E_LA = E1x cos^2 + E1y sin^2,  E_TA = (E1y - E1x) sin cos.  It equals E1^2/C2D for an isotropic sheet; for a
+             circular valley it is (5 E1x^2 + 2 E1x E1y + E1y^2)/8C for LA (compare Lang et al., PRB 94, 235306) plus
+             (E1x - E1y)^2/8C66 for TA.  E1_eff is the E1 that gives this rate in the usual formula.  The shear term of the
+             band edge is neglected (zero with a mirror plane).  C12 and C66: metal-free sheets, PBEsol, Peng, Nano Lett. 2023
+             (arXiv 2212.11293, table II).
+4. transport BoltzTraP2 bands with tau_a(E): S, sigma, kappa_e, PF and ZT(kappa_L).  *_own_direction: step 3 left out.
 
 Energy reference: mean of the vacuum levels above and below the sheet.  A long-wave strain modulates the sheet dipole;
 its potential is +p/2eps0 above and -p/2eps0 below and vanishes far away, so the mean is the common zero of the sheet.
 Band edges are followed at fixed k and band index (the k point and band of the unstrained edge).
 
-usage (repository root, needs BoltzTraP2; about 20 s):
+usage (repository root, needs BoltzTraP2; about 40 s):
     python3 calculations/transport_dpt_2026-12-25/scripts/run_dpt.py [--work DIR] [--jobs 4] [--add Sr_qTP2=FOLDER ...]
 FOLDER holds eps_0, x_*, y_*, each with 2_static/ (OUTCAR and EIGENVAL, plain or .gz; POSCAR).  Names as in
 run_screening.py.  Once new series are in the repository, move them from --add to SERIES below.
@@ -34,6 +42,7 @@ SERIES = {'qHP_pristine': 'round5_2026-12-18/calculations/transport_stage2/adp_s
           'Ca_qTP2': 'round8_2026-12-26/calculations/dpt/Ca_qTP2'}
 LATE = {('Ca_qHP', 'y_p1.0pct'): 'round7_2026-12-25/calculations/stage4/Ca_qHP_adp_strain_y_p1.0pct_static'}
 REFS = {'vacmean': lambda r: 0.5 * (r['up'] + r['lo']), 'core': lambda r: r['core'], 'upper': lambda r: r['up'], 'lower': lambda r: r['lo']}
+C12_C66 = {'qHP': (22.5, 60.6), 'qTP2': (22.9, 53.4)}                                    # N/m
 TEMPS = (300., 500., 700.); KL = (1, 3, 5, 10, 30, 100)
 
 
@@ -70,6 +79,13 @@ def masses(name):
     return out
 
 
+def e1_all_directions(E, C, m, a, c12, c66, TA=True):
+    """effective |E1| along a (0 or 1) for phonons of every direction; E, C, m = values along x and y"""
+    t = np.linspace(0, 2 * np.pi, 3601)[:-1]; q = np.array([np.sqrt(m[0]) * np.cos(t), np.sqrt(m[1]) * np.sin(t)]); c2, s2 = q ** 2 / (q ** 2).sum(0)
+    la = (E[0] * c2 + E[1] * s2) ** 2 / (C[0] * c2 ** 2 + C[1] * s2 ** 2 + 2 * (c12 + 2 * c66) * c2 * s2); ta = (E[0] - E[1]) ** 2 * c2 * s2 / c66 if TA else 0.
+    return np.sqrt((2 * (np.cos(t), np.sin(t))[a] ** 2 * (la + ta)).mean() * C[a])
+
+
 def deformation(name, D):
     z = D['eps_0']; n = z['n']; edge = {'n': (z['e'][:, n].argmin(), n), 'p': (z['e'][:, n - 1].argmax(), n - 1)}; m = masses(name); rows = []
     for a in 'xy':
@@ -85,6 +101,11 @@ def deformation(name, D):
             r['tau_Takagi_core_ref_300K_s'] = HBAR ** 3 * C2D / (KB * 300 * md * ME * (r['E1_core_eV'] * E) ** 2)
             r['note'] = '; '.join(filter(None, ['E1 fit R2 < 0.9' if r['R2_vacmean'] < .9 else '', 'flat band: Takagi formula not valid' if max(m[c, 'x'], m[c, 'y']) > 20 else '']))
             rows.append(r)
+    par = {(r['direction'], r['carrier']): r for r in rows}; cs = C12_C66['qTP2' if 'qTP2' in name else 'qHP']
+    for r in rows:
+        x, y = par['x', r['carrier']], par['y', r['carrier']]; g = lambda k: (x[k], y[k]); v = (g('E1_vacmean_eV'), g('C2D_N_per_m')); m = (r['m_x'], r['m_y']); a = 'xy'.index(r['direction'])
+        r['E1_eff_LA_eV'] = e1_all_directions(*v, m, a, *cs, TA=False); r['E1_eff_eV'] = e1_all_directions(*v, m, a, *cs)
+        r['E1_eff_C66_minus30pct_eV'] = e1_all_directions(*v, m, a, cs[0], 0.7 * cs[1]); r['E1_eff_circular_eV'] = e1_all_directions(*v, (1., 1.), a, *cs)
     return rows
 
 
@@ -104,7 +125,7 @@ def bands(folder, nel, scissor):
 
 
 def transport(job):
-    name, mode, folder, nel, sc, D = job
+    name, mode, folder, nel, sc, D, e1 = job
     from BoltzTraP2 import bandlib as BL, units
     d, eb, vv, mid = bands(folder, nel, sc); eps, dos, vvdos, _ = BL.BTPDOS(eb, vv, npts=8000)
     cell = np.array(d.atoms.get_cell()); area = np.linalg.norm(np.cross(cell[0], cell[1])); c_m = np.linalg.norm(cell[2]) * 1e-10
@@ -115,7 +136,7 @@ def transport(job):
         tau = np.zeros((2, len(eps))); Tr = np.array([T])
         for a, c in itertools.product((0, 1), 'np'):
             r = par['xy'[a], c]; ok = (side == c) & (g > 0)
-            tau[a, ok] = HBAR * r['C2D_N_per_m'] / (2 * np.pi * KB * T * (r['E1_vacmean_eV'] * E) ** 2 * g[ok])
+            tau[a, ok] = HBAR * r['C2D_N_per_m'] / (2 * np.pi * KB * T * (r[e1] * E) ** 2 * g[ok])
         w = vvdos.copy()
         for i, j in itertools.product(range(3), repeat=2):
             w[i, j] = vvdos[i, j] * (tau[i] if i == j and i < 2 else 0.)
@@ -129,7 +150,7 @@ def transport(job):
                 sg = s[0, i, a, a] * c_m / RS.TEFF
                 rows.append(dict(T_K=T, dn_e_per_cell=dn, n2D_cm2=dn / area * 1e16, direction='xy'[a], S_uVK=S[0, i, a, a] * 1e6, sigma_S_per_m=sg,
                                  PF_uW_cmK2=S[0, i, a, a] ** 2 * sg * 1e4, kappa_e_W_mK=ke[0, i, a, a] * c_m / RS.TEFF, tau_eff_s=s[0, i, a, a] / s0[0, i, a, a] if s0[0, i, a, a] > 0 else 0.))
-    return name, mode, rows
+    return name, mode, e1, rows
 
 
 def write(path, rows, z=False):
@@ -151,17 +172,19 @@ if __name__ == '__main__':
         jobs = []
         for s in SERIES:
             nel, sc, _ = RS.prepare(s, a.work)
-            jobs += [(s, m, f'{a.work}/{m}_{s}', nel, sc if m == 'rigid' else 0., DEF[s]) for m in ('rigid', 'hsek')]
+            jobs += [(s, m, f'{a.work}/{m}_{s}', nel, sc if m == 'rigid' else 0., DEF[s], e1) for e1 in ('E1_eff_eV', 'E1_vacmean_eV') for m in ('rigid', 'hsek')]
         res = list(ex.map(transport, jobs))
-    out = []
-    for s, mode, R in res:
+    out = []; best = lambda R, T, c, a: max((r for r in R if r['T_K'] == T and r['direction'] == a and abs(r['n2D_cm2']) <= RS.NMAX and (r['dn_e_per_cell'] > 0) == (c == 'n') and (r['S_uVK'] < 0) == (c == 'n')),
+                                           key=lambda r: r['PF_uW_cmK2'], default=dict(PF_uW_cmK2=0.))
+    own = {(s, m): R for s, m, e1, R in res if e1 == 'E1_vacmean_eV'}
+    for s, mode, R in [(s, m, R) for s, m, e1, R in res if e1 == 'E1_eff_eV']:
         if mode == 'rigid': write(f'{a.out}/dpt_{s}_rigid.csv.gz', R, True)
         for T, c, a_ in itertools.product(TEMPS, 'np', 'xy'):
             q = [r for r in R if r['T_K'] == T and r['direction'] == a_ and abs(r['n2D_cm2']) <= RS.NMAX and (r['dn_e_per_cell'] > 0) == (c == 'n') and (r['S_uVK'] < 0) == (c == 'n')]
             if not q: continue
             b = max(q, key=lambda r: r['PF_uW_cmK2']); d = next(r for r in DEF[s] if (r['direction'], r['carrier']) == (a_, c))
-            o = dict(system=s, filling_pct=100 * RS.SYS[s][2], hse_treatment=mode, T_K=T, carrier=c, direction=a_, E1_eV=d['E1_vacmean_eV'], E1_R2=d['R2_vacmean'], tau_Takagi_s=d['tau_Takagi_300K_s'] * 300 / T,
-                     tau_eff_at_PFmax_s=b['tau_eff_s'], PF_uW_cmK2=b['PF_uW_cmK2'], S_uVK=b['S_uVK'], n2D_cm2=b['n2D_cm2'], kappa_e_W_mK=b['kappa_e_W_mK'])
+            o = dict(system=s, filling_pct=100 * RS.SYS[s][2], hse_treatment=mode, T_K=T, carrier=c, direction=a_, E1_eV=d['E1_vacmean_eV'], E1_R2=d['R2_vacmean'], E1_eff_eV=d['E1_eff_eV'], tau_Takagi_s=d['tau_Takagi_300K_s'] * 300 / T * (d['E1_vacmean_eV'] / d['E1_eff_eV']) ** 2,
+                     tau_eff_at_PFmax_s=b['tau_eff_s'], PF_uW_cmK2=b['PF_uW_cmK2'], PF_own_direction_uW_cmK2=best(own[s, mode], T, c, a_)['PF_uW_cmK2'], S_uVK=b['S_uVK'], n2D_cm2=b['n2D_cm2'], kappa_e_W_mK=b['kappa_e_W_mK'])
             for kl in KL: o[f'ZT_kappaL_{kl}'] = max((r['PF_uW_cmK2'] * 1e-4 * T / (r['kappa_e_W_mK'] + kl) for r in q))
             out.append(o)
     write(f'{a.out}/dpt_summary.csv', out); print('done:', len(out), 'rows')

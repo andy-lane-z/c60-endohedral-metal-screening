@@ -1,5 +1,10 @@
 # Round 8 results, 2026-12-26: stage-5 DPT strains of Sr@qTP2 / Ca@qTP2 and qTP2 metal Hessians
 
+> **Correction, 2026-12-26.** The DPT power factors and ZT below use only the deformation potential along the transport direction.
+> With acoustic phonons of every direction included (`../transport_dpt_2026-12-25/README.md`), the 300 K values are: p, y 368–491 (Sr) / 459–514 (Ca)
+> instead of 1635–2177 / 20720–23240; p, x 62–93 / 51–80; n, x 113–146 / 108–140; Ca@qHP n, x 455–618 instead of 926–1257; Ba@qHP n, x 1207–1653.
+> The raw data, C2D, E1 and vibrational frequencies are unchanged.
+
 This folder contains tasks 01–05 of the stage-5/6 task package
 (C60_Stage5_01-05_20261226.zip, 7.1 MB, five tarballs): the deformation-potential strain
 series of full-fill Sr@qTP2 and Ca@qTP2 (9 strains each) and the metal-only Hessians of
