@@ -63,7 +63,7 @@ if __name__ == '__main__':
     def cell(k, step, value):
         v = N[k]['step_' + {'1_relax': 'relaxation', '4_vibration': 'vibrations', '3_dense': 'bands', '5_hse_gap': 'HSE06', '6_strain': 'strain'}[step]]
         if v == 'done': return link(value, F[k][step])
-        if v.startswith('task'): n = int(v.split()[1]); return link(f'任务 {n:02d}', TASK[n]['inputs']) + ('（在算）' if 'running' in v else '')
+        if v.startswith('task'): n = int(v.split()[1]); return link(f'任务 {n:02d}', TASK[n]['inputs'])
         return {'no metal': '', 'not needed: no gap': '—', 'from neighbouring fillings': '用邻近值'}[v]
     def line(k):
         r = N[k]; metal = r['step_strain'] == 'not needed: no gap'; vib = f(r['lowest_metal_mode_THz']); fix = '，'.join(['还是金属时 ' + span(min(MET[k]), max(MET[k]), 1)] if k in MET else [])
@@ -71,7 +71,7 @@ if __name__ == '__main__':
         return [f'**{name(k)}**', f'[结构](structures/{file(k)}.vasp)' if '1_relax' in F[k] else '', '参考' if k[1] == 'none' and r['step_relaxation'] == 'done' else cell(k, '1_relax', '%.2f' % f(r['binding_eV']) if r['binding_eV'] else ''),
                 cell(k, '4_vibration', '%.0f' % (33.35641 * vib) if vib else ''), cell(k, '3_dense', '%.3f' % f(r['gap_PBE_eV']) if r['gap_PBE_eV'] and not metal else '金属'), cell(k, '5_hse_gap', '%.2f' % f(r['gap_HSE06_eV']) if r['gap_HSE06_eV'] else ''),
                 best(k, False) or (span(min(MET[k]), max(MET[k]), 1) if k in MET else ''), cell(k, '6_strain', best(k, True)), '、'.join(link(f'{t:02d}', TASK[t]['inputs']) for t in extra)]
-    head = ['结构', '弛豫后的结构', '结合能 (eV)', '金属最低振动 (cm⁻¹)', 'PBE 带隙 (eV)', 'HSE06 带隙 (eV)', '功率因子，10 fs', '功率因子，形变势', '另外要算']
+    head = ['结构', '弛豫后的结构', '结合能 (eV)', '金属最低振动 (cm⁻¹)', 'PBE 带隙 (eV)', 'HSE06 带隙 (eV)', '功率因子，10 fs', '功率因子，形变势', '以后再算']
     table = lambda h, R: '| ' + ' | '.join(h) + ' |\n|' + '---|' * len(h) + '\n' + ''.join('| ' + ' | '.join(r) + ' |\n' for r in R); whole = [k for k in N if N[k]['status'] == 'complete']; some = [k for k in N if N[k]['status'] == 'partly calculated']
     # ---- table of the 30 metals
     low = {(o['metal'], {'isolated C60': 'C60'}.get(o['host'], o['host'])): o for o in S if o['lowest'] == 'yes' and o['filling_pct'] in (None, 100)}; IDX = T('../calculations/CALCULATION_INDEX'); B = T('01_binding_energies')
@@ -104,7 +104,7 @@ if __name__ == '__main__':
 
 {table(head, [line(k) for k in N if k[0] == 'qTP2'])}
 - 25%、75% 的晶胞有 241–243 个原子，算不动 HSE06，带隙用相邻填充率的 HSE06 修正。
-- 06、07 是 Ba@qHP 50% 的另外两种排列；20–22 检查 Na@qHP 每个笼固定一个电子时是不是绝缘体。
+- “以后再算”的 06、07 是 Ba@qHP 50% 的另外两种排列；20–22 检查 Na@qHP 每个笼固定一个电子时是不是绝缘体。它们不影响稳定性和 L1 的比较，不在现在的任务包里。
 - 39–41 先看金属留不留得住，留得住才接着算振动和能带。
 - Li@qTP2 的结合能为正（+0.26 eV），金属留不住，所以不列。
 - 整个网络的声子（笼也动）还没有算过，选出结构后与晶格热导一起算。

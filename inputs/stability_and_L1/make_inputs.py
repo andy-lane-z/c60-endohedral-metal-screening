@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Everything still missing for the structural stability and the level-1 transport (BoltzTraP2 + deformation potentials) of
-all networks in which the metal stays.  One folder per structure, the same steps and settings everywhere.  Run from anywhere:
+"""The 30 structures that are not finished yet: everything missing for the structural stability and the level-1 transport
+(BoltzTraP2 + deformation potentials).  One folder per structure, the same steps and settings everywhere.  Run from anywhere:
     python3 inputs/stability_and_L1/make_inputs.py                 writes the task folders next to this script
-    python3 inputs/stability_and_L1/make_inputs.py --zip FOLDER    also packs them: FOLDER/C60_stability_and_L1_2026-12-27.zip
+    python3 inputs/stability_and_L1/make_inputs.py --zip FOLDER    also packs them: FOLDER/C60_remaining_30_structures_2026-12-27.zip
 
   1_relax      ions, a and b                               stability: energy, structure
   2_scf        charge density                              L1
@@ -10,7 +10,8 @@ all networks in which the metal stays.  One folder per structure, the same steps
   4_vibration  finite displacements of the metal atoms     stability: does the metal sit in a minimum?
   5_hse_gap    HSE06 gap (cells up to 122 atoms)           L1
   6_strain     +-1 % along x and y, written by strain.py   L1: relaxation times
-Numbers 06 to 22 keep the meaning they had in the earlier packages; 23 to 41 are new.
+Numbers 08 to 19 keep the meaning they had in the earlier packages; 23 to 41 are new.  06, 07 and 20 to 22 answer other questions
+(another order of the metal atoms, spin states of Na@qHP); they go to inputs/later_checks and are not packed.
 """
 import csv, os, shutil, sys, zipfile
 import numpy as np
@@ -18,7 +19,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{HERE}/../..'); INP, CALC = f'{ROOT}/inputs', f'{ROOT}/calculations'
 sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
 import strain as ST                                                                    # INCAR texts and the strain series
-PACKAGE = 'C60_stability_and_L1_2026-12-27'
+PACKAGE = 'C60_remaining_30_structures_2026-12-27'; LATER = f'{INP}/later_checks'
 R3A, R3B, R4, R5, R7, R9 = (f'{CALC}/{r}/calculations' for r in ('round3a_2026-11-23', 'round3b_2026-12-04', 'round4_2026-12-14', 'round5_2026-12-18', 'round7_2026-12-25', 'round9_2026-12-27'))
 S7 = f'{INP}/transport_stage7_filling_inputs'
 NORMAL = 'ALGO = Normal             ! driver.sh takes another minimiser where this one fails\n'
@@ -134,10 +135,11 @@ def poscar(name, lat, C, M, m, fixed=False):
 DONE = []
 
 
-def task(number, name, cell, structure, steps, job=None, extra='', spin=False, source='', dense=None, files=()):
+def task(number, name, cell, structure, steps, job=None, extra='', spin=False, source='', dense=None, points=None, files=(), where=HERE):
     """structure = (lattice, C, M, metal); extra = INCAR lines of this metal; dense = finished dense mesh (for the strained cells);
+    points = folder of a strain series that was started earlier: the same five points, files unchanged, so that its results fit;
     spin: an odd number of electrons per cage on qHP, start every step after the relaxation with a moment (Li@qHP relaxed to 1.69 uB)"""
-    lat, C, M, m = structure; top = f'{HERE}/{number:02d}_{name}'; kr, ks, kd, nb = CELL[cell]; check(name, lat, C, M); os.makedirs(top)
+    lat, C, M, m = structure; top = f'{where}/{number:02d}_{name}'; kr, ks, kd, nb = CELL[cell]; check(name, lat, C, M); os.makedirs(top)
     large = len(C) + len(M) > 200; w = lambda f, t: ST.write(f'{top}/{f}', t)
     vib = (lambda t: t) if large else (lambda t: t.replace('KPAR = 1\nNCORE = 8\n', 'KPAR = 4\nNCORE = 4\n'))       # parallel settings of the finished vibration runs
     TEXT = {'1_relax': (RELAX, kr), '1b_spin': (SPIN, kr), '2_scf': (SCF, ks), '3_dense': (DENSE % nb, kd), '4_vibration': (VIBRATION, kr), '5_hse_gap': (HSE, kr)}
@@ -149,9 +151,12 @@ def task(number, name, cell, structure, steps, job=None, extra='', spin=False, s
         w(f'{s}/KPOINTS', ST.kpoints(k)); w(f'{s}/POSCAR', poscar(f'{name}: {source}', lat, C, M, m, fixed=s == '4_vibration' and '1_relax' not in steps))
     if dense:                                       # everything before the strain series was calculated in an earlier round
         K = ST.levels(dense); mesh = ST.static_mesh(kd, ks, K); ST.series(f'{top}/6_strain', name, poscar(name, lat, C, M, m), kr, mesh)
+    if points:
+        for p in ST.POINTS: shutil.copytree(f'{points}/{p[0]}', f'{top}/6_strain/{p[0]}')
+        w('6_strain/points.txt', ''.join(p[0] + '\n' for p in ST.POINTS))
     w('steps.txt', ''.join(s + '\n' for s in steps)); w('POTCAR_SPEC', f'C\n{POT[m]}\n'); w('run.slurm', SLURM % (job or 'C60_' + name))
     for f, t in files: w(f, t)
-    DONE.append((number, name, cell, len(C) + len(M), steps))
+    if where == HERE: DONE.append((number, name, cell, len(C) + len(M), steps))
 
 
 FILLING = ['1_relax', '2_scf', '3_dense', '4_vibration', '5_hse_gap', '6_strain']; LARGE = [s for s in FILLING if s != '5_hse_gap']
@@ -161,11 +166,10 @@ METAL = ['2_scf', '3_dense', '4_vibration']         # half-filled bands: no gap,
 def partly_filled():
     old = lambda name: read(f'{S7}/{name}/1_relax/POSCAR')
     r7 = 'last structure of round 7'; full = 'metal atoms removed from the relaxed full network'
-    task(6, 'Ba_qHP_50pct_zigzag', 'qHP 2x1', read(f'{R7}/electronic/B_Ba_qHP_50pct_2x1_zigzag_chains/1_relax/CONTCAR'), ['1_relax', '2_scf', '3_dense'], 'Ba50_2x1', source=r7)
-    task(7, 'Ba_qHP_50pct_double_rows', 'qHP 1x2', read(f'{R7}/electronic/B_Ba_qHP_50pct_1x2_double_rows/1_relax/CONTCAR'), ['1_relax', '2_scf', '3_dense'], 'Ba50_1x2', source=r7)
+    task(6, 'Ba_qHP_50pct_zigzag', 'qHP 2x1', read(f'{R7}/electronic/B_Ba_qHP_50pct_2x1_zigzag_chains/1_relax/CONTCAR'), ['1_relax', '2_scf', '3_dense'], 'Ba50_2x1', source=r7, where=LATER)
+    task(7, 'Ba_qHP_50pct_double_rows', 'qHP 1x2', read(f'{R7}/electronic/B_Ba_qHP_50pct_1x2_double_rows/1_relax/CONTCAR'), ['1_relax', '2_scf', '3_dense'], 'Ba50_1x2', source=r7, where=LATER)
     for n, m, pct in ((9, 'Sr', 50), (10, 'Ca', 50), (11, 'Sr', 25), (12, 'Sr', 75), (13, 'Ca', 25), (14, 'Ca', 75)):
-        wait = [('WAIT', '旧包里的 09 已经算了一大半。等它算完，先运行 bash 0_take_over.sh /旧包路径/09_fill_Sr_qTP2_50pct，再提交\n')] if n == 9 else []
-        task(n, f'{m}_qTP2_{pct}pct', 'qTP2 c(2x2)' if pct == 50 else 'qTP2 2x2', old(f'{m}_qTP2_{pct}pct'), FILLING if pct == 50 else LARGE, f'fill_{m}_qTP2_{pct}pct', source=full, files=wait)
+        task(n, f'{m}_qTP2_{pct}pct', 'qTP2 c(2x2)' if pct == 50 else 'qTP2 2x2', old(f'{m}_qTP2_{pct}pct'), FILLING if pct == 50 else LARGE, f'fill_{m}_qTP2_{pct}pct', source=full)
     for n, m, pct in ((15, 'Ca', 25), (16, 'Ca', 75), (17, 'Ba', 25), (18, 'Ba', 75)):
         s = read(f'{R9}/failed/17_Ba25/1_relax/POSCAR') if n == 17 else old(f'{m}_qHP_{pct}pct')
         task(n, f'{m}_qHP_{pct}pct', 'qHP 2x1', s, LARGE, f'fill_{m}_qHP_{pct}pct', source='after 13 ionic steps of round 9' if n == 17 else full)
@@ -187,7 +191,7 @@ def read_empty(p):
 def finished_structures():
     r5 = f'{R5}/filling_50pct'; r = 'relaxed in round 5'
     task(28, 'Ca_qHP_50pct', 'qHP', read(f'{r5}/Ca_qHP_50pct/1_relax/CONTCAR'), ['4_vibration', '6_strain'], source=r, dense=f'{r5}/Ca_qHP_50pct/3_dense_dos_boltztrap')
-    task(29, 'Ba_qHP_50pct', 'qHP', read(f'{r5}/Ba_qHP_50pct/1_relax/CONTCAR'), ['4_vibration'], source=r)
+    task(8, 'Ba_qHP_50pct', 'qHP', read(f'{r5}/Ba_qHP_50pct/1_relax/CONTCAR'), ['4_vibration', '6_strain'], 'dpt_Ba_qHP_50pct', source=r, points=f'{INP}/transport_stage6_dpt_inputs/Ba_qHP_50pct')
     task(30, 'Sr_qHP_100pct', 'qHP', read(f'{R4}/transport_stage1/Sr_qHP/1_scf/POSCAR'), ['6_strain'], dense=f'{R4}/transport_stage1/Sr_qHP/3_dense_dos_boltztrap')
     task(31, 'Ba_qTP2_100pct', 'qTP2', read(f'{R7}/electronic/A_qTP2_Ba_full_filling/1_scf/POSCAR'), ['6_strain'], dense=f'{R7}/electronic/A_qTP2_Ba_full_filling/3_dense_dos_boltztrap')
     index = {r['path']: r for r in csv.DictReader(open(f'{CALC}/CALCULATION_INDEX.csv'))}
@@ -207,12 +211,14 @@ def undecided():
              files=[('limit.txt', '%.6f %d\n' % (limit, len(M)))])
 
 
-for d in sorted(os.listdir(HERE)):
-    if d[:2].isdigit() and os.path.isdir(f'{HERE}/{d}'): shutil.rmtree(f'{HERE}/{d}')
+os.makedirs(LATER, exist_ok=True)
+for top in (HERE, LATER):
+    for d in sorted(os.listdir(top)):
+        if d[:2].isdigit() and os.path.isdir(f'{top}/{d}'): shutil.rmtree(f'{top}/{d}')
 partly_filled(); finished_structures(); undecided()
 for i, s in enumerate(('antiparallel', 'nonmagnetic', 'parallel')):                    # unchanged, with a job script of their own
-    shutil.copytree(f'{INP}/transport_stage8_check_inputs/Na_qHP_{s}', f'{HERE}/{20 + i}_Na_qHP_spin_{s}'); DONE.append((20 + i, f'Na_qHP_spin_{s}', 'qHP', 122, []))
-print(len(DONE), 'task folders written to', HERE)
+    shutil.copytree(f'{INP}/transport_stage8_check_inputs/Na_qHP_{s}', f'{LATER}/{20 + i}_Na_qHP_spin_{s}')
+assert len(DONE) == 30, len(DONE); print(len(DONE), 'task folders written to', HERE)
 if '--list' in sys.argv:
     for n, name, cell, atoms, steps in sorted(DONE): print(f'{n:02d} {name:28s}{cell:13s}{atoms:4d} atoms  ' + ' '.join(steps))
 if '--zip' in sys.argv:
@@ -221,6 +227,6 @@ if '--zip' in sys.argv:
         for d, _, fs in sorted(os.walk(HERE)):
             for f in sorted(fs):
                 p = os.path.relpath(f'{d}/{f}', HERE)
-                if p.split(os.sep)[0] in ('make_inputs.py', '__pycache__', 'results'): continue
+                if p.split(os.sep)[0] in ('make_inputs.py', '__pycache__', 'results', 'bad_nodes.txt'): continue
                 z.write(f'{d}/{f}', f'{PACKAGE}/{p}')
     print(target, os.path.getsize(target) // 1024, 'kB')

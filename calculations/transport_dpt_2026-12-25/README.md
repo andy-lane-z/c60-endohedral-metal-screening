@@ -63,7 +63,7 @@ PF 单位 μW cm⁻¹ K⁻²。最后一列是 2026-12-26 以前的算法，只�
 
 ## 缺什么
 
-- **还缺形变势的结构：** Ba@qHP 50%（任务 08，在算）、Sr@qHP、Ba@qTP2、Ca@qHP 50% 和其余部分填充的结构，输入都在 [`inputs/stability_and_L1/`](../../inputs/stability_and_L1/README.md)。没有带隙的不用算。
+- **还缺形变势的结构：** Ba@qHP 50%（任务 08，已算 7 个应变点，还没有传回）、Sr@qHP、Ba@qTP2、Ca@qHP 50% 和其余部分填充的结构，输入都在 [`inputs/stability_and_L1/`](../../inputs/stability_and_L1/README.md)。没有带隙的不用算。
 - **新任务只用 5 个应变点（0、±1%）。** 已算完的 6 个结构改用这 5 个点，每个结构最好的通道不变，300 K 时它的功率因子最多变 5%；所有通道里变化最大的是 11%（Ba@qHP 的空穴沿 y，本来就拟合得不好）。见 `data/check_one_percent.csv`。
 - 不要用无金属网络**原来的**带边代替：Ca 沿 y 的导带这样估计为 −1.47 eV，实际为 +1.34 eV（`scripts/test_pristine_proxy.py`）。改用接收电子之后成为带边的那几条带，误差降到 0.42 eV（原来 1.24 eV），见 [`../empty_band_prediction_2026-12-26/`](../empty_band_prediction_2026-12-26/README.md)；最后选出的结构仍要自己算应变。
 - 填金属网络自己的 C66（剪切应变 ±0.5%、±1%，每个体系 4 个点）；现在用无金属网络的文献值。

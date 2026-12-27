@@ -1,1 +1,2 @@
 4_vibration
+6_strain

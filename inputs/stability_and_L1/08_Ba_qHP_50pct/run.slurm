@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J C60_Ba_qHP_50pct
+#SBATCH -J dpt_Ba_qHP_50pct
 #SBATCH -N 2
 #SBATCH --ntasks-per-node=32
 #SBATCH --cpus-per-task=1

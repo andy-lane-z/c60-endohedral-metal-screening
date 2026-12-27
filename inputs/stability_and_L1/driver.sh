@@ -1,5 +1,5 @@
 # driver.sh: runs the steps of one task folder in the order of its steps.txt.  run.slurm reads this file; it is not started by hand.
-# Finished steps are skipped, so a job stopped by the time limit is simply submitted again.
+# Finished steps are skipped, so a job stopped by the time limit is simply submitted again (2_submit.sh does that).
 #
 # Cells with more than 200 atoms need care.  There the blocked Davidson steps of VASP 6.4.3 lose the orthonormality of the
 # orbitals (calculations/round9_2026-12-27/data/electron_count.csv): ALGO = Normal never converged, and ALGO = All can stop with
@@ -21,7 +21,10 @@ set -uo pipefail
 export LC_ALL=C
 TOP=${PWD:?}; PACKAGE=$(dirname "$TOP"); PROBLEMS=""; LATER=""
 say() { echo "$(date '+%F %T')  $*"; }
-outside() { say "$1: VASP was stopped from outside or did not start (node, MPI, memory; see $1/vasp.log). Submit this task again"; exit 1; }
+outside() {
+  if [ ! -s "$1/OSZICAR" ] && grep -aqE 'llc_id|MPI_Init|MPIR_Init' "$1/vasp.log" 2>/dev/null; then       # fault of a node: 2_submit.sh avoids these from now on
+    scontrol show hostnames "$SLURM_JOB_NODELIST" >> "$PACKAGE/bad_nodes.txt"; fi
+  say "$1: VASP was stopped from outside or did not start (node, MPI, memory; see $1/vasp.log). Submit this task again"; exit 1; }
 problem() { say "$1: $2"; PROBLEMS="$PROBLEMS $1"; }
 # large files that are no longer needed: always these fixed names, inside one calculation folder
 no_output()   { ( cd "${1:?}" && rm -f OSZICAR OUTCAR STOPCAR vasp.log ); }
@@ -156,8 +159,10 @@ gate() {       # limit.txt: energy of the empty network plus the bulk metal, and
   read -r b stays < binding.txt; say "binding energy $b eV per metal atom"
   [ "$stays" = yes ] || { echo "binding energy +$b eV per metal atom: the metal does not stay in this network" > NOT_NEEDED; return 1; }; }
 main() {
-  local s first; first=$(head -1 steps.txt); [ "$first" = 6_strain ] && first=6_strain/eps_0/1_relax
+  local s first other; first=$(head -1 steps.txt); [ "$first" = 6_strain ] && first=6_strain/eps_0/1_relax
   scontrol show hostnames "$SLURM_JOB_NODELIST"
+  other=$(squeue -h -u "$(id -un)" -t R -o '%i %j' 2>/dev/null | awk -v i="${SLURM_JOB_ID:-0}" -v n="$(sed -n 's/^#SBATCH -J *//p' run.slurm)" '$2 == n && $1 + 0 < i + 0 {print $1; exit}')
+  [ -n "$other" ] && { say "job $other with the same name is still running: this one does nothing"; exit 0; }
   ATOMS=$(awk 'NR == 7 {for (i = 1; i <= NF; i++) n += $i; print n}' "$first/POSCAR"); LARGE=no; [ "$ATOMS" -gt 200 ] && LARGE=yes
   [ -s POTCAR ] || { say "POTCAR missing: run 1_prepare.sh first"; exit 1; }
   SCF="normal all"; MOVE="normal all"; DENSE="normal fast"; VIB="normal all"

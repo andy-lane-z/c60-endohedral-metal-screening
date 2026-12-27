@@ -19,7 +19,8 @@ tables for Ca@qHP 50%, Ba@qHP 50% and Na@qHP 100%. Reports:
   them after 5–32 ionic steps). None of the 236 runs with 60–122 atoms has the problem (`data/electron_count.csv`).
 - **Fix:** orthonormal first orbitals from a short run with one RMM-DIIS step, then `ALGO = All` from that WAVECAR; the
   number of electrons is watched. In `inputs/stability_and_L1/`; not yet tested on the cluster.
-- **Schedule:** 17 first, as the test; the other large cells (06, 07, 11–16, 18, 23–25, 27) after it. All small cells can go now.
+- **Schedule:** 17 first, as the test; `2_submit.sh` submits the other large cells (11–16, 18, 23–25, 27) once it works. All small cells go now;
+  06 and 07 are left for later (`inputs/later_checks/`).
 - 17 finished 8 ionic steps in run 1 and 5 in run 2; the logs are in `calculations/failed/17_Ba25/1_relax/run_1`, `run_2`.
 
 ### Cage weights (PROCAR, LORBIT=11, 160 k)

@@ -60,7 +60,7 @@ def coverage():
 
 
 def numbers(v):
-    """06, 07, 10-14"""
+    """08, 09, 28-31"""
     out = []
     for x in sorted(v): out = out[:-1] + [[*out[-1], x]] if out and out[-1][-1] == x - 1 else out + [[x]]
     return '、'.join('、'.join(f'{x:02d}' for x in r) if len(r) < 3 else f'{r[0]:02d}–{r[-1]:02d}' for r in out)
@@ -76,12 +76,12 @@ def structures(R):
 
 def waiting():
     out = []
-    for b, t in (('running', '正在算'), ('1', '第一批'), ('2', '第二批'), ('any time', '随时')):
+    for b, t in (('now', '现在'), ('after task 17', '等 17'), ('later', '以后')):
         g = {}
         for r in PEND:
             if r['batch'] == b: g.setdefault((r['calculation'], r['gives'].split(':')[0]), []).append(r)
         out += [[NW(t), numbers(int(r['task']) for r in R), structures(R), chinese(c), chinese(R[0]['gives']).split('：')[0]] for (c, _), R in g.items()]
-    return table(['批次', '任务', '结构', '算什么', '用来看什么'], out, 't o')
+    return table(['何时', '任务', '结构', '算什么', '用来看什么'], out, 't o')
 
 
 def five():
@@ -110,7 +110,7 @@ lk = lambda h, ms: [f(B[m][f'linking_{h}_eV_per_cage']) for m in ms]; ZT1 = lamb
 d3 = lambda ms: (lambda v: (min(v), max(v)))([abs(f(B[m]['binding_qHP_eV']) - f(B[m]['binding_qHP_noD3_eV'])) for m in ms]); assert all(f(B[m]['binding_qHP_noD3_eV']) < 0 for m in STAY)
 CR = [num(f(B['Cr'][f'offset_{h}_A']), 2) for h in ('C60', 'qHP')]; vib = lambda n, m: span(min(V[n, m]), max(V[n, m]), 1)
 
-body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p class="sub">截至 2026-12-27。{n_all} 个 VASP 计算，{n_ok} 个可用，另有 {len(PEND)} 个任务等待计算。所有数字来自 {code("data/")} 的总表。</p>
+body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p class="sub">截至 2026-12-27。{n_all} 个 VASP 计算，{n_ok} 个可用，另有 {sum(r["batch"] != "later" for r in PEND)} 个结构的计算已备好输入。所有数字来自 {code("data/")} 的总表。</p>
 <nav>{''.join(f'<a href="#{a}">{b}</a>' for a, b in NAV)}</nav>
 <div class="key"><p><b>一句话：</b>碱金属和 Ca、Sr、Ba 能留在笼里，它们的价电子住进网络本来就有的空能带。填几个笼、怎么排，决定它是金属还是半导体。Sc、Y 留不留得住，以及哪种填充的热电性能最好，都还没有定。</p></div>
 
@@ -186,7 +186,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 {sfig('paper/si/figS9_cage_weights', '带边态在哪个笼上（PROCAR）', '带边态在哪个笼上（PROCAR，PBE，160 个 k 点）。(a) Ca、Ba 填一半：带边投影在填金属的笼、空笼、金属原子上的份额。(b) Na 填满：两个笼和金属原子。(c) 笼 1 的份额；(d) 金属原子的份额；横轴是相对价带顶的能带偏移（0 = 价带顶，1 = 导带底）。百分比按所分类原子（笼碳 + 金属）的投影之和归一化，不是占总波函数；金属原子很低，主要权重在填金属的笼的碳原子上。')}
 {fig('dos', 'report/figR2_density_of_states', '12 个网络结构的态密度', '已算网络的 PBE 态密度（每个笼），由密网格本征值加 25 meV 展宽得到。深色是占据态。零点是占据带的顶，金属则是费米能级。')}
 <h3>金属怎么排列</h3>
-<p>Ba 填一半时比较过三种排列，都有带隙，能量相差不到 10 meV，室温下很可能混在一起。这是初步值：后两种没有完全弛豫，正式结果等任务 06、07。</p>
+<p>Ba 填一半时比较过三种排列，都有带隙，能量相差不到 10 meV，室温下很可能混在一起。这是初步值：后两种没有完全弛豫，正式结果要等以后的任务 06、07。</p>
 {table(['Ba@qHP 50% 的排列', '能量 (meV/Ba)', 'PBE 带隙 (eV)', '剩余受力 (eV/Å)'], [[{'ordered chains (round 5 cell)': '直链（正式结果用的就是它）', 'zigzag chains (2x1)': '之字链', 'double rows (1x2)': '双排'}[r['arrangement']], num(f(r['energy_vs_ordered_meV_per_Ba']), 1), num(f(r['gap_PBE_eV']), 2), num(f(r['Fmax_eV_A']), 3)] for r in ARR], '')}
 {fig('patterns', 'paper/si/figS7_filling_patterns', '25% 到 100% 填充的排列', '不同填充率的金属排列（VESTA 绘制）。标 start 的是待算任务的起始结构。')}
 
@@ -222,7 +222,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 <h2 id="s10">10 引用这些数字时要注意</h2>
 {UL(f'<b>结合能与色散修正（D3）有关。</b>加和不加 D3，qHP 中 Ca、Sr、Ba 相差 {span(*d3(AE), 2)} eV，碱金属相差 {span(*d3(ALK), 2)} eV；8 种金属的符号都不变。Li（{bind("Li")} eV）只能算勉强。',
     f'<b>不能说“过渡金属都留不住”。</b>Sc、Y 在 qHP 中没有算过；qHP 使 Ca、Sr、Ba 再稳 {span(*sorted(-x for x in lk("qHP", AE))[::2], 1)} eV，Sc、Y 给出的电子更多，有可能刚好留得住。它们每笼 3 个电子，网络不会有带隙，所以只影响稳定性的结论，不影响热电的比较。',
-    '<b>Na@qHP 是金属，这是 PBE 的结果。</b>半满的带很窄，电子关联可能让它变成绝缘体；任务 20–22 用来回答这个问题。',
+    '<b>Na@qHP 是金属，这是 PBE 的结果。</b>半满的带很窄，电子关联可能让它变成绝缘体；以后用任务 20–22 回答这个问题。',
     '<b>Ba@qHP 的带隙刚好在 0.2 eV：</b>HSE06 网格上为 0.203 eV，插值到密网格为 0.196 eV。',
     '<b>剪切模量不是自己算的。</b>DPT 中的剪切部分取自空网络的文献值（Peng，<i>Nano Lett.</i> 2023）；如果实际值低 30%，功率因子最多再低约 28%。',
     f'<b>有两个形变势拟合得不好</b>（R² 约 0.83）：空 qHP 的电子沿 y，Ba@qHP 的空穴沿 y。后者的 DPT 功率因子（{pf("qHP", "Ba", 100, ho)}）只能参考。',
@@ -237,8 +237,8 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 <li><b>只对选中的结构做第二级（L2）电子输运和晶格热导率。</b>L2 再加上极性光学声子和杂质的散射；整个网络的声子也在这一步算。</li></ol>
 <h3>等计算的任务</h3>
 {waiting()}
-<p>每个结构一个文件夹，稳定性和 L1 的步骤按顺序放在一起，提交一次就依次算完。输入、提交和传回的方法见 {code('inputs/stability_and_L1/README.md')}。</p>
-<p><b>17 兼作大晶胞的试跑。</b>超过 200 个原子的晶胞以前算过 15 次，没有一次正常结束。原因已经查清，新输入换了起始轨道的做法（{code('calculations/round9_2026-12-27/report/cause_and_fix_2026-12-27.md')}）；新办法还没有在集群上跑过，所以 17 正常以后再交第二批。</p>
+<p>没算完的 {sum(r["batch"] != "later" for r in PEND)} 个结构都在一个任务包里，一个结构一个文件夹：先补齐稳定性，再算 L1，提交一次就依次算完。提交时不用选任务，方法见 {code('inputs/stability_and_L1/README.md')}。“以后”的几个检查不影响稳定性和 L1 的比较，单独放在 {code('inputs/later_checks/')}。</p>
+<p><b>大晶胞先用 17 试算。</b>超过 200 个原子的晶胞以前算过 15 次，没有一次正常结束。原因已经查清，新输入换了起始轨道的做法（{code('calculations/round9_2026-12-27/report/cause_and_fix_2026-12-27.md')}）；新办法还没有在集群上跑过，所以 17 算通以后，脚本才会交其余 {sum(r["batch"] == "after task 17" for r in PEND)} 个。</p>
 <p>形变势用 5 个应变点（0、±1%）就够：把已算完的 6 个结构改用 5 个点，每个结构最好的通道不变，300 K 时它的功率因子最多变 {num(five(), 0)}%。</p>
 <h3>选出结构以后再做</h3>
 {table(['计算', '为什么需要'], [

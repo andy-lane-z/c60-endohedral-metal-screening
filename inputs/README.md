@@ -4,7 +4,7 @@
 
 ## 等计算的任务：只用 [`stability_and_L1/`](stability_and_L1/README.md)
 
-还缺的计算全在这一个包里：先补齐稳定性，再补齐 L1 电子输运。35 个文件夹，一个文件夹 = 一个结构 = 提交一次作业。它**取代下面所有的旧任务包**。
+还没算完的 30 个结构全在这一个包里，**全部都要算**：先补齐稳定性，再算 L1 电子输运。一个文件夹 = 一个结构 = 一个作业。它**取代下面所有的旧任务包**。
 
 生成压缩包（POTCAR 在集群上由 `1_prepare.sh` 生成）：
 
@@ -12,9 +12,9 @@
 python3 inputs/stability_and_L1/make_inputs.py --zip 输出文件夹
 ```
 
-怎么提交、旧任务怎么处理、怎么传回结果，按 [`stability_and_L1/README.md`](stability_and_L1/README.md) 一步步做。每个任务缺什么，见 [`../data/13_pending_tasks.csv`](../data/13_pending_tasks.csv)。
+怎么提交、怎么传回结果，按 [`stability_and_L1/README.md`](stability_and_L1/README.md) 一步步做；提交时不用选任务。每个任务缺什么，见 [`../data/13_pending_tasks.csv`](../data/13_pending_tasks.csv)。
 
-只有 08（Ba@qHP 填一半的应变，在 `transport_stage6_dpt_inputs/`）还在用旧文件夹算，算完即可。
+[`later_checks/`](later_checks/README.md) 是以后再算的 5 个检查（06、07、20–22），不在包里，不影响稳定性和 L1 的比较。
 
 ## 以前的输入，只作记录
 
@@ -26,11 +26,11 @@ python3 inputs/stability_and_L1/make_inputs.py --zip 输出文件夹
 | `transport_stage2_inputs/` | 填一部分笼、HSE06、空网络的应变 | 已算；25%、75% 没有算成，改用新包 | 5 |
 | `transport_stage3_inputs/` | HSE06、Ba 填一半的能带、Ca 和 Ba@qHP 的应变 | 已算 | 6 |
 | `transport_stage4_inputs/` | 补 Ca 的一个应变点、Ca 填一半的能带 | 已算；Ba 75% 的三个试算没有启动，不再需要 | 7 |
-| `electronic_screening_inputs/` | Ca、Sr、Ba@qTP2 的能带、密网格、HSE06；Ba 填一半的两种排列 | 前者已算；后者改用新包的 06、07 | 7 |
-| `transport_stage5_inputs/` | Ca、Sr、Ba@qTP2 的振动；Ba 填一半的两种排列 | 振动已算；后者改用新包的 06、07 | 8、9 |
-| `transport_stage6_dpt_inputs/` | Ca、Sr@qTP2 和 Ba@qHP 填一半的应变 | 前两个已算；**后一个（08）在算** | 8 |
-| `transport_stage7_filling_inputs/` | 填 25%、50%、75% 的结构（09–18） | 09 在算，其余改用新包 | — |
-| `transport_stage8_check_inputs/` | Sr@qHP 填一半；Na@qHP 的自旋状态（19–22） | 改用新包 | — |
+| `electronic_screening_inputs/` | Ca、Sr、Ba@qTP2 的能带、密网格、HSE06；Ba 填一半的两种排列 | 前者已算；后者没有算成，改用 `later_checks/` 的 06、07 | 7 |
+| `transport_stage5_inputs/` | Ca、Sr、Ba@qTP2 的振动；Ba 填一半的两种排列 | 振动已算；后者没有算成，改用 `later_checks/` 的 06、07 | 8、9 |
+| `transport_stage6_dpt_inputs/` | Ca、Sr@qTP2 和 Ba@qHP 填一半的应变 | 前两个已算；后一个改用新包的 08（接着旧结果算） | 8 |
+| `transport_stage7_filling_inputs/` | 填 25%、50%、75% 的结构（09–18） | 改用新包（09 接着旧结果算） | — |
+| `transport_stage8_check_inputs/` | Sr@qHP 填一半；Na@qHP 的自旋状态（19–22） | 前者改用新包；后者改用 `later_checks/` | — |
 | `task_package/` | 旧任务包的脚本和说明 | 改用新包；`cage_weights.py` 仍可用来分析 PROCAR | — |
 
 单独使用某个文件夹时，先在要提交的目录下生成 POTCAR（`POTCAR_SPEC` 写明用哪些赝势）：

@@ -11,7 +11,7 @@
 
 ## 更新
 
-新的计算放进 `../calculations/` 并做完后处理（功率因子、形变势等，见 [`../calculations/README.md`](../calculations/README.md)）以后，运行一条命令，重新生成索引、数据总表、图、两份报告和 PDF：
+新的计算放进 `../calculations/` 并做完后处理（功率因子、形变势等，见 [`../calculations/README.md`](../calculations/README.md)）以后，运行一条命令，重新生成索引、数据总表、材料总览（`../materials/`）、图、两份报告和 PDF：
 
 ```bash
 bash report/update.sh

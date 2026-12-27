@@ -14,7 +14,7 @@ qHP,Sr,50,1,,not yet calculated,task 19,task 19,task 19,task 19,task 19,19,,,,,,
 qHP,Sr,75,1.5,,not yet calculated,task 24,task 24,task 24,from neighbouring fillings,task 24,24,,,,,,,,,,,,,,,,,,,
 qHP,Sr,100,2,yes,partly calculated,done,done,done,done,task 30,30,9.1758,15.9621,73.232,-1.226,,0.002388,0.24712,semiconductor,x,14.83,14.88,,,y,6.243,8.335,,,1.8377
 qHP,Ba,25,0.5,,not yet calculated,task 17,task 17,task 17,from neighbouring fillings,task 17,17,,,,,,,,,,,,,,,,,,,
-qHP,Ba,50,1,yes,partly calculated,done,task 29,done,done,task 08 (running),"06, 07, 08, 29",9.1595,15.9212,72.9148,-1.5855,9.7952,0.0956,0.37806,semiconductor,x,14.25,15.11,,,x,0.06121,0.8687,,,
+qHP,Ba,50,1,yes,partly calculated,done,task 08,done,done,task 08,"06, 07, 08",9.1595,15.9212,72.9148,-1.5855,9.7952,0.0956,0.37806,semiconductor,x,14.25,15.11,,,x,0.06121,0.8687,,,
 qHP,Ba,75,1.5,,not yet calculated,task 18,task 18,task 18,from neighbouring fillings,task 18,18,,,,,,,,,,,,,,,,,,,
 qHP,Ba,100,2,yes,complete,done,done,done,done,done,,9.179,15.9837,73.3569,-1.6051,,0.007021,0.20262,borderline (0.2 eV),x,15.04,17.14,1207,1653,y,7.037,7.46,553,835.2,1.2323
 qHP,Sc,100,3,undecided,not yet calculated,task 41,task 41,task 41,not needed: no gap,not needed: no gap,41,,,,,,,,,,,,,,,,,,,
@@ -29,7 +29,7 @@ qTP2,Ca,50,1,,not yet calculated,task 10,task 10,task 10,task 10,task 10,10,,,,,
 qTP2,Ca,75,1.5,,not yet calculated,task 14,task 14,task 14,from neighbouring fillings,task 14,14,,,,,,,,,,,,,,,,,,,
 qTP2,Ca,100,2,yes,complete,done,done,done,done,done,,9.0539,9.0754,82.1681,-0.1686,,0.11433,0.46194,semiconductor,x,20.83,22.07,107.9,140.1,y,23.34,25.36,458.7,514.5,3.1949
 qTP2,Sr,25,0.5,,not yet calculated,task 11,task 11,task 11,from neighbouring fillings,task 11,11,,,,,,,,,,,,,,,,,,,
-qTP2,Sr,50,1,,not yet calculated,task 09 (running),task 09 (running),task 09 (running),task 09 (running),task 09 (running),09,,,,,,,,,,,,,,,,,,,
+qTP2,Sr,50,1,,not yet calculated,task 09,task 09,task 09,task 09,task 09,09,,,,,,,,,,,,,,,,,,,
 qTP2,Sr,75,1.5,,not yet calculated,task 12,task 12,task 12,from neighbouring fillings,task 12,12,,,,,,,,,,,,,,,,,,,
 qTP2,Sr,100,2,yes,complete,done,done,done,done,done,,9.06,9.0818,82.2813,-0.5138,,0.008845,0.33798,semiconductor,x,20.7,21.59,113.4,146,y,24.88,26.89,368.5,490.8,1.3561
 qTP2,Ba,25,0.5,,not yet calculated,task 25,task 25,task 25,from neighbouring fillings,task 25,25,,,,,,,,,,,,,,,,,,,
