@@ -27,7 +27,7 @@ tables for Ca@qHP 50%, Ba@qHP 50% and Na@qHP 100%. Reports:
   arrangement is metallic. Do not resubmit the same random-start All run; do not change
   ENCUT/k/SIGMA/LDIPOL/IDIPOL for the final data.
 - **Scheduling:** **submit 10–14 (qTP2) now; hold 15, 16, 18 (qHP 25/75) until 17 is
-  fixed.** 10 (Ca@qTP2 50%, 121 atoms) is the safest; 11–14 are 241-atom qTP2 cells
+  fixed.** 10 (Ca@qTP2 50%, 121 atoms) is the safest; 11–14 are 241-atom (25%) / 243-atom (75%) qTP2 cells
   (watch the first 1–2 h); 17/06/07 retry with the fix; 08 (14/18) and 09 (dense mesh)
   continue; 19–22 anytime.
 
