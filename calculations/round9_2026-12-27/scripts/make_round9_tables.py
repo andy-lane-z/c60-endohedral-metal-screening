@@ -67,7 +67,8 @@ def allbands_table():
 
 def status_table():
     rows = list(csv.DictReader(open(D / 'task_status_2026-12-27.csv')))
-    lines = ['| task | system | status on 2026-12-27 | recommendation |', '|---|---|---|---|']
+    lines = ['> The recommendations are out of date: 11-14 fail like 17 with the old inputs. See `../report/cause_and_fix_2026-12-27.md`.', '',
+             '| task | system | status on 2026-12-27 | recommendation |', '|---|---|---|---|']
     for r in rows:
         lines.append('| %s | %s | %s | %s |' % (r['task'], r['system'], r['status_2026-12-27'], r['recommendation']))
     (D / 'task_status_2026-12-27.md').write_text('\n'.join(lines) + '\n')

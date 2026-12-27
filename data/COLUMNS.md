@@ -17,7 +17,7 @@
 | `binding_qHP_noD3_eV` | qHP，去掉 D3 | 同上 |
 | `binding_qTP2_noD3_eV` | qTP2，去掉 D3 | 同上 |
 | `best_host` | 结合最强的宿主 | 只在已算出的宿主里比较 |
-| `stays` | 能否留在笼里 | 最强的结合能是否为负 |
+| `stays` | 能否留在笼里 | yes = 算出的结合能里有负值；no = 都为正，没算的 qHP 估计也为正；undecided = 还没有定，要算 qHP（任务 39、41） |
 | `linking_qHP_eV_per_cage` | 成键能变化 qHP (eV/笼) | 金属使笼间成键的能量改变多少 = 网络中的结合能 − 孤立笼中的结合能；负 = 金属让网络更稳 |
 | `linking_qTP2_eV_per_cage` | 成键能变化 qTP2 (eV/笼) | 同上 |
 | `moment_C60_uB` | 孤立笼磁矩 (μB) | 最低能量态的磁矩 |
@@ -26,11 +26,13 @@
 | `offset_qTP2_A` | 偏心 qTP2 (Å) | 同上 |
 | `cohesive_exp_eV` | 内聚能，实验 (eV) | 出处见 sources/elements_experiment.csv |
 | `ionization_cost_eV` | 电离代价，实验 (eV) | 内聚能 + 交出价电子的电离能；只列 s 区金属 |
+| `estimate_qHP_low_eV` | qHP 估计值，下限 (eV) | 只给没有算出 qHP 的金属；只用来判断要不要补算，不是结果。方法见 calculations/polymerisation_rigid_band_2026-12-25/ |
+| `estimate_qHP_high_eV` | qHP 估计值，上限 (eV) | 同上 |
 | `note` | 没有数据的原因 |  |
 
 ## 02_structures.csv（Excel：02 结构与能量）
 
-全部算完的结构优化：能量、晶格、金属位置（同一体系试过多种自旋时每种一行）。总能只能与同一套设置的结果相减。算完但没收敛的见 15 计算索引。
+全部算完的结构优化：能量、晶格、金属位置（同一体系试过多种自旋时每种一行）。总能只能与同一套设置的结果相减。算完但没收敛的见 16 计算索引。
 
 | 列 | 中文 | 说明 |
 |---|---|---|
@@ -57,20 +59,26 @@
 
 ## 03_networks.csv（Excel：03 网络总览）
 
-每个网络结构一行：稳定性、带隙、功率因子、待算任务。功率因子单位 μW cm⁻¹ K⁻²，300 K，厚度 7 Å，各取自己的最佳载流子浓度；最小–最大来自两种 HSE06 修正。DPT 只含声学声子，是上限。
+每个网络结构一行：稳定性、每一步算没算、带隙、功率因子、待算任务。包括两个空网络、金属留得住的全部网络和还没有定的 Sc、Y。功率因子单位 μW cm⁻¹ K⁻²，300 K，厚度 7 Å，各取自己的最佳载流子浓度；最小–最大来自两种 HSE06 修正。DPT 只含声学声子，是上限。
 
 | 列 | 中文 | 说明 |
 |---|---|---|
 | `network` | 网络 | qHP 或 qTP2 |
 | `metal` | 金属 | none = 不填金属 |
 | `filling_pct` | 填充率 (%) | 填了金属的笼占全部笼的百分比；每个填充率是一个单独的结构，不是掺杂量 |
-| `electrons_per_cage` | 电子/笼 | 金属给出的电子，按所有笼平均；Na、Cs 每个原子算 1 个，Ca、Sr、Ba 算 2 个 |
-| `status` | 状态 |  |
+| `electrons_per_cage` | 电子/笼 | 金属给出的电子，按所有笼平均；碱金属每个原子算 1 个，Ca、Sr、Ba 算 2 个，Sc、Y 算 3 个 |
+| `stays` | 能否留在笼里 | 这个网络自己的结合能是否为负；空 = 还没有算；undecided = 未定 |
+| `status` | 状态 | complete = 稳定性和 L1 输运需要的步骤都算完；partly calculated = 算了一部分 |
+| `step_relaxation` | 弛豫 | done = 已算，原始文件夹见 ../materials/README.md；task N = 等任务 N（13 表） |
+| `step_vibrations` | 金属振动 | 同上 |
+| `step_bands` | 能带（密网格） | 同上 |
+| `step_HSE06` | HSE06 带隙 | 同上；not needed: no gap = 没有带隙，不用算；from neighbouring fillings = 晶胞有 241–243 个原子，算不动 HSE06，用相邻填充率的修正值 |
+| `step_strain` | 形变势 | 同上 |
 | `pending_tasks` | 待算任务编号 | 见 13 表 |
 | `a_A` | a (Å) |  |
 | `b_A` | b (Å) |  |
 | `area_per_cage_A2` | 面积/笼 (Å²) |  |
-| `binding_eV` | 结合能 (eV/金属) | 用静态 SCF 能量，与 01 表相差不超过 0.03 eV |
+| `binding_eV` | 结合能 (eV/金属) | 有静态 SCF 的用静态能量，与 01 表相差不超过 0.03 eV；其余同 01 表 |
 | `mixing_meV_per_cage` | 混合能 (meV/笼) | 相对于“一部分全填 + 一部分不填”；正 = 倾向于分开 |
 | `gap_PBE_eV` | PBE 带隙 (eV) | 密网格；负 = 能带交叠 |
 | `gap_HSE06_eV` | HSE06 带隙 (eV) |  |
@@ -96,7 +104,7 @@ PBE 和 HSE06 带隙。PBE 带隙与 k 点有关，三列分别标明；负 = �
 | `network` | 网络 | qHP 或 qTP2 |
 | `metal` | 金属 | none = 不填金属 |
 | `filling_pct` | 填充率 (%) | 填了金属的笼占全部笼的百分比；每个填充率是一个单独的结构，不是掺杂量 |
-| `electrons_per_cage` | 电子/笼 | 金属给出的电子，按所有笼平均；Na、Cs 每个原子算 1 个，Ca、Sr、Ba 算 2 个 |
+| `electrons_per_cage` | 电子/笼 | 金属给出的电子，按所有笼平均；碱金属每个原子算 1 个，Ca、Sr、Ba 算 2 个，Sc、Y 算 3 个 |
 | `gap_HSE06_eV` | HSE06 带隙 (eV) | qHP 4×3×1，qTP2 4×4×1 |
 | `direct_gap_HSE06_eV` | HSE06 直接带隙 (eV) |  |
 | `gap_HSE06_interpolated_eV` | HSE06，插值到密网格 (eV) | 带边不在 HSE06 的 k 点上时更准 |
@@ -212,7 +220,7 @@ Ba@qHP 填一半时三种排列的能量和带隙（初步值）。取自弛豫�
 | `network` | 网络 | qHP 或 qTP2 |
 | `metal` | 金属 | none = 不填金属 |
 | `filling_pct` | 填充率 (%) | 填了金属的笼占全部笼的百分比；每个填充率是一个单独的结构，不是掺杂量 |
-| `electrons_per_cage` | 电子/笼 | 金属给出的电子，按所有笼平均；Na、Cs 每个原子算 1 个，Ca、Sr、Ba 算 2 个 |
+| `electrons_per_cage` | 电子/笼 | 金属给出的电子，按所有笼平均；碱金属每个原子算 1 个，Ca、Sr、Ba 算 2 个，Sc、Y 算 3 个 |
 | `width_empty_network_eV` | 带宽，空网络 (eV) | 接收电子的能带 |
 | `width_filled_network_eV` | 带宽，填金属 (eV) | 同上 |
 | `rms_PBE_meV` | 均方根差 PBE (meV) |  |
@@ -256,18 +264,18 @@ Ba@qHP 填一半时三种排列的能量和带隙（初步值）。取自弛豫�
 
 ## 13_pending_tasks.csv（Excel：13 待算任务）
 
-还没有结果的计算（06–24 的输入已备好；25–35 等前一步算完，用脚本生成）。打包和提交方法见 inputs/README.md。
+还没有结果的计算：每个任务一个文件夹，输入都已备好。怎么提交见 inputs/stability_and_L1/README.md。
 
 | 列 | 中文 | 说明 |
 |---|---|---|
 | `task` | 编号 |  |
-| `batch` | 批次 | 1 = 先交，2 = 17 和 09 试跑正常后再交，any time = 随时可交，after task N = 任务 N 算完后生成输入 |
+| `batch` | 批次 | running = 正在算，1 = 先交，2 = 17 试跑正常后再交，any time = 随时可交 |
 | `network` | 网络 | qHP 或 qTP2 |
 | `metal` | 金属 | none = 不填金属 |
 | `filling_pct` | 填充率 (%) | 填了金属的笼占全部笼的百分比；每个填充率是一个单独的结构，不是掺杂量 |
 | `calculation` | 算什么 |  |
 | `gives` | 用来回答什么 |  |
-| `inputs` | 输入文件夹或生成脚本 |  |
+| `inputs` | 输入文件夹 |  |
 
 ## 14_cage_weights.csv（Excel：14 带边在哪个笼）
 
@@ -288,3 +296,22 @@ Ba@qHP 填一半时三种排列的能量和带隙（初步值）。取自弛豫�
 | `cage_2_pct` | 笼 2 (%) | 只对 Na 100% |
 | `empty_cage_pct` | 空笼 (%) | 只对 Ca/Ba 50% |
 | `metal_atom_pct` | 金属原子 (%) | 金属原子本身的投影；很低 |
+
+## 15_metallic_networks.csv（Excel：15 无带隙网络的输运）
+
+没有带隙的网络（碱金属）在自己的电子数下的输运。BoltzTraP2，PBE 能带，不开自旋，弛豫时间固定 10 fs，厚度 7 Å。前三个量是按填充后的电子数；“最好”三列是再改变不超过 10¹⁴ cm⁻² 的电子数后最高的功率因子。
+
+| 列 | 中文 | 说明 |
+|---|---|---|
+| `network` | 网络 | qHP 或 qTP2 |
+| `metal` | 金属 | none = 不填金属 |
+| `filling_pct` | 填充率 (%) | 填了金属的笼占全部笼的百分比；每个填充率是一个单独的结构，不是掺杂量 |
+| `T_K` | 温度 (K) |  |
+| `direction` | 方向 | x 沿 a，y 沿 b |
+| `density_cm2` | 电子浓度 (cm⁻²) | 每个笼 1 个电子 |
+| `S_uV_K` | Seebeck (μV/K) |  |
+| `PF_uW_cmK2` | 功率因子 (μW cm⁻¹ K⁻²) |  |
+| `kappa_e_W_mK` | 电子热导 (W/mK) |  |
+| `best_PF_uW_cmK2` | 最好的功率因子 |  |
+| `best_S_uV_K` | 此时的 Seebeck (μV/K) |  |
+| `best_change_cm2` | 电子数的改变 (cm⁻²) | 负 = 取走电子 |

@@ -35,8 +35,13 @@ def incar(d):
     return kv
 
 
+SHORT = {'06_Ba50_zigzag': '06_Ba_qHP_50pct_zigzag', '07_Ba50_double': '07_Ba_qHP_50pct_double_rows', '17_Ba25': '17_Ba_qHP_25pct'}     # folder names of round 9
+
+
 def classify(rel, kv):
-    p = rel.replace('-', '_'); toks = re.split(r'[/_]', p)
+    p = rel.replace('-', '_')
+    for a, b in SHORT.items(): p = p.replace(a, b)
+    p = re.sub(r'/run_\d+$', '', p); toks = re.split(r'[/_]', p)
     metal = next((t for t in toks if t in EL), '')
     if 'pristine' in p or 'no_metal' in p or ('REF' in p and ('C60' in p or 'network' in p)):
         metal = ''
@@ -46,15 +51,15 @@ def classify(rel, kv):
         host = 'isolated (centre start)'
     f = re.search(r'_(25|50|75)pct', p)
     filling = f.group(1) if f else ('100' if metal and host in ('qHP', 'qTP2') else '0' if host in ('qHP', 'qTP2') else '')
-    if 'adp_strain' in p:
+    if 'adp_strain' in p or re.search(r'/(eps_0|[xy]_[mp]\d\.\dpct)(/|$)', p):
         task = 'ADP strain ' + ('relax' if '1_relax' in p else 'static')
     elif kv.get('LHFCALC', '').upper().startswith(('.T', 'T')):
         task = 'HSE06 static'
-    elif 'dense' in p:
+    elif 'dense' in p or p.endswith('/2_dos'):
         task = 'dense-mesh DOS / BoltzTraP'
     elif kv.get('ICHARG') == '11' or 'bands' in p:
         task = 'band path (non-SCF)'
-    elif 'hessian' in p or kv.get('IBRION') in ('5', '6', '7', '8'):
+    elif 'hessian' in p or 'vibration' in p or kv.get('IBRION') in ('5', '6', '7', '8'):
         task = 'metal Hessian (finite differences)'
     elif kv.get('NSW', '0') in ('0', ''):
         task = 'static SCF'

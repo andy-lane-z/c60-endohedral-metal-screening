@@ -20,11 +20,11 @@ its potential is +p/2eps0 above and -p/2eps0 below and vanishes far away, so the
 Band edges are followed at fixed k and band index (the k point and band of the unstrained edge).
 
 usage (repository root, needs BoltzTraP2; about 40 s):
-    python3 calculations/transport_dpt_2026-12-25/scripts/run_dpt.py [--work DIR] [--jobs 4] [--add Sr_qTP2=FOLDER ...]
-                                                                          [--one-percent [--out DIR]]
+    python3 calculations/transport_dpt_2026-12-25/scripts/run_dpt.py [--work DIR] [--jobs 4] [--add Sr_qTP2=FOLDER ...] [--one-percent]
 FOLDER holds eps_0, x_*, y_*, each with 2_static/ (OUTCAR and EIGENVAL, plain or .gz; POSCAR).  Names as in
 run_screening.py.  Once new series are in the repository, move them from --add to SERIES below.
---one-percent uses only the points 0 and +-1 % (all that tasks 23-35 have): shows what the +-0.5 % points change.
+--one-percent uses only the points 0 and +-1 % (all that inputs/stability_and_L1 calculates) and compares the power factors at
+300 K with data/dpt_summary.csv; it writes data/check_one_percent.csv and leaves the other tables as they are.
 """
 import argparse, csv, glob, gzip, itertools, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -164,9 +164,8 @@ def write(path, rows, z=False):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--work', default='tmp/dpt'); ap.add_argument('--jobs', type=int, default=4)
-    ap.add_argument('--add', nargs='*', default=[]); ap.add_argument('--out', default=f'{OUT}/data')
-    ap.add_argument('--one-percent', action='store_true'); a = ap.parse_args()
-    assert not (a.one_percent and a.out == f'{OUT}/data'), 'give --out DIR as well, so that the published tables stay'
+    ap.add_argument('--add', nargs='*', default=[]); ap.add_argument('--one-percent', action='store_true')
+    a = ap.parse_args(); a.out = f'{a.work}/one_percent' if a.one_percent else f'{OUT}/data'
     SERIES.update({s: os.path.abspath(d) for s, d in (x.split('=') for x in a.add)}); os.makedirs(a.out, exist_ok=True)
     os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1'); os.makedirs(a.work, exist_ok=True)
     with ProcessPoolExecutor(a.jobs) as ex:
@@ -193,3 +192,9 @@ if __name__ == '__main__':
             for kl in KL: o[f'ZT_kappaL_{kl}'] = max((r['PF_uW_cmK2'] * 1e-4 * T / (r['kappa_e_W_mK'] + kl) for r in q))
             out.append(o)
     write(f'{a.out}/dpt_summary.csv', out); print('done:', len(out), 'rows')
+    if a.one_percent:
+        k = lambda r: (r['system'], r['hse_treatment'], float(r['T_K']), r['carrier'], r['direction']); new = {k(r): r for r in out}; cmp = []
+        for r in csv.DictReader(open(f'{OUT}/data/dpt_summary.csv')):
+            if float(r['T_K']) == 300 and k(r) in new:
+                p, q = float(r['PF_uW_cmK2']), new[k(r)]['PF_uW_cmK2']; cmp.append(dict(system=r['system'], hse_treatment=r['hse_treatment'], T_K=300, carrier=r['carrier'], direction=r['direction'], PF_all_points_uW_cmK2=p, PF_one_percent_points_uW_cmK2=q, change_pct=100 * (q / p - 1)))
+        write(f'{OUT}/data/check_one_percent.csv', cmp); print(len(cmp), 'values compared, largest change %.0f %%' % max(abs(r['change_pct']) for r in cmp))

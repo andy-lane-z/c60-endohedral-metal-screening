@@ -2,8 +2,9 @@
 """Strain series for the deformation potentials (relaxation times of level-1 transport).
     python3 strain.py TASK            for example 15_Ca_qHP_25pct; driver.sh calls it when the steps before are finished
 Writes TASK/6_strain: no strain and +-1 % along x and y; for every point 1_relax (ions, fixed cell) and 2_static.
-In the six series calculated with nine points (+-0.5 % and +-1 %) these five give the same best channel, and power factors
-at 300 K within 6 % (calculations/transport_dpt_2026-12-25/data/check_one_percent.csv).
+In the six series calculated with nine points (+-0.5 % and +-1 %) these five give the same best channel with a power factor
+within 6 % at 300 K; all other channels are within 8 %, only the holes of Ba@qHP along y change by 11 %
+(calculations/transport_dpt_2026-12-25/data/check_one_percent.csv).
 A network without a gap gets 6_strain/SKIP instead.  Standard library only, Python 3.6 or newer.
 """
 import io, os, re, sys

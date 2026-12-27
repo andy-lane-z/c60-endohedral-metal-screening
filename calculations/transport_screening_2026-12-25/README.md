@@ -5,6 +5,7 @@
 
     python3 calculations/transport_screening_2026-12-25/scripts/run_screening.py       # 约 10 s，需要 BoltzTraP2
     python3 calculations/transport_screening_2026-12-25/scripts/b_group_from_relax.py
+    python3 calculations/transport_screening_2026-12-25/scripts/run_metals.py          # 没有带隙的网络：Na、Cs@qHP
 
 设置：BoltzTraP2，常数 τ = 10⁻¹⁴ s，片层厚度 7 Å，|n| ≤ 10¹⁴ cm⁻²，只取 Seebeck 符号与载流子类型一致的点。
 插值密度 5/20/60 倍的 PF 相差 ≤ 1%；无金属 qTP2 复现了 2026-12-21 的 CSV（相对差 10⁻¹⁵）。
@@ -35,7 +36,7 @@
 
 - 带隙合格的结构中，满填 Sr、Ca@qTP2 的 p 型最高，约是 qHP 中最好的（满填 Ba，n 型）的 1.6 倍，700 K 时约 2.5 倍；但与不填的 qTP2 范围重叠。
   **所以填金属的价值可能主要靠降低晶格热导来体现，只看 PF 不足以证明填金属有用。**
-- 25%、75%（qHP）和 25%、50%、75%（qTP2）还没有结果，输入在 `inputs/transport_stage7_filling_inputs/`。
+- 其余部分填充的结构还没有结果，输入在 [`inputs/stability_and_L1/`](../../inputs/stability_and_L1/README.md)。
 - PF 高度各向异性：满填 qTP2 中同一载流子在垂直方向只有约 1/4–1/7，多晶或多畴样品会低很多。
 
 （旧版本把填充率当作掺杂量，只列"靠填充能达到"的峰值；这个标准不对，已去掉，PF 数值本身没有变。）
@@ -59,9 +60,20 @@ ZT 随 τ 近似成正比，τ 未知（10⁻¹⁵–10⁻¹⁴ s 或更高）�
 | 双排 1×2 | 0.061 | −3 | 4×2×1，不等价 | 0.031 |
 
 - **三种排列都有带隙**，说明 50% 的带隙不依赖某一种排列。能差小于室温 k_BT（26 meV），室温下金属倾向于无序分布。
-- 取自弛豫最后一个完成的离子步（SIGMA 0.05，粗网格）。正式数值等 `inputs/transport_stage5_inputs/1_Ba50_*`。
+- 取自弛豫最后一个完成的离子步（SIGMA 0.05，粗网格）。正式数值等任务 06、07（`inputs/stability_and_L1/`）。
 
 `btp2/btp2_<体系>_rigid.csv.gz`：10 个体系的完整 BoltzTraP2 曲线（论文图 8、10 的数据来源）；填金属的 qTP2 另有 `_hsek`。
+
+## 5. 没有带隙的网络（`data/metals_as_filled.csv`）
+
+`run_metals.py`：Na、Cs@qHP，PBE 能带，不开自旋，τ = 10⁻¹⁴ s，按填充后的电子数（每笼 1 个）。S 的单位 μV/K，PF 的单位 μW cm⁻¹ K⁻²，x / y。
+
+| 结构 | S，300 K | PF，300 K | S，700 K | PF，700 K |
+|---|---|---|---|---|
+| Na@qHP | −16 / −22 | 0.23 / 0.18 | −101 / −73 | 7.5 / 1.3 |
+| Cs@qHP | −4 / −20 | 0.02 / 0.21 | −91 / −54 | 6.4 / 0.9 |
+
+再取走每笼 0.73 个电子（10¹⁴ cm⁻²），300 K 时最高也只有 6.6（Na）和 5.6（Cs），低于有带隙的 qHP 结构（13–17）。
 
 ## 局限
 

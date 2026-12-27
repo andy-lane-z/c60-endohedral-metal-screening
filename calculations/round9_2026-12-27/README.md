@@ -4,32 +4,23 @@ Two deliveries: (a) the failed jobs 06, 07 (Ba@qHP 50% alternative arrangements,
 and 17 (Ba@qHP 25% relax) with their inputs and error logs; (b) the PROCAR cage-weight
 tables for Ca@qHP 50%, Ba@qHP 50% and Na@qHP 100%. Reports:
 
-- **report/failure_06_07_17_2026-12-27.md** — diagnosis, fixes and the scheduling answer;
+- **[report/cause_and_fix_2026-12-27.md](report/cause_and_fix_2026-12-27.md)** — the cause of the failures and the new inputs (read this one);
+- **report/failure_06_07_17_2026-12-27.md** — first diagnosis from the logs; its fixes and its schedule are out of date;
 - **report/cage_weights_2026-12-27.md** — where the band-edge states live.
 
 ## Key results
 
 ### 06/07/17: EDWAV at rot.F:805
 
-- All three stop in the **first SCF from random wavefunctions**: `ALGO = All` (IALGO=58),
-  `TIME = 0.2`, no WAVECAR (`LWAVE = .FALSE.`), first DAV energy +8808/+8811/+8704 eV,
-  five DAV steps, then `EDWAV: internal error, the gradient is not orthogonal` in
-  `rot.F` line 805 at DAV 6.
-- Last energies: 06 −2273.3, 07 −2268.5, 17 −2263.1 eV — **~110–120 eV from the physical
-  ≈ −2152 eV**; the failure is early and algorithmic, not at a converged SCF.
-- 17's current run is the third restart (no ionic step); per the collaborator runs 1
-  and 2 finished 8 and 5 ionic steps. The 17 run_1/run_2 logs and the original 06/07
-  `1_scf` (ALGO=Normal) logs are not in the package.
-- **Fixes (in order):** save and reuse WAVECAR/CHGCAR (LWAVE=.TRUE., ISTART=1; stop
-  deleting them in the restart scripts); reduce `TIME` to 0.1 (or 0.05); try
-  `ALGO = Damped` or `ALGO = Normal` with `AMIX=0.1, BMIX=1.0, AMIN=0.01, NELMDL=-12`;
-  test `NCORE = 4` or `KPAR = 2`; for 2_dos use `ISMEAR = 0` instead of `-5` if the
-  arrangement is metallic. Do not resubmit the same random-start All run; do not change
-  ENCUT/k/SIGMA/LDIPOL/IDIPOL for the final data.
-- **Scheduling:** **submit 10–14 (qTP2) now; hold 15, 16, 18 (qHP 25/75) until 17 is
-  fixed.** 10 (Ca@qTP2 50%, 121 atoms) is the safest; 11–14 are 241-atom (25%) / 243-atom (75%) qTP2 cells
-  (watch the first 1–2 h); 17/06/07 retry with the fix; 08 (14/18) and 09 (dense mesh)
-  continue; 19–22 anytime.
+- **Cause:** in cells with more than 200 atoms the first Davidson steps lose the orthonormality of the orbitals
+  (VASP known issue 111). `ALGO = All` starts with five Davidson steps, finds a gradient that is not orthogonal in step 6
+  and stops. The number of electrons shows it: 0.17 (06), 0.11 (07) and 0.03 (17) electrons too many or too few at step 5.
+- All 15 runs with 241–243 atoms ended abnormally: 8 with `ALGO = Normal` diverged, 7 with `ALGO = All` stopped with EDWAV (4 of
+  them after 5–32 ionic steps). None of the 236 runs with 60–122 atoms has the problem (`data/electron_count.csv`).
+- **Fix:** orthonormal first orbitals from a short run with one RMM-DIIS step, then `ALGO = All` from that WAVECAR; the
+  number of electrons is watched. In `inputs/stability_and_L1/`; not yet tested on the cluster.
+- **Schedule:** 17 first, as the test; the other large cells (06, 07, 11–16, 18, 23–25, 27) after it. All small cells can go now.
+- 17 finished 8 ionic steps in run 1 and 5 in run 2; the logs are in `calculations/failed/17_Ba25/1_relax/run_1`, `run_2`.
 
 ### Cage weights (PROCAR, LORBIT=11, 160 k)
 
@@ -58,7 +49,8 @@ tables for Ca@qHP 50%, Ba@qHP 50% and Na@qHP 100%. Reports:
 
 ## Contents
 
-    report/failure_06_07_17_2026-12-27.md   failed-job diagnosis and scheduling
+    report/cause_and_fix_2026-12-27.md      cause of the failures and the new inputs
+    report/failure_06_07_17_2026-12-27.md   first diagnosis (fixes and schedule out of date)
     report/cage_weights_2026-12-27.md       cage-weight analysis
     data/failed_jobs.csv / .md              settings, last DAV/energy, EDWAV lines
     data/failed_scf_steps.csv / .md         the five DAV steps of each failed run
@@ -66,13 +58,16 @@ tables for Ca@qHP 50%, Ba@qHP 50% and Na@qHP 100%. Reports:
     data/cage_weights_bands.csv / .md       VBM/CBM weights and bandwidths
     data/cage_weights_all_bands.csv / .md   all 20 bands around the gap
     data/cage_weights_k.csv                 per-k energies and weights of the VBM/CBM
+    data/electron_count.csv                 error in the number of electrons of all 251 runs with 60 or more atoms
     data/verification.csv / .md             recomputation vs delivered summary
     figures/fig1_cage_weights.png
     figures/fig2_band_profiles.png
     figures/fig3_failed_scf.png
+    figures/fig4_electron_count.png
     calculations/failed/{06_Ba50_zigzag,07_Ba50_double,17_Ba25}/
     calculations/cage_weights/*.csv         delivered PROCAR tables (unchanged)
     scripts/analyze_round9.py               recomputes tables and verification
+    scripts/electron_count.py               writes electron_count.csv and figure 4
     scripts/make_round9_tables.py, make_round9_figures.py
     scripts/cage_weights.py                 delivered script (unchanged)
     audit/sha256_deliveries.txt, cage_weights_summary.txt
@@ -84,11 +79,12 @@ tables for Ca@qHP 50%, Ba@qHP 50% and Na@qHP 100%. Reports:
     python3 scripts/analyze_round9.py
     python3 scripts/make_round9_tables.py
     python3 scripts/make_round9_figures.py
+    python3 scripts/electron_count.py
 
 ## Data policy
 
 - Included: failure inputs/logs (OSZICAR, OUTCAR, vasp.log, run/fallback scripts, .out/.err),
   the delivered cage-weight CSVs and summary, the delivered cage_weights.py; no POTCAR.
-- Not included: the full PROCAR files (too large), the 06/07 original 1_scf logs and the
-  17 run_1/run_2 logs (not delivered; kept on the cluster), 08/09 results (not delivered;
+- Not included: the full PROCAR files (too large), the 06/07 original 1_scf logs
+  (not delivered; kept on the cluster), 08/09 results (not delivered;
   status as reported by the collaborator).

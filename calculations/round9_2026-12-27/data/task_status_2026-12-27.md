@@ -1,3 +1,5 @@
+> The recommendations are out of date: 11-14 fail like 17 with the old inputs. See `../report/cause_and_fix_2026-12-27.md`.
+
 | task | system | status on 2026-12-27 | recommendation |
 |---|---|---|---|
 | 06 | Ba@qHP 50% zigzag SCF+DOS | failed (EDWAV at DAV 5 in 1b ALGO=All; 1_scf ALGO=Normal diverged) | hold; retry with a converged starting guess / smaller TIME (see report) |

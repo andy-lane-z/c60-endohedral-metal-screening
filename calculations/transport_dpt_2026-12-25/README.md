@@ -9,6 +9,7 @@
 | `data/deformation_potentials.csv` | C2D、E1（四种能量零点，各带 R²）、有效质量、只用该方向 E1 的 Takagi τ（300 K）、等效 E1（`E1_eff_eV`） |
 | `data/dpt_summary.csv` | 每个体系 300/500/700 K 的 PF 峰值、该处的平均 τ、κ_e、几个假设 κ_L 下的 ZT |
 | `data/dpt_<体系>_rigid.csv.gz` | 随载流子浓度变化的完整曲线 |
+| `data/check_one_percent.csv` | 只用 0、±1% 五个应变点重算的 300 K 功率因子，与九个点比较（`run_dpt.py --one-percent`，不改其他表） |
 
 目前有 6 个体系有应变数据：qHP、qTP2（无金属）、Ca@qHP、Ba@qHP（满填）、**Sr@qTP2、Ca@qTP2（满填，2026-12-26 第 8 轮加入）**。`SERIES` 已包含 Sr_qTP2、Ca_qTP2（原始数据在 `round8_2026-12-26/calculations/dpt/`），不再需要 `--add`。
 
@@ -62,7 +63,8 @@ PF 单位 μW cm⁻¹ K⁻²。最后一列是 2026-12-26 以前的算法，只�
 
 ## 缺什么
 
-- **Ba@qHP 50% 还没有应变计算**（输入在 `inputs/transport_stage6_dpt_inputs/Ba_qHP_50pct`）；Sr@qTP2、Ca@qTP2 已在第 8 轮完成。25%/75% 的输入已备好（`inputs/transport_stage7_filling_inputs/`，先试跑 Ba_qHP_25pct 和 Sr_qTP2_50pct），等它们的能带结果出来后再决定是否做应变。
+- **还缺形变势的结构：** Ba@qHP 50%（任务 08，在算）、Sr@qHP、Ba@qTP2、Ca@qHP 50% 和其余部分填充的结构，输入都在 [`inputs/stability_and_L1/`](../../inputs/stability_and_L1/README.md)。没有带隙的不用算。
+- **新任务只用 5 个应变点（0、±1%）。** 已算完的 6 个结构改用这 5 个点，每个结构最好的通道不变，300 K 时它的功率因子最多变 5%；所有通道里变化最大的是 11%（Ba@qHP 的空穴沿 y，本来就拟合得不好）。见 `data/check_one_percent.csv`。
 - 不要用无金属网络**原来的**带边代替：Ca 沿 y 的导带这样估计为 −1.47 eV，实际为 +1.34 eV（`scripts/test_pristine_proxy.py`）。改用接收电子之后成为带边的那几条带，误差降到 0.42 eV（原来 1.24 eV），见 [`../empty_band_prediction_2026-12-26/`](../empty_band_prediction_2026-12-26/README.md)；最后选出的结构仍要自己算应变。
 - 填金属网络自己的 C66（剪切应变 ±0.5%、±1%，每个体系 4 个点）；现在用无金属网络的文献值。
 - 要得到可用于预测的 τ，还需要极性光学声子散射（如 AMSET，需介电常数和 Born 有效电荷）。
