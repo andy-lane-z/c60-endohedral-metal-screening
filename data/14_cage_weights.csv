@@ -1,0 +1,7 @@
+network,metal,filling_pct,band_role,band,energy_min_eV,energy_max_eV,band_width_meV,metal_cage_pct,cage_1_pct,cage_2_pct,empty_cage_pct,metal_atom_pct
+qHP,Ba,50,CBM (lowest empty),246,-1.7154,-1.532,183.4,93.5248,93.5248,,6.1301,0.3451
+qHP,Ba,50,VBM (highest occupied),245,-1.843,-1.811,32,89.2963,89.2963,,10.5573,0.1464
+qHP,Ca,50,CBM (lowest empty),246,-1.7481,-1.542,206.1,86.7711,86.7711,,10.6288,2.6001
+qHP,Ca,50,VBM (highest occupied),245,-1.9527,-1.9431,9.6,87.4614,87.4614,,9.871,2.6675
+qHP,Na,100,CBM (lowest empty),242,-1.649,-1.5368,112.2,100,53.5302,46.4698,,0
+qHP,Na,100,VBM (highest occupied),241,-1.7013,-1.5812,120.1,100,46.5135,53.4865,,0

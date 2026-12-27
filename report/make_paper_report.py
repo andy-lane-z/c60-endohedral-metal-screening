@@ -26,7 +26,7 @@ WAY = {('qHP', 0): dict(n='x', p='y'), ('qHP', 1): dict(n='x', p='y'), ('qTP2', 
 OK, PART, NO = '<span class="st ok">完成</span>', '<span class="st part">部分完成</span>', '<span class="st no">未做</span>'
 
 
-CAP = {m[1]: m[0] for m in re.findall(r'^(\*\*Figure (S?\d)\.\*\* .+)$', open(f'{P}/README.md').read(), re.M)}; assert set(CAP) == set('12345') | {f'S{i}' for i in range(1, 9)}
+CAP = {m[1]: m[0] for m in re.findall(r'^(\*\*Figure (S?\d)\.\*\* .+)$', open(f'{P}/README.md').read(), re.M)}; assert set(CAP) == set('12345') | {f'S{i}' for i in range(1, 10)}
 
 
 def fig(n, name, alt, see, mean, wait=''):
@@ -103,7 +103,7 @@ body = f'''<h1>空网络的能带预测填充后的行为</h1><p class="sub">笼
 <h2 id="s6">6 图 3：填充不是掺杂</h2>
 {fig(3, 'fig3_filling_is_not_doping', 'Na 填满和 Ca 填一半的结构、能级、能带，以及带隙随填充率的变化', '上下两行每胞都有 2 个金属电子，只是金属的排列不同。(b, e) 是只含两个能级的模型。(c, f) 粗彩线是接收电子的两条带。(g, h) 汇总 HSE06 带隙，虚线 0.2 eV 是筛选标准。', [
     '<b>两个笼相同，就没有带隙。</b>qHP 的对称性让两条带在布里渊区边界重合；每胞 2 个电子只能把这一对带填满一半。',
-    f'<b>两个笼不同，带隙就出现。</b>Ca 只填一半的笼时，按模型，填 Ca 的笼能级更低，两个电子都住在那里。HSE06 带隙为 {num(gap("qHP", "Ca", 50))} eV（Ba 为 {num(gap("qHP", "Ba", 50))} eV）。所以填充率不能换算成掺杂浓度。',
+    f'<b>两个笼不同，带隙就出现。</b>Ca 只填一半的笼时，按模型，填 Ca 的笼能级更低，两个电子都住在那里。HSE06 带隙为 {num(gap("qHP", "Ca", 50))} eV（Ba 为 {num(gap("qHP", "Ba", 50))} eV）。所以填充率不能换算成掺杂浓度。PROCAR 证实带边态有 87–94% 落在填金属的笼上，空笼只有 6–11%，金属原子本身 0–3%；Na 填满时两笼 47/53、54/46，金属 0%（图 S9）。电子住在笼的碳原子上，不是金属原子上。',
     f'<b>填满时，离子越小带隙越大：</b>qHP 中 Ca {num(gap("qHP", "Ca", 100))}、Sr {num(gap("qHP", "Sr", 100))}、Ba {num(gap("qHP", "Ba", 100))} eV；qTP2 中 {num(gap("qTP2", "Ca", 100))}、{num(gap("qTP2", "Sr", 100))}、{num(gap("qTP2", "Ba", 100))} eV。族决定电子数，周期决定带隙大小。',
     f'<b>可检验的预测：</b>qTP2 填一半 Ca（棋盘排列）时，模型给出的 PBE 带隙最多 {num(float(HF["qTP2", "Ca"]["gap_model_eV"]))} eV。任务 10 直接检验它；任务 09（Sr）应落在 Ca 和 Ba（{num(float(HF["qTP2", "Ba"]["gap_model_eV"]))} eV）之间。'],
     '25%、75% 和 qTP2 50% 的带隙。准备好的任务对 25%、75% 只算 PBE，要画进 (g, h) 还需另补 HSE06。')}
@@ -125,10 +125,10 @@ body = f'''<h1>空网络的能带预测填充后的行为</h1><p class="sub">笼
 <h2 id="s9">9 TOC 图和 SI 图</h2>
 <h3>TOC 图：只是排版示意，必须由作者重画</h3>
 <figure style="max-width:520px">{img(f'{P}/toc_layout_sketch.png', 'TOC 图的排版示意', 1000, 'fs')}<figcaption>左边是填了金属的网络，中间箭头表示给出 2 个电子，右边灰线是空网络的能带、彩线是填充后的能带。要求：3.25 × 1.75 in，无衬线字体，字号至少 6 pt，不能重复正文的图，不能由 AI 生成。</figcaption></figure>
-<h3>Supporting Information 的 8 张图（点开查看）</h3>
+<h3>Supporting Information 的 9 张图（点开查看）</h3>
 ''' + ''.join(f'<details><summary><b>图 {k}</b> {t}</summary><figure>{img(f"{P}/si/{f}.png", t, 1500)}<figcaption lang="en">{md(CAP[k])}</figcaption></figure></details>' for k, f, t in (
     ('S1', 'figS1_binding_energies', '30 种金属在三种环境中的结合能'), ('S2', 'figS2_ionization_and_networks', '哪些金属交出电子：电离代价、对网络的影响、Be 和 Mg、预期的带隙'), ('S3', 'figS3_more_bands', '其余填充结构的能带重叠'), ('S4', 'figS4_two_site_model', '两个能级的模型'),
-    ('S5', 'figS5_fixed_relaxation_time', '固定弛豫时间（10 fs）的功率因子'), ('S6', 'figS6_relaxation_times', '形变势，以及两种弛豫时间的比较'), ('S7', 'figS7_filling_patterns', '25–100% 填充的排列'), ('S8', 'figS8_ZT', '不同弛豫时间和温度下的 ZT'))) + f'''
+    ('S5', 'figS5_fixed_relaxation_time', '固定弛豫时间（10 fs）的功率因子'), ('S6', 'figS6_relaxation_times', '形变势，以及两种弛豫时间的比较'), ('S7', 'figS7_filling_patterns', '25–100% 填充的排列'), ('S8', 'figS8_ZT', '不同弛豫时间和温度下的 ZT'), ('S9', 'figS9_cage_weights', '带边态在哪个笼上：PROCAR 权重'))) + f'''
 
 <h2 id="s10">10 与已有工作的关系</h2>
 {table(['文献', '做了什么', '本文怎么写'], [
@@ -171,7 +171,7 @@ body = f'''<h1>空网络的能带预测填充后的行为</h1><p class="sub">笼
 <h2 id="s12">12 引用时的限制</h2>
 <ul><li><b>qHP 只是半定量。</b>填 Ca、Sr、Ba 时，能带形状的误差是带宽的 {rel(AE)}%；qTP2 只有 {rel(T)}%。</li>
 <li><b>空网络不能给出带隙大小，</b>只说明填几个电子时可能有带隙。带隙大小由离子决定。</li>
-<li><b>“两个电子都在填金属的笼里”还没有直接证据。</b>目前靠一个只有一个拟合参数的模型，需要 PROCAR 证明。</li>
+<li><b>“两个电子都在填金属的笼里”有 PROCAR 支持（图 S9），但这是带边态的原子投影，不是总电荷。</b>Ca/Ba 填一半时带边态 87–94% 在填金属的笼上（空笼 6–11%，金属原子 0–3%）；Na 填满时两笼 47/53、54/46，金属 0%。主要权重在笼的碳原子上，金属原子很低（离子化）；百分比按所分类原子归一化（每带投影和约 0.51–0.54），不是总波函数；Bader 电荷分析仍缺。</li>
 <li><b>Na@qHP 是金属，这是 PBE 的结果。</b>半满的带只有 {num(float(OV["qHP", "Na", 100]["width_filled_eV"]))} eV 宽，电子关联可能让它变成 Mott 绝缘体。对称性只排除“能带绝缘体”，正文要这样写。</li>
 <li><b>载流子类型反转依赖弛豫时间。</b>按形变势，两种网络都反转；用固定的 10 fs，只有 qHP 反转。</li>
 <li><b>形变势的结果是上限。</b>没有计入极性光学声子、无序和极化子；剪切模量取自空网络的文献值。</li>
@@ -180,12 +180,11 @@ body = f'''<h1>空网络的能带预测填充后的行为</h1><p class="sub">笼
 
 <h2 id="s13">13 待补清单</h2>
 {table(['顺序', '做什么', '用处', '费用'], [
-    ['1', '在集群上对 Ca、Ba@qHP 50% 和 Na@qHP 的能带目录运行 <code>cage_weights.py</code>，传回小表', '直接证明电子在哪个笼里（图 3）', '不用重算'],
-    ['2', '第一批任务 17、09、06、07、08', '试跑部分填充；09 是对图 3 模型的第一次检验', '输入已备好'],
-    ['3', '其余任务 10–16、18', '图 3g、3h 和图 S5 的斜线', '输入已备好'],
-    ['4', '任务 19：Sr@qHP 50%（弛豫、SCF、能带、密网格、HSE06）', '直接回应 <i>J. Phys. Chem. C</i> 2026 那篇', '输入已备好'],
-    ['5', '任务 20–22：Na@qHP 两个笼自旋相反、没有磁矩、自旋相同（HSE06）', '回答“是不是 Mott 绝缘体”', '输入已备好'],
-    ['6', '晶格热导：空 qHP、空 qTP2、Ba@qHP、Ca 或 Sr@qTP2', '图 5c；没有它也能投稿', TODO('输入未准备')],
+    ['1', '第一批任务 17、09、06、07、08', '试跑部分填充；09 是对图 3 模型的第一次检验；17、06、07 的 SCF 问题与调整见 round9 报告', '09 已开始；06/07/17 待重试'],
+    ['2', '其余任务 10–16、18', '图 3g、3h 和图 S5 的斜线', '输入已备好'],
+    ['3', '任务 19：Sr@qHP 50%（弛豫、SCF、能带、密网格、HSE06）', '直接回应 <i>J. Phys. Chem. C</i> 2026 那篇', '输入已备好'],
+    ['4', '任务 20–22：Na@qHP 两个笼自旋相反、没有磁矩、自旋相同（HSE06）', '回答“是不是 Mott 绝缘体”', '输入已备好'],
+    ['5', '晶格热导：空 qHP、空 qTP2、Ba@qHP、Ca 或 Sr@qTP2', '图 5c；没有它也能投稿', TODO('输入未准备')],
 ], 't o')}
 
 <h2 id="s14">14 文件</h2>

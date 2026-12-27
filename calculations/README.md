@@ -1,6 +1,6 @@
 # 全部计算
 
-372 个 VASP 计算的输入和输出，按轮次存放，另有几个只做后处理的文件夹。**只想要数字，看 [`../data/`](../data/README.md)；这里是原始文件。**
+379 个 VASP 计算的输入和输出，按轮次存放，另有几个只做后处理的文件夹。**只想要数字，看 [`../data/`](../data/README.md)；这里是原始文件。**
 
 - 每个计算一个文件夹：INCAR、POSCAR、KPOINTS、OSZICAR、CONTCAR、OUTCAR.gz、vasp.log、Slurm 记录。POTCAR、WAVECAR、CHGCAR 不入库。
 - **[`CALCULATION_INDEX.csv`](CALCULATION_INDEX.csv)**：每个计算一行（路径、金属、宿主、任务类型、填充率、自旋、收敛、能量、磁矩、状态），用 Excel 打开后可以按列筛选。新数据放进来以后，运行 `python3 calculations/build_index.py` 重建。
@@ -21,6 +21,7 @@
 | `round6_2026-12-21/` | HSE06（空 qHP，Ca、Ba 填一半）；Ba 填一半的能带；Ca、Ba@qHP 的应变 | 39 / 7 |
 | `round7_2026-12-25/` | Ca、Sr、Ba@qTP2 的能带、密网格、HSE06；Ca 填一半的能带；Ba 填一半的另外两种排列（没有完成） | 15 / 9 |
 | `round8_2026-12-26/` | Ca、Sr@qTP2 的应变；Ca、Sr、Ba@qTP2 中金属的振动 | 39 / 0 |
+| `round9_2026-12-27/` | 06、07、17 的失败记录（EDWAV）；Ca、Ba@qHP 50% 和 Na@qHP 100% 的 PROCAR 笼权重 | 0 / 7（失败尝试，记录用） |
 | `network_reference/` | qHP、qTP2 等网络的参考结构（POSCAR） | — |
 
 ## 后处理（没有新的 VASP 计算）

@@ -1,0 +1,16 @@
+system,task,run,algo_line,step,energy_eV,dE_eV,rms
+06_Ba50_zigzag,06,1b_scf_algo_all,DAV,1,8808.80395564,8808.8,8624.0
+06_Ba50_zigzag,06,1b_scf_algo_all,DAV,2,-754.798586083,-9563.6,8624.0
+06_Ba50_zigzag,06,1b_scf_algo_all,DAV,3,-2210.4042907,-1455.6,8624.0
+06_Ba50_zigzag,06,1b_scf_algo_all,DAV,4,-2264.72943944,-54.325,8624.0
+06_Ba50_zigzag,06,1b_scf_algo_all,DAV,5,-2273.27348449,-8.544,8624.0
+07_Ba50_double,07,1b_scf_algo_all,DAV,1,8811.06905714,8811.1,8008.0
+07_Ba50_double,07,1b_scf_algo_all,DAV,2,-753.27164561,-9564.3,8008.0
+07_Ba50_double,07,1b_scf_algo_all,DAV,3,-2212.06689183,-1458.8,8008.0
+07_Ba50_double,07,1b_scf_algo_all,DAV,4,-2266.07117815,-54.004,8008.0
+07_Ba50_double,07,1b_scf_algo_all,DAV,5,-2268.45172802,-2.3805,8008.0
+17_Ba25,17,1_relax,DAV,1,8703.59527263,8703.6,2432.0
+17_Ba25,17,1_relax,DAV,2,-754.592295328,-9458.2,2432.0
+17_Ba25,17,1_relax,DAV,3,-2206.52544322,-1451.9,2432.0
+17_Ba25,17,1_relax,DAV,4,-2260.8261775,-54.301,2432.0
+17_Ba25,17,1_relax,DAV,5,-2263.10447206,-2.2783,2432.0

@@ -1,6 +1,6 @@
 # 数据总表
 
-全部结果汇总在这里。先打开 **[`C60_data.xlsx`](C60_data.xlsx)**（14 个工作表，中文表头带单位）。每个 CSV 与同号的工作表内容相同，可直接导入 Origin。
+全部结果汇总在这里。先打开 **[`C60_data.xlsx`](C60_data.xlsx)**（15 个工作表，中文表头带单位）。每个 CSV 与同号的工作表内容相同，可直接导入 Origin。
 
 | 表 | 内容 |
 |---|---|
@@ -17,9 +17,10 @@
 | [`11_empty_network_linking.csv`](11_empty_network_linking.csv) | 空网络的能带能否预测金属偏爱哪种网络 |
 | [`12_empty_network_couplings.csv`](12_empty_network_couplings.csv) | 空网络的能带能否预测形变势 |
 | [`13_pending_tasks.csv`](13_pending_tasks.csv) | 还没有结果的 17 个计算 |
+| [`14_cage_weights.csv`](14_cage_weights.csv) | 带边态在哪个笼上：Ca、Ba@qHP 50% 和 Na@qHP 100% 的 PROCAR 权重（含金属笼、空笼、金属原子） |
 
 - 每一列的含义：[`COLUMNS.md`](COLUMNS.md)。
-- 每个 VASP 计算一行的索引：[`../calculations/CALCULATION_INDEX.csv`](../calculations/CALCULATION_INDEX.csv)（Excel 的第 14 个工作表）。
+- 每个 VASP 计算一行的索引：[`../calculations/CALCULATION_INDEX.csv`](../calculations/CALCULATION_INDEX.csv)（Excel 的第 15 个工作表）。
 - 元素的实验值（内聚能、电离能）和出处：[`sources/elements_experiment.csv`](sources/elements_experiment.csv)。
 
 ## 用之前先看
@@ -28,6 +29,7 @@
 - **带隙用 HSE06。** PBE 带隙很小，且随 k 点变化（Ba@qHP：0.001–0.030 eV），只用于输运的插值。
 - **功率因子有两套弛豫时间，排名不同。** 固定 10 fs 只反映能带；形变势理论（DPT）只含声学声子，是上限。引用时必须写明是哪一套。
 - **ZT 是假设值。** 晶格热导没有算过，表里只说明 κL 等于 1–100 W m⁻¹ K⁻¹ 时 ZT 是多少。
+- **带边权重（14 表）是所分类原子的投影份额**：把每个带在笼 1、笼 2/空笼、金属原子上的投影相加后归一化（每带投影和约 0.51–0.54），不是占总波函数，也不是 Bader 电荷。Ca、Ba 填一半时带边 87–94% 在含金属的笼上，空笼 6–11%，金属原子 0–3%；Na 填满时两笼 47/53、54/46，金属 0%。
 - 空白 = 没有算或不适用。
 
 ## 曲线和原始数据在哪

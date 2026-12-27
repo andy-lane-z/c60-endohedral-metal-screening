@@ -43,6 +43,10 @@ def fig(k, path, alt, cap):
     USED.append(k); d, n = path.rsplit('/', 1); return f'<figure>{img(f"{ROOT}/figures/{path}.png", alt)}<figcaption><b>{no(k)}</b>　{cap}<br>{code(f"figures/{path}.pdf")}，数据在 {code(f"figures/{d}/data/")}</figcaption></figure>'
 
 
+def sfig(path, alt, cap):
+    d, n = path.rsplit('/', 1); return f'<figure>{img(f"{ROOT}/figures/{path}.png", alt)}<figcaption><b>图 S9</b>　{cap}<br>{code(f"figures/{path}.pdf")}，数据在 {code(f"figures/{d}/data/")}</figcaption></figure>'
+
+
 # ---------------------------------------------------------------- tables
 def coverage():
     out = []
@@ -63,14 +67,14 @@ def transport():
 
 
 KIND = {'semiconductor': '半导体', 'metal in PBE': '金属（PBE）', 'borderline (0.2 eV)': '刚好 0.2 eV', 'gap below 0.2 eV': '不到 0.2 eV'}; kind = lambda r: KIND[r['kind']]
-STAGE = [('round0_centre_start_32metals_2026-10', '最早的 32 种金属筛选，起点在笼心，已作废（见第 5 节）'), ('pilot_2026-11-18', 'Li、Mg 从偏心位置开始；空笼和空网络'), ('round2_2026-11-19', 'Mg@qHP 的自旋态，Li@C₆₀ 离子'), ('round3a_2026-11-23', 'Na、K、Rb、Cs、Be、Ca、Sr、Ba'), ('round3b_2026-12-04', '3d 金属，Cs@qHP'), ('round4_2026-12-14', '4d 金属的孤立笼；能带、密网格、振动、HSE06'), ('round5_2026-12-18', '填一半的 Ca、Ba；HSE06；空网络的应变'), ('round6_2026-12-21', 'HSE06；Ba 填一半的能带；Ca、Ba@qHP 的应变'), ('round7_2026-12-25', 'Ca、Sr、Ba@qTP2 的电子结构和 HSE06；Ca 填一半的能带'), ('round8_2026-12-26', 'Ca、Sr@qTP2 的应变；Ca、Sr、Ba@qTP2 的振动')]
+STAGE = [('round0_centre_start_32metals_2026-10', '最早的 32 种金属筛选，起点在笼心，已作废（见第 5 节）'), ('pilot_2026-11-18', 'Li、Mg 从偏心位置开始；空笼和空网络'), ('round2_2026-11-19', 'Mg@qHP 的自旋态，Li@C₆₀ 离子'), ('round3a_2026-11-23', 'Na、K、Rb、Cs、Be、Ca、Sr、Ba'), ('round3b_2026-12-04', '3d 金属，Cs@qHP'), ('round4_2026-12-14', '4d 金属的孤立笼；能带、密网格、振动、HSE06'), ('round5_2026-12-18', '填一半的 Ca、Ba；HSE06；空网络的应变'), ('round6_2026-12-21', 'HSE06；Ba 填一半的能带；Ca、Ba@qHP 的应变'), ('round7_2026-12-25', 'Ca、Sr、Ba@qTP2 的电子结构和 HSE06；Ca 填一半的能带'), ('round8_2026-12-26', 'Ca、Sr@qTP2 的应变；Ca、Sr、Ba@qTP2 的振动'), ('round9_2026-12-27', 'Ba 填一半/25% 的失败记录；PROCAR 笼权重')]
 cnt = Counter((r['stage'], r['status'] == 'ok') for r in IDX); assert {r['stage'] for r in IDX} == {s for s, _ in STAGE}
 NAV = [('s1', '1 结论和把握'), ('s2', '2 算了哪些'), ('s3', '3 方法'), ('s4', '4 哪些金属留得住'), ('s5', '5 金属的位置'), ('s6', '6 电子去了哪里'), ('s7', '7 填充率和带隙'), ('s8', '8 功率因子'), ('s9', '9 振动和热'), ('s10', '10 引用时要注意'), ('s11', '11 还缺什么'), ('s12', '12 全部计算'), ('s13', '13 文件')]
 lk = lambda h, ms: [f(B[m][f'linking_{h}_eV_per_cage']) for m in ms]; ZT1 = lambda n, m, c: span(*both(n, m, 100, c, FIX, k='ZT_at_kappaL_1'), 1); hop = lambda c: lambda r: (r['network'], r['carrier']) == ('qHP', c)
 d3 = lambda ms: (lambda v: (min(v), max(v)))([abs(f(B[m]['binding_qHP_eV']) - f(B[m]['binding_qHP_noD3_eV'])) for m in ms]); assert all(f(B[m]['binding_qHP_noD3_eV']) < 0 for m in STAY)
 CR = [num(f(B['Cr'][f'offset_{h}_A']), 2) for h in ('C60', 'qHP')]; vib = lambda n, m: span(min(V[n, m]), max(V[n, m]), 1)
 
-body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p class="sub">截至 2026-12-26。{n_all} 个 VASP 计算，{n_ok} 个可用，另有 {len(PEND)} 个等待计算。所有数字来自 {code("data/")} 的总表。</p>
+body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p class="sub">截至 2026-12-27。{n_all} 个 VASP 计算，{n_ok} 个可用，另有 {len(PEND)} 个等待计算。所有数字来自 {code("data/")} 的总表。</p>
 <nav>{''.join(f'<a href="#{a}">{b}</a>' for a, b in NAV)}</nav>
 <div class="key"><p><b>一句话：</b>碱金属和 Ca、Sr、Ba 能留在笼里，它们的价电子住进网络本来就有的空能带。填几个笼、怎么排，决定它是金属还是半导体。哪种填充的热电性能最好，现在还不能下结论。</p></div>
 
@@ -134,11 +138,12 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 <h2 id="s7">7 填充率和带隙</h2>
 {fig('filling', 'paper/fig3_filling_is_not_doping', 'Na 填满和 Ca 填一半的比较，带隙随填充率的变化', '(a, d) Na 填满和 Ca 填一半的 qHP（VESTA 绘制），每个晶胞都有 2 个金属电子。(b, e) 两个笼的能级，来自只含两条带的模型。(c, f) PBE 能带，蓝色是带隙。(g, h) HSE06 带隙随填充率的变化；虚线是 0.2 eV，斜线是还没有算的。')}
 {UL('<b>两个笼相同，就没有带隙。</b>qHP 的对称性让两条带在布里渊区边界重合，每个晶胞 2 个电子只能把这一对带填满一半。Na、Cs 填满就是这样。',
-    f'<b>两个笼不同，带隙就出现。</b>Ca、Ba 隔一排填一排时，HSE06 带隙是 {gap("qHP", "Ca", 50)}、{gap("qHP", "Ba", 50)} eV。按模型，填了金属的笼能级低 {num(f(OV["qHP", "Ca", 50]["site_energy_D_eV"]))}（Ca）、{num(f(OV["qHP", "Ba", 50]["site_energy_D_eV"]))} eV（Ba），电子都住在那里；这一点还没有用电荷直接证实。',
+    f'<b>两个笼不同，带隙就出现。</b>Ca、Ba 隔一排填一排时，HSE06 带隙是 {gap("qHP", "Ca", 50)}、{gap("qHP", "Ba", 50)} eV。按模型，填了金属的笼能级低 {num(f(OV["qHP", "Ca", 50]["site_energy_D_eV"]))}（Ca）、{num(f(OV["qHP", "Ba", 50]["site_energy_D_eV"]))} eV（Ba），电子都住在那里。PROCAR 显示带边态 87–94% 在填金属的笼上，空笼 6–11%，金属原子 0–3%；Na 填满时两笼 47/53、54/46，金属 0%（图 S9）。电子主要住在笼的碳原子上，不是金属原子上。',
     f'<b>填一半和填满，能量上差不多。</b>每个金属的结合能（静态计算，k 点更密）：Ca {num(f(N["qHP", "Ca", 50]["binding_eV"]), 3)} 和 {num(f(N["qHP", "Ca", 100]["binding_eV"]), 3)} eV，Ba {num(f(N["qHP", "Ba", 50]["binding_eV"]), 3)} 和 {num(f(N["qHP", "Ba", 100]["binding_eV"]), 3)} eV。填一半只比“一半填满、一半不填”高 {num(f(N["qHP", "Ca", 50]["mixing_meV_per_cage"]), 0)}（Ca）和 {num(f(N["qHP", "Ba", 50]["mixing_meV_per_cage"]), 0)} meV/笼（Ba），小于室温的 26 meV。')}
 {table(['结构', '电子/笼', 'HSE06 带隙 (eV)', 'PBE 带隙 (eV)', '价带顶', '导带底', '判断'], [[name(*k), num(f(r['electrons_per_cage']), 0), f'<b>{gap(*k, d=3)}</b>' if r['gap_HSE06_eV'] else '—', num(f(r['gap_PBE_dense_eV']), 3), r['VBM_at'], r['CBM_at'], kind(r)] for k, r in G.items()], 'o')}
 <p>PBE 带隙为负表示能带重叠；它随 k 点变化，讨论带隙时用 HSE06。Γ、X、U、Y 以外的位置用分数坐标表示。</p>
 {fig('model', 'paper/si/figS4_two_site_model', '两条带的模型', '两条带的模型。(a, b) 灰线：两个笼相同；虚线：两个笼有能级差 D；彩线：DFT。(c) 模型的 PBE 带隙随 D 的变化；qTP2 棋盘排列还没有算，曲线是上限。')}
+{sfig('paper/si/figS9_cage_weights', '带边态在哪个笼上（PROCAR）', '带边态在哪个笼上（PROCAR，PBE，160 个 k 点）。(a) Ca、Ba 填一半：带边投影在填金属的笼、空笼、金属原子上的份额。(b) Na 填满：两个笼和金属原子。(c) 笼 1 的份额；(d) 金属原子的份额；横轴是相对价带顶的能带偏移（0 = 价带顶，1 = 导带底）。百分比按所分类原子（笼碳 + 金属）的投影之和归一化，不是占总波函数；金属原子很低，主要权重在填金属的笼的碳原子上。')}
 {fig('dos', 'report/figR2_density_of_states', '12 个网络结构的态密度', '已算网络的 PBE 态密度（每个笼），由密网格本征值加 25 meV 展宽得到。深色是占据态。零点是占据带的顶，金属则是费米能级。')}
 <h3>金属怎么排列</h3>
 <p>Ba 填一半时比较过三种排列，都有带隙，能量相差不到 10 meV，室温下很可能混在一起。这是初步值：后两种没有完全弛豫，正式结果等任务 06、07。</p>
@@ -194,7 +199,6 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
     [NW('第二批'), '11–16、18', 'Sr、Ca@qTP2 和 Ca@qHP 的 25%、75%，Ba@qHP 75%', 'PBE 带隙和 10 fs 的功率因子'],
     ['随时', '19', 'Sr@qHP 50%', '能带、HSE06 带隙；文献认为它是金属'],
     ['随时', '20–22', 'Na@qHP，两个笼自旋相反、没有磁矩、自旋相同', 'HSE06 下是不是绝缘体'],
-    ['随时', '小脚本', 'Ca、Ba@qHP 50% 和 Na@qHP 的能带目录', '用 ' + code('cage_weights.py') + ' 读旧的 PROCAR，直接看电子在哪个笼里，不用重算'],
 ], 't o')}
 <p>第一批的 17 和 09 正常开始后，再交第二批。打包、提交和传回的方法见 {code('inputs/README.md')}。</p>
 <h3>还没有准备输入</h3>
