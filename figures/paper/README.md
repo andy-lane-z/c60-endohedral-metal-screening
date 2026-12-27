@@ -61,6 +61,8 @@
 
 **Figure S8.** *ZT* against an assumed lattice thermal conductivity, with a fixed relaxation time of 10 fs at (a) 300 K and (b) 700 K and with (c) DPT at 700 K.
 
+**Figure S9.** Where the band-edge states live (PROCAR, PBE, 160 *k*-points). (a) Ca@qHP 50% and Ba@qHP 50%: share of the band-edge projection on the metal-containing cage (blue), the empty cage (gray) and the metal atom (orange). (b) Na@qHP 100%: share on the two cages and the metal atom. (c) Share on cage 1 (the metal-containing cage in Ca/Ba; one of the two cages in Na) and (d) on the metal atom against the band offset from the VBM (0 = VBM, +1 = CBM). Percentages are shares of the classified atomic projection (cage carbons + metal), not fractions of the total wavefunction.
+
 ## 重画时用的规格（与正文图一致）
 
 | 项目 | 数值 |
@@ -75,7 +77,7 @@
 
 - 图 2：qTP2 的吻合是定量的（误差只有带宽的 2–3%）；qHP 只能说是半定量（Na、Cs 17–23%，Ca、Sr、Ba 33–50%）。正文要写明。
 - 图 2f：qHP 空穴的 E₁ 预测得不好，与直接用原来的带边相当。
-- 图 3b、3e 是模型，能级差 D 是拟合值；电子在哪个笼里还没有电荷分析作证。
+- 图 3b、3e 是模型，能级差 D 是拟合值；图 S9 的 PROCAR 权重证明带边态在填金属的笼上（Ca 87/87%，Ba 89/94%；空笼 6–11%，金属原子 0–3%；Na 填满时两笼 47/53、54/46，金属 0%），但主要在笼的碳原子上，不是金属原子；百分比按所分类原子归一化，不是总电荷（Bader 仍缺）。
 - 图 3a–c：Na@qHP 没有带隙是 PBE 的结果。半满的带只有 0.12 eV 宽，审稿人会问是不是 Mott 绝缘体；对称性只排除“能带绝缘体”。
 - 图 4：结论建立在形变势理论上。用固定的 10 fs 时，只有 qHP 的载流子类型会反转。
 - 图 4 的剪切模量取自不填金属网络的文献值（Peng, *Nano Lett.* 2023）。

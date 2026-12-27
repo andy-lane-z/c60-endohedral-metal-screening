@@ -371,3 +371,10 @@ round8_2026-12-26,round8_2026-12-26/calculations/dpt/Sr_qTP2/y_p1.0pct/2_static,
 round8_2026-12-26,round8_2026-12-26/calculations/hessian/Ba_qTP2/vasp,Ba,qTP2,metal Hessian (finite differences),100,ISPIN=1,1,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,7,17,300,False,0.1064,-.53985363E+03,,ok
 round8_2026-12-26,round8_2026-12-26/calculations/hessian/Ca_qTP2/vasp,Ca,qTP2,metal Hessian (finite differences),100,ISPIN=1,1,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,7,17,300,False,0.2087,-.53908348E+03,,ok
 round8_2026-12-26,round8_2026-12-26/calculations/hessian/Sr_qTP2/vasp,Sr,qTP2,metal Hessian (finite differences),100,ISPIN=1,1,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,7,18,300,False,0.1437,-.53910483E+03,,ok
+round9_2026-12-27,round9_2026-12-27/calculations/failed/06_Ba50_zigzag/1b_scf_algo_all,,,static SCF,,ISPIN=1,0,PBE+D3,OUTCAR OSZICAR CONTCAR,False,0,5,200,False,,-2273.27183115,,failed
+round9_2026-12-27,round9_2026-12-27/calculations/failed/06_Ba50_zigzag/2_dos,,,band path (non-SCF),,ISPIN=1,0,PBE+D3,,,0,,300,False,,,,no_outcar
+round9_2026-12-27,round9_2026-12-27/calculations/failed/07_Ba50_double/1b_scf_algo_all,,,static SCF,,ISPIN=1,0,PBE+D3,OUTCAR OSZICAR CONTCAR,False,0,5,200,False,,-2268.45056519,,failed
+round9_2026-12-27,round9_2026-12-27/calculations/failed/07_Ba50_double/2_dos,,,band path (non-SCF),,ISPIN=1,0,PBE+D3,,,0,,300,False,,,,no_outcar
+round9_2026-12-27,round9_2026-12-27/calculations/failed/17_Ba25/1_relax,,,structure relaxation,,ISPIN=1,300,PBE+D3,OUTCAR OSZICAR CONTCAR,False,0,5,200,False,,-2263.10447206,,failed
+round9_2026-12-27,round9_2026-12-27/calculations/failed/17_Ba25/2_scf,,,static SCF,,ISPIN=1,0,PBE+D3,,,0,,200,False,,,,no_outcar
+round9_2026-12-27,round9_2026-12-27/calculations/failed/17_Ba25/3_dense_dos_boltztrap,,,dense-mesh DOS / BoltzTraP,,ISPIN=1,0,PBE+D3,,,0,,300,False,,,,no_outcar

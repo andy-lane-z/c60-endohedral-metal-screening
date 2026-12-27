@@ -2,7 +2,7 @@
 
 | 文件夹 | 内容 | 脚本 |
 |---|---|---|
-| [`paper/`](paper/README.md) | 5 张正文图、8 张 SI 图（`paper/si/`）、TOC 草图、每个小图单独一张（`paper/panels/`）、VESTA 结构文件（`paper/vesta/`）、英文图注 | `make_paper_figures.py`、`make_si_figures.py`、`vesta_structures.py` |
+| [`paper/`](paper/README.md) | 5 张正文图、9 张 SI 图（`paper/si/`）、TOC 草图、每个小图单独一张（`paper/panels/`）、VESTA 结构文件（`paper/vesta/`）、英文图注 | `make_paper_figures.py`、`make_si_figures.py`、`vesta_structures.py` |
 | `report/` | 总报告另加的 3 张图：金属的位置（R1）、态密度（R2）、应变拟合（R3） | `make_report_figures.py` |
 | `data/` | 早期小图的数据，其中的结合能和文献热导仍在使用 | `make_figures.py` |
 | [`old_style/`](old_style/README.md) | 早期的图，已不再使用 | `make_figures.py` |

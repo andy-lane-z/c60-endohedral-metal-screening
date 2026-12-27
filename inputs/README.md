@@ -23,8 +23,9 @@ python3 inputs/task_package/make_package.py 输出文件夹 C60_tasks_19-22_Sr50
 
 包里有准备 POTCAR（`1_prepare.sh`）、提交（`2_submit.sh`）、看进度（`3_check.sh`）和打包结果（`4_collect.sh`）的脚本，按说明一步步做即可。
 
-- **先交** 17、09、06、07、08；17 和 09 正常开始后，再交 10–16、18。19–22 随时可交。
-- 06、07 上次发散，包里已换成新脚本。不要重投集群上旧文件夹里的 `run.slurm`。
+- **2026-12-27 状态：** 09 松弛+SCF 完成、密网格在算；08 14/18；06、07、17 在 ALGO=All 随机初值下 DAV 5 后 EDWAV（见 calculations/round9_2026-12-27/report/failure_06_07_17_2026-12-27.md）。
+- **接下来：** 先交 **10–14**（qTP2；10 最稳）；**15、16、18**（qHP 25/75%）等 17 修好再交；**17、06、07** 按 round9 报告重试（复用 WAVECAR/CHGCAR、TIME=0.1 等）；19–22 随时可交。
+- 06、07 上次发散，包里已换成新脚本。不要重投集群上旧文件夹里的 run.slurm。
 - `cage_weights.py`：在集群上把旧的 PROCAR 算成小表，看电子在哪个笼里，不用重算。
 
 每个任务要得到什么，见[总报告](../report/project_report.pdf)第 11 节或 [`../data/13_pending_tasks.csv`](../data/13_pending_tasks.csv)。
@@ -40,9 +41,9 @@ python3 inputs/task_package/make_package.py 输出文件夹 C60_tasks_19-22_Sr50
 | `transport_stage3_inputs/` | HSE06、Ba 填一半的能带、Ca 和 Ba@qHP 的应变 | 已算 | 6 |
 | `transport_stage4_inputs/` | 补 Ca 的一个应变点、Ca 填一半的能带 | 已算；Ba 75% 的三个试算没有启动，不再需要 | 7 |
 | `electronic_screening_inputs/` | Ca、Sr、Ba@qTP2 的能带、密网格、HSE06；Ba 填一半的两种排列 | 前者已算；后者没有完成，改由任务 06、07 算 | 7 |
-| `transport_stage5_inputs/` | Ca、Sr、Ba@qTP2 的振动；Ba 填一半的两种排列 | 振动已算；**排列等计算（06、07）** | 8 |
-| `transport_stage6_dpt_inputs/` | Ca、Sr@qTP2 和 Ba@qHP 填一半的应变 | 前两个已算；**后一个等计算（08）** | 8 |
-| `transport_stage7_filling_inputs/` | 填 25%、50%、75% 的结构 | **等计算（09–18）** | — |
+| `transport_stage5_inputs/` | Ca、Sr、Ba@qTP2 的振动；Ba 填一半的两种排列 | 振动已算；**排列 06、07 因 EDWAV 暂停（见 round9 报告）** | 8 |
+| `transport_stage6_dpt_inputs/` | Ca、Sr@qTP2 和 Ba@qHP 填一半的应变 | 前两个已算；**后一个 08 在算（14/18）** | 8 |
+| `transport_stage7_filling_inputs/` | 填 25%、50%、75% 的结构 | **09 已开始；10–14 可先交；15/16/18 等 17 修好** | — |
 | `transport_stage8_check_inputs/` | Sr@qHP 填一半；Na@qHP 的自旋状态 | **等计算（19–22）** | — |
 | `task_package/` | 把等计算的任务打成压缩包的脚本和说明 | — | — |
 

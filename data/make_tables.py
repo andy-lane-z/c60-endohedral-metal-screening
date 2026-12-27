@@ -315,6 +315,20 @@ def predicted_couplings():
     return out
 
 
+def cage_weights():
+    """PROCAR cage weights of the VBM and CBM (round 9); shares of the classified atomic projection."""
+    out = []
+    for r in rows(f'{C}/round9_2026-12-27/data/cage_weights_bands.csv'):
+        out.append(dict(network=r['network'], metal=r['metal'], filling_pct=int(r['filling_pct']),
+                        band_role={'VBM': 'VBM (highest occupied)', 'CBM': 'CBM (lowest empty)'}[r['role']],
+                        band=int(r['band']), energy_min_eV=num(r['energy_min_eV']), energy_max_eV=num(r['energy_max_eV']),
+                        band_width_meV=num(r['width_meV']), metal_cage_pct=num(r['metal_cage_pct']),
+                        cage_1_pct=num(r['cage1_pct']), cage_2_pct=num(r['cage2_pct']) if r['cage2_pct'] != '' else '',
+                        empty_cage_pct=num(r['empty_cage_pct']) if r['empty_cage_pct'] != '' else '',
+                        metal_atom_pct=num(r['metal_atom_pct'])))
+    return sorted(out, key=lambda o: (o['network'], o['metal'], o['filling_pct'], o['band_role']))
+
+
 # ------------------------------------------------------------------ columns: name in the CSV -> (Chinese heading, number format, meaning)
 P3, P2, P1, P0 = '0.000', '0.00', '0.0', '0'
 ID = {'network': ('网络', '', 'qHP 或 qTP2'), 'metal': ('金属', '', 'none = 不填金属'), 'filling_pct': ('填充率 (%)', P0, '填了金属的笼占全部笼的百分比；每个填充率是一个单独的结构，不是掺杂量'),
@@ -329,7 +343,7 @@ TABLES = [
         'linking_qHP_eV_per_cage': ('成键能变化 qHP (eV/笼)', P3, '金属使笼间成键的能量改变多少 = 网络中的结合能 − 孤立笼中的结合能；负 = 金属让网络更稳'), 'linking_qTP2_eV_per_cage': ('成键能变化 qTP2 (eV/笼)', P3, '同上'),
         'moment_C60_uB': ('孤立笼磁矩 (μB)', P0, '最低能量态的磁矩'), 'offset_C60_A': ('偏心 孤立 C60 (Å)', P2, '金属离笼中心的距离'), 'offset_qHP_A': ('偏心 qHP (Å)', P2, '同上，取晶胞内两个金属的平均'), 'offset_qTP2_A': ('偏心 qTP2 (Å)', P2, '同上'),
         'cohesive_exp_eV': ('内聚能，实验 (eV)', P3, '出处见 sources/elements_experiment.csv'), 'ionization_cost_eV': ('电离代价，实验 (eV)', P3, '内聚能 + 交出价电子的电离能；只列 s 区金属'), 'note': ('没有数据的原因', '', '')}),
-    ('02_structures', '02 结构与能量', '全部算完的结构优化：能量、晶格、金属位置（同一体系试过多种自旋时每种一行）', '总能只能与同一套设置的结果相减。算完但没收敛的见 14 计算索引', {
+    ('02_structures', '02 结构与能量', '全部算完的结构优化：能量、晶格、金属位置（同一体系试过多种自旋时每种一行）', '总能只能与同一套设置的结果相减。算完但没收敛的见 15 计算索引', {
         'metal': ('金属', '', 'none = 不填金属'), 'host': ('宿主', '', 'bulk metal = 块体金属参考，isolated C60 = 孤立笼'), 'filling_pct': ID['filling_pct'], 'spin_start': ('自旋起点', '', '空 = 只算了一种'), 'moment_uB': ('磁矩 (μB/晶胞)', P2, '空 = 不开自旋'),
         'lowest': ('能量最低', '', 'yes = 01 表用的就是这一行'), 'above_lowest_eV': ('高出最低态 (eV/晶胞)', P3, ''), 'n_metal': ('金属原子数', P0, '每个晶胞'), 'E0_eV': ('总能 E0 (eV/晶胞)', '0.000000', 'energy(sigma→0)，含 D3'), 'E_D3_eV': ('其中 D3 (eV)', '0.00000', '色散能'),
         'a_A': ('a (Å)', P3, ''), 'b_A': ('b (Å)', P3, ''), 'c_A': ('c (Å)', P3, '只列块体金属；网络的 c = 25 Å，含真空'), 'area_per_cage_A2': ('面积/笼 (Å²)', P2, ''), 'metal_offset_A': ('金属偏心 (Å)', P3, '离笼中心的距离，取平均'), 'shortest_MC_A': ('最短金属–碳 (Å)', P3, ''),
@@ -364,11 +378,15 @@ TABLES = [
     ('12_empty_network_couplings', '12 预测 形变势', '空网络的能带能否预测填充后的等效 E1', '预测值取自空网络中接收电子后成为带边的能带；最后两列是误用空网络原来的带边', {
         **{k: ID[k] for k in ('network', 'metal', 'filling_pct', 'carrier', 'direction')}, 'E1_calculated_eV': ('实际 (eV)', P2, '填充后的网络自己算出的等效 E1；有效质量取法不同，与 06 表最多差 0.01 eV'), 'E1_expected_eV': ('预测 (eV)', P2, ''), 'error_eV': ('误差 (eV)', P2, ''), 'E1_own_edges_of_empty_network_eV': ('空网络原来的带边 (eV)', P2, ''), 'error_if_own_edges_eV': ('用它的误差 (eV)', P2, '')}),
     ('13_pending_tasks', '13 待算任务', '还没有结果的计算（06–24 的输入已备好；25–35 等前一步算完，用脚本生成）', '打包和提交方法见 inputs/README.md', {
-        'task': ('编号', '00', ''), 'batch': ('批次', '', '1 = 先交，2 = 17 和 09 试跑正常后再交，any time = 随时可交，after task N = 任务 N 算完后生成输入'), **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'calculation': ('算什么', '', ''), 'gives': ('用来回答什么', '', ''), 'inputs': ('输入文件夹或生成脚本', '', '')})]
+        'task': ('编号', '00', ''), 'batch': ('批次', '', '1 = 先交，2 = 17 和 09 试跑正常后再交，any time = 随时可交，after task N = 任务 N 算完后生成输入'), **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'calculation': ('算什么', '', ''), 'gives': ('用来回答什么', '', ''), 'inputs': ('输入文件夹或生成脚本', '', '')}),
+    ('14_cage_weights', '14 带边在哪个笼', '最高占据带和最低空带在哪个笼上', 'PROCAR（LORBIT=11），160 个 k 点；百分比按所分类原子（笼碳 + 金属）的投影之和归一化，不是占总波函数；空笼与笼 2 按体系而定', {
+        **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'band_role': ('带', '', 'VBM = 最高占据带；CBM = 最低空带'), 'band': ('能带序号', P0, ''), 'energy_min_eV': ('能量最低 (eV)', P3, ''), 'energy_max_eV': ('能量最高 (eV)', P3, ''),
+        'band_width_meV': ('带宽 (meV)', P1, '沿 Γ–X–U–Y–Γ'), 'metal_cage_pct': ('含金属笼 (%)', P1, 'Ca/Ba 50%：填金属的笼；Na 100%：两个笼之和'), 'cage_1_pct': ('笼 1 (%)', P1, 'Ca/Ba：填金属的笼；Na：第一个笼'),
+        'cage_2_pct': ('笼 2 (%)', P1, '只对 Na 100%'), 'empty_cage_pct': ('空笼 (%)', P1, '只对 Ca/Ba 50%'), 'metal_atom_pct': ('金属原子 (%)', P1, '金属原子本身的投影；很低')})]
 INDEX = {'stage': '轮次', 'path': '路径（calculations/ 下）', 'metal': '金属', 'host': '宿主', 'task': '任务', 'filling_pct': '填充率 (%)', 'spin': '自旋设置', 'nsw': 'NSW', 'functional': '泛函', 'outputs': '保存的输出', 'normal_end': '正常结束', 'n_ionic': '离子步数', 'last_scf_steps': '末步电子步数', 'nelm': 'NELM',
          'scf_at_nelm': '电子步到上限', 'fmax_eVA': '最大受力 (eV/Å)', 'E0_eV': 'E0 (eV)', 'mag_uB': '磁矩 (μB)', 'status': '状态'}
 ZH = {'yes': '是', 'no': '否', 'electrons': '电子', 'holes': '空穴', 'none': '无', 'calculated': '已算', 'not yet calculated': '待算', 'alkali': '碱金属', 'alkaline earth': '碱土金属', 'bulk metal': '块体金属', 'isolated C60': '孤立 C60', 'C60': '孤立 C60', 'semiconductor': '半导体', 'metal in PBE': '金属（PBE）', 'borderline (0.2 eV)': '边缘（约 0.2 eV）',
-      'gap below 0.2 eV': '带隙不足 0.2 eV', 'fixed 10 fs': '固定 10 fs', 'rigid shift': '整体平移', 'k-dependent': '随 k 变化', 'not calculated': '未算', 'high spin': '高自旋', 'low spin': '低自旋', 'nonmagnetic': '无磁', 'any time': '随时', **{f'after task {old}': f'{old} 算完后' for old in NUMBER}, 'experiment': '实验', 'calculation': '计算',
+      'gap below 0.2 eV': '带隙不足 0.2 eV', 'VBM (highest occupied)': 'VBM（最高占据带）', 'CBM (lowest empty)': 'CBM（最低空带）', 'fixed 10 fs': '固定 10 fs', 'rigid shift': '整体平移', 'k-dependent': '随 k 变化', 'not calculated': '未算', 'high spin': '高自旋', 'low spin': '低自旋', 'nonmagnetic': '无磁', 'any time': '随时', **{f'after task {old}': f'{old} 算完后' for old in NUMBER}, 'experiment': '实验', 'calculation': '计算',
       'flat band: the mass along y has no meaning': '平带，y 方向质量无意义', 'E1 fit poor (R2 < 0.9)': 'E1 拟合差（R² < 0.9）', 'E1 fit poor (R2 < 0.9); flat band: the mass along y has no meaning': 'E1 拟合差（R² < 0.9）；平带，y 方向质量无意义',
       'ordered chains (round 5 cell)': '直链（第 5 轮的结构）', 'zigzag chains (2x1)': '之字链（2×1）', 'double rows (1x2)': '双排（1×2）', '2x3x1 (= folded 4x3x1)': '2×3×1（与 4×3×1 等价）', '4x2x1 (not equivalent)': '4×2×1（不等价）', '4x3x1': '4×3×1', 'qHP: not calculated; qTP2: not calculated': 'qHP、qTP2 没有算'}
 ZH_TASK = {SER: '弛豫、SCF、密网格（得 PBE 带隙、10 fs 的 PF）', ALL: '弛豫、SCF、密网格、HSE06（得带隙、10 fs 的 PF）', 'gap and PF': '带隙和功率因子', 'gap and PF; test of the new inputs': '带隙和功率因子；兼作新输入的试跑', 'zigzag chains: SCF and dense mesh; the first try diverged, start again with run_retry_1b.slurm': '之字链排列的 SCF 和密网格；第一次发散，用 run_retry_1b.slurm 重算',
@@ -416,7 +434,7 @@ def workbook(out):
     r = 5
     for name, sheet, title, note, cols, data in out:
         c = s.cell(r, 1, sheet); c.hyperlink = f"#'{sheet}'!A1"; c.font = F(color='0563C1', underline='single'); s.cell(r, 2, len(data)); s.cell(r, 3, title); s.cell(r, 4, note); r += 1
-    index = rows(f'{C}/CALCULATION_INDEX.csv'); c = s.cell(r, 1, '14 计算索引'); c.hyperlink = "#'14 计算索引'!A1"; c.font = F(color='0563C1', underline='single')
+    index = rows(f'{C}/CALCULATION_INDEX.csv'); c = s.cell(r, 1, '15 计算索引'); c.hyperlink = "#'15 计算索引'!A1"; c.font = F(color='0563C1', underline='single')
     for j, t in ((2, len(index)), (3, '每个 VASP 计算一行：路径、设置、是否收敛、能量'), (4, '状态 ok = 正常结束且收敛；check = 结束但没完全收敛；failed = 没有正常结束；no_outcar = 没有启动或没有上传')): s.cell(r, j, t)
     r += 2; s.cell(r, 1, '读数前先看').font = F(bold=True); r += 1
     for t in ('填充率是结构变量：几个笼里填了金属。它不是掺杂量；载流子浓度是另一个变量，每个结构各取自己的最佳值。', '结构和能量：VASP，PBE+D3(BJ)，520 eV。带隙另算 HSE06。', '功率因子有两套弛豫时间。固定 10 fs 只看能带；DPT 只含声学声子，得到的是上限。两套给出的排名不同。',
@@ -449,7 +467,7 @@ def workbook(out):
         t.page_setup.orientation = 'landscape'; t.page_setup.fitToWidth, t.page_setup.fitToHeight = 1, 0; t.sheet_properties.pageSetUpPr.fitToPage = True; t.print_title_rows = '3:3'
     for name, title, head, note, cols, data in out: sheet(title, head, note, cols, data, chinese)
     def typed(o): return {k: (float(v) if '.' in v or 'E' in v else int(v)) if re.fullmatch(r'-?\.?\d+(\.\d*)?(E[+-]\d+)?', v) else v for k, v in o.items()}
-    sheet('14 计算索引', '全部 VASP 计算', '一行一个计算；同 calculations/CALCULATION_INDEX.csv', {k: (v, {'E0_eV': '0.000000', 'fmax_eVA': '0.0000', 'mag_uB': P2}.get(k, P0), '') for k, v in INDEX.items()}, [typed(o) for o in index], lambda v: {'True': '是', 'False': '否'}.get(v, v))
+    sheet('15 计算索引', '全部 VASP 计算', '一行一个计算；同 calculations/CALCULATION_INDEX.csv', {k: (v, {'E0_eV': '0.000000', 'fmax_eVA': '0.0000', 'mag_uB': P2}.get(k, P0), '') for k, v in INDEX.items()}, [typed(o) for o in index], lambda v: {'True': '是', 'False': '否'}.get(v, v))
     W.properties.creator = 'data/make_tables.py'; W.properties.title = 'C60 endohedral metal networks: data'
     W.save(f'{HERE}/C60_data.xlsx')
     fixed_time(f'{HERE}/C60_data.xlsx')
@@ -457,7 +475,7 @@ def workbook(out):
 
 if __name__ == '__main__':
     S = relaxations(); B = binding(S); check_binding(B, S); G = gaps(); T = transport(); V = vibrations(S); N = overview(G, T, V)
-    data = [B, S, N, G, arrangements(), couplings(), T, kappa(), V, predicted_bands(), predicted_linking(B), predicted_couplings(), pending()]
+    data = [B, S, N, G, arrangements(), couplings(), T, kappa(), V, predicted_bands(), predicted_linking(B), predicted_couplings(), pending(), cage_weights()]
     out = [(*t, d) for t, d in zip(TABLES, data)]
     for name, _, _, _, cols, d in out: write_csv(name, d, cols); print(f'{name:32s}{len(d):4d} rows')
     with open(f'{HERE}/COLUMNS.md', 'w') as fh:

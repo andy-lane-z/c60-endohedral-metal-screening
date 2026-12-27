@@ -1,0 +1,9 @@
+transport_stage4_inputs__2_bands_Ca_qHP_50pct -> results/cage_weights__transport_stage4_inputs__2_bands_Ca_qHP_50pct.csv
+      第 245 带（最高占据带）：笼 1 87 %，空笼 10 %，金属 3 %
+      第 246 带（最低空带）：笼 1 87 %，空笼 11 %，金属 3 %
+bands_retry_mem180G__Ba_qHP_50pct -> results/cage_weights__bands_retry_mem180G__Ba_qHP_50pct.csv
+      第 245 带（最高占据带）：笼 1 89 %，空笼 11 %，金属 0 %
+      第 246 带（最低空带）：笼 1 94 %，空笼 6 %，金属 0 %
+Na_qHP__2_bands -> results/cage_weights__Na_qHP__2_bands.csv
+      第 241 带（最高占据带）：笼 1 47 %，笼 2 53 %，金属 0 %
+      第 242 带（最低空带）：笼 1 54 %，笼 2 46 %，金属 0 %

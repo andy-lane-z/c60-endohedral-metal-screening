@@ -13,23 +13,24 @@
 | 现在的状态，下一步 | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) |
 | 等计算的任务和输入 | [`inputs/README.md`](inputs/README.md) |
 
-## 主要结论（2026-12-26）
+## 主要结论（2026-12-27）
 
 1. **30 种金属里 8 种留得住：** 碱金属和 Ca、Sr、Ba。qHP 中的结合能：Ba −1.60、Sr −1.22、Ca −0.95、K −0.74、Cs −0.65、Rb −0.62、Na −0.35、Li −0.02 eV。
 2. **原因是容易失去电子，不是色散力。** 电子住进网络本来就有的空能带；qHP 的空能带更低，所以 qHP 更受益。
 3. **填充率不是掺杂量。** 平均每笼 1 个电子时，Ca、Ba 填一半的 qHP 有 0.51、0.38 eV 的带隙，Na、Cs 填满的 qHP 是金属（后者只算了 PBE）。
 4. **Ca、Sr、Ba 填满后仍有带隙（HSE06）：** qHP 为 0.33、0.25、0.20 eV，qTP2 为 0.46、0.34、0.14 eV。
 5. **功率因子的排名取决于弛豫时间。** 固定 10 fs 时 qTP2 的空穴最高；用形变势理论（DPT）时，空 qHP 的空穴最高，其次是 Ba@qHP 的电子。DPT 只含声学声子，是上限。
-6. **还不能下结论的：** 哪种填充率最好（25%、75% 和 qTP2 的 50% 等计算）；ZT 能到多少（没有算过晶格热导）。
+6. **带边电子住在填金属的笼的碳原子上，不是金属原子上。** PROCAR 显示 Ca、Ba 填一半时 87–94% 的带边投影在含金属的笼上，空笼 6–11%，金属原子本身只有 0–3%；Na 填满时两个笼 47/53、54/46，金属 0%。这直接支持“电子住在填金属的笼里”的模型，但百分比是所分类原子的投影份额（每带约 0.51–0.54），不是总电荷，Bader 仍缺。
+7. **还不能下结论的：** 哪种填充率最好（Sr@qTP2 50% 已开始；Ba@qHP 25% 和 Ba 填一半的两种排列因 EDWAV 暂停，调整见 calculations/round9_2026-12-27/）；ZT 能到多少（没有算过晶格热导）。
 
 ## 目录
 
 | 文件夹 | 内容 |
 |---|---|
 | [`report/`](report/README.md) | 总报告、论文主线报告（PDF 和 HTML） |
-| [`data/`](data/README.md) | **数据总表：** 13 个 CSV 和一个 Excel |
+| [`data/`](data/README.md) | **数据总表：** 14 个 CSV 和一个 Excel |
 | [`figures/`](figures/README.md) | 全部图（PDF、PNG）和每张图的数据 |
-| [`calculations/`](calculations/README.md) | 372 个计算的输入和输出，按轮次存放；分析脚本 |
+| [`calculations/`](calculations/README.md) | 379 个计算的输入和输出，按轮次存放；分析脚本 |
 | [`inputs/`](inputs/README.md) | 提交到集群的输入 |
 | [`docs/`](docs/PROJECT_HISTORY.md) | 以前各轮的分析、更正和决定 |
 
