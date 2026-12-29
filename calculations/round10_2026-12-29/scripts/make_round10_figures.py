@@ -34,13 +34,14 @@ def fig_17():
     fig, ax = plt.subplots(figsize=(8.0, 3.6))
     ax.plot(xs, ys, 'o-', color='#2b8cbe', ms=4.2, lw=1.2)
     start = next((v for x, v in zip(xs, ys) if x == 1), None)
-    for s, name in marks[:-1]:
-        ax.axvline(s + 0.5, color='#bbbbbb', lw=0.8, ls=':')
-        ax.text(s + 0.7, -2147.62, name, fontsize=6.3, va='top', color='#666')
+    first = 0
+    for s, name in marks:                                   # name of the run in the middle of its steps
+        if s < step: ax.axvline(s + 0.5, color='#bbbbbb', lw=0.8, ls=':')
+        ax.text((first + 1 + s) / 2, -2147.62, name, fontsize=6.3, va='top', ha='center', color='#666'); first = s
     if start is not None:
-        ax.annotate('start (ALGO=Fast): %.1f eV' % start, xy=(1, -2148.7), xytext=(2.2, -2148.25), fontsize=7, color='#666', arrowprops=dict(arrowstyle='->', lw=0.6))
+        ax.text(2.4, -2148.93, 'start run (ALGO = Fast, not converged on purpose): %.1f eV, below the scale' % start, fontsize=7, color='#666')
     ax.set_xlabel('ionic step (concatenated runs)'); ax.set_ylabel('F (eV)'); ax.set_ylim(-2149.0, -2147.55); ax.set_xlim(0.2, 22.8)
-    ax.set_title('Task 17 (Ba@qHP 25%): 22 ionic steps, 4 EDWAV restarts, Fmax still 0.072 eV/A', fontsize=9)
+    ax.set_title('Task 17 (Ba@qHP 25%): 22 ionic steps, 4 EDWAV restarts; 4 steps have wrong forces (Figure 3)', fontsize=9)
     ax.grid(True, alpha=0.25); fig.tight_layout(); fig.savefig(OUT / 'fig2_17_relax.png', dpi=180); plt.close(fig)
 
 if __name__ == '__main__':

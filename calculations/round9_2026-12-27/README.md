@@ -4,13 +4,17 @@ Two deliveries: (a) the failed jobs 06, 07 (Ba@qHP 50% alternative arrangements,
 and 17 (Ba@qHP 25% relax) with their inputs and error logs; (b) the PROCAR cage-weight
 tables for Ca@qHP 50%, Ba@qHP 50% and Na@qHP 100%. Reports:
 
-- **[report/cause_and_fix_2026-12-27.md](report/cause_and_fix_2026-12-27.md)** — the cause of the failures and the new inputs (read this one);
+- **[../round10_2026-12-29/report/task17_random_errors_2026-12-29.md](../round10_2026-12-29/report/task17_random_errors_2026-12-29.md)** — the cause of the failures and the inputs that are used now (read this one);
+- **[report/cause_and_fix_2026-12-27.md](report/cause_and_fix_2026-12-27.md)** — second diagnosis; its counts of electrons are right, its cause is incomplete and its fix was not enough;
 - **report/failure_06_07_17_2026-12-27.md** — first diagnosis from the logs; its fixes and its schedule are out of date;
 - **report/cage_weights_2026-12-27.md** — where the band-edge states live.
 
 ## Key results
 
 ### 06/07/17: EDWAV at rot.F:805
+
+**Corrected on 2026-12-29:** the cause and the fix below are incomplete. VASP makes random errors in these cells when it runs on
+two nodes; the Davidson steps only amplify them. With the fix below task 17 stopped with EDWAV four more times.
 
 - **Cause:** in cells with more than 200 atoms the first Davidson steps lose the orthonormality of the orbitals
   (VASP known issue 111). `ALGO = All` starts with five Davidson steps, finds a gradient that is not orthogonal in step 6
@@ -50,7 +54,7 @@ tables for Ca@qHP 50%, Ba@qHP 50% and Na@qHP 100%. Reports:
 
 ## Contents
 
-    report/cause_and_fix_2026-12-27.md      cause of the failures and the new inputs
+    report/cause_and_fix_2026-12-27.md      second diagnosis (cause incomplete, corrected in round 10)
     report/failure_06_07_17_2026-12-27.md   first diagnosis (fixes and schedule out of date)
     report/cage_weights_2026-12-27.md       cage-weight analysis
     data/failed_jobs.csv / .md              settings, last DAV/energy, EDWAV lines

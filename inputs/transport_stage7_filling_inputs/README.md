@@ -1,6 +1,6 @@
 # 输运第七阶段输入包：部分填充（2026-12-25 生成，未运行）
 
-> **已被 [`../stability_and_L1/`](../stability_and_L1/README.md) 取代，只作记录。** 25%、75% 以前算不成，不是因为密度混合，而是开头的 Davidson 步丢失正交性，见 [`cause_and_fix_2026-12-27.md`](../../calculations/round9_2026-12-27/report/cause_and_fix_2026-12-27.md)。
+> **已被 [`../stability_and_L1/`](../stability_and_L1/README.md) 取代，只作记录。** 25%、75% 以前算不成，不是因为密度混合，而是大晶胞在 2 个节点上并行时随机算错，见 [`task17_random_errors_2026-12-29.md`](../../calculations/round10_2026-12-29/report/task17_random_errors_2026-12-29.md)。
 
 把不同填充率当作不同的结构来比较；0% 和 100%（以及 qHP 50%）已经算过，这里补中间的点。生成脚本：`make_stage7.py`。
 10 个文件夹，每个提交一次 `run.slurm`（2 节点 × 32 核，已排除 node909）。

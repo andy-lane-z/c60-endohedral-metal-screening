@@ -1,6 +1,6 @@
 task,system,status,next
 08,Ba@qHP 50% vibration + DPT,complete: modes 40/56/105 cm-1; 9-point DPT (n-x 171-354; flat-band caveat),no further calculation; DPT only as upper bound
-17,Ba@qHP 25%,"partial: 1_relax 22 ionic steps (4 EDWAV restarts), Fmax 0.072, not converged; 2_scf+ not started",continue on cluster; do not resubmit from scratch
+17,Ba@qHP 25%,"partial: 1_relax 22 ionic steps (4 EDWAV restarts), Fmax 0.072, not converged, 4 steps with wrong forces; 2_scf+ not started",stop; new input for large cells (one node; repeat test) from the last structure with right forces
 31,Ba@qTP2 DPT,complete: 5-point strain; PBE metal at all 5 points; DPT tentative,keep as estimate only; not for ranking
 39,Y@qHP,complete: stays (-0.701 eV); metal; spin 0.60 uB; modes 119-274 cm-1,no further stability/L1; cage weights done
 40,Y@qTP2,complete: leaves (+0.825 eV); relaxation only,no further calculation
