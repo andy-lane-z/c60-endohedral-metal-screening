@@ -2,7 +2,7 @@ structure,direction,PF_10fs_min,PF_10fs_max,PF_DPT_min,PF_DPT_max
 "qHP, electrons",x,10.64,12.51,42.01,45.99
 "Ca@qHP, electrons",x,13.36,14.45,455.1,617.6
 "Ba@qHP, electrons",x,15.04,17.14,1207.0,1653.0
-"Ba@qHP 50%, electrons",x,14.25,15.11,pending,pending
+"Ba@qHP 50%, electrons",x,14.25,15.11,170.8,353.8
 "qHP, holes",y,14.76,14.83,2308.0,2449.0
 "Ca@qHP, holes",y,9.607,11.98,347.9,358.9
 "Ba@qHP, holes",y,7.037,7.46,553.0,835.2

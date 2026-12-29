@@ -48,7 +48,7 @@ def R2():
     S = Sheet('figR2_density_of_states', 4.40, folder=REP); x = np.linspace(-1.6, 1.6, 641); H = {(r['network'], r['metal'], r['filling_pct']): r['gap_HSE06_eV'] for r in rows_of(f'{ROOT}/data/04_band_gaps.csv')}
     for j, net in enumerate(('qHP', 'qTP2')):
         with S.panel(f'{"ab"[j]}_{net}') as out:
-            K = sorted((k for k in D.NET if k[0] == net), key=lambda k: (D.GIVES.get(k[1], 0) * k[2], k[2], ['none', 'Na', 'Cs', 'Ca', 'Sr', 'Ba'].index(k[1]))); S.tag(0.02 + 3.5 * j, 0.11, 'ab'[j]); S.text(1.98 + 3.5 * j, 0.11, f'{net}', ha='center', fontsize=7.5)
+            K = sorted((k for k in D.NET if k[0] == net), key=lambda k: (D.GIVES.get(k[1], 0) * k[2], k[2], ['none', 'Na', 'Cs', 'Ca', 'Sr', 'Ba', 'Y'].index(k[1]))); S.tag(0.02 + 3.5 * j, 0.11, 'ab'[j]); S.text(1.98 + 3.5 * j, 0.11, f'{net}', ha='center', fontsize=7.5)
             for i, k in enumerate(K):
                 a = S.ax(0.46 + 3.5 * j, 0.22 + 0.475 * i, 3.0, 0.475); g, metal = dos(D.NET[k][3], D.CAGES[net], x); c = COL[k[1]]; h = H[k[0], k[1], str(k[2])]
                 a.fill_between(x[x <= 0], g[x <= 0], color=tint(c, 0.75), lw=0, zorder=2); a.fill_between(x[x >= 0], g[x >= 0], color=tint(c, 0.22), lw=0, zorder=2); a.plot(x, g, color=c, lw=0.9, zorder=3); a.axvline(0, color=TXT, lw=0.6, ls=(0, (2, 2)), zorder=4)

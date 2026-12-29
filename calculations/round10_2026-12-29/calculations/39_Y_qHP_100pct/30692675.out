@@ -1,0 +1,13 @@
+node901
+node1469
+2026-12-28 20:02:11  39_Y_qHP_100pct: 122 atoms
+2026-12-28 20:02:11  1_relax: run 1 (normal)
+2026-12-28 22:51:54  relaxed:   25 F= -.10873991E+04 E0= -.10873868E+04  d E =-.338640E-03
+2026-12-28 22:51:54  1b_spin: start (normal)
+2026-12-28 23:52:35  binding energy -0.701 eV per metal atom
+2026-12-28 23:52:35  2_scf: start (normal)
+2026-12-29 03:29:15  2_scf: E0 = -1087.38073764 eV
+2026-12-29 03:29:16  3_dense: start (normal)
+2026-12-29 07:16:32  3_dense: E0 = -1087.38052959 eV
+2026-12-29 07:16:33  4_vibration: start (normal)
+2026-12-29 15:05:38  all steps finished

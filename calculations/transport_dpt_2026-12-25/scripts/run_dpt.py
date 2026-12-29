@@ -41,7 +41,9 @@ SERIES = {'qHP_pristine': 'round5_2026-12-18/calculations/transport_stage2/adp_s
           'Ca_qHP': 'round6_2026-12-21/calculations/adp_strain/Ca_qHP',
           'Ba_qHP': 'round6_2026-12-21/calculations/adp_strain/Ba_qHP',
           'Sr_qTP2': 'round8_2026-12-26/calculations/dpt/Sr_qTP2',
-          'Ca_qTP2': 'round8_2026-12-26/calculations/dpt/Ca_qTP2'}
+          'Ca_qTP2': 'round8_2026-12-26/calculations/dpt/Ca_qTP2',
+          'Ba_qHP_50pct': 'round10_2026-12-29/calculations/08_Ba_qHP_50pct/6_strain',
+          'Ba_qTP2': 'round10_2026-12-29/calculations/31_Ba_qTP2_100pct/6_strain'}
 LATE = {('Ca_qHP', 'y_p1.0pct'): 'round7_2026-12-25/calculations/stage4/Ca_qHP_adp_strain_y_p1.0pct_static'}
 REFS = {'vacmean': lambda r: 0.5 * (r['up'] + r['lo']), 'core': lambda r: r['core'], 'upper': lambda r: r['up'], 'lower': lambda r: r['lo']}
 C12_C66 = {'qHP': (22.5, 60.6), 'qTP2': (22.9, 53.4)}                                    # N/m
@@ -101,7 +103,7 @@ def deformation(name, D):
             md = np.sqrt(m[c, 'x'] * m[c, 'y']); r.update(m_x=m[c, 'x'], m_y=m[c, 'y'], m_d=md)
             r['tau_Takagi_300K_s'] = HBAR ** 3 * C2D / (KB * 300 * md * ME * (r['E1_vacmean_eV'] * E) ** 2)
             r['tau_Takagi_core_ref_300K_s'] = HBAR ** 3 * C2D / (KB * 300 * md * ME * (r['E1_core_eV'] * E) ** 2)
-            r['note'] = '; '.join(filter(None, ['E1 fit R2 < 0.9' if r['R2_vacmean'] < .9 else '', 'flat band: Takagi formula not valid' if max(m[c, 'x'], m[c, 'y']) > 20 else '']))
+            r['note'] = '; '.join(filter(None, ['E1 fit R2 < 0.9' if r['R2_vacmean'] < .9 else '', 'flat band: Takagi formula not valid' if max(m[c, 'x'], m[c, 'y']) > 20 else '', 'PBE metallic (HSE 0.14 eV); only 0 and +-1% strain: tentative' if name == 'Ba_qTP2' else '']))
             rows.append(r)
     par = {(r['direction'], r['carrier']): r for r in rows}; cs = C12_C66['qTP2' if 'qTP2' in name else 'qHP']
     for r in rows:

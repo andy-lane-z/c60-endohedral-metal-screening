@@ -103,30 +103,30 @@ def transport():
 
 
 KIND = {'semiconductor': '半导体', 'metal in PBE': '金属（PBE）', 'borderline (0.2 eV)': '刚好 0.2 eV', 'gap below 0.2 eV': '不到 0.2 eV'}; kind = lambda r: KIND[r['kind']]
-STAGE = [('round0_centre_start_32metals_2026-10', '最早的 32 种金属筛选，起点在笼心，已作废（见第 5 节）'), ('pilot_2026-11-18', 'Li、Mg 从偏心位置开始；空笼和空网络'), ('round2_2026-11-19', 'Mg@qHP 的自旋态，Li@C₆₀ 离子'), ('round3a_2026-11-23', 'Na、K、Rb、Cs、Be、Ca、Sr、Ba'), ('round3b_2026-12-04', '3d 金属，Cs@qHP'), ('round4_2026-12-14', '4d 金属的孤立笼；能带、密网格、振动、HSE06'), ('round5_2026-12-18', '填一半的 Ca、Ba；HSE06；空网络的应变'), ('round6_2026-12-21', 'HSE06；Ba 填一半的能带；Ca、Ba@qHP 的应变'), ('round7_2026-12-25', 'Ca、Sr、Ba@qTP2 的电子结构和 HSE06；Ca 填一半的能带'), ('round8_2026-12-26', 'Ca、Sr@qTP2 的应变；Ca、Sr、Ba@qTP2 的振动'), ('round9_2026-12-27', 'Ba 填一半和 25% 的失败记录和原因；带边态在哪个笼上')]
+STAGE = [('round0_centre_start_32metals_2026-10', '最早的 32 种金属筛选，起点在笼心，已作废（见第 5 节）'), ('pilot_2026-11-18', 'Li、Mg 从偏心位置开始；空笼和空网络'), ('round2_2026-11-19', 'Mg@qHP 的自旋态，Li@C₆₀ 离子'), ('round3a_2026-11-23', 'Na、K、Rb、Cs、Be、Ca、Sr、Ba'), ('round3b_2026-12-04', '3d 金属，Cs@qHP'), ('round4_2026-12-14', '4d 金属的孤立笼；能带、密网格、振动、HSE06'), ('round5_2026-12-18', '填一半的 Ca、Ba；HSE06；空网络的应变'), ('round6_2026-12-21', 'HSE06；Ba 填一半的能带；Ca、Ba@qHP 的应变'), ('round7_2026-12-25', 'Ca、Sr、Ba@qTP2 的电子结构和 HSE06；Ca 填一半的能带'), ('round8_2026-12-26', 'Ca、Sr@qTP2 的应变；Ca、Sr、Ba@qTP2 的振动'), ('round9_2026-12-27', 'Ba 填一半和 25% 的失败记录和原因；带边态在哪个笼上'), ('round10_2026-12-29', 'Y 的稳定性；Ba@qHP 50% 和 Ba@qTP2 的形变势；Ba@qHP 50% 和 Y@qHP 的振动；17 的部分弛豫')]
 cnt = Counter((r['stage'], r['status'] == 'ok') for r in IDX); assert {r['stage'] for r in IDX} == {s for s, _ in STAGE}
 NAV = [('s1', '1 结论和把握'), ('s2', '2 算了哪些'), ('s3', '3 方法'), ('s4', '4 哪些金属留得住'), ('s5', '5 金属的位置'), ('s6', '6 电子去了哪里'), ('s7', '7 填充率和带隙'), ('s8', '8 功率因子'), ('s9', '9 振动和热'), ('s10', '10 引用时要注意'), ('s11', '11 还缺什么'), ('s12', '12 全部计算'), ('s13', '13 文件')]
 lk = lambda h, ms: [f(B[m][f'linking_{h}_eV_per_cage']) for m in ms]; ZT1 = lambda n, m, c: span(*both(n, m, 100, c, FIX, k='ZT_at_kappaL_1'), 1); hop = lambda c: lambda r: (r['network'], r['carrier']) == ('qHP', c)
 d3 = lambda ms: (lambda v: (min(v), max(v)))([abs(f(B[m]['binding_qHP_eV']) - f(B[m]['binding_qHP_noD3_eV'])) for m in ms]); assert all(f(B[m]['binding_qHP_noD3_eV']) < 0 for m in STAY)
 CR = [num(f(B['Cr'][f'offset_{h}_A']), 2) for h in ('C60', 'qHP')]; vib = lambda n, m: span(min(V[n, m]), max(V[n, m]), 1)
 
-body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p class="sub">截至 2026-12-27。{n_all} 个 VASP 计算，{n_ok} 个可用，另有 {sum(r["batch"] != "later" for r in PEND)} 个结构的计算已备好输入。所有数字来自 {code("data/")} 的总表。</p>
+body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p class="sub">截至 2026-12-29。{n_all} 个 VASP 计算，{n_ok} 个可用，另有 {sum(r["batch"] != "later" for r in PEND)} 个结构的计算已备好输入。所有数字来自 {code("data/")} 的总表。</p>
 <nav>{''.join(f'<a href="#{a}">{b}</a>' for a, b in NAV)}</nav>
-<div class="key"><p><b>一句话：</b>碱金属和 Ca、Sr、Ba 能留在笼里，它们的价电子住进网络本来就有的空能带。填几个笼、怎么排，决定它是金属还是半导体。Sc、Y 留不留得住，以及哪种填充的热电性能最好，都还没有定。</p></div>
+<div class="key"><p><b>一句话：</b>碱金属、Ca、Sr、Ba 和 qHP 中的 Y 能留在笼里，它们的价电子住进网络本来就有的空能带。填几个笼、怎么排，决定它是金属还是半导体。Sc 留不留得住，以及哪种填充的热电性能最好，都还没有定。</p></div>
 
 <h2 id="s1">1 结论和把握</h2>
 {table(['结论', '依据', '把握', '节'], [
-    ['30 种金属里 8 种留得住：碱金属和 Ca、Sr、Ba', f'qHP 中的结合能：Ba {bind("Ba")}、Sr {bind("Sr")}、Ca {bind("Ca")} eV，碱金属 {to([f(B[m]["binding_qHP_eV"]) for m in ALK])} eV；{len(REST)} 种留不住（{plus([best(m) for m in REST])} eV）', SURE, '4'],
-    ['Sc、Y 留不留得住', f'在 qHP 中没有算过。按空能带估计，Sc 为 {guess("Sc")}、Y 为 {guess("Y")} eV，有可能留得住', OPEN('任务 39、41'), NW('4、10')],
+    ['30 种金属里 9 种留得住：碱金属、Ca、Sr、Ba 和 Y@qHP', f'qHP 中的结合能：Ba {bind("Ba")}、Sr {bind("Sr")}、Ca {bind("Ca")}、Y {bind("Y")} eV，碱金属 {to([f(B[m]["binding_qHP_eV"]) for m in ALK])} eV；{len(REST)} 种留不住（{plus([best(m) for m in REST])} eV）', SURE, '4'],
+    ['Sc 留不留得住', f'Y 已有结果：qHP {bind("Y")} eV（留得住）、qTP2 {bind("Y", "qTP2")}（留不住）；Sc 在 qHP 中没有算过，按空能带估计 {guess("Sc")} eV，有可能留得住', OPEN('任务 41'), NW('4、10')],
     ['整个网络稳不稳定', f'{len(V)} 个填满的结构算过金属的振动，没有虚频；笼也动的声子还没有算过', OPEN('选出结构后再算'), NW('9、11')],
-    ['留得住是因为容易失去电子，不是因为色散力', f'去掉色散（D3）后，这 8 种在 qHP 中仍为负（{to([f(B[m]["binding_qHP_noD3_eV"]) for m in STAY])} eV）', SURE, NW('4、6')],
+    ['留得住是因为容易失去电子，不是因为色散力', f'去掉色散（D3）后，这 {len(STAY)} 种在 qHP 中仍为负（{to([f(B[m]["binding_qHP_noD3_eV"]) for m in STAY])} eV）', SURE, NW('4、6')],
     ['价电子住进空网络已有的能带', f'填充前后，能带形状只差 {over(S, OV)} meV：qTP2 中是带宽的 {over(W, Q2)}%，qHP 中是 {over(W, QA + QE)}%', SURE + '<br>qHP 只是半定量', '6'],
     ['金属让 qHP 更稳，对 qTP2 几乎没有作用', f'Ca、Sr、Ba 使每个笼的成键能改变 {to(lk("qHP", AE))} eV（qHP）和 {plus(lk("qTP2", AE))} eV（qTP2）', SURE, '6'],
     ['填充率不是掺杂量：电子数相同，排列不同，结果就不同', f'平均每笼 1 个电子时，Ca、Ba 填一半的 qHP 有 {gap("qHP", "Ca", 50)}、{gap("qHP", "Ba", 50)} eV 的带隙，Na、Cs 填满的 qHP 没有带隙', IF('Na、Cs 只算了 PBE'), '7'],
     ['Ca、Sr、Ba 填满后仍有带隙，离子越大带隙越小', f'HSE06：qHP 为 {gaps("qHP")} eV，qTP2 为 {gaps("qTP2")} eV。以 0.2 eV 为标准，Ba@qHP 刚好在线上，Ba@qTP2 不够', SURE, '7'],
     ['填金属后，擅长导电的载流子换了类型', f'qHP 由空穴变为电子，qTP2 由电子变为空穴（300 K，DPT）', IF('用固定的 10 fs 时，只有 qHP 如此'), '8'],
     ['哪个结构的功率因子最高，取决于弛豫时间', f'固定 10 fs：qTP2 的空穴最高，填不填差别不大。DPT：空 qHP 的空穴最高（{pf("qHP", "none", 0, ho)} {PFU}），其次是 Ba@qHP 的电子（{pf("qHP", "Ba", 100, el)}）', IF('DPT 给出的是上限'), '8'],
-    ['哪种填充率最好', f'部分填充的结构共 {len(part)} 个，只有 Ca、Ba@qHP 50% 有结果', OPEN(), NW('2、11')],
+    ['哪种填充率最好', f'部分填充的结构共 {len(part)} 个，只有 Ca、Ba@qHP 50% 有完整结果（Ba@qHP 25% 只完成部分弛豫）', OPEN(), NW('2、11')],
     ['ZT 能到多少', f'没有算过晶格热导。按 DPT，300 K 时 ZT 达到 1 需要晶格热导低于约 30（Ba@qHP 的电子）或 10 {KU}（Ca@qTP2 的空穴）', OPEN(), '9'],
 ], 't w')}
 
@@ -134,7 +134,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 <p>不填、填一部分笼、每个笼都填，是不同的结构，要分别计算再比较。要比较的结构共 {len(N)} 个：<b>{how["complete"]} 个全部算完，{how["partly calculated"]} 个算了一部分，{how["not yet calculated"]} 个还没有算。</b></p>
 <p>✓ 已算；{TODO('任务 09')} 等计算，输入都已备好；— 没有带隙，不需要；“用邻近值”指 241–243 个原子的晶胞算不动 HSE06，用相邻填充率的修正。每一格的原始文件夹和弛豫后的结构见 {code('materials/README.md')}。</p>
 {coverage()}
-<p>30 种金属的筛选（每个笼都填）：孤立 C₆₀ 有 {sum(B[m]["binding_C60_eV"] != "" for m in B)} 种、qHP 有 {sum(B[m]["binding_qHP_eV"] != "" for m in B)} 种、qTP2 有 {sum(B[m]["binding_qTP2_eV"] != "" for m in B)} 种得到结果。没有 qHP 结果的 {sum(B[m]["binding_qHP_eV"] == "" for m in B)} 种先按空能带估计：只有 Sc、Y 可能为负，需要补算；其余都是正的，不用算。</p>
+<p>30 种金属的筛选（每个笼都填）：孤立 C₆₀ 有 {sum(B[m]["binding_C60_eV"] != "" for m in B)} 种、qHP 有 {sum(B[m]["binding_qHP_eV"] != "" for m in B)} 种、qTP2 有 {sum(B[m]["binding_qTP2_eV"] != "" for m in B)} 种得到结果。没有 qHP 结果的 {sum(B[m]["binding_qHP_eV"] == "" for m in B)} 种（Sc）按空能带估计：可能为负，任务 41；其余都有结果。Y 的 qHP 为负、qTP2 为正，只在 qHP 留得住。</p>
 
 <h2 id="s3">3 方法</h2>
 {table(['项目', '设置'], [
@@ -150,11 +150,11 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 ], 't w')}
 
 <h2 id="s4">4 哪些金属留得住</h2>
-{fig('metals', 'paper/fig1_which_metals_stay', 'Ba@qHP 和 Sr@qTP2 的结构、30 种金属的结合能、结合能与内聚能', '(a, b) 弛豫后的 Ba@qHP 和 Sr@qTP2，彩色球是金属，深蓝色是笼之间的键（VESTA 绘制）。(c) 每种金属在最合适的宿主中的结合能；彩色格子表示留得住；Sc、Y 的数值来自孤立笼，qHP 还没有算（任务 39、41）。(d) 结合能与块体内聚能；点离虚线越远，原子进笼得到的能量越多。')}
-{UL(f'<b>留得住的 8 种都是容易失去电子的金属。</b>最稳的是 qHP 中的 Ba（{bind("Ba")} eV），其次是 Sr（{bind("Sr")}）和 Ca（{bind("Ca")}）；Li 只有 {bind("Li")} eV，很勉强。',
-    f'<b>Be、Mg 和 {len(REST) - 2} 种过渡金属留不住</b>（{plus([best(m) for m in REST])} eV）。没有算出 qHP 的，按空能带估计也都为正。',
-    f'<b>Sc、Y 还没有定。</b>孤立笼中是 +{bind("Sc", "C60")}、+{bind("Y", "C60")} eV；它们给出 3 个电子，qHP 可能因此更稳，估计 Sc 为 {guess("Sc")}、Y 为 {guess("Y")} eV。任务 39、41 直接算。',
-    f'<b>qHP 比 qTP2 更能留住金属。</b>算过的金属里，qHP 留住 {sum(f(B[m]["binding_qHP_eV"]) is not None and f(B[m]["binding_qHP_eV"]) < 0 for m in B)} 种（共 {sum(B[m]["binding_qHP_eV"] != "" for m in B)} 种），qTP2 留住 {sum(f(B[m]["binding_qTP2_eV"]) is not None and f(B[m]["binding_qTP2_eV"]) < 0 for m in B)} 种（共 {sum(B[m]["binding_qTP2_eV"] != "" for m in B)} 种）。')}
+{fig('metals', 'paper/fig1_which_metals_stay', 'Ba@qHP 和 Sr@qTP2 的结构、30 种金属的结合能、结合能与内聚能', '(a, b) 弛豫后的 Ba@qHP 和 Sr@qTP2，彩色球是金属，深蓝色是笼之间的键（VESTA 绘制）。(c) 每种金属在最合适的宿主中的结合能；彩色格子表示留得住；Y 在 qHP 中留得住（−0.70 eV），Sc 的 qHP 还没有算（任务 41）。(d) 结合能与块体内聚能；点离虚线越远，原子进笼得到的能量越多。')}
+{UL(f'<b>留得住的 9 种都是容易失去电子的金属。</b>最稳的是 qHP 中的 Ba（{bind("Ba")} eV），其次是 Sr（{bind("Sr")}）和 Ca（{bind("Ca")}）；Li 只有 {bind("Li")} eV，很勉强。Y 是唯一的过渡金属：qHP 中 {bind("Y")} eV，qTP2 中 {bind("Y", "qTP2")} eV。',
+    f'<b>Be、Mg 和 {len(REST) - 2} 种过渡金属留不住</b>（{plus([best(m) for m in REST])} eV）。留不住的 20 种里，只有 Sc 的 qHP 还没有算（任务 41）。',
+    f'<b>Y 和 Sc 是 4d 的两个例外。</b>Y 在孤立笼里 {bind("Y", "C60")} eV，qHP 中 {bind("Y")} eV（留得住），qTP2 中 {bind("Y", "qTP2")} eV（留不住）；Sc 的孤立笼是 +{bind("Sc", "C60")} eV，qHP 估计 {guess("Sc")} eV，任务 41 直接算。',
+    f'<b>qHP 比 qTP2 更能留住金属。</b>算过的金属里，qHP 留住 {sum(f(B[m]["binding_qHP_eV"]) is not None and f(B[m]["binding_qHP_eV"]) < 0 for m in B)} 种（共 {sum(B[m]["binding_qHP_eV"] != "" for m in B)} 种），qTP2 留住 {sum(f(B[m]["binding_qTP2_eV"]) is not None and f(B[m]["binding_qTP2_eV"]) < 0 for m in B)} 种（共 {sum(B[m]["binding_qTP2_eV"] != "" for m in B)} 种）。Y 只在 qHP 留得住。')}
 {fig('binding', 'paper/si/figS1_binding_energies', '30 种金属在孤立笼、qHP、qTP2 中的结合能', '30 种金属在孤立笼、qHP、qTP2 中的结合能。浅蓝色区域为负值，金属留在笼里。没有符号的是没有算，或者没有收敛。')}
 {table(['金属', '孤立笼 (eV)', 'qHP', 'qTP2', 'qHP，去掉 D3', '成键能变化 qHP (eV/笼)', 'qTP2', '留得住'], [[m, bind(m, 'C60'), f'<b>{bind(m)}</b>', bind(m, 'qTP2'), bind(m, 'qHP_noD3'), num(f(B[m]['linking_qHP_eV_per_cage'])), num(f(B[m]['linking_qTP2_eV_per_cage'])), '是' if B[m]['stays'] == 'yes' else '否'] for m in list(B)[:10]], 'o')}
 <p>过渡金属的数值见 {code('data/01_binding_energies.csv')}。</p>
@@ -200,8 +200,8 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 {UL(f'<b>qTP2 高于 qHP。</b>最好的是 qTP2 的空穴：填 Sr {pf("qTP2", "Sr", 100, ho, FIX)}，填 Ca {pf("qTP2", "Ca", 100, ho, FIX)}，不填 {pf("qTP2", "none", 0, ho, FIX)}。范围重叠，不能说填金属提高了功率因子。',
     f'<b>qHP 填满后电子变好、空穴变差。</b>电子从 {pf("qHP", "none", 0, el, FIX)} 升到 {pf("qHP", "Ba", 100, el, FIX)}（Ba），空穴从 {pf("qHP", "none", 0, ho, FIX)} 降到 {pf("qHP", "Ba", 100, ho, FIX)}。填一半时空穴几乎为零，因为价带顶是一条很窄的带。')}
 <h3>形变势理论（DPT）：每个结构用自己的弛豫时间</h3>
-<p>对每个结构加 ±0.5%、±1% 的应变。能量的变化给出弹性模量 C₂D，带边的移动给出形变势 E₁，两者决定声学声子的散射：1/τ(E) = 2πk<sub>B</sub>T E₁² g(E) / (ħC₂D)，g 是态密度。各个方向的声学声子都会散射载流子，所以用合并了所有方向的等效 E₁。</p>
-{fig('strain', 'report/figR3_strain_series', '六个结构的应变拟合', '应变拟合。(a) 能量；(b, c) 沿 x、y 加应变时带边的移动，以片层两侧真空能级的平均值为零点；直线的斜率就是 E₁。')}
+<p>对已有 9 点数据的结构加 ±0.5%、±1% 的应变；新任务用 0、±1% 五个点（Ba@qTP2），Ba@qHP 50% 仍是 9 点。能量的变化给出弹性模量 C₂D，带边的移动给出形变势 E₁，两者决定声学声子的散射：1/τ(E) = 2πk<sub>B</sub>T E₁² g(E) / (ħC₂D)，g 是态密度。各个方向的声学声子都会散射载流子，所以用合并了所有方向的等效 E₁。</p>
+{fig('strain', 'report/figR3_strain_series', '已有 9 点应变数据的六个结构', '应变拟合。(a) 能量；(b, c) 沿 x、y 加应变时带边的移动，以片层两侧真空能级的平均值为零点；直线的斜率就是 E₁。Ba@qHP 50% 和 Ba@qTP2 的应变数据见 06、07 表；Ba@qTP2 只有 0、±1% 五个点，且 PBE 是金属，只能当估计。')}
 {fig('two_times', 'paper/si/figS6_relaxation_times', '等效形变势，两种弛豫时间下的功率因子', '(a) 等效形变势。(b) 两种弛豫时间下的功率因子：空心为 10 fs，实心为 DPT。')}
 {fig('reversal', 'paper/fig4_new_edges_scatter_differently', '填充前后的功率因子和变化的原因', '(a, d) 功率因子随载流子浓度的变化（DPT）；倍数是最大值之比。(b, e) 把总变化（彩色横线）拆成三个原因：能带形状、与声学声子的耦合、可散射到的态；柱子高于 1 表示有利。(c, f) 电子和空穴的比较，实线 DPT，虚线 10 fs。')}
 {UL(f'<b>弛豫时间差别很大：</b>{num(min(TAU), 0)} 到 {num(max(TAU), 0)} fs，所以换用 DPT 后排名会变。',
@@ -209,19 +209,20 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
     f'<b>qTP2 的空穴变好，</b>是空网络的 {change("qTP2", "Ca", ho, 1)} 倍（Ca）和 {change("qTP2", "Sr", ho, 1)} 倍（Sr）；电子降到原来的约三分之一。',
     f'<b>擅长导电的载流子因此反转。</b>原来的带边被金属的电子填满，新的带边是另外几条带，散射也不同。',
     f'<b>不要写成“填充总是更好”。</b>空 qHP 的空穴（{pf("qHP", "none", 0, ho)}）仍然最高。',
-    '<b>DPT 的绝对值只能当上限。</b>几百到几千远高于常见热电材料，很可能是因为没有计入极性光学声子、无序和极化子。')}
+    '<b>DPT 的绝对值只能当上限。</b>几百到几千远高于常见热电材料，很可能是因为没有计入极性光学声子、无序和极化子。',
+    f'<b>Ba@qHP 50% 和 Ba@qTP2 的 DPT 只作参考。</b>Ba@qHP 50% 的价带顶是平带（Takagi 公式失效，空穴沿 y 的 E₁ 拟合 R² 只有 0.69），电子沿 x 的 {pf("qHP", "Ba", 50, el)} 也只能当上限；Ba@qTP2 的 PBE 是金属（HSE06 0.14 eV），只有 0、±1% 三个点，空穴 y 的 {pf("qTP2", "Ba", 100, ho)} 是粗略估计，不参与排名。')}
 
 <h2 id="s9">9 振动和热</h2>
 {fig('heat', 'paper/fig5_heat_remains', '金属的振动频率、ZT 与晶格热导、文献中的晶格热导', '(a) 笼不动时金属的振动频率；蓝色区域低于 2 THz，是空 qHP 主要传热的范围（文献）。(b) 300 K 的 ZT，横轴是假设的晶格热导；实线 DPT，虚线 10 fs。(c) 晶格热导的文献值；斜线是还没有算的。')}
-{UL(f'<b>Ba、Na、Cs 软，Ca 硬。</b>频率（THz）：qHP 中 Ba {vib("qHP", "Ba")}、Na {vib("qHP", "Na")}、Cs {vib("qHP", "Cs")}、Sr {vib("qHP", "Sr")}、Ca {vib("qHP", "Ca")}；qTP2 中 Ba {vib("qTP2", "Ba")}、Sr {vib("qTP2", "Sr")}、Ca {vib("qTP2", "Ca")}。没有虚频，金属的位置是稳定的。已经弛豫的结构里还有 {len(novib)} 个没有算振动（任务 28、29、32–38）。',
+{UL(f'<b>Ba、Na、Cs 软，Ca 硬。</b>频率（THz）：qHP 中 Ba {vib("qHP", "Ba")}、Na {vib("qHP", "Na")}、Cs {vib("qHP", "Cs")}、Sr {vib("qHP", "Sr")}、Ca {vib("qHP", "Ca")}；qTP2 中 Ba {vib("qTP2", "Ba")}、Sr {vib("qTP2", "Sr")}、Ca {vib("qTP2", "Ca")}。没有虚频，金属的位置是稳定的。已经弛豫的结构里还有 {len(novib)} 个没有算振动（任务号见 materials 页）。',
     '<b>低于 2 THz 的振动有机会散射传热的声子。</b>这只是频率相近，是否真的降低热导，要算过才知道。',
     f'<b>要达到 ZT = 1（300 K）：</b>按 DPT，晶格热导需低于约 {span(*limit("qHP", "Ba", el))}（Ba@qHP 的电子）或 {span(*limit("qTP2", "Ca", ho))} {KU}（Ca@qTP2 的空穴）；用固定的 10 fs，即使晶格热导降到 1，ZT 也只有 {ZT1("qHP", "Ba", el)} 和 {ZT1("qTP2", "Ca", ho)}。',
     '<b>文献值不能直接用。</b>空 qHP 的两组计算相差约 20–40 倍（3–6 对 102–137），所以要用同一方法自己算，并以空网络作对照。')}
 {fig('zt', 'paper/si/figS8_ZT', '不同弛豫时间和温度下的 ZT', 'ZT 随假设的晶格热导的变化。(a, b) 固定 10 fs，300 K 和 700 K；(c) DPT，700 K。红线是 ZT = 1。')}
 
 <h2 id="s10">10 引用这些数字时要注意</h2>
-{UL(f'<b>结合能与色散修正（D3）有关。</b>加和不加 D3，qHP 中 Ca、Sr、Ba 相差 {span(*d3(AE), 2)} eV，碱金属相差 {span(*d3(ALK), 2)} eV；8 种金属的符号都不变。Li（{bind("Li")} eV）只能算勉强。',
-    f'<b>不能说“过渡金属都留不住”。</b>Sc、Y 在 qHP 中没有算过；qHP 使 Ca、Sr、Ba 再稳 {span(*sorted(-x for x in lk("qHP", AE))[::2], 1)} eV，Sc、Y 给出的电子更多，有可能刚好留得住。它们每笼 3 个电子，网络不会有带隙，所以只影响稳定性的结论，不影响热电的比较。',
+{UL(f'<b>结合能与色散修正（D3）有关。</b>加和不加 D3，qHP 中 Ca、Sr、Ba 相差 {span(*d3(AE), 2)} eV，碱金属相差 {span(*d3(ALK), 2)} eV；{len(STAY)} 种金属的符号都不变。Li（{bind("Li")} eV）只能算勉强。',
+    f'<b>不能说“过渡金属都留不住”。</b>Y 在 qHP 中留得住（{bind("Y")} eV），在 qTP2 中留不住（{bind("Y", "qTP2")} eV）；Sc 还没有算（任务 41）。qHP 使 Ca、Sr、Ba 再稳 {span(*sorted(-x for x in lk("qHP", AE))[::2], 1)} eV；Sc 给出的电子更多，有可能刚好留得住。Sc、Y 每笼 3 个电子，网络不会有带隙，所以只影响稳定性的结论，不影响热电的比较。',
     '<b>Na@qHP 是金属，这是 PBE 的结果。</b>半满的带很窄，电子关联可能让它变成绝缘体；以后用任务 20–22 回答这个问题。',
     '<b>Ba@qHP 的带隙刚好在 0.2 eV：</b>HSE06 网格上为 0.203 eV，插值到密网格为 0.196 eV。',
     '<b>剪切模量不是自己算的。</b>DPT 中的剪切部分取自空网络的文献值（Peng，<i>Nano Lett.</i> 2023）；如果实际值低 30%，功率因子最多再低约 28%。',
@@ -231,15 +232,15 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 
 <h2 id="s11">11 还缺什么</h2>
 <p><b>顺序：先把所有结构算到同一水平，比较相对趋势，再选几个结构做更精细的计算。</b></p>
-<ol><li><b>稳定性：</b>每个结构要有弛豫后的结构、结合能和金属振动。还缺 {len(part) - 2} 个部分填充的结构、Sc 和 Y 的网络、{len(novib)} 个已弛豫结构的金属振动。</li>
+<ol><li><b>稳定性：</b>每个结构要有弛豫后的结构、结合能和金属振动。还缺 {len(part) - 2} 个部分填充的结构（17 只完成部分弛豫）、Sc 的网络、{len(novib)} 个已弛豫结构的金属振动。</li>
 <li><b>第一级（L1）电子输运：</b>有带隙的结构要密网格能带、HSE06 带隙和形变势；没有带隙的只要密网格能带。方法就是第 8 节的 BoltzTraP2 加形变势。</li>
 <li><b>比较趋势，选结构：</b>HSE06 带隙不小于 0.2 eV；在同一种网络里比较 300 K 的功率因子，两种弛豫时间都看；相近时选金属振动低于 2 THz 的。每种网络选 1–2 个，加上空网络作对照。</li>
 <li><b>只对选中的结构做第二级（L2）电子输运和晶格热导率。</b>L2 再加上极性光学声子和杂质的散射；整个网络的声子也在这一步算。</li></ol>
 <h3>等计算的任务</h3>
 {waiting()}
 <p>没算完的 {sum(r["batch"] != "later" for r in PEND)} 个结构都在一个任务包里，一个结构一个文件夹：先补齐稳定性，再算 L1，提交一次就依次算完。提交时不用选任务，方法见 {code('inputs/stability_and_L1/README.md')}。“以后”的几个检查不影响稳定性和 L1 的比较，单独放在 {code('inputs/later_checks/')}。</p>
-<p><b>大晶胞先用 17 试算。</b>超过 200 个原子的晶胞以前算过 15 次，没有一次正常结束。原因已经查清，新输入换了起始轨道的做法（{code('calculations/round9_2026-12-27/report/cause_and_fix_2026-12-27.md')}）；新办法还没有在集群上跑过，所以 17 算通以后，脚本才会交其余 {sum(r["batch"] == "after task 17" for r in PEND)} 个。</p>
-<p>形变势用 5 个应变点（0、±1%）就够：把已算完的 6 个结构改用 5 个点，每个结构最好的通道不变，300 K 时它的功率因子最多变 {num(five(), 0)}%。</p>
+<p><b>大晶胞先用 17 试算。</b>超过 200 个原子的晶胞以前算过 15 次，没有一次正常结束。原因已经查清，新输入换了起始轨道的做法（{code('calculations/round9_2026-12-27/report/cause_and_fix_2026-12-27.md')}）。17 用新办法跑到 22 个离子步（中间 4 次 EDWAV 后自动重启），能量 −2148.57 eV，但最大受力仍有约 0.07 eV/Å，尚未收敛；2_scf 还没有开始；其余 {sum(r["batch"] == "after task 17" for r in PEND)} 个大晶胞继续等 17 算通。</p>
+<p>形变势用 5 个应变点（0、±1%）就够：把已有 9 点数据的 6 个结构改用 5 个点，每个结构最好的通道不变，300 K 时它的功率因子最多变 {num(five(), 0)}%。</p>
 <h3>选出结构以后再做</h3>
 {table(['计算', '为什么需要'], [
     ['L2 电子输运：选中的结构和对应的空网络', 'DPT 只含声学声子，绝对值偏高'],

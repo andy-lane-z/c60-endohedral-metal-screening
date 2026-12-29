@@ -1,0 +1,3 @@
+system,strain_points,PBE_gap_eV,C2D_x_N_m,C2D_y_N_m,E1_n_x,E1_n_y,E1_p_x,E1_p_y,PF_n_x,PF_p_y,note
+Ba_qHP_50pct,9,0.096,182.3,134.5,-2.376,0.1484,-1.191,-2.732,170.8,0.1851,VBM flat: DPT is an upper bound; E1 y R2 0.686
+Ba_qTP2,5,-0.11,164.2,144.9,-3.504,-2.5,-0.7803,1.372,202.1,632.9,PBE metal at all 5 strains; HSE06 0.14 eV; 5 points: tentative

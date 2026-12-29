@@ -14,11 +14,11 @@ qHP,Sr,50,1,,not yet calculated,task 19,task 19,task 19,task 19,task 19,19,,,,,,
 qHP,Sr,75,1.5,,not yet calculated,task 24,task 24,task 24,from neighbouring fillings,task 24,24,,,,,,,,,,,,,,,,,,,
 qHP,Sr,100,2,yes,partly calculated,done,done,done,done,task 30,30,9.1758,15.9621,73.232,-1.226,,0.002388,0.24712,semiconductor,x,14.83,14.88,,,y,6.243,8.335,,,1.8377
 qHP,Ba,25,0.5,,not yet calculated,task 17,task 17,task 17,from neighbouring fillings,task 17,17,,,,,,,,,,,,,,,,,,,
-qHP,Ba,50,1,yes,partly calculated,done,task 08,done,done,task 08,"06, 07, 08",9.1595,15.9212,72.9148,-1.5855,9.7952,0.0956,0.37806,semiconductor,x,14.25,15.11,,,x,0.06121,0.8687,,,
+qHP,Ba,50,1,yes,complete,done,done,done,done,done,"06, 07",9.1595,15.9212,72.9148,-1.5855,9.7952,0.0956,0.37806,semiconductor,x,14.25,15.11,170.8,353.8,x,0.06121,0.8687,0.09997,8.824,1.1897
 qHP,Ba,75,1.5,,not yet calculated,task 18,task 18,task 18,from neighbouring fillings,task 18,18,,,,,,,,,,,,,,,,,,,
 qHP,Ba,100,2,yes,complete,done,done,done,done,done,,9.179,15.9837,73.3569,-1.6051,,0.007021,0.20262,borderline (0.2 eV),x,15.04,17.14,1207,1653,y,7.037,7.46,553,835.2,1.2323
 qHP,Sc,100,3,undecided,not yet calculated,task 41,task 41,task 41,not needed: no gap,not needed: no gap,41,,,,,,,,,,,,,,,,,,,
-qHP,Y,100,3,undecided,not yet calculated,task 39,task 39,task 39,not needed: no gap,not needed: no gap,39,,,,,,,,,,,,,,,,,,,
+qHP,Y,100,3,yes,complete,done,done,done,not needed: no gap,not needed: no gap,,9.1909,15.855,72.8607,-0.6941,,-0.10514,,metal in PBE,,,,,,,,,,,3.5797
 qTP2,none,0,0,,complete,done,no metal,done,done,done,,9.0131,9.1081,82.0923,,,0.9638,1.52263,semiconductor,y,19.3,20.66,325.5,401.1,x,20.4,27.89,169.1,202.3,
 qTP2,Na,100,1,yes,partly calculated,done,task 35,task 35,not needed: no gap,not needed: no gap,35,9.0394,9.0911,82.1784,-0.1297,,,,,,,,,,,,,,,
 qTP2,K,100,1,yes,partly calculated,done,task 36,task 36,not needed: no gap,not needed: no gap,36,9.0377,9.0909,82.1611,-0.5788,,,,,,,,,,,,,,,
@@ -35,5 +35,4 @@ qTP2,Sr,100,2,yes,complete,done,done,done,done,done,,9.06,9.0818,82.2813,-0.5138
 qTP2,Ba,25,0.5,,not yet calculated,task 25,task 25,task 25,from neighbouring fillings,task 25,25,,,,,,,,,,,,,,,,,,,
 qTP2,Ba,50,1,,not yet calculated,task 26,task 26,task 26,task 26,task 26,26,,,,,,,,,,,,,,,,,,,
 qTP2,Ba,75,1.5,,not yet calculated,task 27,task 27,task 27,from neighbouring fillings,task 27,27,,,,,,,,,,,,,,,,,,,
-qTP2,Ba,100,2,yes,partly calculated,done,done,done,done,task 31,31,9.0664,9.0894,82.4083,-0.9887,,-0.11536,0.1406,gap below 0.2 eV,x,18.65,23.84,,,y,23.93,30.41,,,0.8276
-qTP2,Y,100,3,undecided,not yet calculated,task 40,task 40,task 40,not needed: no gap,not needed: no gap,40,,,,,,,,,,,,,,,,,,,
+qTP2,Ba,100,2,yes,complete,done,done,done,done,done,,9.0664,9.0894,82.4083,-0.9887,,-0.11536,0.1406,gap below 0.2 eV,x,18.65,23.84,202.1,295.2,y,23.93,30.41,632.9,1303,0.8276

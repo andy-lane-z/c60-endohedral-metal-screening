@@ -1,0 +1,8 @@
+node906
+node1472
+2026-12-29 01:01:43  40_Y_qTP2_100pct: 61 atoms
+2026-12-29 01:01:43  1_relax: run 1 (normal)
+2026-12-29 01:43:53  relaxed:   23 F= -.54270685E+03 E0= -.54270298E+03  d E =0.311902E-02
+2026-12-29 01:43:53  binding energy 0.825 eV per metal atom
+2026-12-29 01:43:53  binding energy +0.825 eV per metal atom: the metal does not stay in this network; the other steps are not needed
+2026-12-29 01:43:53  all steps finished

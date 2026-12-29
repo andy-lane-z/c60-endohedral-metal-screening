@@ -1,0 +1,7 @@
+run,edwav_lines,ionic_steps,last_F_eV,general_timing,fmax_eV_A,force_atoms
+start,0,1,-2181.3801,True,,
+run_1,64,7,-2148.5737,False,,
+run_2,64,4,-2148.5715,False,,
+run_3,8,5,-2148.5738,False,,
+run_4,64,2,-2148.5541,False,,
+main,0,3,-2148.57,False,0.07193559744660498,241

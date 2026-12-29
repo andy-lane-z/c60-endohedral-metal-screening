@@ -1,7 +1,6 @@
 task,batch,network,metal,filling_pct,calculation,gives,inputs
 6,later,qHP,Ba,50,"relaxation, bands",does the 50 % gap depend on the arrangement: zigzag chains,inputs/later_checks/06_Ba_qHP_50pct_zigzag
 7,later,qHP,Ba,50,"relaxation, bands",does the 50 % gap depend on the arrangement: double rows,inputs/later_checks/07_Ba_qHP_50pct_double_rows
-8,now,qHP,Ba,50,"metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/08_Ba_qHP_50pct
 9,now,qTP2,Sr,50,"relaxation, bands, metal vibrations, HSE06 gap, strain series",stability; level-1 transport,inputs/stability_and_L1/09_Sr_qTP2_50pct
 10,now,qTP2,Ca,50,"relaxation, bands, metal vibrations, HSE06 gap, strain series",stability; level-1 transport,inputs/stability_and_L1/10_Ca_qTP2_50pct
 11,after task 17,qTP2,Sr,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/11_Sr_qTP2_25pct
@@ -23,7 +22,6 @@ task,batch,network,metal,filling_pct,calculation,gives,inputs
 27,after task 17,qTP2,Ba,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/27_Ba_qTP2_75pct
 28,now,qHP,Ca,50,"metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/28_Ca_qHP_50pct
 30,now,qHP,Sr,100,strain series,level-1 transport,inputs/stability_and_L1/30_Sr_qHP_100pct
-31,now,qTP2,Ba,100,strain series,level-1 transport,inputs/stability_and_L1/31_Ba_qTP2_100pct
 32,now,qHP,Li,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/32_Li_qHP_100pct
 33,now,qHP,K,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/33_K_qHP_100pct
 34,now,qHP,Rb,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/34_Rb_qHP_100pct
@@ -31,6 +29,4 @@ task,batch,network,metal,filling_pct,calculation,gives,inputs
 36,now,qTP2,K,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/36_K_qTP2_100pct
 37,now,qTP2,Rb,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/37_Rb_qTP2_100pct
 38,now,qTP2,Cs,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/38_Cs_qTP2_100pct
-39,now,qHP,Y,100,"relaxation, spin state; bands and vibrations if the metal stays",stability: does the metal stay,inputs/stability_and_L1/39_Y_qHP_100pct
-40,now,qTP2,Y,100,relaxation; bands and vibrations if the metal stays,stability: does the metal stay,inputs/stability_and_L1/40_Y_qTP2_100pct
 41,now,qHP,Sc,100,"relaxation, spin state; bands and vibrations if the metal stays",stability: does the metal stay,inputs/stability_and_L1/41_Sc_qHP_100pct

@@ -95,6 +95,8 @@ Zn,qTP2,100,,0,yes,0,1,-537.40593616,-7.1742,9.0086,9.106,,82.0327,0.01169,3.513
 Y,bulk metal,,,,yes,0,2,-13.55212682,-0.7014,3.6063,3.6063,5.5778,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Y/0_REF_Y_bulk_metal
 Y,isolated C60,,1 unpaired,1,yes,0,1,-542.43098427,-5.3205,,,,,1.4306,2.3142,1.4758,90,0.0199,calculations/round4_2026-12-14/calculations/4d_isolated/Y/1_isolated_C60_Y_inside_1unpaired
 Y,isolated C60,,3 unpaired,3,no,0.2406,1,-542.19039945,-5.3048,,,,,1.4212,2.3995,1.4701,90,0.0117,calculations/round4_2026-12-14/calculations/4d_isolated/Y/1_isolated_C60_Y_inside_3unpaired
+Y,qHP,100,,,yes,0,2,-1087.38680829,-14.1013,9.1909,15.855,,72.8607,1.2522,2.3298,1.6144,188,0.0171,calculations/round10_2026-12-29/calculations/39_Y_qHP_100pct/1_relax
+Y,qTP2,100,,,yes,0,1,-542.70297827,-6.5196,9.0762,9.0963,,82.5593,1.4148,2.31,1.6304,94,0.017,calculations/round10_2026-12-29/calculations/40_Y_qTP2_100pct/1_relax
 Zr,bulk metal,,,,yes,0,2,-18.11525381,-1.0972,3.1863,3.1863,5.1077,,,,,,0,calculations/round4_2026-12-14/calculations/4d_isolated/Zr/0_REF_Zr_bulk_metal
 Zr,isolated C60,,0 unpaired,0,yes,0,1,-542.97751276,-5.348,,,,,1.6627,2.238,1.4815,90,0.0194,calculations/round4_2026-12-14/calculations/4d_isolated/Zr/1_isolated_C60_Zr_inside_0unpaired
 Zr,isolated C60,,2 unpaired,2,no,0.2954,1,-542.68209306,-5.3605,,,,,1.6512,2.1956,1.4826,90,0.0157,calculations/round4_2026-12-14/calculations/4d_isolated/Zr/1_isolated_C60_Zr_inside_2unpaired

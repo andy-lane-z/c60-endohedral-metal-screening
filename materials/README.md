@@ -7,7 +7,7 @@
 
 ## 1 网络结构
 
-要比较的结构共 38 个：**8 个全部算完，11 个算了一部分，19 个还没有算**。结合能为负 = 金属留在笼里。
+要比较的结构共 37 个：**11 个全部算完，9 个算了一部分，17 个还没有算**。结合能为负 = 金属留在笼里。
 功率因子单位 μW cm⁻¹ K⁻²，300 K，取最好的载流子和方向，范围来自两种 HSE06 带隙修正；没有带隙的网络按填充后的电子数。各列的完整数值见 [`../data/`](../data/README.md)。
 
 ### qHP
@@ -29,11 +29,11 @@
 | **Sr@qHP 75%** |  | [任务 24](../inputs/stability_and_L1/24_Sr_qHP_75pct) | [任务 24](../inputs/stability_and_L1/24_Sr_qHP_75pct) | [任务 24](../inputs/stability_and_L1/24_Sr_qHP_75pct) | 用邻近值 |  | [任务 24](../inputs/stability_and_L1/24_Sr_qHP_75pct) |  |
 | **Sr@qHP** | [结构](structures/Sr_qHP_100pct.vasp) | [-1.23](../calculations/round3a_2026-11-23/calculations/Sr/2_qHP_Sr_inside_cage) | [61](../calculations/round4_2026-12-14/calculations/transport_stage1/Sr_qHP/4_metal_hessian) | [0.002](../calculations/round4_2026-12-14/calculations/transport_stage1/Sr_qHP/3_dense_dos_boltztrap) | [0.25](../calculations/round5_2026-12-18/calculations/transport_stage2/hse_gap/Sr_qHP) | 电子 x，15 | [任务 30](../inputs/stability_and_L1/30_Sr_qHP_100pct) |  |
 | **Ba@qHP 25%** |  | [任务 17](../inputs/stability_and_L1/17_Ba_qHP_25pct) | [任务 17](../inputs/stability_and_L1/17_Ba_qHP_25pct) | [任务 17](../inputs/stability_and_L1/17_Ba_qHP_25pct) | 用邻近值 |  | [任务 17](../inputs/stability_and_L1/17_Ba_qHP_25pct) |  |
-| **Ba@qHP 50%** | [结构](structures/Ba_qHP_50pct.vasp) | [-1.59](../calculations/round5_2026-12-18/calculations/filling_50pct/Ba_qHP_50pct/1_relax) | [任务 08](../inputs/stability_and_L1/08_Ba_qHP_50pct) | [0.096](../calculations/round5_2026-12-18/calculations/filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap) | [0.38](../calculations/round6_2026-12-21/calculations/hse_gap/Ba_qHP_50pct) | 电子 x，14–15 | [任务 08](../inputs/stability_and_L1/08_Ba_qHP_50pct) | [06](../inputs/later_checks/06_Ba_qHP_50pct_zigzag)、[07](../inputs/later_checks/07_Ba_qHP_50pct_double_rows) |
+| **Ba@qHP 50%** | [结构](structures/Ba_qHP_50pct.vasp) | [-1.59](../calculations/round5_2026-12-18/calculations/filling_50pct/Ba_qHP_50pct/1_relax) | [40](../calculations/round10_2026-12-29/calculations/08_Ba_qHP_50pct/4_vibration) | [0.096](../calculations/round5_2026-12-18/calculations/filling_50pct/Ba_qHP_50pct/3_dense_dos_boltztrap) | [0.38](../calculations/round6_2026-12-21/calculations/hse_gap/Ba_qHP_50pct) | 电子 x，14–15 | [电子 x，171–354](../calculations/round10_2026-12-29/calculations/08_Ba_qHP_50pct/6_strain) | [06](../inputs/later_checks/06_Ba_qHP_50pct_zigzag)、[07](../inputs/later_checks/07_Ba_qHP_50pct_double_rows) |
 | **Ba@qHP 75%** |  | [任务 18](../inputs/stability_and_L1/18_Ba_qHP_75pct) | [任务 18](../inputs/stability_and_L1/18_Ba_qHP_75pct) | [任务 18](../inputs/stability_and_L1/18_Ba_qHP_75pct) | 用邻近值 |  | [任务 18](../inputs/stability_and_L1/18_Ba_qHP_75pct) |  |
 | **Ba@qHP** | [结构](structures/Ba_qHP_100pct.vasp) | [-1.61](../calculations/round3a_2026-11-23/calculations/Ba/2_qHP_Ba_inside_cage) | [41](../calculations/round4_2026-12-14/calculations/transport_stage1/Ba_qHP/4_metal_hessian) | [0.007](../calculations/round4_2026-12-14/calculations/transport_stage1/Ba_qHP/3_dense_dos_boltztrap) | [0.20](../calculations/round5_2026-12-18/calculations/transport_stage2/hse_gap/Ba_qHP) | 电子 x，15–17 | [电子 x，1207–1653](../calculations/round6_2026-12-21/calculations/adp_strain/Ba_qHP) |  |
 | **Sc@qHP** |  | [任务 41](../inputs/stability_and_L1/41_Sc_qHP_100pct) | [任务 41](../inputs/stability_and_L1/41_Sc_qHP_100pct) | [任务 41](../inputs/stability_and_L1/41_Sc_qHP_100pct) | — |  | — |  |
-| **Y@qHP** |  | [任务 39](../inputs/stability_and_L1/39_Y_qHP_100pct) | [任务 39](../inputs/stability_and_L1/39_Y_qHP_100pct) | [任务 39](../inputs/stability_and_L1/39_Y_qHP_100pct) | — |  | — |  |
+| **Y@qHP** | [结构](structures/Y_qHP_100pct.vasp) | [-0.69](../calculations/round10_2026-12-29/calculations/39_Y_qHP_100pct/1_relax) | [119](../calculations/round10_2026-12-29/calculations/39_Y_qHP_100pct/4_vibration) | [金属](../calculations/round10_2026-12-29/calculations/39_Y_qHP_100pct/3_dense) | — |  | — |  |
 
 ### qTP2
 
@@ -55,18 +55,18 @@
 | **Ba@qTP2 25%** |  | [任务 25](../inputs/stability_and_L1/25_Ba_qTP2_25pct) | [任务 25](../inputs/stability_and_L1/25_Ba_qTP2_25pct) | [任务 25](../inputs/stability_and_L1/25_Ba_qTP2_25pct) | 用邻近值 |  | [任务 25](../inputs/stability_and_L1/25_Ba_qTP2_25pct) |  |
 | **Ba@qTP2 50%** |  | [任务 26](../inputs/stability_and_L1/26_Ba_qTP2_50pct) | [任务 26](../inputs/stability_and_L1/26_Ba_qTP2_50pct) | [任务 26](../inputs/stability_and_L1/26_Ba_qTP2_50pct) | [任务 26](../inputs/stability_and_L1/26_Ba_qTP2_50pct) |  | [任务 26](../inputs/stability_and_L1/26_Ba_qTP2_50pct) |  |
 | **Ba@qTP2 75%** |  | [任务 27](../inputs/stability_and_L1/27_Ba_qTP2_75pct) | [任务 27](../inputs/stability_and_L1/27_Ba_qTP2_75pct) | [任务 27](../inputs/stability_and_L1/27_Ba_qTP2_75pct) | 用邻近值 |  | [任务 27](../inputs/stability_and_L1/27_Ba_qTP2_75pct) |  |
-| **Ba@qTP2** | [结构](structures/Ba_qTP2_100pct.vasp) | [-0.99](../calculations/round3a_2026-11-23/calculations/Ba/2_qTP2_Ba_inside_cage) | [28](../calculations/round8_2026-12-26/calculations/hessian/Ba_qTP2/vasp) | [-0.115](../calculations/round7_2026-12-25/calculations/electronic/A_qTP2_Ba_full_filling/3_dense_dos_boltztrap) | [0.14](../calculations/round7_2026-12-25/calculations/electronic/A_qTP2_Ba_full_filling/4_hse_gap) | 空穴 y，24–30 | [任务 31](../inputs/stability_and_L1/31_Ba_qTP2_100pct) |  |
-| **Y@qTP2** |  | [任务 40](../inputs/stability_and_L1/40_Y_qTP2_100pct) | [任务 40](../inputs/stability_and_L1/40_Y_qTP2_100pct) | [任务 40](../inputs/stability_and_L1/40_Y_qTP2_100pct) | — |  | — |  |
+| **Ba@qTP2** | [结构](structures/Ba_qTP2_100pct.vasp) | [-0.99](../calculations/round3a_2026-11-23/calculations/Ba/2_qTP2_Ba_inside_cage) | [28](../calculations/round8_2026-12-26/calculations/hessian/Ba_qTP2/vasp) | [-0.115](../calculations/round7_2026-12-25/calculations/electronic/A_qTP2_Ba_full_filling/3_dense_dos_boltztrap) | [0.14](../calculations/round7_2026-12-25/calculations/electronic/A_qTP2_Ba_full_filling/4_hse_gap) | 空穴 y，24–30 | [空穴 y，633–1303](../calculations/round10_2026-12-29/calculations/31_Ba_qTP2_100pct/6_strain) |  |
 
 - 25%、75% 的晶胞有 241–243 个原子，算不动 HSE06，带隙用相邻填充率的 HSE06 修正。
 - “以后再算”的 06、07 是 Ba@qHP 50% 的另外两种排列；20–22 检查 Na@qHP 每个笼固定一个电子时是不是绝缘体。它们不影响稳定性和 L1 的比较，不在现在的任务包里。
-- 39–41 先看金属留不留得住，留得住才接着算振动和能带。
-- Li@qTP2 的结合能为正（+0.26 eV），金属留不住，所以不列。
+- Y 已经算完：qHP 中留得住（−0.70 eV，金属，振动 119–274 cm⁻¹），qTP2 中留不住（+0.82 eV）；Sc@qHP 未定（任务 41）。
+- Li@qTP2（+0.26 eV）和 Y@qTP2（+0.82 eV）的结合能为正，金属留不住，所以不列。
 - 整个网络的声子（笼也动）还没有算过，选出结构后与晶格热导一起算。
+- **Ba@qHP 50% 和 Ba@qTP2 的形变势只作参考：** Ba@qHP 50% 的价带顶是平带（Takagi 公式失效，空穴沿 y 的 E1 拟合差），电子 x 的 171–354 只能当上限；Ba@qTP2 的 PBE 是金属（HSE06 0.14 eV），只有 0、±1% 三个点，空穴 y 的 633–1303 是粗略估计，不参与排名。
 
 ## 2 三十种金属的筛选
 
-留得住 8 种，留不住 20 种，**未定 2 种（Sc、Y）**。结合能单位 eV/金属原子，每个笼都填。
+留得住 9 种，留不住 20 种，**未定 1 种（Sc）**。结合能单位 eV/金属原子，每个笼都填。
 
 | 金属 | 结论 | 孤立 C60 | qHP | qTP2 | 依据 |
 |---|---|---|---|---|---|
@@ -90,7 +90,7 @@
 | Ni | 留不住 | 2 次没收敛 | 2 次没收敛 | [+4.54](../calculations/round3b_2026-12-04/calculations/Ni/2_qTP2_Ni_inside_cage_low_spin) | qHP 估计 +4.0 到 +4.5 eV，为正，不用算 |
 | Cu | 留不住 | [+3.39](../calculations/round3b_2026-12-04/calculations/Cu/1_isolated_C60_Cu_inside) | 1 次没收敛 | [+3.31](../calculations/round3b_2026-12-04/calculations/Cu/2_qTP2_Cu_inside_cage) | qHP 估计 +2.9 到 +3.4 eV，为正，不用算 |
 | Zn | 留不住 | [+0.92](../calculations/round3b_2026-12-04/calculations/Zn/1_isolated_C60_Zn_inside) | [+0.89](../calculations/round3b_2026-12-04/calculations/Zn/2_qHP_Zn_inside_cage) | [+0.87](../calculations/round3b_2026-12-04/calculations/Zn/2_qTP2_Zn_inside_cage) | 算出来的 |
-| Y | **未定** | [+0.50](../calculations/round4_2026-12-14/calculations/4d_isolated/Y/1_isolated_C60_Y_inside_1unpaired) | [任务 39](../inputs/stability_and_L1/39_Y_qHP_100pct) | [任务 40](../inputs/stability_and_L1/40_Y_qTP2_100pct) | qHP 估计 -0.6 到 -0.1 eV，**可能留得住，要算** |
+| Y | **留得住** | [+0.50](../calculations/round4_2026-12-14/calculations/4d_isolated/Y/1_isolated_C60_Y_inside_1unpaired) | [-0.70](../calculations/round10_2026-12-29/calculations/39_Y_qHP_100pct/1_relax) | [+0.82](../calculations/round10_2026-12-29/calculations/40_Y_qTP2_100pct/1_relax) | 算出来的 |
 | Zr | 留不住 | [+2.23](../calculations/round4_2026-12-14/calculations/4d_isolated/Zr/1_isolated_C60_Zr_inside_0unpaired) | 没有算 | 没有算 | qHP 估计 +0.5 到 +1.3 eV，为正，不用算 |
 | Nb | 留不住 | [+4.34](../calculations/round4_2026-12-14/calculations/4d_isolated/Nb/1_isolated_C60_Nb_inside_1unpaired) | 没有算 | 没有算 | qHP 估计 +3.8 到 +4.3 eV，为正，不用算 |
 | Mo | 留不住 | [+5.31](../calculations/round4_2026-12-14/calculations/4d_isolated/Mo/1_isolated_C60_Mo_inside_0unpaired) | 没有算 | 没有算 | qHP 估计 +4.8 到 +5.3 eV，为正，不用算 |
@@ -108,9 +108,9 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`sources.csv`](sources.csv) | 每个结构、每一步的原始文件夹和其中的文件，共 79 行，都检查过文件齐全 |
-| [`structures/`](structures/) | 19 个弛豫后的网络结构 |
-| [`../calculations/CALCULATION_INDEX.csv`](../calculations/CALCULATION_INDEX.csv) | 全部 379 个 VASP 计算，包括失败的 |
+| [`sources.csv`](sources.csv) | 每个结构、每一步的原始文件夹和其中的文件，共 86 行，都检查过文件齐全 |
+| [`structures/`](structures/) | 20 个弛豫后的网络结构 |
+| [`../calculations/CALCULATION_INDEX.csv`](../calculations/CALCULATION_INDEX.csv) | 全部 426 个 VASP 计算，包括失败的 |
 | [`../data/C60_data.xlsx`](../data/C60_data.xlsx) | 全部数值结果 |
 
 - 不在仓库里的：POTCAR（版权）、WAVECAR 和 CHGCAR（太大）。第 3b 轮（3d 金属、Cs@qHP）弛豫的 OUTCAR 在 [GitHub Release](https://github.com/andy-lane-z/c60-endohedral-metal-screening/releases/tag/round3b-2026-12-04)。

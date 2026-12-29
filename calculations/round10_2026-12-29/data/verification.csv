@@ -1,0 +1,11 @@
+check,recomputed,expected,match
+Y@qHP binding,-0.701,-0.701,True
+Y@qTP2 binding,0.825,0.825,True
+Y@qHP relax Fmax,0.0171,<= 0.02,True
+Y@qTP2 relax Fmax,0.017,<= 0.02,True
+Y@qHP modes (cm-1),119.4; 119.9; 128.2; 129.3; 273.6; 273.9,"119,120,128,129,274,274",True
+Ba@qHP 50% modes (cm-1),39.7; 56.5; 104.8,"40,56,105",True
+Ba@qTP2 PBE gaps at 5 strains,-0.110; -0.102; -0.134; -0.082; -0.149,all negative,True
+17 total ionic steps,23,22,False
+17 main Fmax,0.0719,~0.072,True
+DPT old rows unchanged,checked by run_dpt (0 changed),0,True

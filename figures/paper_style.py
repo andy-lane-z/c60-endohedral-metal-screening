@@ -13,7 +13,7 @@ from matplotlib.patches import FancyBboxPatch
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); C = f'{ROOT}/calculations'; OUT = f'{HERE}/paper'
 INK, TXT, MID, LIGHT, GRID, PALE, BLUE0, DEEP, RED = '#1c2126', '#5c656e', '#878f98', '#c5cad0', '#d9dde1', '#f1f2f4', '#dbe8f5', '#12406f', '#c23b32'
-COL = {'Li': '#239b76', 'Na': '#239b76', 'K': '#239b76', 'Rb': '#239b76', 'Cs': '#239b76', 'Ca': '#d4691f', 'Sr': '#2f78bd', 'Ba': '#a3336b', 'none': '#878f98'}     # one colour per metal in all figures
+COL = {'Li': '#239b76', 'Na': '#239b76', 'K': '#239b76', 'Rb': '#239b76', 'Cs': '#239b76', 'Ca': '#d4691f', 'Sr': '#2f78bd', 'Ba': '#a3336b', 'Y': '#6a51a3', 'none': '#878f98'}     # one colour per metal in all figures
 MK = {'none': 'D', 'Na': 'v', 'Cs': 'v', 'Ca': 'o', 'Sr': '^', 'Ba': 's'}
 mpl.rcParams.update({
     'font.family': 'sans-serif', 'font.sans-serif': ['Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans'], 'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic', 'mathtext.bf': 'Liberation Sans:bold',

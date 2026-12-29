@@ -6,7 +6,7 @@
 |---|---|
 | [`01_binding_energies.csv`](01_binding_energies.csv) | 30 种金属的结合能：孤立 C60、qHP、qTP2，含去掉色散（D3）的结果 |
 | [`02_structures.csv`](02_structures.csv) | 125 个结构优化：能量、晶格、金属位置、最短键长、磁矩 |
-| [`03_networks.csv`](03_networks.csv) | **每个网络结构一行，共 38 个**：稳定性、每一步算没算、带隙、功率因子、振动、待算任务 |
+| [`03_networks.csv`](03_networks.csv) | **每个网络结构一行，共 37 个**：稳定性、每一步算没算、带隙、功率因子、振动、待算任务 |
 | [`04_band_gaps.csv`](04_band_gaps.csv) | PBE 和 HSE06 带隙，带边位置 |
 | [`05_Ba50_arrangements.csv`](05_Ba50_arrangements.csv) | Ba@qHP 填一半时三种排列的能量和带隙（初步值） |
 | [`06_deformation_potentials.csv`](06_deformation_potentials.csv) | 形变势、弹性模量、有效质量 |

@@ -1,0 +1,13 @@
+node349
+node1467
+2026-12-28 18:45:33  17_Ba_qHP_25pct: 241 atoms
+2026-12-28 19:04:37  1_relax/start: error in the number of electrons 0.000000
+2026-12-28 19:04:37  1_relax: run 1 (all)
+2026-12-29 02:27:09  1_relax: run 1 stopped after 7 ionic steps
+2026-12-29 02:27:09  1_relax: run 2 (all)
+2026-12-29 09:58:06  1_relax: run 2 stopped after 4 ionic steps
+2026-12-29 09:58:06  1_relax: run 3 (all)
+2026-12-29 12:53:09  1_relax: run 3 stopped after 5 ionic steps
+2026-12-29 12:53:10  1_relax: run 4 (all)
+2026-12-29 17:04:57  1_relax: run 4 stopped after 2 ionic steps
+2026-12-29 17:04:57  1_relax: run 5 (all)
