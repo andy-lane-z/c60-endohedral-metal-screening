@@ -3,8 +3,6 @@
 (BoltzTraP2 + deformation potentials).  One folder per structure, the same steps and settings everywhere.  Run from anywhere:
     python3 inputs/stability_and_L1/make_inputs.py                 writes the task folders next to this script
     python3 inputs/stability_and_L1/make_inputs.py --zip FOLDER    also packs those still to be run: FOLDER/C60_remaining_26_structures_2026-12-29.zip
-    python3 inputs/stability_and_L1/make_inputs.py --fix FOLDER    only what changed on 2026-12-29, for the package that is already on the
-                                                                   cluster: FOLDER/C60_large_cells_fix_2026-12-29.zip
 
   1_relax      ions, a and b                               stability: energy, structure
   2_scf        charge density                              L1
@@ -22,7 +20,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{HERE}/../..'); INP, CALC = f'{ROOT}/inputs', f'{ROOT}/calculations'
 sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
 import strain as ST                                                                    # INCAR texts and the strain series
-PACKAGE, FIX = 'C60_remaining_26_structures_2026-12-29', 'C60_large_cells_fix_2026-12-29'; LATER = f'{INP}/later_checks'
+PACKAGE = 'C60_remaining_26_structures_2026-12-29'; LATER = f'{INP}/later_checks'
 R3A, R3B, R4, R5, R7, R10 = (f'{CALC}/{r}/calculations' for r in ('round3a_2026-11-23', 'round3b_2026-12-04', 'round4_2026-12-14', 'round5_2026-12-18', 'round7_2026-12-25', 'round10_2026-12-29'))
 S7 = f'{INP}/transport_stage7_filling_inputs'
 NORMAL = 'ALGO = Normal             ! driver.sh takes another minimiser where this one fails\n'
@@ -230,19 +228,12 @@ if '--list' in sys.argv:
     for n, name, cell, atoms, steps in sorted(DONE): print(f'{n:02d} {name:28s}{cell:13s}{atoms:4d} atoms  ' + ' '.join(steps))
 
 
-def pack(option, name, place):
-    """zip file with everything in this folder; place(first part of the path) = where it goes in the zip, None = leave it out"""
-    if option not in sys.argv: return
-    out = os.path.abspath(sys.argv[sys.argv.index(option) + 1]); target = f'{out}/{name}.zip'; os.makedirs(out, exist_ok=True)
+if '--zip' in sys.argv:
+    out = os.path.abspath(sys.argv[sys.argv.index('--zip') + 1]); target = f'{out}/{PACKAGE}.zip'; os.makedirs(out, exist_ok=True)
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
         for d, _, fs in sorted(os.walk(HERE)):
             for f in sorted(fs):
                 p = os.path.relpath(f'{d}/{f}', HERE); first = p.split(os.sep)[0]
-                if first in ('make_inputs.py', '__pycache__', 'results', 'bad_nodes.txt') or place(first) is None: continue
-                z.write(f'{d}/{f}', place(first) + p)
+                if first in ('make_inputs.py', '__pycache__', 'results', 'bad_nodes.txt', 'old_folders.txt') or first[:2].isdigit() and int(first[:2]) in FINISHED: continue
+                z.write(f'{d}/{f}', f'{PACKAGE}/{p}')
     print(target, os.path.getsize(target) // 1024, 'kB')
-
-
-big = [f'{n:02d}_{name}' for n, name, _, atoms, _ in DONE if atoms > 200]; assert len(big) == 12
-pack('--zip', PACKAGE, lambda top: None if top == '0_update.sh' or top[:2].isdigit() and int(top[:2]) in FINISHED else PACKAGE + '/')
-pack('--fix', FIX, lambda top: 'new_large_cells/' if top in big else None if top[:2].isdigit() or top in ('strain.py', 'cage_weights.py') else '')      # to be unpacked in the folder of the package; the two scripts did not change

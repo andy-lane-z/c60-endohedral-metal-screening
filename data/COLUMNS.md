@@ -264,12 +264,12 @@ Ba@qHP 填一半时三种排列的能量和带隙（初步值）。取自弛豫�
 
 ## 13_pending_tasks.csv（Excel：13 待算任务）
 
-还没有结果的计算：每个任务一个文件夹，输入都已备好。批次为 now 和 after task 17 的 26 个是现在的任务包，怎么提交见 inputs/stability_and_L1/README.md。
+还没有结果的计算：每个任务一个文件夹，输入都已备好。批次为 now 的 26 个是现在的任务包，怎么提交见 inputs/stability_and_L1/README.md。
 
 | 列 | 中文 | 说明 |
 |---|---|---|
 | `task` | 编号 |  |
-| `batch` | 批次 | now = 现在就交；after task 17 = 大晶胞，17 通过重复测试后由脚本自动交；later = 以后再算，不在任务包里 |
+| `batch` | 批次 | now = 现在就交，26 个一次交完；later = 以后再算，不在任务包里 |
 | `network` | 网络 | qHP 或 qTP2 |
 | `metal` | 金属 | none = 不填金属 |
 | `filling_pct` | 填充率 (%) | 填了金属的笼占全部笼的百分比；每个填充率是一个单独的结构，不是掺杂量 |

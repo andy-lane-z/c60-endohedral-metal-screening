@@ -6,17 +6,17 @@
 
 还没算完的 26 个结构全在这一个包里，**全部都要算**：先补齐稳定性，再算 L1 电子输运。一个文件夹 = 一个结构 = 一个作业。它**取代下面所有的旧任务包**。
 
-生成压缩包（POTCAR 在集群上由 `1_prepare.sh` 生成）。`--zip` 是完整的包，`--fix` 是只换大晶胞的补丁包，给已经在用 2026-12-27 那个包的文件夹：
+生成压缩包（POTCAR 不在里面，在集群上由 `1_prepare.sh` 从旧文件夹或赝势库取）：
 
 ```bash
-python3 inputs/stability_and_L1/make_inputs.py --zip 输出文件夹 --fix 输出文件夹
+python3 inputs/stability_and_L1/make_inputs.py --zip 输出文件夹
 ```
 
 怎么提交、怎么传回结果，按 [`stability_and_L1/README.md`](stability_and_L1/README.md) 一步步做；提交时不用选任务。每个任务缺什么，见 [`../data/13_pending_tasks.csv`](../data/13_pending_tasks.csv)。
 
 [`later_checks/`](later_checks/README.md) 是以后再算的 5 个检查（06、07、20–22），不在包里，不影响稳定性和 L1 的比较。
 
-**2026-12-29 状态：** 08（Ba@qHP 50% 振动和 DPT）、31（Ba@qTP2 DPT）、39（Y@qHP）、40（Y@qTP2）已算完，结果在 [round10](../calculations/round10_2026-12-29/)；17 没有算完：大晶胞在 2 个节点上会随机算错（[说明](../calculations/round10_2026-12-29/report/task17_random_errors_2026-12-29.md)），12 个大晶胞的输入已换成单节点加重复测试，先打补丁再交；14 个小晶胞照常算。
+**2026-12-29 状态：** 08（Ba@qHP 50% 振动和 DPT）、31（Ba@qTP2 DPT）、39（Y@qHP）、40（Y@qTP2）已算完，结果在 [round10](../calculations/round10_2026-12-29/)；17 没有算完：大晶胞在 2 个节点上会随机算错（[说明](../calculations/round10_2026-12-29/report/task17_random_errors_2026-12-29.md)），12 个大晶胞的输入已换成单节点加重复测试；14 个小晶胞的输入不变，旧作业留着继续算，结果自动接到新文件夹。
 
 ## 以前的输入，只作记录
 
