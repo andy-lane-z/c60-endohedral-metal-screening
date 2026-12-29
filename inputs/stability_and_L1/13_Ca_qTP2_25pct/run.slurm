@@ -1,9 +1,9 @@
 #!/bin/bash
 #SBATCH -J fill_Ca_qTP2_25pct
-#SBATCH -N 2
-#SBATCH --ntasks-per-node=32
+#SBATCH -N 1
+#SBATCH --ntasks-per-node=64
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=120G
+#SBATCH --mem=180G
 #SBATCH --time=4-00:00:00
 #SBATCH -p hfacexclu08
 #SBATCH --exclude=node909

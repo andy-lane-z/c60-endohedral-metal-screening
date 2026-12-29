@@ -44,7 +44,6 @@ take() {       # old folder $1 -> task $2
     n=$(ionic "$o/1_relax"); p=$(cut -d' ' -f1 "$d/1_relax/start_from.txt" 2>/dev/null)
     if [ "$n" -gt "${p:-0}" ] && electrons_ok "$o/1_relax" && whole "$o/1_relax/CONTCAR" "$d/1_relax/POSCAR"; then
       cp "$o/1_relax/CONTCAR" "$d/1_relax/POSCAR"; echo "$n ionic steps in $o/1_relax" > "$d/1_relax/start_from.txt"
-      [ -e "$o/1_relax/minimiser" ] && [ "$n" -ge 3 ] && : > "$d/1_relax/WORKED"        # with the driver of this package: the large cells need not wait
       got="$got 1_relax（算了 $n 步，从最后的结构继续）"; fi
   fi
   if [ -s "$d/6_strain/points.txt" ]; then
@@ -60,7 +59,7 @@ take() {       # old folder $1 -> task $2
 OLD=${OLD:-..}; taken=0; names=$(for d in $TASKS; do echo "$(job_name "$d") $d"; done; echo "C60_Ba_qHP_50pct $(echo "$TASKS" | grep Ba_qHP_50pct)")
 echo "在 $(cd "$OLD" && pwd) 里找旧包算完的部分……"
 while read -r f; do
-  o=${f%/run.slurm}; d=$(echo "$names" | awk -v n="$(job_name "$o")" '$1 == n {print $2; exit}'); [ -n "$d" ] && [ ! -e "$d/JOBS" ] && [ -n "$(find "$o" -name OUTCAR 2>/dev/null | head -1)" ] && take "$o" "$d"      # never into a task that is running
+  o=${f%/run.slurm}; d=$(echo "$names" | awk -v n="$(job_name "$o")" '$1 == n {print $2; exit}'); [ -n "$d" ] && [ ! -e "$d/JOBS" ] && ! large "$d" && [ -n "$(find "$o" -name OUTCAR 2>/dev/null | head -1)" ] && take "$o" "$d"      # never into a task that is running; forces of large cells from older packages are not reliable
 done < <(timeout 600 find "$OLD" -maxdepth 4 -name run.slurm -not -path "*/${PWD##*/}/*" 2>/dev/null | sort)
 if [ $taken = 0 ]; then
   if [ -n "$(find $TASKS -name OUTCAR | head -1)" ]; then echo "没有更多可以接的，以前接过来的还在"

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""One line for every finished calculation: energy, structure, gap, spin moments, vibrations.
+"""One line for every finished calculation: energy, structure, gap, spin moments, vibrations; for a relaxation that is still
+going on, the largest force of every ionic step.
     python3 summary.py FOLDER [FOLDER ...]
 Uses OUTCAR, EIGENVAL and POSCAR.  A gap is only reported when every k point has the same number of filled bands: on a coarse
 mesh a metal also shows an energy difference between its filled and empty levels.  Standard library only, Python 3.6 or newer.
@@ -50,10 +51,26 @@ def same_bands(folder, a, b):
     return (one, big) if one else None
 
 
+def progress(folder, text):
+    """a relaxation that has not converged yet: energy and largest force on an atom in the ionic steps of the present run"""
+    E, F = [], []
+    for t in text.split('LOOP+:')[:-1]:
+        e = re.findall(r'energy\(sigma->0\) = +(-?\d+\.\d+)', t); i = t.rfind('TOTAL-FORCE (eV/Angst)')
+        if not e or i < 0: continue
+        f = [[float(x) for x in l.split()[3:6]] for l in t[i:t.index('total drift:', i)].split('\n')[2:] if len(l.split()) == 6]
+        E.append(float(e[-1])); F.append(max(sum(x * x for x in v) ** .5 for v in f))
+    f = opened(folder, 'INCAR'); goal = ''
+    if f is not None:
+        with f: goal = '，要小于 %g' % -float(re.search(r'EDIFFG *= *(\S+)', f.read()).group(1))
+    if not E: return '还没有完成第一个离子步'
+    return '这一轮 %d 个离子步，E0 = %.4f eV，各步最大受力 %s eV/Å%s' % (len(E), E[-1], '、'.join('%.3f' % x for x in F[-8:]), goal)
+
+
 def line(folder):
     name = os.path.basename(os.path.abspath(folder)); f = opened(folder, 'OUTCAR')
     if f is None: return '还没有结果'
     with f: text = f.read()
+    if name == '1_relax' and 'reached required accuracy' not in text: return '没有算完，' + progress(folder, text)
     if 'General timing' not in text: return '没有算完'
     if name == '4_vibration':
         m = [(-1 if i == '/i' else 1) * float(x) for i, x in re.findall(r'^ *\d+ f(/i|  )= +\S+ THz +\S+ 2PiTHz +(\S+) cm-1', text, re.M)]

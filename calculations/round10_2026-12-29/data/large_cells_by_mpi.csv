@@ -1,0 +1,32 @@
+calculation,atoms,exchange_of_data,conjugate_gradient_steps_after_the_12th,of_these_energy_rises_above_0.01_eV,converged_ionic_steps,of_these_wrong
+round10_2026-12-29/calculations/17_Ba_qHP_25pct/1_relax,241,default (shared memory and network),106,9,3,1
+round10_2026-12-29/calculations/17_Ba_qHP_25pct/1_relax/run_1,241,default (shared memory and network),167,18,7,1
+round10_2026-12-29/calculations/17_Ba_qHP_25pct/1_relax/run_2,241,default (shared memory and network),182,15,4,0
+round10_2026-12-29/calculations/17_Ba_qHP_25pct/1_relax/run_3,241,default (shared memory and network),32,2,5,1
+round10_2026-12-29/calculations/17_Ba_qHP_25pct/1_relax/run_4,241,default (shared memory and network),112,14,2,1
+round10_2026-12-29/calculations/17_Ba_qHP_25pct/1_relax/start,241,default (shared memory and network),0,0,0,0
+round4_2026-12-14/calculations/transport_stage1/qTP2_pristine/5_hse_gap_optional,60,for comparison: cells with 60 to 122 atoms,10,0,1,0
+round5_2026-12-18/calculations/filling_failures/75pct/Ba_qHP_75pct/1_relax,243,default (shared memory and network),0,0,0,0
+round5_2026-12-18/calculations/filling_failures/75pct/Ca_qHP_75pct/1_relax,243,default (shared memory and network),0,0,0,0
+round5_2026-12-18/calculations/transport_stage2/hse_gap/Ba_qHP,122,for comparison: cells with 60 to 122 atoms,14,0,1,0
+round5_2026-12-18/calculations/transport_stage2/hse_gap/Ca_qHP,122,for comparison: cells with 60 to 122 atoms,17,0,1,0
+round5_2026-12-18/calculations/transport_stage2/hse_gap/Sr_qHP,122,for comparison: cells with 60 to 122 atoms,16,0,1,0
+round5_2026-12-18/calculations/transport_stage2/old_25pct/Ba_qHP_25pct/1_relax,241,default (shared memory and network),0,0,0,0
+round5_2026-12-18/calculations/transport_stage2/old_25pct/Ca_qHP_25pct/1_relax,241,default (shared memory and network),0,0,0,0
+round6_2026-12-21/calculations/hse_gap/Ba_qHP_50pct,121,for comparison: cells with 60 to 122 atoms,14,0,1,0
+round6_2026-12-21/calculations/hse_gap/Ca_qHP_50pct,121,for comparison: cells with 60 to 122 atoms,16,0,1,0
+round6_2026-12-21/calculations/hse_gap/qHP_pristine,120,for comparison: cells with 60 to 122 atoms,12,0,1,0
+round6_2026-12-21/calculations/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax,241,default (shared memory and network),0,0,0,0
+round6_2026-12-21/calculations/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax,241,default (shared memory and network),0,0,0,0
+round6_2026-12-21/calculations/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax,243,default (shared memory and network),0,0,0,0
+round6_2026-12-21/calculations/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax,243,default (shared memory and network),0,0,0,0
+round7_2026-12-25/calculations/electronic/A_qTP2_Ba_full_filling/4_hse_gap,61,for comparison: cells with 60 to 122 atoms,8,0,1,0
+round7_2026-12-25/calculations/electronic/A_qTP2_Ca_full_filling/4_hse_gap,61,for comparison: cells with 60 to 122 atoms,10,0,1,0
+round7_2026-12-25/calculations/electronic/A_qTP2_Sr_full_filling/4_hse_gap,61,for comparison: cells with 60 to 122 atoms,10,0,1,0
+round7_2026-12-25/calculations/electronic/B_Ba_qHP_50pct_1x2_double_rows/1_relax,242,"network library only (I_MPI_FABRICS=ofi, I_MPI_SHM=off)",157,5,32,1
+round7_2026-12-25/calculations/electronic/B_Ba_qHP_50pct_2x1_zigzag_chains/1_relax,242,"network library only (I_MPI_FABRICS=ofi, I_MPI_SHM=off)",93,1,24,0
+round9_2026-12-27/calculations/failed/06_Ba50_zigzag/1b_scf_algo_all,242,default (shared memory and network),0,0,0,0
+round9_2026-12-27/calculations/failed/07_Ba50_double/1b_scf_algo_all,242,default (shared memory and network),0,0,0,0
+round9_2026-12-27/calculations/failed/17_Ba25/1_relax,241,default (shared memory and network),0,0,0,0
+round9_2026-12-27/calculations/failed/17_Ba25/1_relax/run_1,241,default (shared memory and network),36,2,8,0
+round9_2026-12-27/calculations/failed/17_Ba25/1_relax/run_2,241,default (shared memory and network),119,5,5,0
