@@ -184,7 +184,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 <p>PBE 带隙为负表示能带重叠；它随 k 点变化，讨论带隙时用 HSE06。Γ、X、U、Y 以外的位置用分数坐标表示。</p>
 {fig('model', 'paper/si/figS4_two_site_model', '两条带的模型', '两条带的模型。(a, b) 灰线：两个笼相同；虚线：两个笼有能级差 D；彩线：DFT。(c) 模型的 PBE 带隙随 D 的变化；qTP2 棋盘排列还没有算，曲线是上限。')}
 {sfig('paper/si/figS9_cage_weights', '带边态在哪个笼上（PROCAR）', '带边态在哪个笼上（PROCAR，PBE，160 个 k 点）。(a) Ca、Ba 填一半：带边投影在填金属的笼、空笼、金属原子上的份额。(b) Na 填满：两个笼和金属原子。(c) 笼 1 的份额；(d) 金属原子的份额；横轴是相对价带顶的能带偏移（0 = 价带顶，1 = 导带底）。百分比按所分类原子（笼碳 + 金属）的投影之和归一化，不是占总波函数；金属原子很低，主要权重在填金属的笼的碳原子上。')}
-{fig('dos', 'report/figR2_density_of_states', '12 个网络结构的态密度', '已算网络的 PBE 态密度（每个笼），由密网格本征值加 25 meV 展宽得到。深色是占据态。零点是占据带的顶，金属则是费米能级。')}
+{fig('dos', 'report/figR2_density_of_states', '13 个网络结构的态密度', '已算网络的 PBE 态密度（每个笼），由密网格本征值加 25 meV 展宽得到。深色是占据态。零点是占据带的顶，金属则是费米能级。')}
 <h3>金属怎么排列</h3>
 <p>Ba 填一半时比较过三种排列，都有带隙，能量相差不到 10 meV，室温下很可能混在一起。这是初步值：后两种没有完全弛豫，正式结果要等以后的任务 06、07。</p>
 {table(['Ba@qHP 50% 的排列', '能量 (meV/Ba)', 'PBE 带隙 (eV)', '剩余受力 (eV/Å)'], [[{'ordered chains (round 5 cell)': '直链（正式结果用的就是它）', 'zigzag chains (2x1)': '之字链', 'double rows (1x2)': '双排'}[r['arrangement']], num(f(r['energy_vs_ordered_meV_per_Ba']), 1), num(f(r['gap_PBE_eV']), 2), num(f(r['Fmax_eV_A']), 3)] for r in ARR], '')}
@@ -214,7 +214,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 
 <h2 id="s9">9 振动和热</h2>
 {fig('heat', 'paper/fig5_heat_remains', '金属的振动频率、ZT 与晶格热导、文献中的晶格热导', '(a) 笼不动时金属的振动频率；蓝色区域低于 2 THz，是空 qHP 主要传热的范围（文献）。(b) 300 K 的 ZT，横轴是假设的晶格热导；实线 DPT，虚线 10 fs。(c) 晶格热导的文献值；斜线是还没有算的。')}
-{UL(f'<b>Ba、Na、Cs 软，Ca 硬。</b>频率（THz）：qHP 中 Ba {vib("qHP", "Ba")}、Na {vib("qHP", "Na")}、Cs {vib("qHP", "Cs")}、Sr {vib("qHP", "Sr")}、Ca {vib("qHP", "Ca")}；qTP2 中 Ba {vib("qTP2", "Ba")}、Sr {vib("qTP2", "Sr")}、Ca {vib("qTP2", "Ca")}。没有虚频，金属的位置是稳定的。已经弛豫的结构里还有 {len(novib)} 个没有算振动（任务号见 materials 页）。',
+{UL(f'<b>Ba、Na、Cs 软，Ca、Y 硬。</b>频率（THz）：qHP 中 Ba {vib("qHP", "Ba")}、Na {vib("qHP", "Na")}、Cs {vib("qHP", "Cs")}、Sr {vib("qHP", "Sr")}、Ca {vib("qHP", "Ca")}、Y {vib("qHP", "Y")}；qTP2 中 Ba {vib("qTP2", "Ba")}、Sr {vib("qTP2", "Sr")}、Ca {vib("qTP2", "Ca")}。没有虚频，金属的位置是稳定的。已经弛豫的结构里还有 {len(novib)} 个没有算振动（任务号见 materials 页）。',
     '<b>低于 2 THz 的振动有机会散射传热的声子。</b>这只是频率相近，是否真的降低热导，要算过才知道。',
     f'<b>要达到 ZT = 1（300 K）：</b>按 DPT，晶格热导需低于约 {span(*limit("qHP", "Ba", el))}（Ba@qHP 的电子）或 {span(*limit("qTP2", "Ca", ho))} {KU}（Ca@qTP2 的空穴）；用固定的 10 fs，即使晶格热导降到 1，ZT 也只有 {ZT1("qHP", "Ba", el)} 和 {ZT1("qTP2", "Ca", ho)}。',
     '<b>文献值不能直接用。</b>空 qHP 的两组计算相差约 20–40 倍（3–6 对 102–137），所以要用同一方法自己算，并以空网络作对照。')}

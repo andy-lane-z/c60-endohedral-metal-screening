@@ -1,0 +1,7 @@
+system,band,cage_1_pct,cage_2_pct,metal_atom_pct
+Ca@qHP 50%,VBM,87.5,9.9,2.7
+Ca@qHP 50%,CBM,86.8,10.6,2.6
+Ba@qHP 50%,VBM,89.3,10.6,0.1
+Ba@qHP 50%,CBM,93.5,6.1,0.3
+Na@qHP 100%,VBM,46.5,53.5,0.0
+Na@qHP 100%,CBM,53.5,46.5,0.0

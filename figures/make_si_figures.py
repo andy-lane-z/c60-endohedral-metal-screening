@@ -161,9 +161,9 @@ def S9():
         for x, r in enumerate(sub):
             f, e, m = float(r['metal_cage_pct']), float(r['empty_cage_pct']), float(r['metal_atom_pct'])
             a.bar(x, f, 0.62, color=CAGE); a.bar(x, e, 0.62, bottom=f, color=EMPTY); a.bar(x, m, 0.62, bottom=f + e, color=MET)
-            a.text(x, f / 2, f'{f:.0f}%', ha='center', va='center', color='white', fontsize=6.5); a.text(x, f + e / 2, f'{e:.0f}%', ha='center', va='center', color=TXT, fontsize=6.2); a.text(x, f + e + m / 2, f'{m:.1f}%', ha='center', va='center', color=TXT, fontsize=6.0)
+            a.text(x, f / 2, f'{f:.0f}%', ha='center', va='center', color='white', fontsize=6.5); a.text(x, f + e / 2, f'{e:.0f}%', ha='center', va='center', color=TXT, fontsize=6.2); a.text(x, 101, f'metal {m:.1f}%', ha='center', va='bottom', color=TXT, fontsize=6.0)
             out.append(dict(system=f'{r["metal"]}@qHP 50%', band_role=r['role'], metal_cage_pct=round(f, 1), empty_cage_pct=round(e, 1), metal_atom_pct=round(m, 1)))
-        a.set_xticks(range(len(sub))); a.set_xticklabels([f'{r["metal"]} {r["role"]}' for r in sub]); a.set_ylim(0, 106); a.set_ylabel('share of the projection (%)'); a.set_title('One filled and one empty cage', loc='left', fontsize=7.2)
+        a.set_xticks(range(len(sub))); a.set_xticklabels([f'{r["metal"]} {r["role"]}' for r in sub]); a.set_ylim(0, 112); a.set_ylabel('share of the projection (%)'); a.set_title('One filled and one empty cage', loc='left', fontsize=7.2)
         a.legend(handles=[plt.Rectangle((0, 0), 1, 1, fc=CAGE), plt.Rectangle((0, 0), 1, 1, fc=EMPTY), plt.Rectangle((0, 0), 1, 1, fc=MET)], labels=['metal-containing cage', 'empty cage', 'metal atom'], frameon=False, fontsize=5.8, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.13), handlelength=1.2, columnspacing=1.0)
     with S.panel('b_na') as out:
         S.tag(3.68, 0.11, 'b'); a = S.ax(4.14, 0.38, 2.50, 1.75); sub = [r for r in W if r['metal'] == 'Na']
@@ -181,9 +181,9 @@ def S9():
             for lab, c in COL9.items():
                 q = sorted([r for r in A if r['label'] == lab], key=lambda r: int(r['band_offset']))
                 a.plot([int(r['band_offset']) for r in q], [float(r[key]) for r in q], 'o-', color=c, ms=2.8, lw=1.1, label=lab); out += [dict(system=lab, band_offset=int(r['band_offset']), share_pct=round(float(r[key]), 2)) for r in q]
-            a.axvline(0, color=GRID, lw=0.7, ls='--'); a.axvline(1, color=GRID, lw=0.7, ls='--'); a.set_xlabel('Band offset from the VBM (0 = VBM, 1 = CBM)'); a.set_ylabel(yl); a.set_title(title, loc='left', fontsize=7.2); a.set_ylim(0, 100 if k == 'c_cage' else 15)
-            if k == 'c_cage': a.legend(frameon=False, fontsize=5.8, loc='lower right', handletextpad=0.2)
-            else: a.text(10, 13.0, 'max Na 13.2%', fontsize=5.8, ha='right', color=COL['Na'])
+            a.axvline(0, color=GRID, lw=0.7, ls='--'); a.axvline(1, color=GRID, lw=0.7, ls='--'); a.set_xlabel('Band offset from the VBM (0 = VBM, 1 = CBM)'); a.set_ylabel(yl); a.set_title(title, loc='left', fontsize=7.2); a.set_ylim(0, 116 if k == 'c_cage' else 15)
+            if k == 'c_cage': a.legend(frameon=False, fontsize=5.8, loc='upper center', ncol=3, handletextpad=0.2, columnspacing=1.0)
+            else: a.text(9.5, 13.0, 'max Na 13.2%', fontsize=5.8, ha='right', color=COL['Na'])
     S.save()
 
 

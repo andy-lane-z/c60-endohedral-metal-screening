@@ -1,0 +1,684 @@
+{
+ "fig01_networks": {
+  "w": 12.28,
+  "h": 4.25,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "qHP",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 6.5,
+    "h": 4.25
+   },
+   {
+    "tag": "b",
+    "name": "qTP2",
+    "x": 6.58,
+    "y": 0.0,
+    "w": 5.7,
+    "h": 4.25
+   }
+  ]
+ },
+ "fig02_filling_patterns": {
+  "w": 12.24,
+  "h": 4.28,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "qHP_25pct",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 3.0,
+    "h": 2.1
+   },
+   {
+    "tag": "b",
+    "name": "qHP_50pct",
+    "x": 3.08,
+    "y": 0.0,
+    "w": 3.0,
+    "h": 2.1
+   },
+   {
+    "tag": "c",
+    "name": "qHP_75pct",
+    "x": 6.16,
+    "y": 0.0,
+    "w": 3.0,
+    "h": 2.1
+   },
+   {
+    "tag": "d",
+    "name": "qHP_100pct",
+    "x": 9.24,
+    "y": 0.0,
+    "w": 3.0,
+    "h": 2.1
+   },
+   {
+    "tag": "e",
+    "name": "qTP2_25pct",
+    "x": 0.0,
+    "y": 2.18,
+    "w": 3.0,
+    "h": 2.1
+   },
+   {
+    "tag": "f",
+    "name": "qTP2_50pct",
+    "x": 3.08,
+    "y": 2.18,
+    "w": 3.0,
+    "h": 2.1
+   },
+   {
+    "tag": "g",
+    "name": "qTP2_75pct",
+    "x": 6.16,
+    "y": 2.18,
+    "w": 3.0,
+    "h": 2.1
+   },
+   {
+    "tag": "h",
+    "name": "qTP2_100pct",
+    "x": 9.24,
+    "y": 2.18,
+    "w": 3.0,
+    "h": 2.1
+   }
+  ]
+ },
+ "fig03_which_metals_stay": {
+  "w": 12.28,
+  "h": 4.25,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "binding_map",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 6.6,
+    "h": 4.25
+   },
+   {
+    "tag": "b",
+    "name": "price_and_gain",
+    "x": 6.68,
+    "y": 0.0,
+    "w": 5.6,
+    "h": 4.25
+   }
+  ]
+ },
+ "fig04_hosts_and_position": {
+  "w": 12.3,
+  "h": 4.48,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "binding_energy",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 12.3,
+    "h": 2.2
+   },
+   {
+    "tag": "b",
+    "name": "distance_from_center",
+    "x": 0.0,
+    "y": 2.28,
+    "w": 12.3,
+    "h": 2.2
+   }
+  ]
+ },
+ "fig05_who_gives_electrons": {
+  "w": 8.28,
+  "h": 5.68,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "alkali_cost",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 4.1,
+    "h": 2.8
+   },
+   {
+    "tag": "b",
+    "name": "alkaline_earth_cost",
+    "x": 4.18,
+    "y": 0.0,
+    "w": 4.1,
+    "h": 2.8
+   },
+   {
+    "tag": "c",
+    "name": "linking_energy",
+    "x": 0.0,
+    "y": 2.88,
+    "w": 4.1,
+    "h": 2.8
+   },
+   {
+    "tag": "d",
+    "name": "Be_Mg_neutral",
+    "x": 4.18,
+    "y": 2.88,
+    "w": 4.1,
+    "h": 2.8
+   }
+  ]
+ },
+ "fig06_electrons_enter_empty_bands": {
+  "w": 12.28,
+  "h": 4.25,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "Ca_qHP",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 3.01,
+    "h": 3.85
+   },
+   {
+    "tag": "b",
+    "name": "Ba_qHP",
+    "x": 3.09,
+    "y": 0.0,
+    "w": 3.01,
+    "h": 3.85
+   },
+   {
+    "tag": "c",
+    "name": "Ca_qTP2",
+    "x": 6.18,
+    "y": 0.0,
+    "w": 3.01,
+    "h": 3.85
+   },
+   {
+    "tag": "d",
+    "name": "Ba_qTP2",
+    "x": 9.27,
+    "y": 0.0,
+    "w": 3.01,
+    "h": 3.85
+   },
+   {
+    "tag": "",
+    "name": "key",
+    "x": 0.0,
+    "y": 3.93,
+    "w": 12.28,
+    "h": 0.32
+   }
+  ]
+ },
+ "fig07_what_the_empty_network_predicts": {
+  "w": 12.29,
+  "h": 4.1,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "which_network",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 3.55,
+    "h": 4.1
+   },
+   {
+    "tag": "b",
+    "name": "coupling_qHP",
+    "x": 3.63,
+    "y": 0.0,
+    "w": 2.7,
+    "h": 4.1
+   },
+   {
+    "tag": "c",
+    "name": "coupling_qTP2",
+    "x": 6.41,
+    "y": 0.0,
+    "w": 2.7,
+    "h": 4.1
+   },
+   {
+    "tag": "d",
+    "name": "expected_gap",
+    "x": 9.19,
+    "y": 0.0,
+    "w": 3.1,
+    "h": 4.1
+   }
+  ]
+ },
+ "fig08_filling_is_not_doping": {
+  "w": 8.31,
+  "h": 5.68,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "Na_structure",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 2.75,
+    "h": 2.8
+   },
+   {
+    "tag": "b",
+    "name": "Na_levels",
+    "x": 2.83,
+    "y": 0.0,
+    "w": 2.1,
+    "h": 2.8
+   },
+   {
+    "tag": "c",
+    "name": "Na_bands",
+    "x": 5.01,
+    "y": 0.0,
+    "w": 3.3,
+    "h": 2.8
+   },
+   {
+    "tag": "d",
+    "name": "Ca_structure",
+    "x": 0.0,
+    "y": 2.88,
+    "w": 2.75,
+    "h": 2.8
+   },
+   {
+    "tag": "e",
+    "name": "Ca_levels",
+    "x": 2.83,
+    "y": 2.88,
+    "w": 2.1,
+    "h": 2.8
+   },
+   {
+    "tag": "f",
+    "name": "Ca_bands",
+    "x": 5.01,
+    "y": 2.88,
+    "w": 3.3,
+    "h": 2.8
+   }
+  ]
+ },
+ "fig09_gap_and_filling": {
+  "w": 12.28,
+  "h": 4.2,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "gap_qHP",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 2.88,
+    "h": 4.2
+   },
+   {
+    "tag": "b",
+    "name": "gap_qTP2",
+    "x": 2.96,
+    "y": 0.0,
+    "w": 2.88,
+    "h": 4.2
+   },
+   {
+    "tag": "c",
+    "name": "gap_of_model",
+    "x": 5.92,
+    "y": 0.0,
+    "w": 2.88,
+    "h": 4.2
+   },
+   {
+    "tag": "d",
+    "name": "band_edge_states",
+    "x": 8.88,
+    "y": 0.0,
+    "w": 3.4,
+    "h": 4.2
+   }
+  ]
+ },
+ "fig10_density_of_states": {
+  "w": 12.31,
+  "h": 4.3,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "qHP_with_gap",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 4.05,
+    "h": 4.3
+   },
+   {
+    "tag": "b",
+    "name": "qHP_without_gap",
+    "x": 4.13,
+    "y": 0.0,
+    "w": 4.05,
+    "h": 4.3
+   },
+   {
+    "tag": "c",
+    "name": "qTP2",
+    "x": 8.26,
+    "y": 0.0,
+    "w": 4.05,
+    "h": 4.3
+   }
+  ]
+ },
+ "fig11_qHP_acoustic_phonons": {
+  "w": 12.31,
+  "h": 4.1,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "power_factor",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 4.3,
+    "h": 4.1
+   },
+   {
+    "tag": "b",
+    "name": "causes",
+    "x": 4.38,
+    "y": 0.0,
+    "w": 4.5,
+    "h": 4.1
+   },
+   {
+    "tag": "c",
+    "name": "carriers",
+    "x": 8.96,
+    "y": 0.0,
+    "w": 3.35,
+    "h": 4.1
+   }
+  ]
+ },
+ "fig12_qTP2_acoustic_phonons": {
+  "w": 12.31,
+  "h": 4.1,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "power_factor",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 4.3,
+    "h": 4.1
+   },
+   {
+    "tag": "b",
+    "name": "causes",
+    "x": 4.38,
+    "y": 0.0,
+    "w": 4.5,
+    "h": 4.1
+   },
+   {
+    "tag": "c",
+    "name": "carriers",
+    "x": 8.96,
+    "y": 0.0,
+    "w": 3.35,
+    "h": 4.1
+   }
+  ]
+ },
+ "fig13_fixed_relaxation_time": {
+  "w": 8.28,
+  "h": 5.68,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "density_qHP",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 4.1,
+    "h": 2.8
+   },
+   {
+    "tag": "b",
+    "name": "density_qTP2",
+    "x": 4.18,
+    "y": 0.0,
+    "w": 4.1,
+    "h": 2.8
+   },
+   {
+    "tag": "c",
+    "name": "filling_qHP",
+    "x": 0.0,
+    "y": 2.88,
+    "w": 4.1,
+    "h": 2.8
+   },
+   {
+    "tag": "d",
+    "name": "filling_qTP2",
+    "x": 4.18,
+    "y": 2.88,
+    "w": 4.1,
+    "h": 2.8
+   }
+  ]
+ },
+ "fig14_two_relaxation_times": {
+  "w": 12.28,
+  "h": 4.25,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "coupling_E1",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 5.6,
+    "h": 4.25
+   },
+   {
+    "tag": "b",
+    "name": "power_factor",
+    "x": 5.68,
+    "y": 0.0,
+    "w": 6.6,
+    "h": 4.25
+   }
+  ]
+ },
+ "fig15_vibrations_and_heat": {
+  "w": 12.31,
+  "h": 4.2,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "vibrations",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 4.4,
+    "h": 4.2
+   },
+   {
+    "tag": "b",
+    "name": "ZT_300K",
+    "x": 4.48,
+    "y": 0.0,
+    "w": 4.0,
+    "h": 4.2
+   },
+   {
+    "tag": "c",
+    "name": "lattice_heat",
+    "x": 8.56,
+    "y": 0.0,
+    "w": 3.75,
+    "h": 4.2
+   }
+  ]
+ },
+ "figA1_more_bands": {
+  "w": 12.27,
+  "h": 4.25,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "Na_qHP_100pct",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 2.39,
+    "h": 3.85
+   },
+   {
+    "tag": "b",
+    "name": "Cs_qHP_100pct",
+    "x": 2.47,
+    "y": 0.0,
+    "w": 2.39,
+    "h": 3.85
+   },
+   {
+    "tag": "c",
+    "name": "Sr_qHP_100pct",
+    "x": 4.94,
+    "y": 0.0,
+    "w": 2.39,
+    "h": 3.85
+   },
+   {
+    "tag": "d",
+    "name": "Ba_qHP_50pct",
+    "x": 7.41,
+    "y": 0.0,
+    "w": 2.39,
+    "h": 3.85
+   },
+   {
+    "tag": "e",
+    "name": "Sr_qTP2_100pct",
+    "x": 9.88,
+    "y": 0.0,
+    "w": 2.39,
+    "h": 3.85
+   },
+   {
+    "tag": "",
+    "name": "key",
+    "x": 0.0,
+    "y": 3.93,
+    "w": 12.27,
+    "h": 0.32
+   }
+  ]
+ },
+ "figA2_strain_series": {
+  "w": 12.3,
+  "h": 4.59,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "energy",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 12.3,
+    "h": 1.45
+   },
+   {
+    "tag": "b",
+    "name": "edges_strain_x",
+    "x": 0.0,
+    "y": 1.53,
+    "w": 12.3,
+    "h": 1.38
+   },
+   {
+    "tag": "c",
+    "name": "edges_strain_y",
+    "x": 0.0,
+    "y": 2.99,
+    "w": 12.3,
+    "h": 1.6
+   }
+  ]
+ },
+ "figA3_model_and_cage_shares": {
+  "w": 12.34,
+  "h": 4.1,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "model_Ca",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 2.88,
+    "h": 4.1
+   },
+   {
+    "tag": "b",
+    "name": "model_Ba",
+    "x": 2.96,
+    "y": 0.0,
+    "w": 2.88,
+    "h": 4.1
+   },
+   {
+    "tag": "c",
+    "name": "share_cage_1",
+    "x": 5.92,
+    "y": 0.0,
+    "w": 3.17,
+    "h": 4.1
+   },
+   {
+    "tag": "d",
+    "name": "share_metal",
+    "x": 9.17,
+    "y": 0.0,
+    "w": 3.17,
+    "h": 4.1
+   }
+  ]
+ },
+ "figA4_ZT": {
+  "w": 12.31,
+  "h": 4.1,
+  "panels": [
+   {
+    "tag": "a",
+    "name": "10fs_300K",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 4.05,
+    "h": 4.1
+   },
+   {
+    "tag": "b",
+    "name": "10fs_700K",
+    "x": 4.13,
+    "y": 0.0,
+    "w": 4.05,
+    "h": 4.1
+   },
+   {
+    "tag": "c",
+    "name": "DPT_700K",
+    "x": 8.26,
+    "y": 0.0,
+    "w": 4.05,
+    "h": 4.1
+   }
+  ]
+ }
+}

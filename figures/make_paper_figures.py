@@ -225,11 +225,11 @@ def fig4():
 def fig5():
     S = Sheet('fig5_heat_remains', 2.62); KL = [1, 3, 5, 10, 30, 100]; LK = '$\\kappa_{\\rm L}$ (W m$^{-1}$ K$^{-1}$)'
     with S.panel('a_metal_modes') as out:
-        S.tag(0.02, 0.10, 'a'); a = S.ax(0.72, 0.22, 1.75, 1.95); a.set_title('Vibrations of the metal atom'); M = rows_of(f'{HERE}/data/fig9_metal_modes.csv'); so = [f'{m}@{n}' for m, n in (('Ca', 'qHP'), ('Ca', 'qTP2'), ('Sr', 'qHP'), ('Sr', 'qTP2'), ('Ba', 'qHP'), ('Ba', 'qTP2'), ('Na', 'qHP'), ('Cs', 'qHP'))]
+        S.tag(0.02, 0.10, 'a'); a = S.ax(0.84, 0.22, 1.63, 1.95); a.set_title('Vibrations of the metal atom'); M = [dict(system=f"{r['metal']}@{r['network']}" + (f" {r['filling_pct']}%" if r['filling_pct'] != '100' else ''), freq_THz=r['frequency_THz']) for r in rows_of(f'{ROOT}/data/09_metal_vibrations.csv')]; so = ['Ca@qHP', 'Ca@qTP2', 'Y@qHP', 'Sr@qHP', 'Sr@qTP2', 'Ba@qHP', 'Ba@qHP 50%', 'Ba@qTP2', 'Na@qHP', 'Cs@qHP']; assert set(so) == {r['system'] for r in M}
         a.axvspan(0, 2, color=BLUE0, lw=0, zorder=0)
         for i, k in enumerate(so):
-            m = k.split('@')[0]; f = [float(r['freq_THz']) for r in M if r['system'] == k]; a.scatter(f, [i] * len(f), s=20, marker=MK[m], color=COL[m], edgecolor='white', linewidth=0.5, zorder=4); out += [dict(system=k, freq_THz=round(v, 3), below_2_THz=v < 2) for v in f]
-        [a.axhline(y, color=GRID, lw=0.6, zorder=1) for y in (1.5, 3.5, 5.5)]; a.set_yticks(range(len(so))); a.set_yticklabels(so); a.tick_params(axis='y', length=0); a.set_ylim(7.6, -1.35); a.set_xlim(0, 9); a.set_xlabel('Frequency (THz)'); a.annotate('carries most of the heat', (1.9, -0.8), (2.7, -0.8), fontsize=6.3, color=DEEP, va='center', fontweight='bold', arrowprops=dict(arrowstyle='-|>,head_width=0.13,head_length=0.26', color=DEEP, lw=0.9, shrinkA=1, shrinkB=0))
+            m = k.split('@')[0]; f = [float(r['freq_THz']) for r in M if r['system'] == k]; a.scatter(f, [i] * len(f), s=20, marker=MK.get(m, 'P'), color=COL[m], edgecolor='white', linewidth=0.5, zorder=4); out += [dict(system=k, freq_THz=round(v, 3), below_2_THz=v < 2) for v in f]
+        [a.axhline(y, color=GRID, lw=0.6, zorder=1) for y in (1.5, 2.5, 4.5, 7.5)]; a.set_yticks(range(len(so))); a.set_yticklabels(so); a.tick_params(axis='y', length=0); a.set_ylim(9.6, -1.35); a.set_xlim(0, 9); a.set_xlabel('Frequency (THz)'); a.annotate('carries most of the heat', (1.9, -0.8), (2.7, -0.8), fontsize=6.3, color=DEEP, va='center', fontweight='bold', arrowprops=dict(arrowstyle='-|>,head_width=0.13,head_length=0.26', color=DEEP, lw=0.9, shrinkA=1, shrinkB=0))
     with S.panel('b_ZT') as out:
         S.tag(2.66, 0.10, 'b'); a = S.ax(3.10, 0.22, 1.75, 1.95); a.set_title('$ZT$ at 300 K'); Z = rows_of(f'{C}/transport_screening_2026-12-25/data/zt_vs_kappaL.csv')
         for s, c, d, lab in (('Ba_qHP', 'n', 'x', 'Ba@qHP, electrons'), ('Ca_qTP2', 'p', 'y', 'Ca@qTP2, holes')):
