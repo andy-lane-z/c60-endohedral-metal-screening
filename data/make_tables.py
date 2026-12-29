@@ -331,7 +331,7 @@ def couplings():
     for r in rows(f'{C}/{DPT}/data/deformation_potentials.csv'):
         i = ident(r['system']); k = tuple(float(x) for x in r['edge_k'].strip('()').split(','))
         out.append(dict(**i, carrier=Q[r['carrier']], direction=r['direction'], C2D_N_m=num(r['C2D_N_per_m']), E1_eV=num(r['E1_vacmean_eV']), E1_fit_R2=num(r['R2_vacmean']), E1_effective_eV=num(r['E1_eff_eV']), band_edge_at=where(k), band_edge_from_vacuum_eV=EDGE.get((i['network'], i['metal'], r['carrier'])),
-                        mass_x=num(r['m_x']), mass_y=num(r['m_y']), note='; '.join(x for x in ('E1 fit poor (R2 < 0.9)' * ('R2 < 0.9' in r['note']), 'flat band: the mass along y has no meaning' * ('flat band' in r['note'])) if x)))
+                        mass_x=num(r['m_x']), mass_y=num(r['m_y']), note='; '.join(x for x in ('E1 fit poor (R2 < 0.9)' * ('R2 < 0.9' in r['note']), 'flat band: the mass along y has no meaning' * ('flat band' in r['note']), 'PBE metallic (HSE 0.14 eV), 5 points: tentative' * ('PBE metallic' in r['note'])) if x)))
     return sorted(out, key=lambda o: (where_net((o['network'], o['metal'], o['filling_pct'])), o['carrier'], o['direction']))
 
 
