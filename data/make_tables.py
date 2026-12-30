@@ -237,7 +237,7 @@ def gaps():
     SC = {r['system']: r for r in rows(f'{C}/{SCREEN}/data/scissors.csv')}; out = []
     for k in sorted(NET, key=where_net):
         s, scf, path, dense, hse = NET[k]; o = ident(s); r = SC.get(s, {}); o['electrons_per_cage'] = GIVES.get(k[1], 0) * k[2] / 100
-        o['gap_PBE_path_eV'] = gap(path)[0] if path else None; g = gap(dense); o['gap_PBE_dense_eV'] = g[0]
+        o['gap_PBE_path_eV'] = gap(path)[0] if path else None; g = gap(dense) if eigenvalues(dense)[0] % 2 == 0 else (None,) * 4; o['gap_PBE_dense_eV'] = g[0]          # odd number of electrons per cell: the top band is half full, there is no gap to give
         if r: same(f'PBE gap {s}', g[0], num(r['gap_PBE_dense_eV']), 1e-4); o['gap_PBE_at_HSE_points_eV'] = num(r['gap_PBE_same_k_eV'])
         if hse:
             h = gap(hse); o.update(gap_HSE06_eV=h[0], direct_gap_HSE06_eV=h[1], VBM_at=h[2], CBM_at=h[3], gap_HSE06_interpolated_eV=num(r['gap_HSE_interpolated_dense_eV'])); same(f'HSE06 gap {s}', h[0], num(r['gap_HSE_mesh_eV']), 6e-4)
@@ -420,7 +420,7 @@ TABLES = [
         'lowest_metal_mode_THz': ('金属最低振动 (THz)', P2, '')}),
     ('04_band_gaps', '04 带隙', 'PBE 和 HSE06 带隙', 'PBE 带隙与 k 点有关，三列分别标明；负 = 能带交叠。讨论用 HSE06', {
         **{k: ID[k] for k in ('network', 'metal', 'filling_pct', 'electrons_per_cage')}, 'gap_HSE06_eV': ('HSE06 带隙 (eV)', P3, 'qHP 4×3×1，qTP2 4×4×1'), 'direct_gap_HSE06_eV': ('HSE06 直接带隙 (eV)', P3, ''), 'gap_HSE06_interpolated_eV': ('HSE06，插值到密网格 (eV)', P3, '带边不在 HSE06 的 k 点上时更准'),
-        'gap_PBE_dense_eV': ('PBE，密网格 (eV)', P3, 'qHP 16×9×1，qTP2 16×16×1'), 'gap_PBE_path_eV': ('PBE，能带路径 (eV)', P3, 'Γ–X–U–Y–Γ，160 个点'), 'gap_PBE_at_HSE_points_eV': ('PBE，HSE06 的 k 点 (eV)', P3, '算剪刀值时用'), 'VBM_at': ('价带顶位置', '', 'HSE06；没有 HSE06 的用 PBE'), 'CBM_at': ('导带底位置', '', '同上'),
+        'gap_PBE_dense_eV': ('PBE，密网格 (eV)', P3, 'qHP 16×9×1，qTP2 16×16×1；负值 = 能带重叠；空 = 每个晶胞的电子数是奇数（Na@qTP2），最上面的带只填一半，没有带隙'), 'gap_PBE_path_eV': ('PBE，能带路径 (eV)', P3, 'Γ–X–U–Y–Γ，160 个点'), 'gap_PBE_at_HSE_points_eV': ('PBE，HSE06 的 k 点 (eV)', P3, '算剪刀值时用'), 'VBM_at': ('价带顶位置', '', 'HSE06；没有 HSE06 的用 PBE'), 'CBM_at': ('导带底位置', '', '同上'),
         'kind': ('类型', '', '分界线 0.2 eV'), 'folder_PBE': ('PBE 文件夹', '', ''), 'folder_HSE06': ('HSE06 文件夹', '', '')}),
     ('05_Ba50_arrangements', '05 Ba 50% 排列', 'Ba@qHP 填一半时三种排列的能量和带隙（初步值）', '取自弛豫最后一步，后两种没有完全弛豫到 0.02 eV/Å。正式结果等任务 06、07', {
         **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'arrangement': ('排列', '', 'ordered chains 直链，zigzag chains 之字链，double rows 双排'), 'energy_vs_ordered_meV_per_Ba': ('相对直链的能量 (meV/Ba)', P1, '小于室温 k_BT（26 meV）'), 'gap_PBE_eV': ('PBE 带隙 (eV)', P3, ''), 'Fmax_eV_A': ('最大受力 (eV/Å)', '0.0000', ''), 'k_mesh': ('k 网格', '', '')}),

@@ -33,7 +33,7 @@ const F = [
     t: "30 种金属里 10 种能留在笼里，20 种不能，全部判定完", p: [["结合能为负就留下", "Ba 最稳（−1.60 eV），其次 Sr、Ca；Li 只有 −0.02 eV，在边界上；Sc、Y 只在 qHP 里留下"], ["代价和收益", "进笼要先拆开金属块体（内聚能）。块体键弱、又肯给电子的金属才划算"], ["Sc 和 Y", "仅有的两种留得住的过渡金属：Sc 在 qHP 中 −0.38 eV、qTP2 中 +1.14 eV；Y 在 qHP 中 −0.70 eV、qTP2 中 +0.82 eV"]],
     note: "结合能以金属块体和空的宿主为参考，PBE+D3(BJ)，取孤立笼、qHP、qTP2 中最低的一个。b 图虚线：金属从笼里得不到任何能量时的位置；离虚线越远，进笼得到的能量越多。数据：data/01_binding_energies.csv。" },
   { id: "fig04_hosts_and_position", s: "结构和稳定性", n: "图 4", what: "三种宿主中的结合能和金属位置", short: "碱土金属在 qHP 里最稳，并且偏离笼心", state: "完成（已算的宿主）", paper: "图 S1、报告图 R1",
-    t: "Ca、Sr、Ba 在 qHP 里结合最强，而且偏离笼心 0.7–1.1 Å", p: [["宿主有影响", "Ca、Sr、Ba 在 qHP 里比在孤立笼、qTP2 里更稳；Y 要靠 qHP 才留得住"], ["偏心的金属", "Ca 1.1 Å，Sr 1.0 Å，Ba 0.7 Å；K、Rb 约 0.5 Å；Na、Cs、Be、Mg 在笼心附近"], ["计算要注意", "从笼心开始弛豫会停在笼心（红叉），得到假的收敛"]],
+    t: "Ca、Sr、Ba 在 qHP 里结合最强，而且偏离笼心 0.7–1.1 Å", p: [["宿主有影响", "Ca、Sr、Ba 在 qHP 里比在孤立笼、qTP2 里更稳；Sc、Y 要靠 qHP 才留得住"], ["偏心的金属", "Ca 1.1 Å，Sr 1.0 Å，Ba 0.7 Å；K、Rb 约 0.5 Å；Na、Cs、Be、Mg 在笼心附近"], ["计算要注意", "从笼心开始弛豫会停在笼心（红叉），得到假的收敛"]],
     note: "空缺的符号表示该宿主没有算。a：data/01_binding_energies.csv；b：data/02_structures.csv。红叉是早期从笼心开始的弛豫，已作废。" },
   { id: "fig05_who_gives_electrons", s: "结构和稳定性", n: "图 5", what: "为什么这些金属留下", short: "电离代价小的金属留下；Be、Mg 不给电子", state: "完成", paper: "图 S2a–d",
     t: "金属留不留得住，主要看它把电子交给笼要花多少能量", p: [["a、b", "电离能加内聚能越小，结合越强。去掉色散校正 D3，趋势不变"], ["c", "Ca、Sr、Ba 的电子让 qHP 的连接更稳（−0.54 到 −0.69 eV/笼），对 qTP2 略不利（+0.07 到 +0.09 eV/笼）"], ["d", "Be、Mg 的 s 能级低于网络的空带，电子留在金属上，所以不留在笼里"]],
@@ -50,8 +50,8 @@ const F = [
   { id: "fig09_gap_and_filling", s: "电子结构", n: "图 9", what: "带隙随填充率的变化", short: "填金属后带隙从 1.5 eV 降到 0.14–0.51 eV", state: "部分填充只有 qHP 50%", paper: "论文图 3g、h，图 S4c、S9a、b",
     t: "填金属后带隙从 1.5 eV 降到 0.14–0.51 eV，隔行填时带隙更大", p: [["全部填满", "qHP：Ca 0.33、Sr 0.25、Ba 0.20 eV；qTP2：Ca 0.46、Sr 0.34、Ba 0.14 eV"], ["隔行填的 qHP", "Ca 0.51、Ba 0.38 eV，比全部填满时大。带隙来自两个笼的能级差 D（c）"], ["带边在哪个笼（d）", "Ca、Ba 50%：87–94% 在填了金属的笼上，金属原子只占 0–3%"]],
     note: "a、b、正文数字为 HSE06；c 为 PBE；d 为 PBE 投影。斜线区域还没有计算。qTP2 棋盘式的线是模型上限，不是计算结果。Na@qHP 没有带隙（PBE）。" },
-  { id: "fig10_density_of_states", s: "电子结构", n: "图 10", what: "15 个网络的态密度", short: "碱土填充和 Ba@qHP 50% 有带隙；Na、Cs、Sc@qHP、Y@qHP、Na@qTP2 是金属", state: "完成（已算的结构）", paper: "报告图 R2",
-    t: "Ca、Sr、Ba 填充的网络有带隙，Na、Cs、Sc@qHP、Y@qHP、Na@qTP2 没有", p: [["Ca、Sr、Ba", "原来的空带有一部分被填满，和下一条空带之间有带隙（HSE06 数值标在图内）；Ba@qHP 50% 也有带隙"], ["Na、Cs、Sc@qHP、Y@qHP、Na@qTP2", "费米能级穿过能带，是金属，Seebeck 系数小，不是热电的首选"], ["qTP2 的带更宽", "填满的带约 0.5 eV 宽，qHP 只有约 0.2 eV"]],
+  { id: "fig10_density_of_states", s: "电子结构", n: "图 10", what: "15 个网络的态密度", short: "Ca、Sr、Ba 填充的有带隙；Na、Cs、Sc、Y 填充的是金属", state: "完成（已算的结构）", paper: "报告图 R2",
+    t: "Ca、Sr、Ba 填充的网络有带隙，Na、Cs、Sc、Y 填充的没有", p: [["Ca、Sr、Ba", "原来的空带有一部分被填满，和下一条空带之间有带隙（HSE06 数值标在图内）"], ["Na、Cs、Sc、Y", "每笼给 1 个或 3 个电子，最上面的带只填一半，是金属，Seebeck 系数小，不是热电的首选"], ["qTP2 的带更宽", "填满的带约 0.5 eV 宽，qHP 只有约 0.2 eV"]],
     note: "曲线为 PBE 态密度，25 meV 展宽，能量零点是最高填满能级或费米能级；标注的带隙为 HSE06。PBE 带隙偏小，所以曲线上有的结构看起来几乎没有带隙。" },
   { id: "fig11_qHP_acoustic_phonons", s: "电子输运（L1）", n: "图 11", what: "qHP 的功率因子（DPT）", short: "填 Ca、Ba 后电子的功率因子提高 10–39 倍", state: "缺 Sr 和部分填充", paper: "论文图 4a–c",
     t: "qHP：填 Ca、Ba 后电子的功率因子提高 10–39 倍，空穴反而下降", p: [["电子（a）", "Ca ×10–15，Ba ×26–39。300 K 时 Ba 为 1207–1653 μW cm^{−1} K^{−2}"], ["原因（b）", "形变势 E_{1} 变小，可以散射进去的末态也变少；带形影响很小"], ["空穴（c）", "空 qHP 的空穴仍是全部结构里最高的（2308–2449），填金属后降低"]],
@@ -65,8 +65,8 @@ const F = [
   { id: "fig14_two_relaxation_times", s: "电子输运（L1）", n: "图 14", what: "两种弛豫时间的比较", short: "排序取决于弛豫时间，10 fs 不能用来选材料", state: "完成（已算的结构）", paper: "图 S6",
     t: "两种弛豫时间给出的排序不同，选材料不能只用固定的 10 fs", p: [["E_{1} 差别大（a）", "0.73–3.68 eV；DPT 的弛豫时间与 E_{1} 的平方成反比"], ["10 fs（b，空心）", "各结构为 7–27，差别不到 4 倍，看不出谁更好"], ["DPT（b，实心）", "44 到约 2400，相差 50 多倍；是上限，可看趋势，不当绝对值用"]],
     note: "单位 μW cm⁻¹ K⁻²，300 K，取各自的最佳载流子浓度。图中的点是两种 HSE06 能带处理的几何平均。Ba@qHP 50% 的 DPT 值（171–354）只能当上限。" },
-  { id: "fig15_vibrations_and_heat", s: "振动和热", n: "图 15", what: "金属振动、ZT 和晶格热导", short: "位置稳定；热导还没有算，ZT 不能下结论", state: "晶格热导未算", paper: "论文图 5（已补 Y 和 Ba 50%）",
-    t: "金属的位置稳定；ZT 有多高，取决于还没有算的晶格热导", p: [["振动（a）", "没有虚频。Ba、Na、Cs 软，低于或接近 2 THz，有机会散射传热的声子；Ca、Y 硬"], ["ZT（b）", "按 DPT，ZT = 1 要求晶格热导低于约 30（Ba@qHP 电子）或 10 W m^{−1} K^{−1}（Ca@qTP2 空穴）"], ["晶格热导（c）", "文献中空 qHP 从 3 到 137 不等；填金属的网络没有数据"]],
+  { id: "fig15_vibrations_and_heat", s: "振动和热", n: "图 15", what: "金属振动、ZT 和晶格热导", short: "位置稳定；热导还没有算，ZT 不能下结论", state: "晶格热导未算", paper: "论文图 5",
+    t: "金属的位置稳定；ZT 有多高，取决于还没有算的晶格热导", p: [["振动（a）", "没有虚频。Ba、Na、Cs 软，低于或接近 2 THz，有机会散射传热的声子；Ca、Sc、Y 硬"], ["ZT（b）", "按 DPT，ZT = 1 要求晶格热导低于约 30（Ba@qHP 电子）或 10 W m^{−1} K^{−1}（Ca@qTP2 空穴）"], ["晶格热导（c）", "文献中空 qHP 从 3 到 137 不等；填金属的网络没有数据"]],
     note: "a：笼固定、只让金属移动得到的频率，data/09_metal_vibrations.csv，已含第 10 轮的 Y@qHP 和 Ba@qHP 50%。频率接近不等于热导一定降低，要算过才知道。b：横轴是假设的晶格热导，不是计算值；实线 DPT，虚线 10 fs；10 fs 时即使热导为 1，ZT 也只有 0.4–0.6。c：文献值，data/08_lattice_heat_conduction.csv。" },
 ];
 const A = [
@@ -107,13 +107,13 @@ const cell = (t, o = {}) => ({ text: rt(t, { fontSize: 13, color: C.text1, ...o 
 });
 F.forEach(figureSlide);
 
-s = pres.addSlide({ masterName: "Title only", sectionTitle: "小结" }); s.addText("小结：趋势已经清楚，最佳结构要等剩下的 26 个结构算完", { placeholder: "title" }); s.addText("结论和数字的出处：report/project_report.pdf；各结构的进度：materials/README.md", { placeholder: "source" });
-[["可以下的结论", C.accent5, ["10 种金属能留在笼里，Ca、Sr、Ba 在 qHP 里最稳；Sc、Y 只在 qHP 里留下", "金属的电子填进网络原有的空带，带形基本不变", "填充率是结构变量：隔行填和全部填满，带隙不同", "已算过振动的结构都没有虚频"]], ["有条件的结论", C.accent3, ["填金属后，按 DPT，qHP 适合做电子型（Ba、Ca），qTP2 适合做空穴型（Ca、Sr）", "DPT 只含声学声子，数值是上限，只用来看相对趋势", "空 qHP 的空穴仍然最高，不能写“填金属总是更好”"]], ["还不能说", C.accent2, ["哪个填充率最好：18 个部分填充的结构只算完 2 个", "17 和 11 个大晶胞已停（2026-12-30）", "整个网络的声子和晶格热导、ZT", "最终选哪几个结构做 L2"]]].forEach(([h, c, li], i) => {
+s = pres.addSlide({ masterName: "Title only", sectionTitle: "小结" }); s.addText("小结：趋势已经清楚，最佳结构要等剩下的 24 个结构算完", { placeholder: "title" }); s.addText("结论和数字的出处：report/project_report.pdf；各结构的进度：materials/README.md", { placeholder: "source" });
+[["可以下的结论", C.accent5, ["10 种金属能留在笼里，Ca、Sr、Ba 在 qHP 里最稳；Sc、Y 只在 qHP 里留下", "金属的电子填进网络原有的空带，带形基本不变", "填充率是结构变量：隔行填和全部填满，带隙不同", "已算过振动的结构都没有虚频"]], ["有条件的结论", C.accent3, ["填金属后，按 DPT，qHP 适合做电子型（Ba、Ca），qTP2 适合做空穴型（Ca、Sr）", "DPT 只含声学声子，数值是上限，只用来看相对趋势", "空 qHP 的空穴仍然最高，不能写“填金属总是更好”"]], ["还不能说", C.accent2, ["哪个填充率最好：18 个部分填充的结构只算完 2 个", "25%、75% 填充的 12 个大晶胞已暂停，还没有结果", "整个网络的声子和晶格热导、ZT", "最终选哪几个结构做 L2"]]].forEach(([h, c, li], i) => {
   const w = (W - 0.6) / 3, x = X + i * (w + 0.3); s.addShape(pres.ShapeType.roundRect, { x, y: 1.3, w, h: 4.35, rectRadius: 0.08, fill: { color: C.background2 }, line: { type: "none" }, objectName: `Card ${i + 1}` });
   s.addShape(pres.ShapeType.ellipse, { x: x + 0.25, y: 1.58, w: 0.3, h: 0.3, fill: { color: c }, objectName: `Dot ${i + 1}` }); s.addText(h, { x: x + 0.68, y: 1.5, w: w - 0.9, h: 0.46, margin: 0, fontSize: 20, bold: true, color: C.text1, valign: "middle", isTextBox: true, objectName: `Head ${i + 1}` });
   s.addText(li.flatMap((t, j) => rt(t).map((r, k, l) => { r.options = { ...r.options, bullet: k === 0 ? { indent: 14 } : undefined, paraSpaceAfter: 9, breakLine: k === l.length - 1 && j < li.length - 1 }; return r; })), { x: x + 0.25, y: 2.15, w: w - 0.45, h: 3.35, margin: 0, fontSize: 16, color: C.text1, valign: "top", isTextBox: true, objectName: `List ${i + 1}` });
 });
-s.addText([{ text: "下一步：", options: { bold: true, color: C.text2 } }, { text: "集群算完 26 个结构（稳定性和 L1）→ 补上图 2、3、9、11–13 的空缺 → 比较趋势，每种网络选一两个 → 再做 L2 和晶格热导" }], { x: X, y: 5.9, w: W, h: 0.85, margin: 0, fontSize: 17, color: C.text1, valign: "middle", isTextBox: true, objectName: "Next steps" }); s.addNotes("37 个要比较的结构：11 个全部算完，9 个算完一部分，17 个还没有算；其中 26 个在任务包里。");
+s.addText([{ text: "下一步：", options: { bold: true, color: C.text2 } }, { text: "集群算完 24 个结构（稳定性和 L1）→ 补上图 2、9、11–13 的空缺 → 比较趋势，每种网络选一两个 → 再做 L2 和晶格热导" }], { x: X, y: 5.9, w: W, h: 0.85, margin: 0, fontSize: 17, color: C.text1, valign: "middle", isTextBox: true, objectName: "Next steps" }); s.addNotes("37 个要比较的结构：11 个全部算完，9 个算完一部分，17 个还没有算；其中 26 个在任务包里。");
 A.forEach(figureSlide);
 
 // pptxgenjs cannot write theme colors or the East Asian font: set them in the finished file

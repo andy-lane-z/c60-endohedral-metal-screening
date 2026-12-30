@@ -14,7 +14,7 @@ from matplotlib.patches import FancyBboxPatch
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); C = f'{ROOT}/calculations'; OUT = f'{HERE}/paper'
 INK, TXT, MID, LIGHT, GRID, PALE, BLUE0, DEEP, RED = '#1c2126', '#5c656e', '#878f98', '#c5cad0', '#d9dde1', '#f1f2f4', '#dbe8f5', '#12406f', '#c23b32'
 COL = {'Li': '#239b76', 'Na': '#239b76', 'K': '#239b76', 'Rb': '#239b76', 'Cs': '#239b76', 'Ca': '#d4691f', 'Sr': '#2f78bd', 'Ba': '#a3336b', 'Y': '#6a51a3', 'Sc': '#8c564b', 'none': '#878f98'}     # one colour per metal in all figures
-MK = {'none': 'D', 'Na': 'v', 'Cs': 'v', 'Ca': 'o', 'Sr': '^', 'Ba': 's'}
+MK = {'none': 'D', 'Na': 'v', 'Cs': 'v', 'Ca': 'o', 'Sr': '^', 'Ba': 's', 'Sc': 'X', 'Y': 'P'}
 mpl.rcParams.update({
     'font.family': 'sans-serif', 'font.sans-serif': ['Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans'], 'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic', 'mathtext.bf': 'Liberation Sans:bold',
     'font.size': 7, 'axes.labelsize': 7.5, 'axes.titlesize': 7.5, 'axes.titlepad': 4, 'xtick.labelsize': 6.5, 'ytick.labelsize': 6.5, 'legend.fontsize': 6.5, 'legend.frameon': False, 'axes.linewidth': 0.9, 'axes.edgecolor': INK, 'axes.labelcolor': INK, 'text.color': INK,
@@ -51,7 +51,8 @@ class Sheet:
         self.parts[name] = ([c for c in self.fig.get_children() if c not in old], rows)
 
     def save(self):
-        f = self.folder; n = self.name.split('_')[0]
+        f = self.folder; n = self.name.split('_')[0]; q = self.fig.get_tightbbox(); over = [round(float(v), 2) for v in (-q.x0, q.x1 - self.w, -q.y0, q.y1 - self.h)]
+        if max(over) > 0.03: raise SystemExit(f'{self.name}: drawn outside the figure by {over} in (left, right, bottom, top): make the figure larger')
         main = f == OUT
         for d in (f, f'{f}/data') + ((f'{f}/panels',) if main else ()): os.makedirs(d, exist_ok=True)
         for e in ('pdf', 'png'): self.fig.savefig(f'{f}/{self.name}.{e}')

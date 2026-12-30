@@ -20,7 +20,7 @@ qHP,Ba,100,2,yes,complete,done,done,done,done,done,,9.179,15.9837,73.3569,-1.605
 qHP,Sc,100,3,yes,complete,done,done,done,not needed: no gap,not needed: no gap,,9.1875,15.8176,72.6624,-0.3737,,-0.08899,,metal in PBE,,,,,,,,,,,5.43
 qHP,Y,100,3,yes,complete,done,done,done,not needed: no gap,not needed: no gap,,9.1909,15.855,72.8607,-0.6941,,-0.10514,,metal in PBE,,,,,,,,,,,3.5797
 qTP2,none,0,0,,complete,done,no metal,done,done,done,,9.0131,9.1081,82.0923,,,0.9638,1.52263,semiconductor,y,19.3,20.66,325.5,401.1,x,20.4,27.89,169.1,202.3,
-qTP2,Na,100,1,yes,complete,done,done,done,not needed: no gap,not needed: no gap,,9.0394,9.0911,82.1784,-0.1407,,0.88211,,metal in PBE,,,,,,,,,,,1.3809
+qTP2,Na,100,1,yes,complete,done,done,done,not needed: no gap,not needed: no gap,,9.0394,9.0911,82.1784,-0.1407,,,,metal in PBE,,,,,,,,,,,1.3809
 qTP2,K,100,1,yes,partly calculated,done,task 36,task 36,not needed: no gap,not needed: no gap,36,9.0377,9.0909,82.1611,-0.5788,,,,,,,,,,,,,,,
 qTP2,Rb,100,1,yes,partly calculated,done,task 37,task 37,not needed: no gap,not needed: no gap,37,9.0305,9.0855,82.0469,-0.4693,,,,,,,,,,,,,,,
 qTP2,Cs,100,1,yes,partly calculated,done,task 38,task 38,not needed: no gap,not needed: no gap,38,9.0305,9.0859,82.0498,-0.5079,,,,,,,,,,,,,,,

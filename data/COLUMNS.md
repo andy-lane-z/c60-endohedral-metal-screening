@@ -108,7 +108,7 @@ PBE 和 HSE06 带隙。PBE 带隙与 k 点有关，三列分别标明；负 = �
 | `gap_HSE06_eV` | HSE06 带隙 (eV) | qHP 4×3×1，qTP2 4×4×1 |
 | `direct_gap_HSE06_eV` | HSE06 直接带隙 (eV) |  |
 | `gap_HSE06_interpolated_eV` | HSE06，插值到密网格 (eV) | 带边不在 HSE06 的 k 点上时更准 |
-| `gap_PBE_dense_eV` | PBE，密网格 (eV) | qHP 16×9×1，qTP2 16×16×1 |
+| `gap_PBE_dense_eV` | PBE，密网格 (eV) | qHP 16×9×1，qTP2 16×16×1；负值 = 能带重叠；空 = 每个晶胞的电子数是奇数（Na@qTP2），最上面的带只填一半，没有带隙 |
 | `gap_PBE_path_eV` | PBE，能带路径 (eV) | Γ–X–U–Y–Γ，160 个点 |
 | `gap_PBE_at_HSE_points_eV` | PBE，HSE06 的 k 点 (eV) | 算剪刀值时用 |
 | `VBM_at` | 价带顶位置 | HSE06；没有 HSE06 的用 PBE |

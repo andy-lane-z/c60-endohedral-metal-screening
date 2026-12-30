@@ -229,7 +229,7 @@ def fig5():
         a.axvspan(0, 2, color=BLUE0, lw=0, zorder=0)
         for i, k in enumerate(so):
             m = k.split('@')[0]; f = [float(r['freq_THz']) for r in M if r['system'] == k]; a.scatter(f, [i] * len(f), s=20, marker=MK.get(m, 'P'), color=COL[m], edgecolor='white', linewidth=0.5, zorder=4); out += [dict(system=k, freq_THz=round(v, 3), below_2_THz=v < 2) for v in f]
-        [a.axhline(y, color=GRID, lw=0.6, zorder=1) for y in (1.5, 2.5, 4.5, 7.5)]; a.set_yticks(range(len(so))); a.set_yticklabels(so); a.tick_params(axis='y', length=0); a.set_ylim(9.6, -1.35); a.set_xlim(0, 9); a.set_xlabel('Frequency (THz)'); a.annotate('carries most of the heat', (1.9, -0.8), (2.7, -0.8), fontsize=6.3, color=DEEP, va='center', fontweight='bold', arrowprops=dict(arrowstyle='-|>,head_width=0.13,head_length=0.26', color=DEEP, lw=0.9, shrinkA=1, shrinkB=0))
+        [a.axhline(y, color=GRID, lw=0.6, zorder=1) for y in (1.5, 3.5, 5.5, 8.5)]; a.set_yticks(range(len(so))); a.set_yticklabels(so); a.tick_params(axis='y', length=0); a.set_ylim(len(so) - 0.4, -1.35); a.set_xlim(0, 13); a.set_xticks([0, 2, 4, 6, 8, 10, 12]); a.set_xlabel('Frequency (THz)'); a.annotate('carries most of the heat', (1.9, -0.8), (2.7, -0.8), fontsize=6.3, color=DEEP, va='center', fontweight='bold', arrowprops=dict(arrowstyle='-|>,head_width=0.13,head_length=0.26', color=DEEP, lw=0.9, shrinkA=1, shrinkB=0))
     with S.panel('b_ZT') as out:
         S.tag(2.66, 0.10, 'b'); a = S.ax(3.10, 0.22, 1.75, 1.95); a.set_title('$ZT$ at 300 K'); Z = rows_of(f'{C}/transport_screening_2026-12-25/data/zt_vs_kappaL.csv')
         for s, c, d, lab in (('Ba_qHP', 'n', 'x', 'Ba@qHP, electrons'), ('Ca_qTP2', 'p', 'y', 'Ca@qTP2, holes')):

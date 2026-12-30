@@ -180,7 +180,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 {UL('<b>两个笼相同，就没有带隙。</b>qHP 的对称性让两条带在布里渊区边界重合，每个晶胞 2 个电子只能把这一对带填满一半。Na、Cs 填满就是这样。',
     f'<b>两个笼不同，带隙就出现。</b>Ca、Ba 隔一排填一排时，HSE06 带隙是 {gap("qHP", "Ca", 50)}、{gap("qHP", "Ba", 50)} eV。按模型，填了金属的笼能级低 {num(f(OV["qHP", "Ca", 50]["site_energy_D_eV"]))}（Ca）、{num(f(OV["qHP", "Ba", 50]["site_energy_D_eV"]))} eV（Ba），电子都住在那里。PROCAR 显示带边态 87–94% 在填金属的笼上，空笼 6–11%，金属原子 0–3%；Na 填满时两笼 47/53、54/46，金属 0%（图 S9）。电子主要住在笼的碳原子上，不是金属原子上。',
     f'<b>填一半和填满，能量上差不多。</b>每个金属的结合能（静态计算，k 点更密）：Ca {num(f(N["qHP", "Ca", 50]["binding_eV"]), 3)} 和 {num(f(N["qHP", "Ca", 100]["binding_eV"]), 3)} eV，Ba {num(f(N["qHP", "Ba", 50]["binding_eV"]), 3)} 和 {num(f(N["qHP", "Ba", 100]["binding_eV"]), 3)} eV。填一半只比“一半填满、一半不填”高 {num(f(N["qHP", "Ca", 50]["mixing_meV_per_cage"]), 0)}（Ca）和 {num(f(N["qHP", "Ba", 50]["mixing_meV_per_cage"]), 0)} meV/笼（Ba），小于室温的 26 meV。')}
-{table(['结构', '电子/笼', 'HSE06 带隙 (eV)', 'PBE 带隙 (eV)', '价带顶', '导带底', '判断'], [[name(*k), num(f(r['electrons_per_cage']), 0), f'<b>{gap(*k, d=3)}</b>' if r['gap_HSE06_eV'] else '—', num(f(r['gap_PBE_dense_eV']), 3), r['VBM_at'], r['CBM_at'], kind(r)] for k, r in G.items()], 'o')}
+{table(['结构', '电子/笼', 'HSE06 带隙 (eV)', 'PBE 带隙 (eV)', '价带顶', '导带底', '判断'], [[name(*k), num(f(r['electrons_per_cage']), 0), f'<b>{gap(*k, d=3)}</b>' if r['gap_HSE06_eV'] else '—', num(f(r['gap_PBE_dense_eV']), 3) if r['gap_PBE_dense_eV'] else '没有（带半满）', r['VBM_at'] or '—', r['CBM_at'] or '—', kind(r)] for k, r in G.items()], 'o')}
 <p>PBE 带隙为负表示能带重叠；它随 k 点变化，讨论带隙时用 HSE06。Γ、X、U、Y 以外的位置用分数坐标表示。</p>
 {fig('model', 'paper/si/figS4_two_site_model', '两条带的模型', '两条带的模型。(a, b) 灰线：两个笼相同；虚线：两个笼有能级差 D；彩线：DFT。(c) 模型的 PBE 带隙随 D 的变化；qTP2 棋盘排列还没有算，曲线是上限。')}
 {sfig('paper/si/figS9_cage_weights', '带边态在哪个笼上（PROCAR）', '带边态在哪个笼上（PROCAR，PBE，160 个 k 点）。(a) Ca、Ba 填一半：带边投影在填金属的笼、空笼、金属原子上的份额。(b) Na 填满：两个笼和金属原子。(c) 笼 1 的份额；(d) 金属原子的份额；横轴是相对价带顶的能带偏移（0 = 价带顶，1 = 导带底）。百分比按所分类原子（笼碳 + 金属）的投影之和归一化，不是占总波函数；金属原子很低，主要权重在填金属的笼的碳原子上。')}
@@ -222,7 +222,7 @@ body = f'''<h1>笼内填金属的二维 C₆₀ 网络：计算总报告</h1><p 
 
 <h2 id="s10">10 引用这些数字时要注意</h2>
 {UL(f'<b>结合能与色散修正（D3）有关。</b>加和不加 D3，qHP 中 Ca、Sr、Ba 相差 {span(*d3(AE), 2)} eV，碱金属相差 {span(*d3(ALK), 2)} eV；{len(STAY)} 种金属的符号都不变。Li（{bind("Li")} eV）只能算勉强。',
-    f'<b>不能说“过渡金属都留不住”。</b>Sc、Y 在 qHP 中留得住（{bind("Sc")}、{bind("Y")} eV），在 qTP2 中留不住（{bind("Sc", "qTP2")}、{bind("Y", "qTP2")} eV），是仅有的两种留得住的过渡金属。它们每笼 3 个电子，Y@qHP、Sc@qHP 都是金属，网络没有带隙，所以只影响稳定性的结论，不影响热电的比较。',
+    f'<b>不能说“过渡金属都留不住”。</b>Sc、Y 在 qHP 中留得住（{bind("Sc")}、{bind("Y")} eV），在 qTP2 中留不住（{bind("Sc", "qTP2")}、{bind("Y", "qTP2")} eV），是仅有的两种留得住的过渡金属。它们每笼 3 个电子，Y@qHP、Sc@qHP 都是金属，所以只影响稳定性的结论，不影响热电的比较。费米能级处的两条带在布里渊区边界（<i>k</i><sub>x</sub> = 1/2）上只差 1–8 meV（Sc）和 5–32 meV（Y），和 Na、Cs@qHP 一样：两个笼相同，各出一条带，三个电子只能把它们填到一半。只要两个笼相同，换成 HSE06 也打不开带隙，所以不用补算。每个笼上的单电子会不会有自旋排列，和 Na@qHP 是同一个问题，还没有算（任务 20–22）。',
     '<b>Na@qHP 是金属，这是 PBE 的结果。</b>半满的带很窄，电子关联可能让它变成绝缘体；以后用任务 20–22 回答这个问题。',
     '<b>Ba@qHP 的带隙刚好在 0.2 eV：</b>HSE06 网格上为 0.203 eV，插值到密网格为 0.196 eV。',
     '<b>剪切模量不是自己算的。</b>DPT 中的剪切部分取自空网络的文献值（Peng，<i>Nano Lett.</i> 2023）；如果实际值低 30%，功率因子最多再低约 28%。',

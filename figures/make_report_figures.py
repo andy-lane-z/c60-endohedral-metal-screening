@@ -35,17 +35,18 @@ def R1():
 
 def dos(folder, cages, grid, width=0.025):
     """states per eV and cage from the eigenvalues of the dense mesh, Gaussian broadening; zero = top of the filled bands or Fermi level"""
-    L = D.read(folder, 'EIGENVAL').split('\n'); nel, nk, nb = (int(float(x)) for x in L[5].split()[:3]); i, w, e = 6, [], []
+    L = D.read(folder, 'EIGENVAL').split('\n'); nel, nk, nb = (int(float(x)) for x in L[5].split()[:3]); i, w, e = 6, [], []; spins = int(L[0].split()[3])
     for _ in range(nk):
         while not L[i].strip(): i += 1
-        w.append(float(L[i].split()[3])); e.append([float(L[i + 1 + j].split()[1]) for j in range(nb)]); i += nb + 1
-    w, e = np.array(w) / sum(w), np.array(e); n = nel // 2; v, c = e[:, n - 1].max(), e[:, n].min()
-    if c < v: o = np.argsort(e.ravel()); q = np.cumsum(np.repeat(w, nb)[o]); v = e.ravel()[o][np.searchsorted(q, n)]          # bands overlap: Fermi level
-    g = np.concatenate([(w[:, None, None] * np.exp(-(((e - v)[:, :, None] - p) / width) ** 2 / 2)).sum((0, 1)) for p in np.array_split(grid, 12)]) * 2 / cages / (width * np.sqrt(2 * np.pi)); return g, c < v
+        w.append(float(L[i].split()[3])); e.append([[float(u) for u in L[i + 1 + j].split()[1:1 + spins]] for j in range(nb)]); i += nb + 1
+    w, e = np.array(w) / sum(w), np.array(e); n = nel // 2; v, c = e[:, n - 1].max(), e[:, n].min(); metal = nel % 2 == 1 or c < v         # an odd number of electrons per cell: the band above is half full
+    if metal: o = np.argsort(e.ravel()); q = np.cumsum(np.repeat(w, nb * spins)[o]) / spins; v = e.ravel()[o][np.searchsorted(q, nel / 2)]          # Fermi level
+    w, e = np.tile(w, spins) / spins, np.concatenate([e[:, :, s] for s in range(spins)])
+    g = np.concatenate([(w[:, None, None] * np.exp(-(((e - v)[:, :, None] - p) / width) ** 2 / 2)).sum((0, 1)) for p in np.array_split(grid, 12)]) * 2 / cages / (width * np.sqrt(2 * np.pi)); return g, metal
 
 
 def R2():
-    S = Sheet('figR2_density_of_states', 4.92, folder=REP); x = np.linspace(-1.6, 1.6, 641); H = {(r['network'], r['metal'], r['filling_pct']): r['gap_HSE06_eV'] for r in rows_of(f'{ROOT}/data/04_band_gaps.csv')}
+    rows = [sum(k[0] == n for k in D.NET) for n in ('qHP', 'qTP2')]; S = Sheet('figR2_density_of_states', 0.22 + 0.475 * max(rows) + 0.42, folder=REP); x = np.linspace(-1.6, 1.6, 641); H = {(r['network'], r['metal'], r['filling_pct']): r['gap_HSE06_eV'] for r in rows_of(f'{ROOT}/data/04_band_gaps.csv')}
     for j, net in enumerate(('qHP', 'qTP2')):
         with S.panel(f'{"ab"[j]}_{net}') as out:
             K = sorted((k for k in D.NET if k[0] == net), key=lambda k: (D.GIVES.get(k[1], 0) * k[2], k[2], ['none', 'Na', 'Cs', 'Ca', 'Sr', 'Ba', 'Y', 'Sc'].index(k[1]))); S.tag(0.02 + 3.5 * j, 0.11, 'ab'[j]); S.text(1.98 + 3.5 * j, 0.11, f'{net}', ha='center', fontsize=7.5)
@@ -55,7 +56,7 @@ def R2():
                 a.set_xlim(-1.5, 1.5); a.set_ylim(0, 46); a.set_yticks([0, 20, 40] if i == 0 else [0, 20]); a.set_xticks([-1, 0, 1]); i < len(K) - 1 and a.set_xticklabels([]); a.text(-1.46, 41, 'no metal' if k[1] == 'none' else title(*k), va='top', fontsize=6.5, zorder=9, bbox=dict(fc='white', ec='none', pad=0.8))
                 a.text(1.46, 41, 'metal (PBE)' if not h else f'HSE06 gap {float(h):.2f} eV', va='top', ha='right', fontsize=6.2, color=TXT, zorder=9, bbox=dict(fc='white', ec='none', pad=0.8)); out += [dict(network=net, metal=k[1], filling_pct=k[2], energy_eV=round(u, 3), dos_per_eV_and_cage=round(v, 3)) for u, v in zip(x, g)]
             a.set_xlabel('Energy (eV)'); S.text(0.10 + 3.5 * j, 0.22 + 0.475 * len(K) / 2, 'States per eV and cage (PBE)', rotation=90, ha='center', fontsize=7.5)
-    b = S.ax(3.96, 2.72, 3.0, 0.6); b.axis('off'); b.legend(handles=[plt.Rectangle((0, 0), 1, 1, fc=tint(TXT, 0.75), lw=0, label='filled states'), plt.Rectangle((0, 0), 1, 1, fc=tint(TXT, 0.22), lw=0, label='empty states'), Line2D([], [], color=TXT, lw=0.6, ls=(0, (2, 2)), label='top of the filled bands or Fermi level')], loc='upper left', borderaxespad=0); S.save()
+    b = S.ax(3.96, 0.22 + 0.475 * rows[1] + 0.55, 3.0, 0.6); b.axis('off'); b.legend(handles=[plt.Rectangle((0, 0), 1, 1, fc=tint(TXT, 0.75), lw=0, label='filled states'), plt.Rectangle((0, 0), 1, 1, fc=tint(TXT, 0.22), lw=0, label='empty states'), Line2D([], [], color=TXT, lw=0.6, ls=(0, (2, 2)), label='top of the filled bands or Fermi level')], loc='upper left', borderaxespad=0); S.save()
 
 
 def R3():
