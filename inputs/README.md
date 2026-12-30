@@ -12,7 +12,7 @@
 python3 inputs/stability_and_L1/make_inputs.py --zip 输出文件夹
 ```
 
-怎么提交、怎么传回结果，按 [`stability_and_L1/README.md`](stability_and_L1/README.md) 一步步做；提交时不用选任务。每个任务缺什么，见 [`../data/13_pending_tasks.csv`](../data/13_pending_tasks.csv)。
+怎么提交、怎么传回结果，按 [stability_and_L1/README.md](stability_and_L1/README.md) 一步步做；现在只继续 12 个小晶胞，提交时用任务号（大晶胞已停，先不要用默认）。
 
 [`later_checks/`](later_checks/README.md) 是以后再算的 5 个检查（06、07、20–22），不在包里，不影响稳定性和 L1 的比较。
 
