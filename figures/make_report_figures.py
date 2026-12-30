@@ -45,7 +45,7 @@ def dos(folder, cages, grid, width=0.025):
 
 
 def R2():
-    S = Sheet('figR2_density_of_states', 4.40, folder=REP); x = np.linspace(-1.6, 1.6, 641); H = {(r['network'], r['metal'], r['filling_pct']): r['gap_HSE06_eV'] for r in rows_of(f'{ROOT}/data/04_band_gaps.csv')}
+    S = Sheet('figR2_density_of_states', 4.92, folder=REP); x = np.linspace(-1.6, 1.6, 641); H = {(r['network'], r['metal'], r['filling_pct']): r['gap_HSE06_eV'] for r in rows_of(f'{ROOT}/data/04_band_gaps.csv')}
     for j, net in enumerate(('qHP', 'qTP2')):
         with S.panel(f'{"ab"[j]}_{net}') as out:
             K = sorted((k for k in D.NET if k[0] == net), key=lambda k: (D.GIVES.get(k[1], 0) * k[2], k[2], ['none', 'Na', 'Cs', 'Ca', 'Sr', 'Ba', 'Y', 'Sc'].index(k[1]))); S.tag(0.02 + 3.5 * j, 0.11, 'ab'[j]); S.text(1.98 + 3.5 * j, 0.11, f'{net}', ha='center', fontsize=7.5)

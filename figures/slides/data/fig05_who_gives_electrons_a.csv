@@ -1,0 +1,6 @@
+metal,cost_of_ionization_eV,binding_with_D3_eV,binding_without_D3_eV
+Li,7.022,0.244,0.171
+Na,6.252,-0.09,0.163
+K,5.275,-0.567,-0.793
+Rb,5.029,-0.462,-0.901
+Cs,4.698,-0.513,-1.108

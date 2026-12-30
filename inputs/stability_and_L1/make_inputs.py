@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The 30 structures that are not finished yet: everything missing for the structural stability and the level-1 transport
+"""The structures that were not finished on 2026-12-27: everything missing for the structural stability and the level-1 transport
 (BoltzTraP2 + deformation potentials).  One folder per structure, the same steps and settings everywhere.  Run from anywhere:
     python3 inputs/stability_and_L1/make_inputs.py                 writes the task folders next to this script
-    python3 inputs/stability_and_L1/make_inputs.py --zip FOLDER    also packs them: FOLDER/C60_remaining_30_structures_2026-12-27.zip
+    python3 inputs/stability_and_L1/make_inputs.py --zip FOLDER    also packs those still to be run: FOLDER/C60_remaining_26_structures_2026-12-29.zip
 
   1_relax      ions, a and b                               stability: energy, structure
   2_scf        charge density                              L1
@@ -12,6 +12,7 @@
   6_strain     +-1 % along x and y, written by strain.py   L1: relaxation times
 Numbers 08 to 19 keep the meaning they had in the earlier packages; 23 to 41 are new.  06, 07 and 20 to 22 answer other questions
 (another order of the metal atoms, spin states of Na@qHP); they go to inputs/later_checks and are not packed.
+Cells with more than 200 atoms run on one node and test themselves first (driver.sh explains why).
 """
 import csv, os, shutil, sys, zipfile
 import numpy as np
@@ -19,8 +20,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{HERE}/../..'); INP, CALC = f'{ROOT}/inputs', f'{ROOT}/calculations'
 sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
 import strain as ST                                                                    # INCAR texts and the strain series
-PACKAGE = 'C60_remaining_30_structures_2026-12-27'; LATER = f'{INP}/later_checks'
-R3A, R3B, R4, R5, R7, R9 = (f'{CALC}/{r}/calculations' for r in ('round3a_2026-11-23', 'round3b_2026-12-04', 'round4_2026-12-14', 'round5_2026-12-18', 'round7_2026-12-25', 'round9_2026-12-27'))
+PACKAGE = 'C60_remaining_26_structures_2026-12-29'; LATER = f'{INP}/later_checks'
+R3A, R3B, R4, R5, R7, R10 = (f'{CALC}/{r}/calculations' for r in ('round3a_2026-11-23', 'round3b_2026-12-04', 'round4_2026-12-14', 'round5_2026-12-18', 'round7_2026-12-25', 'round10_2026-12-29'))
 S7 = f'{INP}/transport_stage7_filling_inputs'
 NORMAL = 'ALGO = Normal             ! driver.sh takes another minimiser where this one fails\n'
 STATIC = 'IBRION = -1\nNSW = 0\n'
@@ -66,12 +67,13 @@ ISMEAR = 0
 SIGMA = 0.02
 EDIFF = 1E-6
 """ + STATIC + 'LCHARG = .FALSE.\nLWAVE = .TRUE.            ! a second try goes on from here\n'
+FINISHED = (8, 31, 39, 40)          # round 10: the folders stay as a record of the inputs, but they are not packed any more
 SLURM = """#!/bin/bash
 #SBATCH -J %s
-#SBATCH -N 2
-#SBATCH --ntasks-per-node=32
+#SBATCH -N %s
+#SBATCH --ntasks-per-node=%s
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=120G
+#SBATCH --mem=%s
 #SBATCH --time=4-00:00:00
 #SBATCH -p hfacexclu08
 #SBATCH --exclude=node909
@@ -80,6 +82,7 @@ SLURM = """#!/bin/bash
 # steps: steps.txt; what happens in them, modules and the path of VASP: ../driver.sh.  Finished steps are skipped: submit again after a time limit
 cd "$SLURM_SUBMIT_DIR" && . ../driver.sh && main
 """
+NODES, ONE_NODE = ('2', '32', '120G'), ('1', '64', '180G')
 # cell: relaxation (also vibration, HSE06), SCF, dense mesh, NBANDS of the dense mesh
 CELL = {'qHP': ((4, 3), (8, 6), (16, 9), 336), 'qHP 2x1': ((2, 3), (4, 6), (8, 9), 672), 'qHP 1x2': ((4, 2), (8, 3), (16, 5), 672),
         'qTP2': ((4, 4), (8, 8), (16, 16), 208), 'qTP2 c(2x2)': ((4, 4), (6, 6), (12, 12), 336), 'qTP2 2x2': ((2, 2), (4, 4), (8, 8), 672)}
@@ -146,6 +149,8 @@ def task(number, name, cell, structure, steps, job=None, extra='', spin=False, s
     for s in steps:
         if s == '6_strain': continue
         inc, k = TEXT[s]; common = ST.COMMON + extra
+        if large: common = common.replace('KPAR = 1\nNCORE = 8\n', 'KPAR = 4\nNCORE = 4\n')                  # 64 processes on one node
+        if large and s == '3_dense': inc = inc.replace('LORBIT = 11\n', '')          # would not fit into the memory of one node; the weights on the cages come from 2_scf
         if spin and s != '1_relax': assert ONE in common; common = common.replace(ONE, f'ISPIN = 2                 ! an odd number of electrons per cage: start with a moment\nMAGMOM = {len(C)}*0.05 {len(M)}*1.0\n')
         w(f'{s}/INCAR', f'SYSTEM = {name}_{s}\n' + (vib(common) if s == '4_vibration' else common) + inc)
         w(f'{s}/KPOINTS', ST.kpoints(k)); w(f'{s}/POSCAR', poscar(f'{name}: {source}', lat, C, M, m, fixed=s == '4_vibration' and '1_relax' not in steps))
@@ -154,7 +159,7 @@ def task(number, name, cell, structure, steps, job=None, extra='', spin=False, s
     if points:
         for p in ST.POINTS: shutil.copytree(f'{points}/{p[0]}', f'{top}/6_strain/{p[0]}')
         w('6_strain/points.txt', ''.join(p[0] + '\n' for p in ST.POINTS))
-    w('steps.txt', ''.join(s + '\n' for s in steps)); w('POTCAR_SPEC', f'C\n{POT[m]}\n'); w('run.slurm', SLURM % (job or 'C60_' + name))
+    w('steps.txt', ''.join(s + '\n' for s in steps)); w('POTCAR_SPEC', f'C\n{POT[m]}\n'); w('run.slurm', SLURM % (job or 'C60_' + name, *(ONE_NODE if large else NODES)))
     for f, t in files: w(f, t)
     if where == HERE: DONE.append((number, name, cell, len(C) + len(M), steps))
 
@@ -171,8 +176,8 @@ def partly_filled():
     for n, m, pct in ((9, 'Sr', 50), (10, 'Ca', 50), (11, 'Sr', 25), (12, 'Sr', 75), (13, 'Ca', 25), (14, 'Ca', 75)):
         task(n, f'{m}_qTP2_{pct}pct', 'qTP2 c(2x2)' if pct == 50 else 'qTP2 2x2', old(f'{m}_qTP2_{pct}pct'), FILLING if pct == 50 else LARGE, f'fill_{m}_qTP2_{pct}pct', source=full)
     for n, m, pct in ((15, 'Ca', 25), (16, 'Ca', 75), (17, 'Ba', 25), (18, 'Ba', 75)):
-        s = read(f'{R9}/failed/17_Ba25/1_relax/POSCAR') if n == 17 else old(f'{m}_qHP_{pct}pct')
-        task(n, f'{m}_qHP_{pct}pct', 'qHP 2x1', s, LARGE, f'fill_{m}_qHP_{pct}pct', source='after 13 ionic steps of round 9' if n == 17 else full)
+        s = read(f'{R10}/17_Ba_qHP_25pct/1_relax/run_3/POSCAR') if n == 17 else old(f'{m}_qHP_{pct}pct')        # 17: calculated twice in round 10, -2148.571 eV and Fmax 0.031 eV/A both times
+        task(n, f'{m}_qHP_{pct}pct', 'qHP 2x1', s, LARGE, f'fill_{m}_qHP_{pct}pct', source='last structure of round 10 with right forces' if n == 17 else full)
     lat, C, M, m = read(f'{R4}/transport_stage1/Sr_qHP/1_scf/POSCAR')
     task(19, 'Sr_qHP_50pct', 'qHP', (lat, C, M[:1], m), FILLING, 'Sr50_qHP', source=full)
     two = np.diag([2, 1, 1]); half = np.array([.5, 1, 1]); C2 = np.vstack([C * half, C * half + [.5, 0, 0]]); M2 = np.vstack([M * half, M * half + [.5, 0, 0]])
@@ -221,12 +226,14 @@ for i, s in enumerate(('antiparallel', 'nonmagnetic', 'parallel')):             
 assert len(DONE) == 30, len(DONE); print(len(DONE), 'task folders written to', HERE)
 if '--list' in sys.argv:
     for n, name, cell, atoms, steps in sorted(DONE): print(f'{n:02d} {name:28s}{cell:13s}{atoms:4d} atoms  ' + ' '.join(steps))
+
+
 if '--zip' in sys.argv:
     out = os.path.abspath(sys.argv[sys.argv.index('--zip') + 1]); target = f'{out}/{PACKAGE}.zip'; os.makedirs(out, exist_ok=True)
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
         for d, _, fs in sorted(os.walk(HERE)):
             for f in sorted(fs):
-                p = os.path.relpath(f'{d}/{f}', HERE)
-                if p.split(os.sep)[0] in ('make_inputs.py', '__pycache__', 'results', 'bad_nodes.txt'): continue
+                p = os.path.relpath(f'{d}/{f}', HERE); first = p.split(os.sep)[0]
+                if first in ('make_inputs.py', '__pycache__', 'results', 'bad_nodes.txt', 'old_folders.txt') or first[:2].isdigit() and int(first[:2]) in FINISHED: continue
                 z.write(f'{d}/{f}', f'{PACKAGE}/{p}')
     print(target, os.path.getsize(target) // 1024, 'kB')

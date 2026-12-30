@@ -95,7 +95,7 @@ for d in ['start', 'run_1', 'run_2', 'run_3', 'run_4', '.']:
                     general_timing='General timing' in rd(folder / 'OUTCAR')))
 fm, nat = fmax(CALC / '17_Ba_qHP_25pct/1_relax')
 r17[-1]['fmax_eV_A'] = fm; r17[-1]['force_atoms'] = nat
-tot_ionic = 1 + sum(x['ionic'] for x in r17 if x['run'] != 'main') + next(x['ionic'] for x in r17 if x['run'] == 'main')
+tot_ionic = sum(x['ionic'] for x in r17)          # with the start run (1 step, not converged on purpose)
 
 # ---- Y cage weights (39 3_dense): bands 250-253, both spins
 cw = []
@@ -126,7 +126,7 @@ with open(D / 'relax17_status.csv', 'w', newline='') as fh:
 with open(D / 'new_dpt_summary.csv', 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(['system', 'strain_points', 'PBE_gap_eV', 'C2D_x_N_m', 'C2D_y_N_m', 'E1_n_x', 'E1_n_y', 'E1_p_x', 'E1_p_y', 'PF_n_x', 'PF_p_y', 'note'])
     c2 = {r['direction']: float(r['C2D_N_per_m']) for r in dp08}; e1 = {(r['carrier'], r['direction']): float(r['E1_vacmean_eV']) for r in dp08}; pf = {(r['carrier'], r['direction']): float(r['PF_uW_cmK2']) for r in ds08}
-    w.writerow(['Ba_qHP_50pct', 9, 0.096, c2['x'], c2['y'], e1['n', 'x'], e1['n', 'y'], e1['p', 'x'], e1['p', 'y'], pf['n', 'x'], pf['p', 'y'], 'VBM flat: DPT is an upper bound; E1 y R2 0.686'])
+    w.writerow(['Ba_qHP_50pct', 9, 0.096, c2['x'], c2['y'], e1['n', 'x'], e1['n', 'y'], e1['p', 'x'], e1['p', 'y'], pf['n', 'x'], pf['p', 'y'], 'both band edges flat in one direction: DPT is an upper bound; E1 of the electrons along y: R2 0.686'])
     c2 = {r['direction']: float(r['C2D_N_per_m']) for r in dp31}; e1 = {(r['carrier'], r['direction']): float(r['E1_vacmean_eV']) for r in dp31}; pf = {(r['carrier'], r['direction']): float(r['PF_uW_cmK2']) for r in ds31}
     w.writerow(['Ba_qTP2', 5, -0.110, c2['x'], c2['y'], e1['n', 'x'], e1['n', 'y'], e1['p', 'x'], e1['p', 'y'], pf['n', 'x'], pf['p', 'y'], 'PBE metal at all 5 strains; HSE06 0.14 eV; 5 points: tentative'])
 # verification
@@ -149,7 +149,7 @@ with open(D / 'task_status_2026-12-29.csv', 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(['task', 'system', 'status', 'next'])
     w.writerows([
         ('08', 'Ba@qHP 50% vibration + DPT', 'complete: modes 40/56/105 cm-1; 9-point DPT (n-x 171-354; flat-band caveat)', 'no further calculation; DPT only as upper bound'),
-        ('17', 'Ba@qHP 25%', 'partial: 1_relax 22 ionic steps (4 EDWAV restarts), Fmax 0.072, not converged; 2_scf+ not started', 'continue on cluster; do not resubmit from scratch'),
+        ('17', 'Ba@qHP 25%', 'partial: 1_relax 22 ionic steps (4 EDWAV restarts), Fmax 0.072, not converged, 4 steps with wrong forces; 2_scf+ not started', 'stop; new input for large cells (one node; repeat test) from the last structure with right forces'),
         ('31', 'Ba@qTP2 DPT', 'complete: 5-point strain; PBE metal at all 5 points; DPT tentative', 'keep as estimate only; not for ranking'),
         ('39', 'Y@qHP', 'complete: stays (-0.701 eV); metal; spin 0.60 uB; modes 119-274 cm-1', 'no further stability/L1; cage weights done'),
         ('40', 'Y@qTP2', 'complete: leaves (+0.825 eV); relaxation only', 'no further calculation'),

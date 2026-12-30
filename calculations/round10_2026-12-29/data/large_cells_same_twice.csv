@@ -1,0 +1,8 @@
+atoms,calculation_1,calculation_2,ALGO_1,ALGO_2,energy_difference_step_1_eV,energy_difference_step_2_eV,energy_difference_step_3_eV,energy_difference_step_4_eV
+120,round5_2026-12-18/calculations/transport_stage2/hse_gap/qHP_pristine,round6_2026-12-21/calculations/hse_gap/qHP_pristine,All,All,0.000000,0.000000,0.000000,0.000000
+241,round5_2026-12-18/calculations/transport_stage2/old_25pct/Ba_qHP_25pct/1_relax,round6_2026-12-21/calculations/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax,Normal,Normal,0.000000,0.764678,0.517143,2.770632
+241,round5_2026-12-18/calculations/transport_stage2/old_25pct/Ba_qHP_25pct/1_relax,round9_2026-12-27/calculations/failed/17_Ba25/1_relax/run_1,Normal,All,0.000000,0.764678,0.485097,0.188304
+241,round6_2026-12-21/calculations/partial_filling_rerun/25pct/Ba_qHP_25pct/1_relax,round9_2026-12-27/calculations/failed/17_Ba25/1_relax/run_1,Normal,All,0.000000,0.000000,0.032046,2.582328
+241,round5_2026-12-18/calculations/transport_stage2/old_25pct/Ca_qHP_25pct/1_relax,round6_2026-12-21/calculations/partial_filling_rerun/25pct/Ca_qHP_25pct/1_relax,Normal,Normal,0.000000,0.108216,0.049700,0.105715
+243,round5_2026-12-18/calculations/filling_failures/75pct/Ca_qHP_75pct/1_relax,round6_2026-12-21/calculations/partial_filling_rerun/75pct/Ca_qHP_75pct/1_relax,Normal,Normal,0.000000,0.000000,0.000000,0.309381
+243,round5_2026-12-18/calculations/filling_failures/75pct/Ba_qHP_75pct/1_relax,round6_2026-12-21/calculations/partial_filling_rerun/75pct/Ba_qHP_75pct/1_relax,Normal,Normal,0.000000,0.178810,0.098461,0.124794

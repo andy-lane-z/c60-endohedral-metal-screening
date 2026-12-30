@@ -1,0 +1,13 @@
+network,metal,carrier,direction,relaxation_time,PF_uW_cmK2,PF_min,PF_max
+qHP,none,n,x,DPT,44.0,42.01,45.99
+qHP,none,p,y,DPT,2377.5,2308.0,2449.0
+qHP,none,n,x,1e-14 s,11.5,10.64,12.51
+qHP,none,p,y,1e-14 s,14.8,14.76,14.83
+qHP,Ca,n,x,DPT,530.2,455.1,617.6
+qHP,Ca,p,y,DPT,353.4,347.9,358.9
+qHP,Ca,n,x,1e-14 s,13.9,13.36,14.45
+qHP,Ca,p,y,1e-14 s,10.7,9.607,11.98
+qHP,Ba,n,x,DPT,1412.5,1207.0,1653.0
+qHP,Ba,p,y,DPT,679.6,553.0,835.2
+qHP,Ba,n,x,1e-14 s,16.1,15.04,17.14
+qHP,Ba,p,y,1e-14 s,7.2,7.037,7.46

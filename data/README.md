@@ -5,7 +5,7 @@
 | 表 | 内容 |
 |---|---|
 | [`01_binding_energies.csv`](01_binding_energies.csv) | 30 种金属的结合能：孤立 C60、qHP、qTP2，含去掉色散（D3）的结果 |
-| [`02_structures.csv`](02_structures.csv) | 125 个结构优化：能量、晶格、金属位置、最短键长、磁矩 |
+| [`02_structures.csv`](02_structures.csv) | 127 个结构优化：能量、晶格、金属位置、最短键长、磁矩 |
 | [`03_networks.csv`](03_networks.csv) | **每个网络结构一行，共 37 个**：稳定性、每一步算没算、带隙、功率因子、振动、待算任务 |
 | [`04_band_gaps.csv`](04_band_gaps.csv) | PBE 和 HSE06 带隙，带边位置 |
 | [`05_Ba50_arrangements.csv`](05_Ba50_arrangements.csv) | Ba@qHP 填一半时三种排列的能量和带隙（初步值） |
@@ -16,7 +16,7 @@
 | [`10_empty_network_bands.csv`](10_empty_network_bands.csv) | 空网络的能带能否预测填充后的能带 |
 | [`11_empty_network_linking.csv`](11_empty_network_linking.csv) | 空网络的能带能否预测金属偏爱哪种网络 |
 | [`12_empty_network_couplings.csv`](12_empty_network_couplings.csv) | 空网络的能带能否预测形变势 |
-| [`13_pending_tasks.csv`](13_pending_tasks.csv) | 还没有结果的 36 个任务 |
+| [`13_pending_tasks.csv`](13_pending_tasks.csv) | 还没有结果的 31 个任务 |
 | [`14_cage_weights.csv`](14_cage_weights.csv) | 带边态在哪个笼上：Ca、Ba@qHP 50% 和 Na@qHP 100% 的 PROCAR 权重（含金属笼、空笼、金属原子） |
 | [`15_metallic_networks.csv`](15_metallic_networks.csv) | 没有带隙的网络（Na、Cs@qHP）按自己的电子数的功率因子 |
 
@@ -51,4 +51,4 @@
 python3 data/make_tables.py
 ```
 
-脚本直接读取 VASP 输出，并与各轮已有的汇总表逐项核对（目前 690 项，全部一致）；有出入时会列出来并报错。表格不要手改。`bash report/update.sh` 会依次更新索引、总表、图和报告。
+脚本直接读取 VASP 输出，并与各轮已有的汇总表逐项核对（目前 698 项，全部一致）；有出入时会列出来并报错。表格不要手改。`bash report/update.sh` 会依次更新索引、总表、图和报告。

@@ -1,0 +1,9 @@
+network,metal,carrier,direction,calculated_eV,expected_from_empty_bands_eV,edges_of_empty_network_eV
+qTP2,Ca,n,x,3.559,3.71,1.632
+qTP2,Ca,n,y,3.59,3.629,2.694
+qTP2,Ca,p,x,2.302,2.492,2.924
+qTP2,Ca,p,y,1.894,2.059,2.466
+qTP2,Sr,n,x,3.679,3.71,1.632
+qTP2,Sr,n,y,3.821,3.629,2.694
+qTP2,Sr,p,x,2.139,2.492,2.924
+qTP2,Sr,p,y,2.042,2.059,2.466

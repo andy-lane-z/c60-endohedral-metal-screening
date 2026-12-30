@@ -1,0 +1,25 @@
+structure,relaxation_time,T_K,kappa_L_W_mK,ZT_min,ZT_max
+"Ba@qHP, electrons",DPT,300,1,5.471,5.515
+"Ba@qHP, electrons",DPT,300,3,4.018,4.289
+"Ba@qHP, electrons",DPT,300,5,3.188,3.549
+"Ba@qHP, electrons",DPT,300,10,2.137,2.51
+"Ba@qHP, electrons",DPT,300,30,0.9537,1.201
+"Ba@qHP, electrons",DPT,300,100,0.3329,0.44
+"Ba@qHP, electrons",1e-14 s,300,1,0.3907,0.4384
+"Ba@qHP, electrons",1e-14 s,300,3,0.1425,0.1612
+"Ba@qHP, electrons",1e-14 s,300,5,0.0872,0.0989
+"Ba@qHP, electrons",1e-14 s,300,10,0.0443,0.0504
+"Ba@qHP, electrons",1e-14 s,300,30,0.015,0.017
+"Ba@qHP, electrons",1e-14 s,300,100,0.0045,0.0051
+"Ca@qTP2, holes",DPT,300,1,4.016,4.313
+"Ca@qTP2, holes",DPT,300,3,2.149,2.334
+"Ca@qTP2, holes",DPT,300,5,1.54,1.683
+"Ca@qTP2, holes",DPT,300,10,0.9372,1.031
+"Ca@qTP2, holes",DPT,300,30,0.3846,0.4274
+"Ca@qTP2, holes",DPT,300,100,0.1291,0.1443
+"Ca@qTP2, holes",1e-14 s,300,1,0.5216,0.5597
+"Ca@qTP2, holes",1e-14 s,300,3,0.2049,0.2214
+"Ca@qTP2, holes",1e-14 s,300,5,0.1286,0.1393
+"Ca@qTP2, holes",1e-14 s,300,10,0.0669,0.0725
+"Ca@qTP2, holes",1e-14 s,300,30,0.023,0.0249
+"Ca@qTP2, holes",1e-14 s,300,100,0.007,0.0076
