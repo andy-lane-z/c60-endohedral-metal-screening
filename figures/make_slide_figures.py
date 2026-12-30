@@ -130,7 +130,7 @@ def binding_map(P, out):
     for y, t, cs in ((0.45, 'stays in the cage', [COL[m] for m in ('Na', 'Ca', 'Sr', 'Ba', 'Y')]), (1.02, 'leaves the cage: the bulk metal is more stable', ['#e6e9ec'])):
         [a.add_patch(plt.Rectangle((2.5 + j * 1.2 / len(cs), y - 0.17), 1.2 / len(cs), 0.34, fc=c, lw=0)) for j, c in enumerate(cs)]; a.text(3.85, y, t, va='center', fontsize=6.6)
     if 'qHP' not in BIND['Sc']: a.add_patch(plt.Rectangle((2.5, 1.42), 1.2, 0.34, fc='white', ec=MID, lw=0.8, hatch='//////')); a.text(3.85, 1.59, 'open: Sc in qHP is not calculated yet', va='center', fontsize=6.6)
-    a.text(2.5, 4.5, 'Y stays in qHP only (−0.70 eV; in qTP2 +0.82 eV)', va='center', fontsize=6.6, color=COL['Y'])
+    a.text(2.5, 4.5, 'Sc, Y stay in qHP only (Sc −0.38, Y −0.70; qTP2 +1.14, +0.82 eV)', va='center', fontsize=6.0, color=INK)
 
 
 def price(a, s):
