@@ -12,8 +12,8 @@ Deliveries: 35 (Na@qTP2: 2_scf, 3_dense, 4_vibration, cage weights) and 41 (Sc@q
 - **Na@qTP2: vibration + dense.** Modes 46/50/52 cm⁻¹; NELECT 241 → odd-electron metal
   (band 121 half-filled; 0.882 eV is a band separation, not a gap; ISMEAR=-5 gives negative
   occupations for band 121). One cage: 100% cage, Na 0%. No HSE/DPT.
-- **17 and 11 large cells stopped:** 17 at 22 ionic steps, Fmax 0.072, not converged; large
-  cells on hold. Other 12 small cells continue (09,10,19,26,28,30,32–34,36–38).
+- **17 and 11 large cells stopped:** 17 has 21 converged steps, 4 with wrong forces (2-node
+  random errors), Fmax 0.072, not converged; large cells on hold. Other 12 small cells continue (09,10,19,26,28,30,32–34,36–38).
 - **37 structures: 13 complete, 8 partly, 16 not; pending 29 (24 package = 12 now + 12 on
   hold, plus 5 later); index 434.**
 
