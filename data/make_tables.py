@@ -402,7 +402,7 @@ TABLES = [
         'metal': ('金属', '', ''), 'group': ('类别', '', 'alkali 碱金属，alkaline earth 碱土金属，3d、4d 过渡金属'),
         'binding_C60_eV': ('孤立 C60', P3, B1), 'binding_qHP_eV': ('qHP', P3, '同上'), 'binding_qTP2_eV': ('qTP2', P3, '同上'),
         'binding_C60_noD3_eV': ('孤立 C60，去掉 D3', P3, '每一项都去掉色散能 D3；结构不变'), 'binding_qHP_noD3_eV': ('qHP，去掉 D3', P3, '同上'), 'binding_qTP2_noD3_eV': ('qTP2，去掉 D3', P3, '同上'),
-        'best_host': ('结合最强的宿主', '', '只在已算出的宿主里比较'), 'stays': ('能否留在笼里', '', 'yes = 算出的结合能里有负值；no = 都为正，没算的 qHP 估计也为正；undecided = 还没有定，要算 qHP（任务 41）'),
+        'best_host': ('结合最强的宿主', '', '只在已算出的宿主里比较'), 'stays': ('能否留在笼里', '', 'yes = 算出的结合能里有负值；no = 都为正，没算的 qHP 估计也为正；30 种都已判定'),
         'linking_qHP_eV_per_cage': ('成键能变化 qHP (eV/笼)', P3, '金属使笼间成键的能量改变多少 = 网络中的结合能 − 孤立笼中的结合能；负 = 金属让网络更稳'), 'linking_qTP2_eV_per_cage': ('成键能变化 qTP2 (eV/笼)', P3, '同上'),
         'moment_C60_uB': ('孤立笼磁矩 (μB)', P0, '最低能量态的磁矩'), 'offset_C60_A': ('偏心 孤立 C60 (Å)', P2, '金属离笼中心的距离'), 'offset_qHP_A': ('偏心 qHP (Å)', P2, '同上，取晶胞内两个金属的平均'), 'offset_qTP2_A': ('偏心 qTP2 (Å)', P2, '同上'),
         'cohesive_exp_eV': ('内聚能，实验 (eV)', P3, '出处见 sources/elements_experiment.csv'), 'ionization_cost_eV': ('电离代价，实验 (eV)', P3, '内聚能 + 交出价电子的电离能；只列 s 区金属'), 'estimate_qHP_low_eV': ('qHP 估计值，下限 (eV)', P2, '只给没有算出 qHP 的金属；只用来判断要不要补算，不是结果。方法见 calculations/polymerisation_rigid_band_2026-12-25/'), 'estimate_qHP_high_eV': ('qHP 估计值，上限 (eV)', P2, '同上'), 'note': ('没有数据的原因', '', '')}),

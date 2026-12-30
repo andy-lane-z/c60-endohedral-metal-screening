@@ -17,7 +17,7 @@
 | `binding_qHP_noD3_eV` | qHP，去掉 D3 | 同上 |
 | `binding_qTP2_noD3_eV` | qTP2，去掉 D3 | 同上 |
 | `best_host` | 结合最强的宿主 | 只在已算出的宿主里比较 |
-| `stays` | 能否留在笼里 | yes = 算出的结合能里有负值；no = 都为正，没算的 qHP 估计也为正；undecided = 还没有定，要算 qHP（任务 41） |
+| `stays` | 能否留在笼里 | yes = 算出的结合能里有负值；no = 都为正，没算的 qHP 估计也为正；30 种都已判定 |
 | `linking_qHP_eV_per_cage` | 成键能变化 qHP (eV/笼) | 金属使笼间成键的能量改变多少 = 网络中的结合能 − 孤立笼中的结合能；负 = 金属让网络更稳 |
 | `linking_qTP2_eV_per_cage` | 成键能变化 qTP2 (eV/笼) | 同上 |
 | `moment_C60_uB` | 孤立笼磁矩 (μB) | 最低能量态的磁矩 |
