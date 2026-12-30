@@ -1,0 +1,12 @@
+check,recomputed,expected,match
+Sc@qHP binding,-0.381,-0.381,True
+Sc@qHP relax Fmax,0.0166,<0.02,True
+Sc@qHP modes (cm-1),181.1; 182.2; 183.4; 183.8; 397.5; 397.7,181-398; no imaginary,True
+Sc@qHP PBE gap,-0.089,metal (<0),True
+Sc@qHP NELECT,502,502,True
+Na@qTP2 modes (cm-1),46.1; 49.5; 51.6,46-52; no imaginary,True
+Na@qTP2 NELECT,241,241,True
+Na@qTP2 band 121,half-filled,241 electrons: band 121 has 1 e,True
+Na@qTP2 band separation,0.882,not a gap: band 121 is half-filled,True
+Sc cage weights,"cages 42-45% each, Sc 10-15%",from 41 PROCAR,True
+Na qTP2 cage weights,"cage 100%, Na 0%",from 35 PROCAR,True

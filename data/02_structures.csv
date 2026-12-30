@@ -53,6 +53,7 @@ Ba,qTP2,100,,,yes,0,1,-539.85748062,-6.3717,9.0664,9.0894,,82.4083,0.6805,2.9028
 Sc,bulk metal,,,,yes,0,2,-13.29420763,-0.8164,3.2696,3.2696,5.0685,,,,,,0,calculations/round3b_2026-12-04/calculations/Sc/0_REF_Sc_bulk_metal
 Sc,isolated C60,,1 unpaired,1,yes,0,1,-541.96224942,-5.3206,,,,,1.6128,2.1823,1.475,90,0.0157,calculations/round3b_2026-12-04/calculations/Sc/1_isolated_C60_Sc_inside_1unpaired
 Sc,isolated C60,,3 unpaired,3,no,0.28,1,-541.68220594,-5.3293,,,,,1.5952,2.2593,1.471,90,0.0186,calculations/round3b_2026-12-04/calculations/Sc/1_isolated_C60_Sc_inside_3unpaired
+Sc,qHP,100,,,yes,0,2,-1086.48990062,-14.0983,9.1875,15.8176,,72.6624,1.4303,2.1735,1.6133,188,0.0166,calculations/round11_2026-12-30/calculations/41_Sc_qHP_100pct/1_relax
 Sc,qTP2,100,,0,yes,0,1,-542.25984991,-6.5248,9.0704,9.0927,,82.4751,1.5961,2.1522,1.6269,94,0.0126,calculations/round3b_2026-12-04/calculations/Sc/2_qTP2_Sc_inside_cage
 Ti,bulk metal,,,,yes,0,2,-16.91112745,-1.2716,2.8838,2.8838,4.5742,,,,,,0,calculations/round3b_2026-12-04/calculations/Ti/0_REF_Ti_bulk_metal
 Ti,isolated C60,,0 unpaired,0,yes,0,1,-542.39130702,-5.3494,,,,,1.8075,2.1198,1.4788,90,0.0168,calculations/round3b_2026-12-04/calculations/Ti/1_isolated_C60_Ti_inside_0unpaired

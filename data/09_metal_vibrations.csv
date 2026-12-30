@@ -47,3 +47,12 @@ qHP,Y,100,6,8.2114,273.9023,57.6713,1.2522,calculations/round10_2026-12-29/calcu
 qHP,Ba,50,1,1.1897,39.6844,1.56e-05,0.7283,calculations/round10_2026-12-29/calculations/08_Ba_qHP_50pct/4_vibration
 qHP,Ba,50,2,1.6933,56.4834,20.0756,0.7283,calculations/round10_2026-12-29/calculations/08_Ba_qHP_50pct/4_vibration
 qHP,Ba,50,3,3.1406,104.7605,79.9244,0.7283,calculations/round10_2026-12-29/calculations/08_Ba_qHP_50pct/4_vibration
+qHP,Sc,100,1,5.43,181.1258,0.002283,1.4303,calculations/round11_2026-12-30/calculations/41_Sc_qHP_100pct/4_vibration
+qHP,Sc,100,2,5.4615,182.1767,0.01017,1.4303,calculations/round11_2026-12-30/calculations/41_Sc_qHP_100pct/4_vibration
+qHP,Sc,100,3,5.497,183.3593,47.9529,1.4303,calculations/round11_2026-12-30/calculations/41_Sc_qHP_100pct/4_vibration
+qHP,Sc,100,4,5.5087,183.7506,47.9097,1.4303,calculations/round11_2026-12-30/calculations/41_Sc_qHP_100pct/4_vibration
+qHP,Sc,100,5,11.9161,397.4799,52.0374,1.4303,calculations/round11_2026-12-30/calculations/41_Sc_qHP_100pct/4_vibration
+qHP,Sc,100,6,11.9226,397.6968,52.0875,1.4303,calculations/round11_2026-12-30/calculations/41_Sc_qHP_100pct/4_vibration
+qTP2,Na,100,1,1.3809,46.062,0.001932,0.01484,calculations/round11_2026-12-30/calculations/35_Na_qTP2_100pct/4_vibration
+qTP2,Na,100,2,1.4829,49.4651,0.1176,0.01484,calculations/round11_2026-12-30/calculations/35_Na_qTP2_100pct/4_vibration
+qTP2,Na,100,3,1.5471,51.6047,99.8805,0.01484,calculations/round11_2026-12-30/calculations/35_Na_qTP2_100pct/4_vibration

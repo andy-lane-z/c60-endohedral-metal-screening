@@ -1,0 +1,22 @@
+system,host,spin,band,occupation,energy_min_eV,energy_max_eV,cage1_pct,cage2_pct,empty_cage_pct,metal_pct,projection_sum,note
+Y_qHP_100pct,qHP,1,250,1.0,-2.1146,-1.9967,46.4,46.4,,7.2,0.541,metal; partly occupied 251/252; round10
+Y_qHP_100pct,qHP,1,251,0.848,-1.9615,-1.6812,45.4,45.5,,9.1,0.535,metal; partly occupied 251/252; round10
+Y_qHP_100pct,qHP,1,252,0.451,-1.7863,-1.6725,46.1,46.0,,7.9,0.536,metal; partly occupied 251/252; round10
+Y_qHP_100pct,qHP,1,253,0.0,-1.3424,-1.2243,49.4,49.8,,0.8,0.515,metal; partly occupied 251/252; round10
+Y_qHP_100pct,qHP,2,250,1.0,-2.0844,-1.9683,46.5,46.5,,7.0,0.541,metal; partly occupied 251/252; round10
+Y_qHP_100pct,qHP,2,251,0.629,-1.9143,-1.6306,45.5,45.6,,8.9,0.534,metal; partly occupied 251/252; round10
+Y_qHP_100pct,qHP,2,252,0.072,-1.7346,-1.6213,46.3,46.1,,7.6,0.534,metal; partly occupied 251/252; round10
+Y_qHP_100pct,qHP,2,253,0.0,-1.3365,-1.2176,49.4,49.8,,0.8,0.516,metal; partly occupied 251/252; round10
+Na_qTP2_100pct,qTP2,1,119,2.0,-3.4677,-3.069,100.0,,,0.0,0.533,one cage; band 121 is half-filled (metal); 3_dense ISMEAR=-5 gives negative occupations for band 121
+Na_qTP2_100pct,qTP2,1,120,2.0,-3.0818,-2.8995,100.0,,,0.0,0.535,one cage; band 121 is half-filled (metal); 3_dense ISMEAR=-5 gives negative occupations for band 121
+Na_qTP2_100pct,qTP2,1,121,1.0,-2.0174,-1.4905,100.0,,,0.0,0.508,one cage; band 121 is half-filled (metal); 3_dense ISMEAR=-5 gives negative occupations for band 121
+Na_qTP2_100pct,qTP2,1,122,0.0,-1.6007,-1.1442,99.5,,,0.5,0.492,one cage; band 121 is half-filled (metal); 3_dense ISMEAR=-5 gives negative occupations for band 121
+Na_qTP2_100pct,qTP2,1,123,0.0,-1.1453,-0.8624,100.0,,,0.0,0.507,one cage; band 121 is half-filled (metal); 3_dense ISMEAR=-5 gives negative occupations for band 121
+Sc_qHP_100pct,qHP,1,250,1.0,-2.1849,-2.0573,44.8,44.7,,10.5,0.545,metal; partly occupied 251/252; Sc 10-15%
+Sc_qHP_100pct,qHP,1,251,0.8,-2.0111,-1.7251,42.4,42.5,,15.1,0.549,metal; partly occupied 251/252; Sc 10-15%
+Sc_qHP_100pct,qHP,1,252,0.2,-1.8141,-1.7116,43.3,43.2,,13.5,0.547,metal; partly occupied 251/252; Sc 10-15%
+Sc_qHP_100pct,qHP,1,253,0.0,-1.3264,-1.2166,49.2,49.7,,1.1,0.517,metal; partly occupied 251/252; Sc 10-15%
+Sc_qHP_100pct,qHP,2,250,1.0,-2.1849,-2.0573,44.8,44.7,,10.5,0.545,metal; partly occupied 251/252; Sc 10-15%
+Sc_qHP_100pct,qHP,2,251,0.8,-2.0111,-1.7251,42.4,42.5,,15.1,0.549,metal; partly occupied 251/252; Sc 10-15%
+Sc_qHP_100pct,qHP,2,252,0.2,-1.8141,-1.7115,43.4,43.2,,13.5,0.547,metal; partly occupied 251/252; Sc 10-15%
+Sc_qHP_100pct,qHP,2,253,0.0,-1.3264,-1.2166,49.2,49.7,,1.1,0.517,metal; partly occupied 251/252; Sc 10-15%

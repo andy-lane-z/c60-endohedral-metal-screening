@@ -1,0 +1,58 @@
+ running   64 mpi-ranks, on    2 nodes
+ distrk:  each k-point on   64 cores,    1 groups
+ distr:  one band on    8 cores,    8 groups
+ vasp.6.4.3 19Mar24 (build Dec 24 2025 10:34:43) complex                        
+  
+ POSCAR found type information on POSCAR C Sc
+ POSCAR found :  2 types and     122 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ WARNING: stress and forces are not correct
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ charge-density read from file: Sc_qHP_100pct_2_scf                     
+ magnetization density read from file 1
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.393680788163E+04    0.39368E+04   -0.19786E+05102352   0.119E+03
+DAV:   2    -0.333920198990E+03   -0.42707E+04   -0.40104E+04140728   0.264E+02
+DAV:   3    -0.101778400705E+04   -0.68386E+03   -0.67039E+03123400   0.111E+02
+DAV:   4    -0.107118738768E+04   -0.53403E+02   -0.52930E+02154696   0.578E+01
+DAV:   5    -0.107231886532E+04   -0.11315E+01   -0.11211E+01145920   0.581E+00
+DAV:   6    -0.107237947227E+04   -0.60607E-01   -0.60228E-01151912   0.148E+00
+DAV:   7    -0.107238326410E+04   -0.37918E-02   -0.37791E-02151544   0.297E-01
+DAV:   8    -0.107238348950E+04   -0.22540E-03   -0.22505E-03160360   0.689E-02
+DAV:   9    -0.107238349723E+04   -0.77261E-05   -0.77113E-05116672   0.894E-03
+DAV:  10    -0.107238349770E+04   -0.46828E-06   -0.46682E-06 88328   0.257E-03
+   1 F= -.10864818E+04 E0= -.10864818E+04  d E =0.000000E+00  mag=     0.0004
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     Tetrahedron method does not include variations of the Fermi             |
+|     occupations, so forces and stress will be inaccurate. We suggest        |
+|     using a different smearing scheme ISMEAR = 1 or 2 for metals in         |
+|     relaxations.                                                            |
+|                                                                             |
+ -----------------------------------------------------------------------------
+

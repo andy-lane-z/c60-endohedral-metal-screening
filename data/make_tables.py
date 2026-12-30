@@ -12,8 +12,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); C = f'{ROOT}/calculations'
 sys.path.insert(0, f'{C}/pilot_2026-11-18/scripts'); sys.dont_write_bytecode = True
 import analyze_pilot as ap                                                       # geometry functions used in every round
-PIL, R2, R3A, R3B, R4, R5, R6, R7, R8, R10 = ('pilot_2026-11-18', 'round2_2026-11-19', 'round3a_2026-11-23', 'round3b_2026-12-04',
-    'round4_2026-12-14', 'round5_2026-12-18', 'round6_2026-12-21', 'round7_2026-12-25', 'round8_2026-12-26', 'round10_2026-12-29')
+PIL, R2, R3A, R3B, R4, R5, R6, R7, R8, R10, R11 = ('pilot_2026-11-18', 'round2_2026-11-19', 'round3a_2026-11-23', 'round3b_2026-12-04',
+    'round4_2026-12-14', 'round5_2026-12-18', 'round6_2026-12-21', 'round7_2026-12-25', 'round8_2026-12-26', 'round10_2026-12-29', 'round11_2026-12-30')
 SCREEN, DPT, EMPTY = 'transport_screening_2026-12-25', 'transport_dpt_2026-12-25', 'empty_band_prediction_2026-12-26'
 FAMILY = {'alkali': 'Li Na K Rb Cs', 'alkaline earth': 'Be Mg Ca Sr Ba', '3d': 'Sc Ti V Cr Mn Fe Co Ni Cu Zn', '4d': 'Y Zr Nb Mo Tc Ru Rh Pd Ag Cd'}
 METALS = [m for f in FAMILY.values() for m in f.split()]; GIVES = {**dict.fromkeys(('Na', 'Cs'), 1), **dict.fromkeys(('Ca', 'Sr', 'Ba'), 2)}
@@ -98,7 +98,8 @@ def relaxations():
         stage, p = r['path'].split('/')[0], r['path']
         if r['status'] != 'ok' or r['task'] != 'structure relaxation' or 'cation' in p: continue
         if stage == R10 and not (p.endswith('39_Y_qHP_100pct/1_relax') or p.endswith('40_Y_qTP2_100pct/1_relax')): continue
-        if not (stage in (PIL, R2, R3A, R3B, R10) or '4d_isolated' in p or 'filling_50pct' in p): continue
+        if stage == R11 and not p.endswith('41_Sc_qHP_100pct/1_relax'): continue
+        if not (stage in (PIL, R2, R3A, R3B, R10, R11) or '4d_isolated' in p or 'filling_50pct' in p): continue
         host = {'bulk': 'bulk metal', 'isolated': 'isolated C60'}.get(r['host'], r['host']); m = r['metal'] or 'none'
         s = re.search(r'(\d)unpaired|(high|low)_spin|(nonmagnetic)', p)
         start = (f'{s[1]} unpaired' if s[1] else f'{s[2]} spin' if s[2] else 'nonmagnetic') if s else ''
@@ -169,6 +170,8 @@ for m in ('Ca', 'Sr', 'Ba'): NET['qTP2', m, 100] = (f'{m}_qTP2', *(f'{A7 % m}/{s
 for m, b in (('Ca', f'{R7}/calculations/stage4/Ca_qHP_50pct_bands'), ('Ba', f'{R6}/calculations/bands/Ba_qHP_50pct')):
     NET['qHP', m, 50] = (f'{m}_qHP_50pct', f'{F5 % m}/2_scf', b, f'{F5 % m}/3_dense_dos_boltztrap', f'{H6}/{m}_qHP_50pct')
 NET['qHP', 'Y', 100] = ('Y_qHP', f'{R10}/calculations/39_Y_qHP_100pct/2_scf', None, f'{R10}/calculations/39_Y_qHP_100pct/3_dense', None)
+NET['qHP', 'Sc', 100] = ('Sc_qHP', f'{R11}/calculations/41_Sc_qHP_100pct/2_scf', None, f'{R11}/calculations/41_Sc_qHP_100pct/3_dense', None)
+NET['qTP2', 'Na', 100] = ('Na_qTP2', f'{R11}/calculations/35_Na_qTP2_100pct/2_scf', None, f'{R11}/calculations/35_Na_qTP2_100pct/3_dense', None)
 KEY = {v[0]: k for k, v in NET.items()}
 ident = lambda s: dict(zip(('network', 'metal', 'filling_pct'), KEY[s]))
 sys.path.insert(0, f'{C}/{DPT}/scripts'); from run_dpt import SERIES                                                           # strain series that are finished    # noqa: E402
@@ -176,8 +179,8 @@ STRAINED = {KEY[k]: v for k, v in SERIES.items()}; ALKALI = ('Li', 'Na', 'K', 'R
 ORDER = ['none', *ALKALI, 'Ca', 'Sr', 'Ba', 'Sc', 'Y']; where_net = lambda k: (list(CAGES).index(k[0]), ORDER.index(k[1]), k[2])
 # every structure that has to be compared: both empty networks, every metal in the networks where it stays (partly filled for two electrons per
 # metal atom), and the networks in which nobody knows yet whether the metal stays
-EVERY = [(n, 'none', 0) for n in ('qHP', 'qTP2')] + [('qHP', m, 100) for m in ALKALI] + [('qTP2', m, 100) for m in ALKALI[1:]] + [(n, m, p) for n in ('qHP', 'qTP2') for m in ('Ca', 'Sr', 'Ba') for p in (25, 50, 75, 100)] + [('qHP', 'Y', 100)]
-UNDECIDED = [('qHP', 'Sc', 100)]
+EVERY = [(n, 'none', 0) for n in ('qHP', 'qTP2')] + [('qHP', m, 100) for m in ALKALI] + [('qTP2', m, 100) for m in ALKALI[1:]] + [(n, m, p) for n in ('qHP', 'qTP2') for m in ('Ca', 'Sr', 'Ba') for p in (25, 50, 75, 100)] + [('qHP', 'Y', 100), ('qHP', 'Sc', 100)]
+UNDECIDED = []
 PACKAGE = 'inputs/stability_and_L1'; LATER = 'inputs/later_checks'; STEPS = {'1_relax': 'relaxation', '1b_spin': 'spin state', '3_dense': 'bands', '4_vibration': 'metal vibrations', '5_hse_gap': 'HSE06 gap', '6_strain': 'strain series'}
 
 
@@ -186,7 +189,7 @@ def tasks():
     out = []
     for top, d in [(top, d) for top in (PACKAGE, LATER) for d in sorted(os.listdir(f'{ROOT}/{top}'))]:
         m = re.fullmatch(r'(\d\d)_([A-Z][a-z]?)_(qHP|qTP2)_(?:(\d+)pct|spin)(_\w+)?', d)
-        if m and not (top == PACKAGE and int(m[1]) in (8, 31, 39, 40)): out.append((int(m[1]), m[3], m[2], int(m[4] or 100), open(f'{ROOT}/{top}/{d}/steps.txt').read().split() if m[4] else ['spin'], f'{top}/{d}'))
+        if m and not (top == PACKAGE and int(m[1]) in (8, 31, 35, 39, 40, 41)): out.append((int(m[1]), m[3], m[2], int(m[4] or 100), open(f'{ROOT}/{top}/{d}/steps.txt').read().split() if m[4] else ['spin'], f'{top}/{d}'))
     return sorted(out)
 
 
@@ -204,7 +207,7 @@ def pending():
             what = ', '.join(v for s, v in STEPS.items() if s in st)
             why = '; '.join(t for t, s in (('stability', ('1_relax', '4_vibration')), ('level-1 transport', ('3_dense', '5_hse_gap', '6_strain'))) if set(s) & set(st))
         large = open(f'{ROOT}/{folder}/1_relax/POSCAR').read().split('\n')[6].split() if os.path.exists(f'{ROOT}/{folder}/1_relax/POSCAR') else [0]; large = sum(map(int, large)) > 200
-        batch = 'later' if folder.startswith(LATER) else 'after task 17' if large and n != 17 else 'now'
+        batch = 'later' if folder.startswith(LATER) else 'on hold' if large else 'now'
         out.append(dict(task=n, batch=batch, network=net, metal=m, filling_pct=pct, calculation=what, gives=why, inputs=folder))
     return out
 
@@ -267,7 +270,7 @@ def vibrations(S):
     for r in rows(f'{C}/{R4}/data/transport_hessian.csv'): old.setdefault(r['system'], []).append(num(r['freq_thz']))
     for r in rows(f'{C}/{R8}/data/hessian_qTP2.csv'): old.setdefault(r['system'], []).append(num(r['freq_THz']))
     ITEMS = [('qHP', m, f'{T1}/{m}_qHP/4_metal_hessian', 100) for m in ('Na', 'Cs', 'Ca', 'Sr', 'Ba')] + [('qTP2', m, f'{R8}/calculations/hessian/{m}_qTP2/vasp', 100) for m in ('Ca', 'Sr', 'Ba')]
-    ITEMS += [('qHP', 'Y', f'{R10}/calculations/39_Y_qHP_100pct/4_vibration', 100), ('qHP', 'Ba', f'{R10}/calculations/08_Ba_qHP_50pct/4_vibration', 50)]
+    ITEMS += [('qHP', 'Y', f'{R10}/calculations/39_Y_qHP_100pct/4_vibration', 100), ('qHP', 'Ba', f'{R10}/calculations/08_Ba_qHP_50pct/4_vibration', 50), ('qHP', 'Sc', f'{R11}/calculations/41_Sc_qHP_100pct/4_vibration', 100), ('qTP2', 'Na', f'{R11}/calculations/35_Na_qTP2_100pct/4_vibration', 100)]
     for net, m, f, pct in ITEMS:
         M = modes(f); assert len(M) == 3 * round(CAGES[net] * pct / 100), (f, len(M))
         oldkey = f'{m}_{net}' if pct == 100 else None; oldv = sorted(old[oldkey]) if oldkey in old else []
@@ -408,7 +411,7 @@ TABLES = [
         'lowest': ('能量最低', '', 'yes = 01 表用的就是这一行'), 'above_lowest_eV': ('高出最低态 (eV/晶胞)', P3, ''), 'n_metal': ('金属原子数', P0, '每个晶胞'), 'E0_eV': ('总能 E0 (eV/晶胞)', '0.000000', 'energy(sigma→0)，含 D3'), 'E_D3_eV': ('其中 D3 (eV)', '0.00000', '色散能'),
         'a_A': ('a (Å)', P3, ''), 'b_A': ('b (Å)', P3, ''), 'c_A': ('c (Å)', P3, '只列块体金属；网络的 c = 25 Å，含真空'), 'area_per_cage_A2': ('面积/笼 (Å²)', P2, ''), 'metal_offset_A': ('金属偏心 (Å)', P3, '离笼中心的距离，取平均'), 'shortest_MC_A': ('最短金属–碳 (Å)', P3, ''),
         'longest_CC_A': ('最长 C–C (Å)', P3, '1.80 Å 以内算成键'), 'n_CC_bonds': ('C–C 键数', P0, '孤立笼 90，qHP 188，qTP2 94'), 'Fmax_eV_A': ('最大受力 (eV/Å)', '0.0000', ''), 'folder': ('计算文件夹', '', '结构在其中的 CONTCAR')}),
-    ('03_networks', '03 网络总览', '每个网络结构一行：稳定性、每一步算没算、带隙、功率因子、待算任务', '包括两个空网络、金属留得住的全部网络和还没有定的 Sc。功率因子单位 μW cm⁻¹ K⁻²，300 K，厚度 7 Å，各取自己的最佳载流子浓度；最小–最大来自两种 HSE06 修正。DPT 只含声学声子，是上限', {
+    ('03_networks', '03 网络总览', '每个网络结构一行：稳定性、每一步算没算、带隙、功率因子、待算任务', '包括两个空网络和金属留得住的全部网络（30 种金属的筛选已经完成：10 种留得住）。功率因子单位 μW cm⁻¹ K⁻²，300 K，厚度 7 Å，各取自己的最佳载流子浓度；最小–最大来自两种 HSE06 修正。DPT 只含声学声子，是上限', {
         **{k: ID[k] for k in ('network', 'metal', 'filling_pct', 'electrons_per_cage')}, 'stays': ('能否留在笼里', '', '这个网络自己的结合能是否为负；空 = 还没有算；undecided = 未定'), 'status': ('状态', '', 'complete = 稳定性和 L1 输运需要的步骤都算完；partly calculated = 算了一部分'),
         'step_relaxation': ('弛豫', '', 'done = 已算，原始文件夹见 ../materials/README.md；task N = 等任务 N（13 表）'), 'step_vibrations': ('金属振动', '', '同上'), 'step_bands': ('能带（密网格）', '', '同上'), 'step_HSE06': ('HSE06 带隙', '', '同上；not needed: no gap = 没有带隙，不用算；from neighbouring fillings = 晶胞有 241–243 个原子，算不动 HSE06，用相邻填充率的修正值'), 'step_strain': ('形变势', '', '同上'),
         'pending_tasks': ('待算任务编号', '', '见 13 表'), 'a_A': ('a (Å)', P3, ''), 'b_A': ('b (Å)', P3, ''), 'area_per_cage_A2': ('面积/笼 (Å²)', P2, ''),
@@ -439,7 +442,7 @@ TABLES = [
         'metal': ('金属', '', ''), 'valence_electrons': ('价电子数', P0, ''), 'linking_qHP_eV_per_cage': ('成键能变化 qHP (eV/笼)', P3, '同 01 表'), 'linking_qTP2_eV_per_cage': ('成键能变化 qTP2 (eV/笼)', P3, '同 01 表'), 'DFT_qHP_minus_qTP2_eV': ('DFT：qHP − qTP2 (eV/笼)', P3, ''), 'empty_bands_qHP_minus_qTP2_eV': ('空带预测：qHP − qTP2 (eV/笼)', P3, '同价电子数的金属预测值相同'), 'gives_its_electrons': ('是否交出电子', '', 'Be、Mg 不交出，预测对它们不适用')}),
     ('12_empty_network_couplings', '12 预测 形变势', '空网络的能带能否预测填充后的等效 E1', '预测值取自空网络中接收电子后成为带边的能带；最后两列是误用空网络原来的带边', {
         **{k: ID[k] for k in ('network', 'metal', 'filling_pct', 'carrier', 'direction')}, 'E1_calculated_eV': ('实际 (eV)', P2, '填充后的网络自己算出的等效 E1；有效质量取法不同，与 06 表最多差 0.01 eV'), 'E1_expected_eV': ('预测 (eV)', P2, ''), 'error_eV': ('误差 (eV)', P2, ''), 'E1_own_edges_of_empty_network_eV': ('空网络原来的带边 (eV)', P2, ''), 'error_if_own_edges_eV': ('用它的误差 (eV)', P2, '')}),
-    ('13_pending_tasks', '13 待算任务', '还没有结果的计算：每个任务一个文件夹，输入都已备好', '批次为 now 和 after task 17 的 26 个是现在的任务包，怎么提交见 inputs/stability_and_L1/README.md', {
+    ('13_pending_tasks', '13 待算任务', '还没有结果的计算：每个任务一个文件夹，输入都已备好', '批次：now = 现在继续的小晶胞；on hold = 17 和 11 个大晶胞（2026-12-30 已停）；later = 以后再算（06、07、20–22）。任务包 24 个，见 inputs/stability_and_L1/README.md', {
         'task': ('编号', '00', ''), 'batch': ('批次', '', 'now = 现在就交；after task 17 = 大晶胞，17 算通后由脚本自动交；later = 以后再算，不在任务包里'), **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'calculation': ('算什么', '', ''), 'gives': ('用来回答什么', '', ''), 'inputs': ('输入文件夹', '', '')}),
     ('14_cage_weights', '14 带边在哪个笼', '最高占据带和最低空带在哪个笼上（Ca、Ba@qHP 50% 和 Na@qHP 100%；Y@qHP 100% 是金属，见 round10）', 'PROCAR（LORBIT=11），160 个 k 点；百分比按所分类原子（笼碳 + 金属）的投影之和归一化，不是占总波函数；空笼与笼 2 按体系而定', {
         **{k: ID[k] for k in ('network', 'metal', 'filling_pct')}, 'band_role': ('带', '', 'VBM = 最高占据带；CBM = 最低空带'), 'band': ('能带序号', P0, ''), 'energy_min_eV': ('能量最低 (eV)', P3, ''), 'energy_max_eV': ('能量最高 (eV)', P3, ''),
@@ -450,7 +453,7 @@ TABLES = [
         'best_PF_uW_cmK2': ('最好的功率因子', P1, ''), 'best_S_uV_K': ('此时的 Seebeck (μV/K)', P0, ''), 'best_change_cm2': ('电子数的改变 (cm⁻²)', '0.00E+00', '负 = 取走电子')})]
 INDEX = {'stage': '轮次', 'path': '路径（calculations/ 下）', 'metal': '金属', 'host': '宿主', 'task': '任务', 'filling_pct': '填充率 (%)', 'spin': '自旋设置', 'nsw': 'NSW', 'functional': '泛函', 'outputs': '保存的输出', 'normal_end': '正常结束', 'n_ionic': '离子步数', 'last_scf_steps': '末步电子步数', 'nelm': 'NELM',
          'scf_at_nelm': '电子步到上限', 'fmax_eVA': '最大受力 (eV/Å)', 'E0_eV': 'E0 (eV)', 'mag_uB': '磁矩 (μB)', 'status': '状态'}
-ZH = {'yes': '是', 'no': '否', 'electrons': '电子', 'holes': '空穴', 'none': '无', 'done': '已算', 'complete': '算完', 'partly calculated': '算了一部分', 'not yet calculated': '待算', 'undecided': '未定', 'no metal': '没有金属', 'not needed: no gap': '不用算（无带隙）', 'from neighbouring fillings': '用相邻填充率的修正', 'now': '现在', 'after task 17': '等 17', 'later': '以后', 'alkali': '碱金属', 'alkaline earth': '碱土金属', 'bulk metal': '块体金属', 'isolated C60': '孤立 C60', 'C60': '孤立 C60', 'semiconductor': '半导体', 'metal in PBE': '金属（PBE）', 'borderline (0.2 eV)': '边缘（约 0.2 eV）',
+ZH = {'yes': '是', 'no': '否', 'electrons': '电子', 'holes': '空穴', 'none': '无', 'done': '已算', 'complete': '算完', 'partly calculated': '算了一部分', 'not yet calculated': '待算', 'undecided': '未定', 'no metal': '没有金属', 'not needed: no gap': '不用算（无带隙）', 'from neighbouring fillings': '用相邻填充率的修正', 'now': '现在', 'on hold': '暂停', 'after task 17': '等 17', 'later': '以后', 'alkali': '碱金属', 'alkaline earth': '碱土金属', 'bulk metal': '块体金属', 'isolated C60': '孤立 C60', 'C60': '孤立 C60', 'semiconductor': '半导体', 'metal in PBE': '金属（PBE）', 'borderline (0.2 eV)': '边缘（约 0.2 eV）',
       'gap below 0.2 eV': '带隙不足 0.2 eV', 'VBM (highest occupied)': 'VBM（最高占据带）', 'CBM (lowest empty)': 'CBM（最低空带）', 'fixed 10 fs': '固定 10 fs', 'rigid shift': '整体平移', 'k-dependent': '随 k 变化', 'not calculated': '未算', 'high spin': '高自旋', 'low spin': '低自旋', 'nonmagnetic': '无磁', 'experiment': '实验', 'calculation': '计算',
       'flat band: the mass along y has no meaning': '平带，y 方向质量无意义', 'E1 fit poor (R2 < 0.9)': 'E1 拟合差（R² < 0.9）', 'E1 fit poor (R2 < 0.9); flat band: the mass along y has no meaning': 'E1 拟合差（R² < 0.9）；平带，y 方向质量无意义',
       'ordered chains (round 5 cell)': '直链（第 5 轮的结构）', 'zigzag chains (2x1)': '之字链（2×1）', 'double rows (1x2)': '双排（1×2）', '2x3x1 (= folded 4x3x1)': '2×3×1（与 4×3×1 等价）', '4x2x1 (not equivalent)': '4×2×1（不等价）', '4x3x1': '4×3×1', 'qHP: not calculated; qTP2: not calculated': 'qHP、qTP2 没有算'}

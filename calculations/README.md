@@ -1,6 +1,6 @@
 # 全部计算
 
-426 个 VASP 计算的输入和输出，按轮次存放，另有几个只做后处理的文件夹。**按材料找原始文件，看 [`../materials/README.md`](../materials/README.md)；只想要数字，看 [`../data/`](../data/README.md)。**
+434 个 VASP 计算的输入和输出，按轮次存放，另有几个只做后处理的文件夹。**按材料找原始文件，看 [`../materials/README.md`](../materials/README.md)；只想要数字，看 [`../data/`](../data/README.md)。**
 
 - 每个计算一个文件夹：INCAR、POSCAR、KPOINTS、OSZICAR、CONTCAR、OUTCAR.gz、vasp.log、Slurm 记录。POTCAR、WAVECAR、CHGCAR 不入库。
 - **[`CALCULATION_INDEX.csv`](CALCULATION_INDEX.csv)**：每个计算一行（路径、金属、宿主、任务类型、填充率、自旋、收敛、能量、磁矩、状态），用 Excel 打开后可以按列筛选。新数据放进来以后，运行 `python3 calculations/build_index.py` 重建。

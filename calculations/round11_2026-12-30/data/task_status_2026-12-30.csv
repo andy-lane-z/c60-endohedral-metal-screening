@@ -1,0 +1,5 @@
+task,system,status,next
+35,Na@qTP2 100%,"complete: 2_scf/3_dense/4_vibration; modes 46/50/52 cm-1; metal (odd electron, band 121 half-filled); cage1 100%, Na 0%",no HSE/DPT (metal); no further
+41,Sc@qHP 100%,"complete: binding -0.381 eV (stays); metal; modes 181-398 cm-1; cages 42-45% each, Sc 10-15%",no HSE/DPT (metal); no further
+17,Ba@qHP 25%,"stopped: 22 ionic steps, 4 EDWAV restarts, Fmax 0.072, not converged; 2_scf+ missing",on hold; 17 and 11 large cells stopped (2026-12-30)
+other small tasks,"09,10,19,26,28,30,32-34,36-38",continue in queue (12 small cells),continue as planned

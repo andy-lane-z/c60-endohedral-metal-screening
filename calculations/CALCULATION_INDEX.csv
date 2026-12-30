@@ -90,6 +90,14 @@ round10_2026-12-29,round10_2026-12-29/calculations/40_Y_qTP2_100pct/1_relax,Y,qT
 round10_2026-12-29,round10_2026-12-29/calculations/40_Y_qTP2_100pct/2_scf,Y,qTP2,static SCF,100,ISPIN=1,0,PBE+D3,,,0,,300,False,,,,no_outcar
 round10_2026-12-29,round10_2026-12-29/calculations/40_Y_qTP2_100pct/3_dense,Y,qTP2,dense-mesh DOS / BoltzTraP,100,ISPIN=1,0,PBE+D3,,,0,,300,False,,,,no_outcar
 round10_2026-12-29,round10_2026-12-29/calculations/40_Y_qTP2_100pct/4_vibration,Y,qTP2,metal Hessian (finite differences),100,ISPIN=1,1,PBE+D3,,,0,,300,False,,,,no_outcar
+round11_2026-12-30,round11_2026-12-30/calculations/35_Na_qTP2_100pct/2_scf,Na,qTP2,static SCF,100,ISPIN=1,0,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,1,26,300,False,0.0196,-.53836306E+03,,ok
+round11_2026-12-30,round11_2026-12-30/calculations/35_Na_qTP2_100pct/3_dense,Na,qTP2,dense-mesh DOS / BoltzTraP,100,ISPIN=1,0,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,1,9,300,False,0.0213,-.53836274E+03,,ok
+round11_2026-12-30,round11_2026-12-30/calculations/35_Na_qTP2_100pct/4_vibration,Na,qTP2,metal Hessian (finite differences),100,ISPIN=1,1,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,7,13,300,False,0.0174,-.53835244E+03,,ok
+round11_2026-12-30,round11_2026-12-30/calculations/41_Sc_qHP_100pct/1_relax,Sc,qHP,structure relaxation,100,ISPIN=1,300,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,27,6,300,False,0.0166,-.10864899E+04,,ok
+round11_2026-12-30,round11_2026-12-30/calculations/41_Sc_qHP_100pct/1b_spin,Sc,qHP,static SCF,100,ISPIN=2,0,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,1,42,300,False,0.0173,-.10864843E+04,0.0054,ok
+round11_2026-12-30,round11_2026-12-30/calculations/41_Sc_qHP_100pct/2_scf,Sc,qHP,static SCF,100,ISPIN=2,0,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,1,56,300,False,0.0188,-.10864821E+04,0.0004,ok
+round11_2026-12-30,round11_2026-12-30/calculations/41_Sc_qHP_100pct/3_dense,Sc,qHP,dense-mesh DOS / BoltzTraP,100,ISPIN=2,0,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,1,10,300,False,0.0191,-.10864818E+04,0.0004,ok
+round11_2026-12-30,round11_2026-12-30/calculations/41_Sc_qHP_100pct/4_vibration,Sc,qHP,metal Hessian (finite differences),100,ISPIN=2,1,PBE+D3,OUTCAR OSZICAR CONTCAR EIGENVAL,True,13,20,300,False,0.3773,-.10864810E+04,-0.0000,ok
 round2_2026-11-19,round2_2026-11-19/calculations/13_qHP_network_Mg_inside_cage_restart_nonmagnetic,Mg,qHP,structure relaxation,100,ISPIN=1,300,PBE+D3,OUTCAR OSZICAR CONTCAR,True,36,6,300,False,0.0188,-.10731726E+04,,ok
 round2_2026-11-19,round2_2026-11-19/calculations/14_qHP_network_Mg_inside_cage_restart_2unpaired,Mg,qHP,structure relaxation,100,NUPDOWN=2,300,PBE+D3,OUTCAR OSZICAR CONTCAR,True,38,6,300,False,0.0192,-.10731072E+04,2.0000,ok
 round2_2026-11-19,round2_2026-11-19/calculations/15_isolated_C60_Li_cation_inside_check,Li,isolated,structure relaxation,,NUPDOWN=0,300,PBE+D3,OUTCAR OSZICAR CONTCAR,True,40,6,300,False,0.0172,-.53208726E+03,0.0000,ok

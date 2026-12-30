@@ -3,30 +3,28 @@ task,batch,network,metal,filling_pct,calculation,gives,inputs
 7,later,qHP,Ba,50,"relaxation, bands",does the 50 % gap depend on the arrangement: double rows,inputs/later_checks/07_Ba_qHP_50pct_double_rows
 9,now,qTP2,Sr,50,"relaxation, bands, metal vibrations, HSE06 gap, strain series",stability; level-1 transport,inputs/stability_and_L1/09_Sr_qTP2_50pct
 10,now,qTP2,Ca,50,"relaxation, bands, metal vibrations, HSE06 gap, strain series",stability; level-1 transport,inputs/stability_and_L1/10_Ca_qTP2_50pct
-11,after task 17,qTP2,Sr,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/11_Sr_qTP2_25pct
-12,after task 17,qTP2,Sr,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/12_Sr_qTP2_75pct
-13,after task 17,qTP2,Ca,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/13_Ca_qTP2_25pct
-14,after task 17,qTP2,Ca,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/14_Ca_qTP2_75pct
-15,after task 17,qHP,Ca,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/15_Ca_qHP_25pct
-16,after task 17,qHP,Ca,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/16_Ca_qHP_75pct
-17,now,qHP,Ba,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/17_Ba_qHP_25pct
-18,after task 17,qHP,Ba,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/18_Ba_qHP_75pct
+11,on hold,qTP2,Sr,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/11_Sr_qTP2_25pct
+12,on hold,qTP2,Sr,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/12_Sr_qTP2_75pct
+13,on hold,qTP2,Ca,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/13_Ca_qTP2_25pct
+14,on hold,qTP2,Ca,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/14_Ca_qTP2_75pct
+15,on hold,qHP,Ca,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/15_Ca_qHP_25pct
+16,on hold,qHP,Ca,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/16_Ca_qHP_75pct
+17,on hold,qHP,Ba,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/17_Ba_qHP_25pct
+18,on hold,qHP,Ba,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/18_Ba_qHP_75pct
 19,now,qHP,Sr,50,"relaxation, bands, metal vibrations, HSE06 gap, strain series",stability; level-1 transport,inputs/stability_and_L1/19_Sr_qHP_50pct
 20,later,qHP,Na,100,"spin state, HSE06",is Na@qHP an insulator with one electron fixed on every cage: antiparallel,inputs/later_checks/20_Na_qHP_spin_antiparallel
 21,later,qHP,Na,100,"spin state, HSE06",is Na@qHP an insulator with one electron fixed on every cage: nonmagnetic,inputs/later_checks/21_Na_qHP_spin_nonmagnetic
 22,later,qHP,Na,100,"spin state, HSE06",is Na@qHP an insulator with one electron fixed on every cage: parallel,inputs/later_checks/22_Na_qHP_spin_parallel
-23,after task 17,qHP,Sr,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/23_Sr_qHP_25pct
-24,after task 17,qHP,Sr,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/24_Sr_qHP_75pct
-25,after task 17,qTP2,Ba,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/25_Ba_qTP2_25pct
+23,on hold,qHP,Sr,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/23_Sr_qHP_25pct
+24,on hold,qHP,Sr,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/24_Sr_qHP_75pct
+25,on hold,qTP2,Ba,25,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/25_Ba_qTP2_25pct
 26,now,qTP2,Ba,50,"relaxation, bands, metal vibrations, HSE06 gap, strain series",stability; level-1 transport,inputs/stability_and_L1/26_Ba_qTP2_50pct
-27,after task 17,qTP2,Ba,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/27_Ba_qTP2_75pct
+27,on hold,qTP2,Ba,75,"relaxation, bands, metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/27_Ba_qTP2_75pct
 28,now,qHP,Ca,50,"metal vibrations, strain series",stability; level-1 transport,inputs/stability_and_L1/28_Ca_qHP_50pct
 30,now,qHP,Sr,100,strain series,level-1 transport,inputs/stability_and_L1/30_Sr_qHP_100pct
 32,now,qHP,Li,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/32_Li_qHP_100pct
 33,now,qHP,K,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/33_K_qHP_100pct
 34,now,qHP,Rb,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/34_Rb_qHP_100pct
-35,now,qTP2,Na,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/35_Na_qTP2_100pct
 36,now,qTP2,K,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/36_K_qTP2_100pct
 37,now,qTP2,Rb,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/37_Rb_qTP2_100pct
 38,now,qTP2,Cs,100,"bands, metal vibrations",stability; level-1 transport,inputs/stability_and_L1/38_Cs_qTP2_100pct
-41,now,qHP,Sc,100,"relaxation, spin state; bands and vibrations if the metal stays",stability: does the metal stay,inputs/stability_and_L1/41_Sc_qHP_100pct

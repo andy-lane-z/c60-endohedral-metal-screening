@@ -1,0 +1,9 @@
+node1470
+node1478
+2026-12-30 08:01:39  35_Na_qTP2_100pct: 61 atoms
+2026-12-30 08:01:39  2_scf: start (normal)
+2026-12-30 08:24:43  2_scf: E0 = -538.36306220 eV
+2026-12-30 08:24:43  3_dense: start (normal)
+2026-12-30 09:19:55  3_dense: E0 = -538.36274177 eV
+2026-12-30 09:19:55  4_vibration: start (normal)
+2026-12-30 09:50:01  all steps finished

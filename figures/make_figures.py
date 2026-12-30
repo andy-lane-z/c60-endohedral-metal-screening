@@ -97,6 +97,7 @@ for r in csv.DictReader(open(f'{R3B}/data/round3b_per_metal.csv')):
 for r in csv.DictReader(open(f'{R4}/data/4d_isolated_per_metal.csv')):
     D[r['metal']] = dict(iso=num(r['binding_iso']), disp_iso=num(r['disp_iso']))
 D['Y'].update(qHP=-0.7006, qTP2=0.8246, poly_qHP=-1.1959, poly_qTP2=0.3293, disp_qHP=1.2522, disp_qTP2=1.4148)   # round 10 (2026-12-29)
+D['Sc'].update(qHP=-0.3811, poly_qHP=-1.2162, disp_qHP=1.4303)   # round 11 (2026-12-30)
 
 
 def outcar_E(path):
